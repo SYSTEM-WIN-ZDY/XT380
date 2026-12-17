@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "graphics2d worker placement, distribution VirGL performance preflight",
+  "product_worktree": "codex/mesa-minecraft-virgl",
+  "product_base": "3605a5dcb5e679c4c0898bb154c289f2e5928be8",
+  "provider_candidate": "370859f390029cf2c4932175be6e84cecab7f2a1",
+  "shared_xsk21": "01c8edf4f903968d4c73f567f8a7393db7e5164a",
+  "build": {
+    "kernel_sha256": {
+      "default": "a8392cb4c58290048b7eac98379e901a353c6698840faf351933a17e44a20e65",
+      "ap": "1b0b519e75e378e4495eb5e38ef58c85a3b88685ea26bdddd8d12793b6243176"
+    },
+    "changed_object": "out/kernel/graphics2d/platform.o",
+    "equal_exported_kernel_symbols": 289,
+    "equal_guest_scheduler_layout": true,
+    "pinned_build_sources": {
+      ".": "a0411a17b8377dbb664db3725750dcf388655176",
+      "OpenXJ380": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+      "frameworks/StardustUI": "5f43e0a499a862e572c7cf9f5b9f31ddb67fb24e",
+      "user/browser": "4d99aba6a4a29f6d3423d7ef9d11f1c624276dad",
+      "user/xphoton": "13b9e3cfe359afe7baa6eff9fc5c1152b69d309a"
+    },
+    "patches_sha256": {
+      "product": "12b8bcd47e5d1d55b808467601d181e8ff83f81d1e3048534a6086d1278c2dbc",
+      "provider": "ff4e4fdf9c17b4aa1bea4aa9d0a8f4158fe62ff10ea398634668efa079a2d5e2"
+    },
+    "graphics_sha256": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab"
+  },
+  "scene": {
+    "minecraft": "1.20.4",
+    "java_major": 17,
+    "mesa_guest": "26.2.7",
+    "visible_chunks": 383,
+    "render_distance": 12,
+    "window_pixels": [
+      854,
+      480
+    ],
+    "vsync": false,
+    "fps_limit": 120,
+    "sample_seconds": 60,
+    "f3_readings": 20
+  },
+  "host_configuration": {
+    "kvm": true,
+    "vcpus": 4,
+    "guest_memory_mib": 6144,
+    "adapter": "NVIDIA GeForce RTX 5060 Laptop GPU on WSLg D3D12",
+    "qemu_event_tracing": false,
+    "virgl_module_sha256": "a9b7fc8bff9ef9c409f093d7634f7ed93f832a5587fd0e3fe4538d20ff53ce85"
+  },
+  "java_frame_time": {
+    "scope": "Both arms use a private agent; game chart durations are retained in memory and written at JVM shutdown",
+    "jdk": "Temurin 17.0.21+9",
+    "jar_sha256": "184106d416d1a4c3db03a3afe0f7785c4754556cf8fd1f8260c913f766de5ebb",
+    "chart_sha256": "decd0bf237b6705f636e1c314599c93da17fab5913ca6a271748f49bab1abcbb",
+    "signed_chart_offline_fixture_ns": [
+      16666667,
+      33445566,
+      100000001
+    ],
+    "empty_recording_flagged_incomplete": true,
+    "guest_instrumentation_library_present_in_donor": true,
+    "frame_time_analyzer_tests_passed": 5,
+    "hpet_anchor": {
+      "default": "0xffffffff80632c80",
+      "ap": "0xffffffff80632c80"
+    },
+    "guest_clock_and_ledger_verified": false
+  },
+  "harness": {
+    "patch": "integration-inputs/xsk21-minecraft-worker-placement-harness.patch",
+    "patch_sha256": "34deab91b91171bb3703a1125fee2cc1dbc62598f8da43a2d6210a88bd8c30dd",
+    "replayed_on_private_fixture_copy": true
+  },
+  "admission": {
+    "passed": false,
+    "required_available_memory_kib": 7340032,
+    "last_checked_beijing": "2026-12-06T13:56:56+08:00",
+    "observed": {
+      "host_ns": 1796536616371671190,
+      "linux_vms": [
+        {
+          "pid": 62302,
+          "start_ticks": 726863,
+          "name": "qemu-system-x86_64"
+        }
+      ],
+      "windows_vms": [],
+      "active_peer_test_jobs": [],
+      "build_or_archive_jobs": [],
+      "root_lock_present": false,
+      "available_memory_kib": 9764492,
+      "free_swap_kib": 5994484,
+      "time_beijing": "2026-12-06T13:56:56+08:00"
+    },
+    "qemu_started": false
+  },
+  "performance_pair": null,
+  "pending_acceptance": [
+    "Clean distribution-VirGL KVM pair and guest HPET/frame-ledger validation",
+    "Formal account, Intel HD 520 machine, Vulkan and general-purpose GPU compute",
+    "Movement, both mouse axes, sound, save readback, normal guest shutdown, readonly ext4 and zero CPU readback in both arms",
+    "Read back frame-time ledgers and compare P95/P99 in an eligible untraced pair",
+    "Repeat both placement arms at 6144 MiB after host admission passes, then verify frame ledger, audio, save readback, normal shutdown, readonly ext4 and zero CPU readback",
+    "Repeat the default and AP placement arms when host admission passes, with the corrected Java-exit verifier",
+    "Untraced F3 FPS median and frame-time P95/P99 comparison",
+    "Verify saved-world contents, orderly guest poweroff and readonly ext4 on the retained 6 GiB default-arm disk"
+  ],
+  "private_image_staging": {
+    "isolated_default": {
+      "payload_files": 95,
+      "kernel_sha256": "a8392cb4c58290048b7eac98379e901a353c6698840faf351933a17e44a20e65",
+      "root_binding_sha256": "e1cc58c8ff9741d408dd69047428a09c7eea71830ed5d4b05f0e17653454a40b",
+      "demo_world_files": 19,
+      "readonly_ext4_exit": 0,
+      "temporary_bytes_reclaimed": 2402410496
+    },
+    "isolated_ap": {
+      "payload_files": 95,
+      "kernel_sha256": "1b0b519e75e378e4495eb5e38ef58c85a3b88685ea26bdddd8d12793b6243176",
+      "root_binding_sha256": "1b379aeba4b0fbef2b3b808750d87c9c265186e485204d99839a71b2cba2ceba",
+      "demo_world_files": 19,
+      "readonly_ext4_exit": 0,
+      "temporary_bytes_reclaimed": 2402410496
+    },
+    "shared_payloads_match": true,
+    "only_kernel_payload_differs": true,
+    "qemu_started": false,
+    "staging_source": "out/xsk21-minecraft.UF87lYKN/perf/worker-placement-untraced/tree"
+  },
+  "private_harness": {
+    "patch": "integration/mesa-minecraft-virgl/integration-inputs/xsk21-minecraft-worker-placement-harness.patch",
+    "sha256": "34deab91b91171bb3703a1125fee2cc1dbc62598f8da43a2d6210a88bd8c30dd",
+    "replayed_and_reverse_checked": true,
+    "changed_files": [
+      "stage_game.py",
+      "observe_ab.py",
+      "control_ab.py",
+      "audit_reply_polling.py",
+      "guest_runtime.py"
+    ]
+  },
+  "host_tests_passed": {
+    "kernel_worker": true,
+    "scheduler": true,
+    "graphics_worker_progress": true,
+    "window_paint": true,
+    "frame_timing": true,
+    "mesa_client_correlation": true
+  },
+  "parallel_trial": {
+    "started_beijing": "2026-12-06T14:14:26.012+08:00",
+    "admission_policy": "At most one external Linux QEMU and at least 6 GiB available memory",
+    "guest_memory_mib": 4096,
+    "qemu_pid": 110015,
+    "peer_qemu_pids_at_start": [
+      62302
+    ],
+    "available_memory_kib_at_start": 7334004,
+    "measurement": {
+      "start_beijing": "2026-12-06T14:20:44.004+08:00",
+      "end_beijing": "2026-12-06T14:21:44.004+08:00",
+      "duration_seconds": 60.00016660100118,
+      "f3_summary": {
+        "minimum": 9,
+        "median": 13.0,
+        "maximum": 14,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "host_contended": true,
+      "eligible": false,
+      "host_observation_count": 4,
+      "peer_qemu_pids": [
+        62302
+      ],
+      "available_memory_kib_range": [
+        3370544,
+        3400640
+      ],
+      "hpet_boundary_window_recorded": true,
+      "java_frame_ledger_readback": false
+    },
+    "gameplay": {
+      "movement_positions": {
+        "before": [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        "after": [
+          -41.007,
+          68.24919,
+          72.811
+        ]
+      },
+      "mouse_positive_xy_delta": [
+        4.800000000000011,
+        3.6
+      ],
+      "mouse_positive_xy_passed": true,
+      "mouse_negative_xy_delta": [
+        -4.800000000000011,
+        -3.6
+      ],
+      "mouse_negative_xy_passed": true,
+      "save_and_quit_clicked": true,
+      "returned_to_title": false,
+      "controller_error": "RuntimeError('No verified visible title after saving while observing the owned VM')",
+      "serial_allocation_failures": 3,
+      "vm_thread_page_fault": true,
+      "failure_cause": "undetermined"
+    },
+    "closure": {
+      "result_status": "INTERRUPTED_RUNNER",
+      "observer_signal": 15,
+      "observer_signal_sender_pid": 109281,
+      "qemu_exit_status": null,
+      "guest_poweroff": null,
+      "readonly_ext4_exit": null,
+      "save_readback": false,
+      "audio_verifier_run": false,
+      "zero_cpu_readback_verified": false,
+      "fsck_log_present": false,
+      "owned_disk_cleanup_bytes_reclaimed": 2497785856,
+      "owned_test_disk_retained": false
+    },
+    "pair_generated": false
+  },
+  "latest_admission": {
+    "checked_beijing": "2026-12-06T15:02:02.373+08:00",
+    "passed": true,
+    "required_available_memory_kib": 7340032,
+    "observed": {
+      "host_ns": 1796540522373694273,
+      "linux_vms": [
+        {
+          "pid": 62302,
+          "start_ticks": 726863,
+          "name": "qemu-system-x86_64"
+        },
+        {
+          "pid": 114005,
+          "start_ticks": 1578436,
+          "name": "qemu-system-x86_64"
+        }
+      ],
+      "windows_vms": [],
+      "active_peer_test_jobs": [],
+      "build_or_archive_jobs": [],
+      "root_lock_present": false,
+      "available_memory_kib": 8554236,
+      "free_swap_kib": 6012384
+    },
+    "reason": null
+  },
+  "harness_follow_up": {
+    "run_vsync_pair.py": {
+      "memory_override": "XJ380_TEST_MEMORY_MIB is preserved in parallel mode",
+      "incomplete_trial_cleanup": "Test images remain when guest poweroff, QEMU exit, or readonly ext4 verification is missing",
+      "admission": "The peer-count cap is removed. Guest memory plus 1024 MiB host headroom and build/test/lock checks remain."
+    },
+    "generated_observe_ab.py": "Updated to use the same memory-headroom rule as run_vsync_pair.py",
+    "next_pair_memory_mib": 6144
+  },
+  "superseded_admission_check": {
+    "checked_beijing": "2026-12-06T14:39:37.141+08:00",
+    "passed": false,
+    "required_available_memory_kib": 6291456,
+    "observed": {
+      "host_ns": 1796539177141780938,
+      "linux_vms": [
+        {
+          "pid": 62302,
+          "start_ticks": 726863,
+          "name": "qemu-system-x86_64"
+        },
+        {
+          "pid": 114005,
+          "start_ticks": 1578436,
+          "name": "qemu-system-x86_64"
+        }
+      ],
+      "windows_vms": [],
+      "active_peer_test_jobs": [],
+      "build_or_archive_jobs": [],
+      "root_lock_present": false,
+      "available_memory_kib": 9121120,
+      "free_swap_kib": 6010148
+    },
+    "reason": "Two external Linux QEMU instances exceed the parallel-mode limit of one peer"
+  },
+  "admission_policy_revision": {
+    "updated_beijing": "2026-12-06T15:02:02.373+08:00",
+    "former_external_qemu_limit": 1,
+    "current_available_memory_requirement_kib": 7340032,
+    "current_rule": "Requested guest memory plus 1024 MiB host headroom, no Windows VM, peer test, build/archive job or build lock",
+    "reason": "The user requested that concurrent QEMU instances remain running. Peer QEMUs remain in host observations and disqualify performance samples."
+  },
+  "prelaunch_retry": {
+    "observer_started_beijing": "2026-12-06T14:55:47.654+08:00",
+    "external_qemu_pids": [
+      62302,
+      114005
+    ],
+    "available_memory_kib": 8471380,
+    "observer_rejection": "The generated observer still had the former one-peer limit",
+    "observer_error_excerpt": "RuntimeError: Parallel test needs at most one Linux peer and 6 GiB available: {\"host_ns\": 1796540147952562328, \"linux_vms\": [{\"pid\": 62302, \"start_ticks\": 726863, \"name\": \"qemu-system-x86_64\"}, {\"pid\": 114005, \"start_ticks\": 1578436, \"name\": \"qemu-system-x86_64\"}], \"windows_vms\": [], \"active_peer_test_jobs\": [], \"build_or_archive_jobs\": [], \"root_lock_present\": false, \"available_memory_kib\": 8471380, \"free_swap_kib\": 6012312}",
+    "qemu_started": false,
+    "qemu_pid_record_present": false,
+    "cleanup_bytes_reclaimed": 2402254848,
+    "small_evidence_directory": "placement-default-vsync-off-incomplete-prelaunch-1796540140000000000"
+  },
+  "current_pair_trial": {
+    "status": "sampled_unqualified_interrupted_after_save_return",
+    "started_beijing": "2026-12-06T15:02:05.463+08:00",
+    "qemu_pid": 126394,
+    "guest_memory_mib": 6144,
+    "distribution_virgl_module": "/usr/lib/x86_64-linux-gnu/qemu/hw-display-virtio-gpu-gl.so",
+    "distribution_virgl_sha256": "a9b7fc8bff9ef9c409f093d7634f7ed93f832a5587fd0e3fe4538d20ff53ce85",
+    "external_qemu_pids_at_admission": [
+      62302,
+      114005
+    ],
+    "available_memory_kib_before_spawn": 8554236,
+    "expected_performance_eligible": false,
+    "pair_json_generated": false,
+    "finished_beijing": "2026-12-06T15:16:29.181+08:00",
+    "result_file": "out/xsk21-minecraft.UF87lYKN/candidate/result.json",
+    "measurement_file": "out/xsk21-minecraft.UF87lYKN/candidate/measurement.json",
+    "trial_result": {
+      "measurement": {
+        "start_beijing": "2026-12-06T15:08:43.003+08:00",
+        "end_beijing": "2026-12-06T15:09:43.003+08:00",
+        "duration_seconds": 60.000105593000626,
+        "f3_count": 20,
+        "f3_median_fps": 11.0,
+        "f3_range_fps": [
+          7,
+          13
+        ],
+        "visible_chunks": [
+          383
+        ],
+        "eligible": false,
+        "host_contended": true,
+        "frame_time_ledger_readback": false,
+        "frame_time_p95_ms": null,
+        "frame_time_p99_ms": null
+      },
+      "host_interference": {
+        "external_qemu_pids": [
+          62302,
+          114005
+        ],
+        "available_memory_kib_range": [
+          4495676,
+          4573160
+        ],
+        "performance_comparison_allowed": false
+      },
+      "gameplay": {
+        "movement_position_changed": true,
+        "mouse_xy_forward_passed": true,
+        "mouse_xy_reverse_passed": true,
+        "save_and_quit_returned_to_title": true,
+        "save_readback": false
+      },
+      "audio": {
+        "verified": true,
+        "capture_sha256": "1fe33ec1b0908c4d30791a9fb6e5e1fdc7c790182800c929ecda97509d955324",
+        "matched_button_sounds": 2,
+        "match_seconds": [
+          46.92366666666667,
+          174.28366666666668
+        ],
+        "serial_hda_dma_loss_records": 2
+      },
+      "rendering": {
+        "wayland_surface": 17,
+        "wayland_frames": 6578,
+        "gpu_frames": 6578,
+        "cpu_frames": 0,
+        "capture_reads": 0
+      },
+      "lifecycle": {
+        "previous_controller_error": "RuntimeError('No verified normal Java exit')",
+        "corrected_java_exit_check_passes": true,
+        "java_exit_group_name": "StreamCloser",
+        "java_thread_exit_code": 0,
+        "qemu_exit_status": null,
+        "guest_poweroff_verified": null,
+        "readonly_ext4_exit": null,
+        "test_disk_retained": true,
+        "readonly_ext4_check_attempted": false,
+        "readonly_ext4_check_blocker": "The current sandbox has no /dev/nbd* or usable /dev/loop* device nodes. losetup -f reports /dev/loop0 (lost). The image partition table was read-only inspected.",
+        "disk_image_layout": {
+          "partition_table": "gpt",
+          "root_partition_start_sector": 2048,
+          "root_partition_sector_count": 4583424,
+          "sector_size": 512
+        }
+      }
+    }
+  },
+  "latest_host_gate_check": {
+    "checked_beijing": "2026-12-06T16:02:20+08:00",
+    "admission_passed": false,
+    "requested_guest_memory_mib": 6144,
+    "required_available_memory_kib": 7340032,
+    "available_memory_kib": 3414000,
+    "free_swap_kib": 2994692,
+    "available_memory_shortfall_kib": 3926032,
+    "linux_qemu_pids_visible_in_current_namespace": [],
+    "windows_vm_check": "failed",
+    "windows_vm_check_error": "Windows VM process check failed; refusing to launch QEMU: <3>WSL (10 - ) ERROR: UtilBindVsockAnyPort:317: socket failed 1",
+    "last_sample_external_qemu_pids": [
+      62302,
+      114005
+    ],
+    "new_qemu_started": false,
+    "decision": "Do not start a placement arm until memory admission passes and the Windows VM check succeeds."
+  }
+}

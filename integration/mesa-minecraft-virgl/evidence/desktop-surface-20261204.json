@@ -1,0 +1,469 @@
+{
+  "test": "Minecraft 1.20.4, Java 17, native 854x480 window, fixed Demo World camera, 12-chunk render distance",
+  "host_graphics": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11",
+    "requested_sdl_gl_api": "glx",
+    "requested_adapter": "NVIDIA"
+  },
+  "acceleration": "KVM plus VirGL, QEMU 10.2.1 with the same private 1 ms fence poll module",
+  "changed_guest_files": [
+    "system/mod/graphics.sys"
+  ],
+  "source": {
+    "files": {
+      "kmod/graphics/gpu/virgl_backend.cpp": {
+        "baseline_sha256": "5e0b5c21b87b97c0dc034003fb90866c075ab7daf8b21b09cb1bd59bc2e36fc6",
+        "candidate_sha256": "e573b561ce3b9d37aadf7ef31caf3010a0b00e8d01ce2f39573bdc260e92fb23"
+      },
+      "kmod/graphics/gpu/virtio_gpu.cpp": {
+        "baseline_sha256": "42e1308a4813a8b0b5e35b3e2a0198b1dd6264a619e337fbd4569b7057010d6a",
+        "candidate_sha256": "adc6140c4836a4c49aac1853b1cd4402df20b70ae1aa02443f719be34dd78ba1"
+      },
+      "kmod/graphics/gpu/virtio_gpu.h": {
+        "baseline_sha256": "3af0ba91ca9703ecf0b37542119bf8ce216745be3e64e4c89c44a847d847e0a7",
+        "candidate_sha256": "7513e4facf144bb65a79f009325591e5100ad477fa411113010909e3fd99b115"
+      },
+      "tests/virtio_restart_harness.cpp": {
+        "baseline_sha256": "9dbd54dc1cd4205c9b8ec18fcb75ac0ee26c5eb23301682436572a19c69f93d8",
+        "candidate_sha256": "555eb58a3931ee321747439010fb9d543c294e2198d0335eea4dfa7043d8501b"
+      }
+    },
+    "patch_sha256": "8983252ce93d8c7667363152830f28c6be358e2525d207a25514e308572159c0"
+  },
+  "observations": {
+    "reference": {
+      "ready_fixed_scene": true,
+      "measurement_seconds": 90.000123878,
+      "f3_fps": {
+        "minimum": 6,
+        "median": 10.0,
+        "maximum": 12,
+        "count": 30,
+        "quiet": 30,
+        "chunks": [
+          376,
+          383
+        ]
+      },
+      "all_native_window_frames_gpu": 4241,
+      "cpu_readbacks": 0,
+      "completed_capture_fences": 878,
+      "capture_fences_per_second": 9.756,
+      "capture_gap_ms": {
+        "count": 877,
+        "p50_ms": 102.006,
+        "p95_ms": 136.06,
+        "p99_ms": 183.061
+      },
+      "desktop_1280x768_create": 879,
+      "desktop_1280x768_unref": 878,
+      "native_854x480_create": 0,
+      "compositor_submit_sizes": {
+        "0x1": {
+          "48": 878,
+          "52": 879,
+          "56": 883,
+          "88": 0
+        },
+        "0x2": {
+          "48": 0,
+          "52": 0,
+          "56": 0,
+          "88": 0
+        }
+      },
+      "host_round_trip_fences_ms": {
+        "0x102": {
+          "count": 881,
+          "p50_ms": 0.058,
+          "p95_ms": 0.132,
+          "p99_ms": 0.243
+        },
+        "0x103": {
+          "count": 883,
+          "p50_ms": 0.117,
+          "p95_ms": 0.252,
+          "p99_ms": 0.429
+        },
+        "0x104": {
+          "count": 883,
+          "p50_ms": 0.605,
+          "p95_ms": 0.82,
+          "p99_ms": 0.996
+        },
+        "0x106": {
+          "count": 909,
+          "p50_ms": 0.067,
+          "p95_ms": 0.189,
+          "p99_ms": 0.319
+        },
+        "0x202": {
+          "count": 1787,
+          "p50_ms": 0.086,
+          "p95_ms": 0.208,
+          "p99_ms": 0.523
+        },
+        "0x203": {
+          "count": 1759,
+          "p50_ms": 0.068,
+          "p95_ms": 0.135,
+          "p99_ms": 0.264
+        },
+        "0x204": {
+          "count": 909,
+          "p50_ms": 0.097,
+          "p95_ms": 0.223,
+          "p99_ms": 0.325
+        },
+        "0x205": {
+          "count": 884,
+          "p50_ms": 0.464,
+          "p95_ms": 1.332,
+          "p99_ms": 1.566
+        },
+        "0x207/0x1": {
+          "count": 4397,
+          "p50_ms": 0.439,
+          "p95_ms": 1.676,
+          "p99_ms": 2.512
+        },
+        "0x207/0x2": {
+          "count": 883,
+          "p50_ms": 0.512,
+          "p95_ms": 1.384,
+          "p99_ms": 1.797
+        },
+        "0x207/0x5": {
+          "count": 1756,
+          "p50_ms": 0.673,
+          "p95_ms": 1.571,
+          "p99_ms": 2.203
+        },
+        "0x207/0x6": {
+          "count": 2635,
+          "p50_ms": 1.636,
+          "p95_ms": 37.352,
+          "p99_ms": 38.892
+        }
+      },
+      "starting_position": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "saved_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_rotation": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_initialization_failed": true,
+      "guest_graphics_sha256": "c035031098b96ababb75415be2fba326b830d2f23cca408ba1fb2664d4be9ee9",
+      "host_qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+    },
+    "first-candidate": {
+      "ready_fixed_scene": true,
+      "measurement_seconds": 90.000133358,
+      "f3_fps": {
+        "minimum": 7,
+        "median": 9.0,
+        "maximum": 10,
+        "count": 30,
+        "quiet": 30,
+        "chunks": [
+          383
+        ]
+      },
+      "all_native_window_frames_gpu": 4758,
+      "cpu_readbacks": 0,
+      "completed_capture_fences": 780,
+      "capture_fences_per_second": 8.667,
+      "capture_gap_ms": {
+        "count": 779,
+        "p50_ms": 113.915,
+        "p95_ms": 155.448,
+        "p99_ms": 211.412
+      },
+      "desktop_1280x768_create": 781,
+      "desktop_1280x768_unref": 780,
+      "native_854x480_create": 0,
+      "compositor_submit_sizes": {
+        "0x1": {
+          "48": 780,
+          "52": 781,
+          "56": 787,
+          "88": 0
+        },
+        "0x2": {
+          "48": 0,
+          "52": 0,
+          "56": 0,
+          "88": 0
+        }
+      },
+      "host_round_trip_fences_ms": {
+        "0x102": {
+          "count": 794,
+          "p50_ms": 0.064,
+          "p95_ms": 0.128,
+          "p99_ms": 0.286
+        },
+        "0x103": {
+          "count": 787,
+          "p50_ms": 0.129,
+          "p95_ms": 0.256,
+          "p99_ms": 0.41
+        },
+        "0x104": {
+          "count": 787,
+          "p50_ms": 0.613,
+          "p95_ms": 0.823,
+          "p99_ms": 0.988
+        },
+        "0x106": {
+          "count": 801,
+          "p50_ms": 0.076,
+          "p95_ms": 0.183,
+          "p99_ms": 0.367
+        },
+        "0x202": {
+          "count": 1581,
+          "p50_ms": 0.094,
+          "p95_ms": 0.219,
+          "p99_ms": 0.53
+        },
+        "0x203": {
+          "count": 1574,
+          "p50_ms": 0.075,
+          "p95_ms": 0.168,
+          "p99_ms": 0.298
+        },
+        "0x204": {
+          "count": 801,
+          "p50_ms": 0.11,
+          "p95_ms": 0.221,
+          "p99_ms": 0.315
+        },
+        "0x205": {
+          "count": 789,
+          "p50_ms": 0.505,
+          "p95_ms": 1.313,
+          "p99_ms": 1.604
+        },
+        "0x207/0x1": {
+          "count": 3909,
+          "p50_ms": 0.483,
+          "p95_ms": 1.821,
+          "p99_ms": 2.489
+        },
+        "0x207/0x2": {
+          "count": 787,
+          "p50_ms": 0.533,
+          "p95_ms": 1.336,
+          "p99_ms": 1.828
+        },
+        "0x207/0x5": {
+          "count": 1560,
+          "p50_ms": 0.683,
+          "p95_ms": 1.623,
+          "p99_ms": 2.831
+        },
+        "0x207/0x6": {
+          "count": 2339,
+          "p50_ms": 2.373,
+          "p95_ms": 37.207,
+          "p99_ms": 38.659
+        }
+      },
+      "starting_position": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "saved_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_rotation": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_initialization_failed": true,
+      "guest_graphics_sha256": "db53bd3f6f36a1c0d31f8fb4600b564059bc30beaaee141df9038f157bb7c2f3",
+      "host_qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+    },
+    "candidate": {
+      "ready_fixed_scene": true,
+      "measurement_seconds": 90.000119529,
+      "f3_fps": {
+        "minimum": 8,
+        "median": 10.0,
+        "maximum": 11,
+        "count": 30,
+        "quiet": 29,
+        "chunks": [
+          383
+        ]
+      },
+      "all_native_window_frames_gpu": 4670,
+      "cpu_readbacks": 0,
+      "completed_capture_fences": 922,
+      "capture_fences_per_second": 10.244,
+      "capture_gap_ms": {
+        "count": 921,
+        "p50_ms": 96.895,
+        "p95_ms": 127.052,
+        "p99_ms": 144.932
+      },
+      "desktop_1280x768_create": 0,
+      "desktop_1280x768_unref": 0,
+      "native_854x480_create": 0,
+      "compositor_submit_sizes": {
+        "0x1": {
+          "48": 0,
+          "52": 0,
+          "56": 926,
+          "88": 0
+        },
+        "0x2": {
+          "48": 0,
+          "52": 0,
+          "56": 0,
+          "88": 0
+        }
+      },
+      "host_round_trip_fences_ms": {
+        "0x102": {
+          "count": 1,
+          "p50_ms": 0.121,
+          "p95_ms": 0.121,
+          "p99_ms": 0.121
+        },
+        "0x103": {
+          "count": 925,
+          "p50_ms": 0.124,
+          "p95_ms": 0.215,
+          "p99_ms": 0.336
+        },
+        "0x104": {
+          "count": 925,
+          "p50_ms": 0.63,
+          "p95_ms": 0.847,
+          "p99_ms": 0.946
+        },
+        "0x106": {
+          "count": 8,
+          "p50_ms": 0.15,
+          "p95_ms": 0.213,
+          "p99_ms": 0.213
+        },
+        "0x202": {
+          "count": 930,
+          "p50_ms": 0.111,
+          "p95_ms": 0.207,
+          "p99_ms": 1.077
+        },
+        "0x203": {
+          "count": 923,
+          "p50_ms": 0.073,
+          "p95_ms": 0.131,
+          "p99_ms": 0.247
+        },
+        "0x204": {
+          "count": 8,
+          "p50_ms": 0.259,
+          "p95_ms": 0.381,
+          "p99_ms": 0.381
+        },
+        "0x205": {
+          "count": 927,
+          "p50_ms": 0.502,
+          "p95_ms": 1.132,
+          "p99_ms": 1.534
+        },
+        "0x207/0x1": {
+          "count": 2768,
+          "p50_ms": 0.618,
+          "p95_ms": 1.498,
+          "p99_ms": 1.733
+        },
+        "0x207/0x2": {
+          "count": 925,
+          "p50_ms": 0.498,
+          "p95_ms": 1.126,
+          "p99_ms": 1.423
+        },
+        "0x207/0x5": {
+          "count": 1842,
+          "p50_ms": 0.602,
+          "p95_ms": 1.479,
+          "p99_ms": 1.758
+        },
+        "0x207/0x6": {
+          "count": 2763,
+          "p50_ms": 1.503,
+          "p95_ms": 37.064,
+          "p99_ms": 38.45
+        }
+      },
+      "starting_position": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "saved_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_rotation": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_initialization_failed": true,
+      "guest_graphics_sha256": "4039f47f620ce3464e5c3e3f4c6fe47b9a8fb0a3fb5412dd4bddf34d75acb7e0",
+      "host_qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+    }
+  },
+  "first_candidate_followup": "A retired RGBA texture kept the only idle slot occupied. Reloading the slot after a layout change lets subsequent BGRA desktop frames reuse their texture.",
+  "host_regression": {
+    "virtio_reset_and_restart_ownership": "Pass",
+    "virgl_scanouts_and_copy_failures": "Pass",
+    "legacy_device_frame": "Pass with matching adbbfd8a fixture and its optional upload_regions member initialized to null",
+    "virgl_caps": "Linker symbols are missing in this fixture on both the rebuilt baseline and the candidate"
+  },
+  "mobile_intel_hd_520_and_high_frame_rate_verified": false
+}

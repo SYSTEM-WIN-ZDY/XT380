@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "Linear: 0 -> 300 in 1200 ms",
+  "animation_demo.ease_out": "Kubisches Ease-out: gleiche Strecke und Zeit",
+  "animation_demo.instructions": "Klicken Sie zum erneuten Abspielen. Drücken Sie M, um das Fenster zu verschieben.",
+  "animation_demo.title": "XAPI-Animationsdemo"
+}

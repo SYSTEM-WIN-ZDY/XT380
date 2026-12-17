@@ -1,0 +1,99 @@
+diff --git a/kernel/graphics2d/execution.cpp b/kernel/graphics2d/execution.cpp
+--- a/kernel/graphics2d/execution.cpp
++++ b/kernel/graphics2d/execution.cpp
+@@ -56,6 +56,7 @@
+     G2DExternalCallback external_callback;
+     G2DExternalRelease external_release;
+     void              *external_context;
++    uint32_t           completion_event;
+ };
+ 
+ namespace {
+@@ -364,6 +365,8 @@
+     // Release ordering makes committed CPU pixels and map availability visible to fence pollers.
+     __atomic_store_n(&job->status, (int32_t)status, __ATOMIC_RELEASE);
+     g2d_state_unlock();
++    // The queue still owns the fence while external callers wake and drop their references.
++    if (job->external_callback) g2d_platform_notify_completion(&job->completion_event);
+     increment(&statistics.completed);
+     if (status == G2D_CANCELLED) increment(&statistics.cancelled);
+     if (status == G2D_DEPENDENCY_FAILED) increment(&statistics.dependency_failures);
+@@ -1535,9 +1538,14 @@
+     if (!fence) return G2D_INVALID;
+     if (!timeout_ns) return g2d_fence_poll(fence);
+     if (!g2d_platform_can_run()) return G2D_BAD_CONTEXT;
++    const bool wait_for_completion = fence->external_callback && !g2d_platform_is_worker();
+     uint64_t started = g2d_platform_now();
+     for (;;)
+     {
++        // Snapshot before polling so a completion racing wait registration changes the word.
++        const uint32_t observed = wait_for_completion
++                                      ? __atomic_load_n(&fence->completion_event, __ATOMIC_ACQUIRE)
++                                      : 0;
+         G2DStatus status = g2d_fence_poll(fence);
+         if (status != G2D_PENDING) return status;
+         g2d_service();
+@@ -1546,7 +1554,9 @@
+         uint64_t elapsed = g2d_platform_now() - started;
+         if (elapsed >= timeout_ns) return G2D_TIMED_OUT;
+         uint64_t remaining = timeout_ns - elapsed;
+-        g2d_platform_sleep(remaining < 1000000ULL ? remaining : 1000000ULL);
++        if (!wait_for_completion ||
++            !g2d_platform_wait_completion(&fence->completion_event, observed, remaining))
++            g2d_platform_sleep(remaining < 1000000ULL ? remaining : 1000000ULL);
+     }
+ }
+ 
+diff --git a/kernel/graphics2d/internal.h b/kernel/graphics2d/internal.h
+--- a/kernel/graphics2d/internal.h
++++ b/kernel/graphics2d/internal.h
+@@ -63,6 +63,8 @@
+ void      g2d_state_unlock();
+ uint64_t  g2d_platform_now();
+ void      g2d_platform_sleep(uint64_t duration_ns);
++bool      g2d_platform_wait_completion(uint32_t *event, uint32_t expected, uint64_t duration_ns);
++void      g2d_platform_notify_completion(uint32_t *event);
+ G2DStatus g2d_platform_start_worker();
+ void      g2d_platform_notify_worker();
+ // Drain productive transitions without a timer sleep between queue steps.
+diff --git a/kernel/graphics2d/platform.cpp b/kernel/graphics2d/platform.cpp
+--- a/kernel/graphics2d/platform.cpp
++++ b/kernel/graphics2d/platform.cpp
+@@ -1,6 +1,8 @@
+ #include <cpu/lock.h>
+ #include <cpu/regio.h>
++#include <errno.h>
+ #include <graphics/accel2d_queue.h>
++#include <task/futex.h>
+ #include <task/kernel_worker.h>
+ #include <task/pcb.h>
+ #include <task/scheduler.h>
+@@ -8,6 +10,7 @@
+ #include "internal.h"
+ 
+ extern uint64_t nanoTime();
++extern uint64_t bootNanoTime();
+ 
+ namespace {
+ spin_t state_lock = SPIN_INIT;
+@@ -70,6 +73,20 @@
+     scheduler_sleep_ns(duration_ns);
+ }
+ 
++bool g2d_platform_wait_completion(uint32_t *event, uint32_t expected, uint64_t duration_ns)
++{
++    if (!scheduler_is_enabled()) return false;
++    const uint64_t now = bootNanoTime();
++    const uint64_t deadline = duration_ns > ~0ULL - now ? ~0ULL : now + duration_ns;
++    const int result = futex_wait_kernel(event, expected, deadline);
++    return result == 0 || result == -EAGAIN || result == -ETIMEDOUT;
++}
++
++void g2d_platform_notify_completion(uint32_t *event)
++{
++    futex_notify_kernel_reschedule(event);
++}
++
+ G2DStatus g2d_platform_start_worker()
+ {
+     __SIZE_TYPE__ tid = create_kernel_worker((void *)worker, nullptr, "graphics2d");

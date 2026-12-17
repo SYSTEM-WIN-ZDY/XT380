@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "こんにちは、世界！",
+  "stardust_helloworld.instructions": "ボタンをクリックするか、スクロールバーをドラッグしてください",
+  "stardust_helloworld.click": "クリック",
+  "stardust_helloworld.clicked": "ボタンがクリックされました！",
+  "stardust_helloworld.scroll_value": "スクロールバーの値： ",
+  "stardust_helloworld.textbox": "このテキストボックスは複数行の入力に対応しています。ここに入力し、Enter で改行して、内部スクロールバーが表示されるまで入力を続けてください。"
+}

@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-14",
+  "baseline": "449d0976d38da11a37c70bf1e70bc1943d3a66d2",
+  "sheet_cpp_sha256": "42282bf88cca2327e85ee8a0a099c7012771e292e945217428f47a4789b5dbae",
+  "graphics_sys_sha256": {
+    "baseline": "f21229ecaf88f74dc0526083cab65ed9bc15e120808dccb13ef582031a46da82",
+    "candidate": "4ebf11eb3b2aaf37b1f7f96d0d96a12fba092c4ab66a04e65d1c184723752500"
+  },
+  "fixture": {
+    "method": "Measured memcpy bytes in sheet-manager capture on the host, one full client update. The harness also checks recoverable fallback with the same geometry.",
+    "desktop": [
+      1280,
+      768
+    ],
+    "opaque_client": [
+      854,
+      480
+    ],
+    "covered_file_manager": [
+      800,
+      450
+    ],
+    "baseline": {
+      "snapshot_entries": 4,
+      "cpu_copy_bytes": 4719360,
+      "manager_locks": 77
+    },
+    "candidate": {
+      "snapshot_entries": 1,
+      "cpu_copy_bytes": 0,
+      "manager_locks": 4
+    }
+  },
+  "guest": {
+    "launcher": "HMCL 3.17.3, packaged vanilla Minecraft 1.20.4, Java 17, Wayland, VirGL, Mesa 26.2.7",
+    "snapshot": "Same offline save and start position from validation.img. The candidate overlay only replaces graphics.sys on the view-distance-12 base.",
+    "client": [
+      854,
+      480
+    ],
+    "render_distance": 12,
+    "simulation_distance": 5,
+    "graphics_mode": 0,
+    "gui_scale": 0,
+    "vsync": false,
+    "max_fps": 120,
+    "vcpus": 6,
+    "ram_mib": 6144
+  },
+  "host": {
+    "environment": "KVM, QEMU 10.2.1, SDL2 X11 GLX, WSLg D3D12, RTX 5060 Laptop GPU, shared load",
+    "qemu_sha256": "fa552a45c337a88fe71e1e1af9ebace875f30e88685a6986d9406c92efaf44cb",
+    "virgl_poll_us": 250,
+    "virtio_gpu_gl_sha256": "078b3dbbbb0c49943b1e5ab90f96065bdb54d3fe115b5cdf4f38d9ca233f2c89"
+  },
+  "method": [
+    "All trials use temporary QEMU snapshots. Verify the loaded module by serial build ID and the host process map. No save, shutdown, or playability acceptance in these runs.",
+    "title: panorama after 10 s. world: fixed view starting 40 s after HUD detection. late: same view in a separately marked later sample. hidden: subsequent interval after toggling the serial overlay. The hidden phase is later in world loading and cannot isolate the overlay cost.",
+    "QEMU SDL_GL_SwapWindow returns within [start, end), including any desktop updates. These counts do not measure Minecraft FPS or physical display refresh.",
+    "F3 spots were taken after each world interval, with the debug display closed during timing. Null means no readable FPS indicator. Repeated values can reflect a stalled display.",
+    "Host GPU samples are whole-device percentages from nvidia-smi every 3 s. No exclusive GPU or CPU access. No sustained FPS or speedup claim.",
+    "The first baseline lost video output. The completed baseline and compositor candidate had different host load. The later Java-only sample started about 589 s after the load click. No trial proves a change in sustained Minecraft FPS."
+  ],
+  "runs": [
+    {
+      "variant": "baseline",
+      "trial": "distance12-cpu6-fast-cnchwpjy",
+      "module_build_id": "7f801e5ff91ea49cc3d5ba54c2b2718c30ab3a84",
+      "sdl_records": 930470,
+      "clock_offset_span_ns": 18580,
+      "timing_sha256": "efd87e8f8b56f51dc1f1f4e110955fa2a18d8aac93ea317822c60c3ca077bbdf",
+      "events_sha256": "af49032929d1cc4e5ba709abe3c7c14deee8f68a0e589316c1582ecf05343152",
+      "gpu_snapshot_errors": 1,
+      "host_fence_errors": 1,
+      "audio_dma_losses_whole_run": 5,
+      "title": {
+        "seconds": 30.001,
+        "sdl_returns": 478,
+        "sdl_returns_per_s": 15.933,
+        "interval_median_ms": 23.191,
+        "interval_p95_ms": 199.236,
+        "intervals_over_100_ms": 94,
+        "previous_return_to_call_median_ms": 19.722,
+        "previous_return_to_call_over_100_ms": 75,
+        "swap_call_median_ms": 2.649,
+        "gpu_percent_min_median_max": [
+          38,
+          90,
+          93
+        ]
+      },
+      "outcome": "Lost display output during world load. No world sample."
+    },
+    {
+      "variant": "candidate",
+      "trial": "distance12cull-cpu6-fast-q_bcs26o",
+      "module_build_id": "ab8e23feba930a311fb5daa32a5e5f89a020bd2f",
+      "sdl_records": 428722,
+      "clock_offset_span_ns": 9207,
+      "timing_sha256": "68e375cc9e8a086a6fbefeb503d296820e179ca2e8b8edf4442b7ae9d1c474c9",
+      "events_sha256": "5b0fb9060624ff8d2796987cfb7c3ea3f113e71705a5c12ef8e6ba3fc48d6fde",
+      "gpu_snapshot_errors": 0,
+      "host_fence_errors": 0,
+      "audio_dma_losses_whole_run": 12,
+      "launch_click_to_menu_observed_s": 96.3,
+      "load_click_to_hud_observed_s": 126.27,
+      "title": {
+        "seconds": 30.005,
+        "sdl_returns": 184,
+        "sdl_returns_per_s": 6.132,
+        "interval_median_ms": 150.189,
+        "interval_p95_ms": 384.457,
+        "intervals_over_100_ms": 114,
+        "previous_return_to_call_median_ms": 146.796,
+        "previous_return_to_call_over_100_ms": 111,
+        "swap_call_median_ms": 2.697,
+        "gpu_percent_min_median_max": [
+          3,
+          91,
+          95
+        ]
+      },
+      "world": {
+        "seconds": 60.001,
+        "sdl_returns": 76,
+        "sdl_returns_per_s": 1.267,
+        "interval_median_ms": 972.48,
+        "interval_p95_ms": 1215.916,
+        "intervals_over_100_ms": 70,
+        "previous_return_to_call_median_ms": 963.281,
+        "previous_return_to_call_over_100_ms": 70,
+        "swap_call_median_ms": 4.568,
+        "gpu_percent_min_median_max": [
+          70,
+          84,
+          97
+        ],
+        "subsequent_f3_spots": [
+          null,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "hidden": {
+        "seconds": 30,
+        "sdl_returns": 63,
+        "sdl_returns_per_s": 2.1,
+        "interval_median_ms": 259.77,
+        "interval_p95_ms": 1054.023,
+        "intervals_over_100_ms": 55,
+        "previous_return_to_call_median_ms": 253.06,
+        "previous_return_to_call_over_100_ms": 54,
+        "swap_call_median_ms": 3.314,
+        "gpu_percent_min_median_max": [
+          72,
+          83.5,
+          93
+        ],
+        "subsequent_f3_spots": [
+          5,
+          6,
+          5
+        ]
+      },
+      "outcome": "Entered the world. Severe stalls and audio losses persisted."
+    },
+    {
+      "variant": "baseline",
+      "trial": "distance12-cpu6-fast-i9cx55qd",
+      "module_build_id": "7f801e5ff91ea49cc3d5ba54c2b2718c30ab3a84",
+      "sdl_records": 501363,
+      "clock_offset_span_ns": 4999,
+      "timing_sha256": "87e75f01541d21a3bfd807faf836d1293ee02078f6349e5d85f743b422109531",
+      "events_sha256": "8839b2934c8cd9f046b34257f19573a7c68d0cde43915515eaabd991bf17de4c",
+      "gpu_snapshot_errors": 0,
+      "host_fence_errors": 0,
+      "audio_dma_losses_whole_run": 5,
+      "launch_click_to_menu_observed_s": 138.17,
+      "load_click_to_hud_observed_s": 163.88,
+      "title": {
+        "seconds": 30.007,
+        "sdl_returns": 206,
+        "sdl_returns_per_s": 6.865,
+        "interval_median_ms": 108.076,
+        "interval_p95_ms": 356.384,
+        "intervals_over_100_ms": 109,
+        "previous_return_to_call_median_ms": 100.78,
+        "previous_return_to_call_over_100_ms": 103,
+        "swap_call_median_ms": 2.638,
+        "gpu_percent_min_median_max": [
+          87,
+          92.5,
+          99
+        ]
+      },
+      "world": {
+        "seconds": 60.001,
+        "sdl_returns": 124,
+        "sdl_returns_per_s": 2.067,
+        "interval_median_ms": 321.548,
+        "interval_p95_ms": 1080.963,
+        "intervals_over_100_ms": 112,
+        "previous_return_to_call_median_ms": 288.421,
+        "previous_return_to_call_over_100_ms": 110,
+        "swap_call_median_ms": 2.821,
+        "gpu_percent_min_median_max": [
+          83,
+          89.5,
+          97
+        ],
+        "subsequent_f3_spots": [
+          6,
+          4,
+          6,
+          7,
+          5
+        ]
+      },
+      "hidden": {
+        "seconds": 30,
+        "sdl_returns": 210,
+        "sdl_returns_per_s": 7,
+        "interval_median_ms": 99.45,
+        "interval_p95_ms": 340.659,
+        "intervals_over_100_ms": 104,
+        "previous_return_to_call_median_ms": 96.583,
+        "previous_return_to_call_over_100_ms": 99,
+        "swap_call_median_ms": 2.464,
+        "gpu_percent_min_median_max": [
+          34,
+          43.5,
+          47
+        ],
+        "subsequent_f3_spots": [
+          17,
+          14,
+          20
+        ]
+      },
+      "outcome": "Entered the world. GPU utilization dropped considerably during the later interval.",
+      "wsl_schedstat": {
+        "scope": "Main thread and six busiest QEMU threads selected by prior CPU use. Linux runnable delays do not include time blocked, or Windows scheduling of the WSL VM.",
+        "title_seconds": 29.034,
+        "max_total_wait_ms_per_thread_title": 10.7,
+        "world_seconds": 59.063,
+        "max_total_wait_ms_per_thread_world": 43.6
+      }
+    },
+    {
+      "variant": "java_oops",
+      "trial": "distance12oops-cpu6-fast-u2ko0uvb",
+      "module_build_id": "7f801e5ff91ea49cc3d5ba54c2b2718c30ab3a84",
+      "sdl_records": 794739,
+      "clock_offset_span_ns": 7444,
+      "timing_sha256": "22182c8f7ae6260921bdb35aabd3213f45f5fc3f266108d9357e3a3c5f000716",
+      "events_sha256": "fa16fc75f65c9a5fbd1a364422acf211652535936a38f7710b55a314a30e2fa7",
+      "gpu_snapshot_errors": 0,
+      "host_fence_errors": 0,
+      "audio_dma_losses_whole_run": 11,
+      "title": {
+        "seconds": 30.001,
+        "sdl_returns": 518,
+        "sdl_returns_per_s": 17.266,
+        "interval_median_ms": 47.79,
+        "interval_p95_ms": 148.596,
+        "intervals_over_100_ms": 72,
+        "previous_return_to_call_median_ms": 43.716,
+        "previous_return_to_call_over_100_ms": 55,
+        "swap_call_median_ms": 2.622,
+        "gpu_percent_min_median_max": [
+          13,
+          84.5,
+          92
+        ]
+      },
+      "late": {
+        "seconds": 60.001,
+        "sdl_returns": 286,
+        "sdl_returns_per_s": 4.767,
+        "interval_median_ms": 188.195,
+        "interval_p95_ms": 445.083,
+        "intervals_over_100_ms": 218,
+        "previous_return_to_call_median_ms": 178.102,
+        "previous_return_to_call_over_100_ms": 209,
+        "swap_call_median_ms": 2.607,
+        "gpu_percent_min_median_max": [
+          2,
+          86,
+          97
+        ],
+        "subsequent_f3_spots": [
+          6,
+          8,
+          9,
+          8,
+          1
+        ]
+      },
+      "hidden": {
+        "seconds": 30,
+        "sdl_returns": 200,
+        "sdl_returns_per_s": 6.667,
+        "interval_median_ms": 138.482,
+        "interval_p95_ms": 274.931,
+        "intervals_over_100_ms": 135,
+        "previous_return_to_call_median_ms": 133.104,
+        "previous_return_to_call_over_100_ms": 131,
+        "swap_call_median_ms": 2.652,
+        "gpu_percent_min_median_max": [
+          86,
+          89.5,
+          99
+        ],
+        "subsequent_f3_spots": [
+          4,
+          6,
+          7
+        ]
+      },
+      "outcome": "HUD detection timed out. Confirmed the same world by manual inspection, then sampled a later 60 s window. Do not compare late with world as equal warm-up.",
+      "load_click_to_late_start_s": 589.39,
+      "game_wrapper": "Added -XX:+UseCompressedOops to /usr/bin/hmcl-minecraft only. Baseline graphics.sys. Same instance settings, heap limits and game options.",
+      "game_wrapper_sha256": "6fa51d8bd278fb8a4dbbb3f03b863acc340cd40b75399af59f054d524e87d5ef"
+    }
+  ],
+  "excluded_trace": {
+    "variant": "java_oops",
+    "trial": "distance12oops-cpu6-fast-li_d2byc",
+    "reason": "The temporary launcher still edited the former literal instead of setting the new macro. Only 16384 of 482108 records were kept. No SDL rates or percentiles computed.",
+    "world_subsequent_f3_spots": [
+      7,
+      10,
+      10,
+      2,
+      7
+    ],
+    "hidden_subsequent_f3_spots": [
+      11,
+      1,
+      8
+    ],
+    "module_build_id": "7f801e5ff91ea49cc3d5ba54c2b2718c30ab3a84",
+    "load_click_to_hud_observed_s": 56.54
+  }
+}

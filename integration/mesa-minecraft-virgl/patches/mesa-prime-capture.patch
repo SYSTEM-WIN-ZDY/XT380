@@ -1,0 +1,546 @@
+diff --git a/include/graphics/render_image.h b/include/graphics/render_image.h
+--- a/include/graphics/render_image.h
++++ b/include/graphics/render_image.h
+@@ -25,3 +25,18 @@
+ #define GFX_RENDER_IMAGE_IMPLICIT 0x00ffffffffffffffULL
+ 
+ #define GFX_RENDER_IMAGE_STAGING 1U
++
++// Describe a pinned PRIME FD without attaching it to the caller's render
++// context. The output describes the source; image.handle must be zero.
++#define GFX_RENDER_PRIME_IMAGE_QUERY 0xc030647cU
++
++struct GfxRenderPrimeImage
++{
++    int32_t        prime_fd;
++    uint32_t       reserved;
++    GfxRenderImage image;
++};
++
++#ifdef __cplusplus
++static_assert(sizeof(GfxRenderPrimeImage) == 48, "PRIME image query ioctl layout");
++#endif
+diff --git a/kernel/graphics2d/render_device.cpp b/kernel/graphics2d/render_device.cpp
+--- a/kernel/graphics2d/render_device.cpp
++++ b/kernel/graphics2d/render_device.cpp
+@@ -941,20 +941,33 @@
+     return buffer ? describe_image(buffer->object, image) : -ENOENT;
+ }
+ 
++// Both ioctls use metadata from the same pinned, immutable resource.
++static int describe_prime_image(RenderFile *file, int fd, FdOperation &pin, GfxRenderImage &image)
++{
++    int result = pin.acquire(fd);
++    if (result) return result;
++    auto *source = pin.get();
++    if (!source || !gfx_prime_is_file(source->node) || !source->node->handle) return -EINVAL;
++    auto *object = static_cast<Resource *>(source->node->handle);
++    if (object->generation != file->generation) return -EIO;
++    return describe_image(object, image);
++}
++
++static int query_prime_image(RenderFile *file, GfxRenderPrimeImage &args)
++{
++    if (args.reserved || args.image.handle || args.image.version != GFX_RENDER_IMAGE_VERSION) return -EINVAL;
++    FdOperation pin;
++    return describe_prime_image(file, args.prime_fd, pin, args.image);
++}
++
+ static int capture_image_file(RenderFile *file, GfxRenderCapture &args, uint64_t user)
+ {
+     if (args.version != GFX_RENDER_CAPTURE_VERSION || (args.flags & ~GFX_RENDER_CAPTURE_Y_INVERTED))
+         return -EINVAL;
+     FdOperation source_pin, publisher;
+-    int result = source_pin.acquire(args.prime_fd);
+-    if (result) return result;
+-    auto *source = source_pin.get();
+-    if (!source || !gfx_prime_is_file(source->node)) return -EINVAL;
+-    auto *object = static_cast<Resource *>(source->node->handle);
+-    if (object->generation != file->generation) return -EIO;
+     GfxRenderImage description{};
+     description.version = GFX_RENDER_IMAGE_VERSION;
+-    result = describe_image(object, description);
++    int result = describe_prime_image(file, args.prime_fd, source_pin, description);
+     if (result) return result;
+ 
+     auto *image = static_cast<GfxCapturedImage *>(calloc(1, sizeof(GfxCapturedImage)));
+@@ -992,7 +1005,7 @@
+     // resource while the existing permanent FIFO worker completes the copy.
+     // User submissions preceding this call have synchronous completion; callers
+     // must not overwrite the source until the ioctl returns, as with commit.
+-    G2DStatus status = gfx_prime_capture(source->node, args.flags, &image->surface);
++    G2DStatus status = gfx_prime_capture(source_pin.get()->node, args.flags, &image->surface);
+     if (status != G2D_OK)
+     {
+         fd_retire_handle(descriptor);
+@@ -1123,6 +1136,15 @@
+     RenderScope scope;
+     if (is_sync_file(node)) return sync_file_ioctl(node, request, uint64_t(user_argument));
+     auto       *file      = static_cast<RenderFile *>(node->handle);
++    if (request == GFX_RENDER_PRIME_IMAGE_QUERY)
++    {
++        GfxRenderPrimeImage args{};
++        uint64_t user = uint64_t(user_argument);
++        if (!copy_in(&args, user, sizeof(args))) return -EFAULT;
++        int result = query_prime_image(file, args);
++        if (result) return result;
++        return copy_out(user, &args, sizeof(args)) ? 0 : -EFAULT;
++    }
+     if (request == GFX_RENDER_IMAGE_CAPTURE)
+     {
+         GfxRenderCapture args{};
+diff --git a/tests/gpu_capture_fd_harness.cpp b/tests/gpu_capture_fd_harness.cpp
+--- a/tests/gpu_capture_fd_harness.cpp
++++ b/tests/gpu_capture_fd_harness.cpp
+@@ -284,6 +284,30 @@
+     object.desc = {2, 67, 10, 4, 4, 1, 1, 0, 0, 0, 1, 16}; // GPU-only, one-byte backing.
+     RenderFile file{};
+     file.generation = 7;
++    const int metadata_fd = open_source(&object);
++    GfxRenderPrimeImage metadata{};
++    metadata.prime_fd = metadata_fd;
++    metadata.image.version = GFX_RENDER_IMAGE_VERSION;
++    metadata.reserved = 1;
++    assert(query_prime_image(&file, metadata) == -EINVAL);
++    metadata.reserved = 0;
++    metadata.image.handle = 123;
++    assert(query_prime_image(&file, metadata) == -EINVAL);
++    metadata.image.handle = 0;
++    file.generation = 8;
++    assert(query_prime_image(&file, metadata) == -EIO);
++    file.generation = 7;
++    descriptors.at(metadata_fd)->node->fsid = capture_fsid;
++    assert(query_prime_image(&file, metadata) == -EINVAL);
++    descriptors.at(metadata_fd)->node->fsid = prime_fsid;
++    close_on_acquire = true; // Return metadata from the original pinned description.
++    assert(!query_prime_image(&file, metadata));
++    assert(metadata.image.width == 4 && metadata.image.height == 4 && metadata.image.stride == 16 &&
++           metadata.image.flags == GFX_RENDER_IMAGE_STAGING &&
++           metadata.image.format == GFX_RENDER_IMAGE_ABGR8888 && !metadata.image.handle);
++    assert(!live_nodes && descriptors.empty() && !capture_calls && !capture_count);
++    assert(query_prime_image(&file, metadata) == -EBADF);
++
+     source_number = open_source(&object);
+     const auto request = [&] { return GfxRenderCapture{1, 1, source_number, -1, 0, 0, 0, 0}; };
+     GfxRenderCapture args = request();
+diff --git a/tests/mesa_dmabuf_adapter_harness.cpp b/tests/mesa_dmabuf_adapter_harness.cpp
+--- a/tests/mesa_dmabuf_adapter_harness.cpp
++++ b/tests/mesa_dmabuf_adapter_harness.cpp
+@@ -4,6 +4,7 @@
+ #include "../include/graphics/render_capture_abi.h"
+ #include "../include/graphics/window_gpu_abi.h"
+ #include <cassert>
++#include <cerrno>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -11,12 +12,13 @@
+ #include <initializer_list>
+ #include <sys/syscall.h>
+ constexpr auto SYS_OPEN = SYS_open, SYS_IOCTL = SYS_ioctl, SYS_MMAP = SYS_mmap, SYS_MUNMAP = SYS_munmap;
++constexpr auto SYS_DUP = SYS_dup;
+ 
+ unsigned opens, closes, maps, unmaps, waits, transfers, copies, duplicates, prime_closes, captures, capture_closes;
+-unsigned fail_step, step;
++unsigned imports, prime_queries, fail_step, step;
+ uint8_t  storage[16] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160};
+ bool     staging;
+-bool gpu_available = true, fail_dup, fail_capture, fail_read;
++bool gpu_available = true, prime_query_supported = true, fail_dup, fail_capture, fail_read;
+ uint32_t actual_format = GFX_RENDER_IMAGE_ABGR8888;
+ 
+ int64_t call(uint64_t number, uint64_t a = 0, uint64_t b = 0, uint64_t c = 0, uint64_t d = 0, uint64_t e = 0,
+@@ -27,7 +29,7 @@
+     (void)e;
+     (void)f;
+     if (number != SYS_MUNMAP && ++step == fail_step) return -5;
+-    if (number == 32)
++    if (number == SYS_DUP)
+     {
+         assert(a == 9);
+         if (fail_dup) return -24;
+@@ -51,6 +53,18 @@
+     }
+     if (number == SYS_IOCTL)
+     {
++        if (b == GFX_RENDER_PRIME_IMAGE_QUERY)
++        {
++            ++prime_queries;
++            if (!prime_query_supported) return -ENOTTY;
++            auto &query = *reinterpret_cast<GfxRenderPrimeImage *>(c);
++            assert(query.prime_fd == 101 && !query.reserved && !query.image.handle &&
++                   query.image.version == GFX_RENDER_IMAGE_VERSION);
++            query.image = {GFX_RENDER_IMAGE_VERSION, 0, 2, 2, 8, actual_format,
++                           staging ? 1U : 16U, staging ? GFX_RENDER_IMAGE_STAGING : 0U,
++                           GFX_RENDER_IMAGE_IMPLICIT};
++            return 0;
++        }
+         if (b == GFX_RENDER_IMAGE_CAPTURE)
+         {
+             auto &request = *reinterpret_cast<GfxRenderCapture *>(c);
+@@ -63,6 +77,7 @@
+         }
+         if (b == 0xc00c642eU)
+         {
++            ++imports;
+             *reinterpret_cast<uint32_t *>(c) = 7;
+             return 0;
+         }
+@@ -151,6 +166,7 @@
+ int main()
+ {
+     assert(native_dmabuf::available() && opens == closes);
++    native_dmabuf::prime_query_unavailable = true;
+     for (bool use_staging : {false, true})
+     {
+         staging = use_staging;
+@@ -239,6 +255,72 @@
+     assert(image && !native_dmabuf::capture(nullptr, image));
+     native_dmabuf::destroy(nullptr, image);
+     assert(opens == closes && maps == unmaps && duplicates == prime_closes);
++
++    fail_dup = false;
++    native_dmabuf::prime_query_unavailable = false;
++    staging = true;
++    const unsigned previous_opens = opens, previous_imports = imports;
++    const unsigned previous_maps = maps, previous_captures = captures;
++    void *previous_image = nullptr;
++    for (unsigned frame = 0; frame < 64; ++frame)
++    {
++        image = native_dmabuf::import(nullptr, 9, desc);
++        assert(image);
++        auto *state = static_cast<native_dmabuf::Image *>(image);
++        assert(state->fd == -1 && state->prime_fd == 101 && !state->mapping && !state->capture_handle);
++        auto *frame_capture = native_dmabuf::capture(nullptr, image);
++        assert(frame_capture);
++        if (previous_image) native_dmabuf::destroy(nullptr, previous_image);
++        previous_image = image;
++        native_dmabuf::release_capture(nullptr, frame_capture);
++    }
++    assert(opens == previous_opens + 1 && opens == closes + 1);
++    native_dmabuf::destroy(nullptr, previous_image);
++    assert(opens == closes && prime_closes == duplicates);
++    assert(captures == previous_captures + 64 && prime_queries == 64);
++    assert(imports == previous_imports && maps == previous_maps);
++
++    // Reject a false description without attaching or mapping its buffer.
++    desc.width = 3;
++    assert(!native_dmabuf::import(nullptr, 9, desc));
++    assert(imports == previous_imports && maps == previous_maps && duplicates == prime_closes);
++    desc.width = 2;
++
++    // A device loss invalidates the shared descriptor. Leave the source
++    // available for lazy CPU fallback and allow the next import to reopen.
++    image = native_dmabuf::import(nullptr, 9, desc);
++    assert(image);
++    fail_capture = true;
++    assert(!native_dmabuf::capture(nullptr, image) && native_dmabuf::capture_fd == -1);
++    fail_capture = false;
++    uint8_t lazy_pixels[16]{};
++    step = 0;
++    fail_step = 2;
++    assert(!native_dmabuf::snapshot(nullptr, image, lazy_pixels));
++    assert(opens == closes && maps == previous_maps);
++    fail_step = 0;
++    waits = transfers = copies = 0;
++    assert(native_dmabuf::snapshot(nullptr, image, lazy_pixels));
++    native_dmabuf::destroy(nullptr, image);
++    assert(maps == previous_maps + 1 && maps == unmaps && opens == closes);
++    image = native_dmabuf::import(nullptr, 9, desc);
++    assert(image && native_dmabuf::capture_fd >= 0);
++    native_dmabuf::destroy(nullptr, image);
++    assert(opens == closes && !native_dmabuf::direct_images);
++
++    // Probe an older kernel only once and keep its complete legacy path.
++    prime_query_supported = false;
++    const unsigned before_probe = prime_queries;
++    const unsigned before_fallback = imports;
++    for (unsigned frame = 0; frame < 2; ++frame)
++    {
++        image = native_dmabuf::import(nullptr, 9, desc);
++        assert(image && static_cast<native_dmabuf::Image *>(image)->mapping);
++        native_dmabuf::destroy(nullptr, image);
++    }
++    assert(native_dmabuf::prime_query_unavailable && prime_queries == before_probe + 1);
++    assert(imports == before_fallback + 2 && opens == closes && maps == unmaps && duplicates == prime_closes);
++    puts("64 overlapping GPU-only imports shared and retired one render context without GEM imports or mappings");
+     puts("Native dma-buf adapter: metadata validation, synchronized transfer, both formats/origins, failure cleanup "
+          "PASS");
+ }
+diff --git a/tests/mesa_sync_file_harness.cpp b/tests/mesa_sync_file_harness.cpp
+--- a/tests/mesa_sync_file_harness.cpp
++++ b/tests/mesa_sync_file_harness.cpp
+@@ -189,6 +189,7 @@
+ int capture_image_file(RenderFile *, GfxRenderCapture &, uint64_t) { return -EOPNOTSUPP; }
+ int unsupported_ioctl(RenderFile *, uint32_t) { return -ENOTTY; }
+ int query_image(RenderFile *, GfxRenderImage &) { return -EOPNOTSUPP; }
++int query_prime_image(RenderFile *, GfxRenderPrimeImage &) { return -EOPNOTSUPP; }
+ int export_prime(RenderFile *, Prime &, FdOperation &) { return -EOPNOTSUPP; }
+ int import_prime(RenderFile *, Prime &, Resource *, bool &) { return -EOPNOTSUPP; }
+ int create_buffer(RenderFile *, Create &) { return -EOPNOTSUPP; }
+diff --git a/tests/test_gpu_capture_fd.py b/tests/test_gpu_capture_fd.py
+--- a/tests/test_gpu_capture_fd.py
++++ b/tests/test_gpu_capture_fd.py
+@@ -21,7 +21,8 @@
+                  "G2DStatus gfx_captured_image_from_surface(", "void gfx_captured_image_retain(",
+                  "void gfx_captured_image_release(", "G2DSurface *gfx_captured_image_surface(",
+                  "bool gfx_captured_image_can_recycle(",
+-                 "G2DStatus gfx_prime_capture(", "static int capture_image_file(")
++                 "G2DStatus gfx_prime_capture(", "static int describe_prime_image(",
++                 "static int query_prime_image(", "static int capture_image_file(")
+         legacy = ("G2DStatus gfx_retained_image_from_surface(", "void gfx_retained_image_retain(",
+                   "void gfx_retained_image_release(", "G2DSurface *gfx_retained_image_surface(",
+                   "bool gfx_retained_image_can_recycle(")
+diff --git a/user/wayland/dmabuf.h b/user/wayland/dmabuf.h
+--- a/user/wayland/dmabuf.h
++++ b/user/wayland/dmabuf.h
+@@ -9,7 +9,7 @@
+     int            fd, prime_fd;
+     GfxRenderImage info;
+     void          *mapping;
+-    bool           inverted;
++    bool           inverted, direct;
+     uint32_t       capture_handle, capture_resource, source_resource;
+ };
+ 
+@@ -18,6 +18,55 @@
+     int fd;
+     uint32_t width, height;
+ };
++
++// Imports and presentation run on this service's event-loop thread.
++// Overlapping GPU-only images share a render descriptor. The last image
++// closes it, even when the service keeps listening for another client.
++int      capture_fd = -1;
++unsigned direct_images;
++bool     prime_query_unavailable;
++bool     reported_direct_import;
++
++int open_render()
++{
++    return int(call(SYS_OPEN, uint64_t("/dev/dri/renderD128"), 2 | 02000000));
++}
++
++int capture_render()
++{
++    if (capture_fd < 0) capture_fd = open_render();
++    return capture_fd;
++}
++
++void close_capture_render()
++{
++    if (capture_fd >= 0) close_fd(nullptr, capture_fd);
++    capture_fd = -1;
++}
++
++bool window_capture_available()
++{
++    return call(XAPI_WINDOW_GPU_IMAGE, XWINDOW_GPU_QUERY, 0) == XWINDOW_GPU_VERSION;
++}
++
++bool query_prime(int fd, GfxRenderImage &info)
++{
++    int render = capture_render();
++    if (render < 0) return false;
++    GfxRenderPrimeImage query{};
++    query.prime_fd = fd;
++    query.image.version = GFX_RENDER_IMAGE_VERSION;
++    int64_t status = call(SYS_IOCTL, render, GFX_RENDER_PRIME_IMAGE_QUERY, uint64_t(&query));
++    if (status == -ENOTTY || status == -ENOSYS) prime_query_unavailable = true;
++    if (status)
++    {
++        if (!direct_images || prime_query_unavailable || status == -EIO || status == -ENODEV)
++            close_capture_render();
++        return false;
++    }
++    info = query.image;
++    return true;
++}
+ 
+ void release_capture(void *, void *opaque)
+ {
+@@ -30,15 +79,19 @@
+ void *capture(void *, void *opaque)
+ {
+     auto *image = static_cast<Image *>(opaque);
+-    if (image->prime_fd < 0 || call(XAPI_WINDOW_GPU_IMAGE, XWINDOW_GPU_QUERY, 0) != XWINDOW_GPU_VERSION)
+-        return nullptr;
++    if (image->prime_fd < 0 || !window_capture_available()) return nullptr;
++    const bool shared = image->fd < 0;
++    int fd = shared ? capture_render() : image->fd;
++    if (fd < 0) return nullptr;
+     auto *result = static_cast<Capture *>(calloc(1, sizeof(Capture)));
+     if (!result) return nullptr;
+     GfxRenderCapture request{GFX_RENDER_CAPTURE_VERSION,
+                              image->inverted ? GFX_RENDER_CAPTURE_Y_INVERTED : 0U,
+                              image->prime_fd, -1, 0, 0, 0, 0};
+-    if (call(SYS_IOCTL, image->fd, GFX_RENDER_IMAGE_CAPTURE, uint64_t(&request)))
+-    {
++    int64_t status = call(SYS_IOCTL, fd, GFX_RENDER_IMAGE_CAPTURE, uint64_t(&request));
++    if (status)
++    {
++        if (shared && (status == -EIO || status == -ENODEV)) close_capture_render();
+         free(result);
+         return nullptr;
+     }
+@@ -51,11 +104,6 @@
+     auto *capture = static_cast<Capture *>(opaque);
+     XWindowGpuRead request{XWINDOW_GPU_VERSION, 0, capture->fd, 0, uint64_t(pixels), capture->width, capture->height};
+     return !call(XAPI_WINDOW_GPU_IMAGE, XWINDOW_GPU_READ, uint64_t(&request));
+-}
+-
+-int open_render()
+-{
+-    return int(call(SYS_OPEN, uint64_t("/dev/dri/renderD128"), 2 | 02000000));
+ }
+ 
+ bool available()
+@@ -69,43 +117,55 @@
+     return result == -2; // ENOENT for handle zero proves the metadata query exists.
+ }
+ 
++void release_snapshot(Image &image)
++{
++    if (image.mapping)
++        call(SYS_MUNMAP, uint64_t(image.mapping), uint64_t(image.info.stride) * image.info.height);
++    if (image.fd >= 0) close_fd(nullptr, image.fd);
++    image.fd = -1;
++    image.mapping = nullptr;
++    image.capture_handle = image.capture_resource = image.source_resource = 0;
++}
++
+ void destroy(void *, void *opaque)
+ {
+     auto *image = static_cast<Image *>(opaque);
+-    if (image->mapping) call(SYS_MUNMAP, uint64_t(image->mapping), uint64_t(image->info.stride) * image->info.height);
+-    // Closing this private context drops its GEM binding. The exporter and
+-    // other imports retain independent GPU references.
+-    if (image->fd >= 0) close_fd(nullptr, image->fd);
++    release_snapshot(*image);
+     if (image->prime_fd >= 0) close_fd(nullptr, image->prime_fd);
++    if (image->direct && !--direct_images) close_capture_render();
+     free(image);
+ }
+ 
+-void *import(void *, int fd, const xjwayland::Dmabuf &d)
+-{
+-    auto *image = static_cast<Image *>(calloc(1, sizeof(Image)));
+-    if (!image) return nullptr;
+-    image->prime_fd = -1;
++bool matches_dmabuf(const GfxRenderImage &i, const xjwayland::Dmabuf &d)
++{
++    return i.version == GFX_RENDER_IMAGE_VERSION &&
++           (i.format == GFX_RENDER_IMAGE_ARGB8888 || i.format == GFX_RENDER_IMAGE_XRGB8888 ||
++            i.format == GFX_RENDER_IMAGE_ABGR8888 || i.format == GFX_RENDER_IMAGE_XBGR8888) &&
++           i.width == d.width && i.height == d.height && i.stride == d.stride && i.format == d.format &&
++           i.modifier == d.modifier && !d.offset && !(d.flags & ~1U) && !(i.flags & ~GFX_RENDER_IMAGE_STAGING) &&
++           ((i.flags & GFX_RENDER_IMAGE_STAGING) || uint64_t(i.stride) * i.height <= i.bytes);
++}
++
++bool prepare_snapshot(Image *image, int fd, const xjwayland::Dmabuf &d)
++{
+     image->fd = open_render();
++    GfxRenderImage i{};
+     struct
+     {
+         uint32_t handle, flags;
+         int32_t  fd;
+     } prime             = {0, 0, fd};
+-    bool ok             = image->fd >= 0 && !call(SYS_IOCTL, image->fd, 0xc00c642eU, uint64_t(&prime));
+-    image->info.version = GFX_RENDER_IMAGE_VERSION;
+-    image->info.handle  = prime.handle;
+-    ok                  = ok && !call(SYS_IOCTL, image->fd, GFX_RENDER_IMAGE_QUERY, uint64_t(&image->info));
+-    const auto &i       = image->info;
+-    const bool bgra = i.format == GFX_RENDER_IMAGE_ARGB8888 || i.format == GFX_RENDER_IMAGE_XRGB8888;
+-    const bool opaque_alpha = i.format == GFX_RENDER_IMAGE_XRGB8888 || i.format == GFX_RENDER_IMAGE_XBGR8888;
+-    ok = ok && (bgra || i.format == GFX_RENDER_IMAGE_ABGR8888 || i.format == GFX_RENDER_IMAGE_XBGR8888);
+-    ok = ok && i.width == d.width && i.height == d.height && i.stride == d.stride && i.format == d.format &&
+-         i.modifier == d.modifier && !d.offset && !(d.flags & ~1U) && !(i.flags & ~GFX_RENDER_IMAGE_STAGING);
++    bool ok    = image->fd >= 0 && !call(SYS_IOCTL, image->fd, 0xc00c642eU, uint64_t(&prime));
++    i.version  = GFX_RENDER_IMAGE_VERSION;
++    i.handle   = prime.handle;
++    ok         = ok && !call(SYS_IOCTL, image->fd, GFX_RENDER_IMAGE_QUERY, uint64_t(&i)) && matches_dmabuf(i, d);
+     if (ok && (i.flags & GFX_RENDER_IMAGE_STAGING))
+     {
+         // The exported texture can have only one byte of guest backing. Keep
+         // a private GPU texture with complete backing for the captured frame;
+         // never interpret the producer's placeholder allocation as CPU pixels.
++        const bool bgra = i.format == GFX_RENDER_IMAGE_ARGB8888 || i.format == GFX_RENDER_IMAGE_XRGB8888;
++        const bool opaque_alpha = i.format == GFX_RENDER_IMAGE_XRGB8888 || i.format == GFX_RENDER_IMAGE_XBGR8888;
+         struct
+         {
+             uint32_t handle, resource, bytes, blob;
+@@ -123,8 +183,6 @@
+         image->capture_handle   = create.handle;
+         image->capture_resource = create.resource;
+     }
+-    else
+-        ok = ok && uint64_t(i.stride) * i.height <= i.bytes;
+     struct
+     {
+         uint64_t offset;
+@@ -139,25 +197,55 @@
+     }
+     if (!ok)
+     {
+-        char message[192];
+-        snprintf(message, sizeof(message), "WAYLAND_DMABUF_REJECT handle=%u image=%ux%u stride=%u format=%x bytes=%u\n",
+-                 prime.handle, i.width, i.height, i.stride, i.format, i.bytes);
++        release_snapshot(*image);
++        return false;
++    }
++    image->info = i;
++    return true;
++}
++
++void *import(void *, int fd, const xjwayland::Dmabuf &d)
++{
++    auto *image = static_cast<Image *>(calloc(1, sizeof(Image)));
++    if (!image) return nullptr;
++    image->fd = image->prime_fd = -1;
++    image->inverted = d.flags & 1U;
++    const bool try_direct = !prime_query_unavailable && window_capture_available();
++    if (try_direct) image->prime_fd = int(call(SYS_DUP, fd));
++    image->direct = image->prime_fd >= 0 && query_prime(image->prime_fd, image->info);
++    if (image->direct) ++direct_images;
++    if (!(image->direct ? matches_dmabuf(image->info, d) : prepare_snapshot(image, fd, d)))
++    {
++        char message[160];
++        snprintf(message, sizeof(message), "WAYLAND_DMABUF_REJECT image=%ux%u stride=%u format=%x\n",
++                 d.width, d.height, d.stride, d.format);
+         serial(message);
+         destroy(nullptr, image);
+         return nullptr;
+     }
+-    image->inverted = d.flags & 1U;
+-    // Keep the original shared resource identity for later private captures.
+-    // Failure only declines the optional GPU route; CPU snapshots still work.
+-    image->prime_fd = int(call(32, fd)); // Linux/native dup, independently closed at import retirement.
++    // Old kernels and windows without GPU publication still use the same
++    // staging path. A duplicate is optional for these CPU-capable images.
++    if (!try_direct) image->prime_fd = int(call(SYS_DUP, fd));
++    if (image->direct && !reported_direct_import)
++    {
++        serial("WAYLAND_DMABUF_PRIME_CAPTURE\n");
++        reported_direct_import = true;
++    }
+     serial("WAYLAND_DMABUF_IMPORT implicit-rgba8 snapshot\n");
+     return image;
+ }
+ 
+ bool snapshot(void *, void *opaque, uint8_t *pixels)
+ {
+-    auto       *image = static_cast<Image *>(opaque);
+-    const auto &i     = image->info;
++    auto *image = static_cast<Image *>(opaque);
++    if (!image->mapping)
++    {
++        const auto &i = image->info;
++        const xjwayland::Dmabuf description{i.width, i.height, i.stride, 0, i.format,
++                                            uint32_t(image->inverted), i.modifier};
++        if (!prepare_snapshot(image, image->prime_fd, description)) return false;
++    }
++    const auto &i = image->info;
+     struct
+     {
+         uint32_t handle, flags;

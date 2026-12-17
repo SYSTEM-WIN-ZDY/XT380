@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "Leeren",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "Geben Sie XML ein und drücken Sie Enter oder „Parsen“. Klicken Sie auf [+]/[-] zum Einklappen.",
+  "xmlviewer.ui.input_cleared": "Eingabe geleert",
+  "xmlviewer.ui.input_is_empty": "Eingabe ist leer",
+  "xmlviewer.ui.parse": "Parsen",
+  "xmlviewer.ui.parse_failed_code": "Parsen fehlgeschlagen, code=%d",
+  "xmlviewer.ui.parse_ok_lines": "Parsen erfolgreich, lines=%d",
+  "xmlviewer.ui.ready": "Bereit",
+  "xmlviewer.ui.xml_viewer": "XML-Betrachter"
+}

@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "Enter an application path or command",
+  "elfrun.status.enter_the_elf_path_to_run": "Enter the application to run",
+  "elfrun.status.launch_failed_check_the_path": "Launch failed. Check the path.",
+  "elfrun.ui.cancel": "Cancel",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "Enter an application path or command, then press Enter or OK.",
+  "elfrun.ui.ok": "OK",
+  "elfrun.ui.path": "Path:",
+  "elfrun.ui.run": "Run"
+}

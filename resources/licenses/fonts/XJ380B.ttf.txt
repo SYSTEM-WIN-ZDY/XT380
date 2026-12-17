@@ -1,0 +1,35 @@
+Font resource: XJ380B.ttf
+SHA-256: 803917f2052ba82b6dd3b213f28a9880b13f9e96c365e62ef45b9411e338a5c3
+
+Copyright:
+Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.
+
+Family:
+Source Han Sans CN Bold
+
+Style:
+Bold
+
+Unique ID:
+1.000;ADBE;SourceHanSansCN-Bold;ADOBE
+
+Version:
+Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930
+
+Manufacturer:
+Adobe Systems Incorporated
+
+Designer:
+Ryoko NISHIZUKA  (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG  (bopomofo); Sandoll Communication , Soo-young JANG  & Joo-yeon KANG  (hangul elements, letters & syllables)
+
+Vendor URL:
+http://www.adobe.com/type/
+
+Embedded license:
+Copyright © 2014 Adobe Systems Incorporated
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+
+License URL:
+http://www.apache.org/licenses/LICENSE-2.0.html

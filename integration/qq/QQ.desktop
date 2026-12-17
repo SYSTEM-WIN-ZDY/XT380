@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=QQ
+TryExec=/opt/QQ/qq
+Exec=/opt/QQ/qq --ozone-platform=x11 --disable-gpu --disable-dev-shm-usage %U
+Icon=/usr/share/icons/hicolor/512x512/apps/qq.png
+Terminal=false

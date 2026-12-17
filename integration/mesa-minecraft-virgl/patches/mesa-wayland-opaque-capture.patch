@@ -1,0 +1,356 @@
+--- a/include/graphics/render_capture_abi.h
++++ b/include/graphics/render_capture_abi.h
+@@ -11,13 +11,15 @@
+ #define GFX_RENDER_IMAGE_CAPTURE   0xc020647bU
+ #define GFX_RENDER_CAPTURE_VERSION 1U
+ #define GFX_RENDER_CAPTURE_Y_INVERTED 1U
++// Interpret the private copy as opaque for an XRGB/XBGR view of an RGBA buffer.
++#define GFX_RENDER_CAPTURE_FORCE_OPAQUE 2U
+ 
+ struct GfxRenderCapture
+ {
+     uint32_t version, flags;
+     int32_t  prime_fd, image_fd;
+-    // Output only, derived from retained resource metadata. Format uses the
+-    // GFX_RENDER_IMAGE_* fourcc values; stride describes an optional readback.
++    // Output only, derived from the retained resource and the requested alpha
++    // policy. Format is a GFX_RENDER_IMAGE_* fourcc. Stride describes readback.
+     uint32_t width, height, stride, format;
+ };
+ 
+--- a/kernel/graphics2d/render_device.cpp
++++ b/kernel/graphics2d/render_device.cpp
+@@ -960,9 +960,18 @@
+     return describe_prime_image(file, args.prime_fd, pin, args.image);
+ }
+ 
++static uint32_t capture_format(uint32_t format, uint32_t flags)
++{
++    if (!(flags & GFX_RENDER_CAPTURE_FORCE_OPAQUE)) return format;
++    if (format == GFX_RENDER_IMAGE_ARGB8888) return GFX_RENDER_IMAGE_XRGB8888;
++    if (format == GFX_RENDER_IMAGE_ABGR8888) return GFX_RENDER_IMAGE_XBGR8888;
++    return format;
++}
++
+ static int capture_image_file(RenderFile *file, GfxRenderCapture &args, uint64_t user)
+ {
+-    if (args.version != GFX_RENDER_CAPTURE_VERSION || (args.flags & ~GFX_RENDER_CAPTURE_Y_INVERTED))
++    constexpr uint32_t supported = GFX_RENDER_CAPTURE_Y_INVERTED | GFX_RENDER_CAPTURE_FORCE_OPAQUE;
++    if (args.version != GFX_RENDER_CAPTURE_VERSION || (args.flags & ~supported))
+         return -EINVAL;
+     FdOperation source_pin, publisher;
+     GfxRenderImage description{};
+@@ -1025,7 +1034,7 @@
+     args.width    = description.width;
+     args.height   = description.height;
+     args.stride   = description.stride;
+-    args.format   = description.format;
++    args.format   = capture_format(description.format, args.flags);
+     if (!copy_out(user, &args, sizeof(args)))
+     {
+         // A competing close/dup2 may already have replaced this FD number.
+@@ -1112,20 +1121,23 @@
+ {
+     if (!surface) return G2D_INVALID;
+     *surface = nullptr;
+-    if (!gfx_prime_is_file(node) || (flags & ~G2D_IMAGE_Y_INVERTED)) return G2D_INVALID;
++    constexpr uint32_t supported = GFX_RENDER_CAPTURE_Y_INVERTED | GFX_RENDER_CAPTURE_FORCE_OPAQUE;
++    if (!gfx_prime_is_file(node) || (flags & ~supported)) return G2D_INVALID;
+     RenderScope scope;
+     auto *object = static_cast<Resource *>(node->handle);
+     GfxRenderImage image{};
+     image.version = GFX_RENDER_IMAGE_VERSION;
+     if (describe_image(object, image)) return G2D_UNSUPPORTED;
++    const uint32_t format = capture_format(image.format, flags);
++    const uint32_t orientation = flags & GFX_RENDER_CAPTURE_Y_INVERTED ? G2D_IMAGE_Y_INVERTED : 0U;
+     // The pinned vnode keeps this resource alive while the FIFO completes its
+     // private copy. No resource reference is released on the GPU worker.
+     G2DImageSource source{G2D_IMAGE_ABI_VERSION, sizeof(G2DImageSource), backend,
+-        object->generation, object->resource, flags,
++        object->generation, object->resource, orientation,
+         {image.width, image.height, image.stride,
+-         image.format == GFX_RENDER_IMAGE_ARGB8888 || image.format == GFX_RENDER_IMAGE_XRGB8888 ?
++         format == GFX_RENDER_IMAGE_ARGB8888 || format == GFX_RENDER_IMAGE_XRGB8888 ?
+              G2D_BGRA8888 : G2D_RGBA8888,
+-         image.format == GFX_RENDER_IMAGE_XRGB8888 || image.format == GFX_RENDER_IMAGE_XBGR8888 ?
++         format == GFX_RENDER_IMAGE_XRGB8888 || format == GFX_RENDER_IMAGE_XBGR8888 ?
+              G2D_ALPHA_OPAQUE : G2D_ALPHA_STRAIGHT}};
+     return g2d_capture_image(&source, surface);
+ }
+--- a/user/wayland/dmabuf.h
++++ b/user/wayland/dmabuf.h
+@@ -10,7 +10,7 @@
+     GfxRenderImage info;
+     void          *mapping;
+     bool           inverted, direct;
+-    uint32_t       capture_handle, capture_resource, source_resource;
++    uint32_t       format, capture_handle, capture_resource, source_resource;
+ };
+ 
+ struct Capture
+@@ -26,6 +26,7 @@
+ unsigned direct_images;
+ bool     prime_query_unavailable;
+ bool     reported_direct_import;
++bool     reported_opaque_view;
+ 
+ int open_render()
+ {
+@@ -85,9 +86,9 @@
+     if (fd < 0) return nullptr;
+     auto *result = static_cast<Capture *>(calloc(1, sizeof(Capture)));
+     if (!result) return nullptr;
+-    GfxRenderCapture request{GFX_RENDER_CAPTURE_VERSION,
+-                             image->inverted ? GFX_RENDER_CAPTURE_Y_INVERTED : 0U,
+-                             image->prime_fd, -1, 0, 0, 0, 0};
++    uint32_t flags = image->inverted ? GFX_RENDER_CAPTURE_Y_INVERTED : 0U;
++    if (image->format != image->info.format) flags |= GFX_RENDER_CAPTURE_FORCE_OPAQUE;
++    GfxRenderCapture request{GFX_RENDER_CAPTURE_VERSION, flags, image->prime_fd, -1, 0, 0, 0, 0};
+     int64_t status = call(SYS_IOCTL, fd, GFX_RENDER_IMAGE_CAPTURE, uint64_t(&request));
+     if (status)
+     {
+@@ -138,10 +139,15 @@
+ 
+ bool matches_dmabuf(const GfxRenderImage &i, const xjwayland::Dmabuf &d)
+ {
++    // Mesa can export an alpha-capable allocation as the same byte order
++    // with no alpha channel. Accept that opaque view with the original pitch.
++    const bool compatible = i.format == d.format ||
++                            (i.format == GFX_RENDER_IMAGE_ARGB8888 && d.format == GFX_RENDER_IMAGE_XRGB8888) ||
++                            (i.format == GFX_RENDER_IMAGE_ABGR8888 && d.format == GFX_RENDER_IMAGE_XBGR8888);
+     return i.version == GFX_RENDER_IMAGE_VERSION &&
+            (i.format == GFX_RENDER_IMAGE_ARGB8888 || i.format == GFX_RENDER_IMAGE_XRGB8888 ||
+             i.format == GFX_RENDER_IMAGE_ABGR8888 || i.format == GFX_RENDER_IMAGE_XBGR8888) &&
+-           i.width == d.width && i.height == d.height && i.stride == d.stride && i.format == d.format &&
++           i.width == d.width && i.height == d.height && i.stride == d.stride && compatible &&
+            i.modifier == d.modifier && !d.offset && !(d.flags & ~1U) && !(i.flags & ~GFX_RENDER_IMAGE_STAGING) &&
+            ((i.flags & GFX_RENDER_IMAGE_STAGING) || uint64_t(i.stride) * i.height <= i.bytes);
+ }
+@@ -210,6 +216,7 @@
+     if (!image) return nullptr;
+     image->fd = image->prime_fd = -1;
+     image->inverted = d.flags & 1U;
++    image->format = d.format;
+     const bool try_direct = !prime_query_unavailable && window_capture_available();
+     if (try_direct) image->prime_fd = int(call(SYS_DUP, fd));
+     image->direct = image->prime_fd >= 0 && query_prime(image->prime_fd, image->info);
+@@ -217,8 +224,8 @@
+     if (!(image->direct ? matches_dmabuf(image->info, d) : prepare_snapshot(image, fd, d)))
+     {
+         char message[160];
+-        snprintf(message, sizeof(message), "WAYLAND_DMABUF_REJECT image=%ux%u stride=%u format=%x\n",
+-                 d.width, d.height, d.stride, d.format);
++        snprintf(message, sizeof(message), "WAYLAND_DMABUF_REJECT image=%ux%u stride=%u format=%x actual=%x\n",
++                 d.width, d.height, d.stride, d.format, image->info.format);
+         serial(message);
+         destroy(nullptr, image);
+         return nullptr;
+@@ -226,6 +233,14 @@
+     // Old kernels and windows without GPU publication still use the same
+     // staging path. A duplicate is optional for these CPU-capable images.
+     if (!try_direct) image->prime_fd = int(call(SYS_DUP, fd));
++    if (image->format != image->info.format && !reported_opaque_view)
++    {
++        char message[96];
++        snprintf(message, sizeof(message), "WAYLAND_DMABUF_OPAQUE_VIEW format=%x storage=%x\n",
++                 image->format, image->info.format);
++        serial(message);
++        reported_opaque_view = true;
++    }
+     if (image->direct && !reported_direct_import)
+     {
+         serial("WAYLAND_DMABUF_PRIME_CAPTURE\n");
+@@ -241,7 +256,7 @@
+     if (!image->mapping)
+     {
+         const auto &i = image->info;
+-        const xjwayland::Dmabuf description{i.width, i.height, i.stride, 0, i.format,
++        const xjwayland::Dmabuf description{i.width, i.height, i.stride, 0, image->format,
+                                             uint32_t(image->inverted), i.modifier};
+         if (!prepare_snapshot(image, image->prime_fd, description)) return false;
+     }
+@@ -284,7 +299,8 @@
+         const auto *source = static_cast<const uint8_t *>(image->mapping) + size_t(row) * i.stride;
+         auto       *target = pixels + size_t(y) * i.width * 4;
+         const bool bgra = i.format == GFX_RENDER_IMAGE_ARGB8888 || i.format == GFX_RENDER_IMAGE_XRGB8888;
+-        const bool opaque_alpha = i.format == GFX_RENDER_IMAGE_XRGB8888 || i.format == GFX_RENDER_IMAGE_XBGR8888;
++        const bool opaque_alpha = image->format == GFX_RENDER_IMAGE_XRGB8888 ||
++                                  image->format == GFX_RENDER_IMAGE_XBGR8888;
+         if (bgra && !opaque_alpha)
+             memcpy(target, source, i.width * 4);
+         else
+--- a/tests/test_gpu_capture_fd.py
++++ b/tests/test_gpu_capture_fd.py
+@@ -16,6 +16,7 @@
+         declarations = source[source.index("struct GfxCapturedImage\n"):source.index("namespace {")]
+         declarations += source[source.index("struct Resource\n"):source.index("struct Call\n")]
+         names = ("bool reserve_captured_image(", "static int describe_image(", "bool gfx_prime_is_file(",
++                 "static int describe_prime_image(", "static uint32_t capture_format(",
+                  "int gfx_captured_image_acquire(", "int gfx_captured_image_acquire_fd(",
+                  "G2DStatus gfx_captured_image_from_surface(", "void gfx_captured_image_retain(",
+                  "void gfx_captured_image_release(", "G2DSurface *gfx_captured_image_surface(",
+--- a/tests/gpu_capture_fd_harness.cpp
++++ b/tests/gpu_capture_fd_harness.cpp
+@@ -285,7 +285,7 @@
+     source_number = open_source(&object);
+     args = request(); args.version = 2;
+     assert(capture(file, args) == -EINVAL);
+-    args = request(); args.flags = 2;
++    args = request(); args.flags = 4;
+     assert(capture(file, args) == -EINVAL);
+     args = request(); args.prime_fd = -1;
+     assert(capture(file, args) == -EBADF);
+@@ -364,6 +364,18 @@
+         assert(captured_source.desc.alpha_mode == G2D_ALPHA_OPAQUE);
+         close_fd(args.image_fd);
+     }
++    for (uint32_t format : {1U, 67U})
++    {
++        object.desc.format = format;
++        args = request();
++        args.flags |= GFX_RENDER_CAPTURE_FORCE_OPAQUE;
++        assert(!capture(file, args));
++        assert(args.format == (format == 1 ? GFX_RENDER_IMAGE_XRGB8888 : GFX_RENDER_IMAGE_XBGR8888));
++        assert(captured_source.desc.format == (format == 1 ? G2D_BGRA8888 : G2D_RGBA8888));
++        assert(captured_source.desc.alpha_mode == G2D_ALPHA_OPAQUE && captured_source.flags == G2D_IMAGE_Y_INVERTED);
++        assert(object.desc.format == format); // Only the completed private image changes its alpha policy.
++        close_fd(args.image_fd);
++    }
+     close_fd(source_number);
+ 
+     std::vector<std::thread> threads;
+--- a/tests/mesa_dmabuf_adapter_harness.cpp
++++ b/tests/mesa_dmabuf_adapter_harness.cpp
+@@ -4,6 +4,7 @@
+ #include "../include/graphics/render_capture_abi.h"
+ #include "../include/graphics/window_gpu_abi.h"
+ #include <cassert>
++#include <cerrno>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -11,6 +12,7 @@
+ #include <initializer_list>
+ #include <sys/syscall.h>
+ constexpr auto SYS_OPEN = SYS_open, SYS_IOCTL = SYS_ioctl, SYS_MMAP = SYS_mmap, SYS_MUNMAP = SYS_munmap;
++constexpr auto SYS_DUP = SYS_dup;
+ 
+ unsigned opens, closes, maps, unmaps, waits, transfers, copies, duplicates, prime_closes, captures, capture_closes;
+ unsigned fail_step, step;
+@@ -18,6 +20,13 @@
+ bool     staging;
+ bool gpu_available = true, fail_dup, fail_capture, fail_read;
+ uint32_t actual_format = GFX_RENDER_IMAGE_ABGR8888;
++uint32_t capture_flags;
++
++void describe_image(GfxRenderImage &info)
++{
++    info = {1, info.handle, 2, 2, 8, actual_format, staging ? 1U : 16U,
++            staging ? GFX_RENDER_IMAGE_STAGING : 0U, GFX_RENDER_IMAGE_IMPLICIT};
++}
+ 
+ int64_t call(uint64_t number, uint64_t a = 0, uint64_t b = 0, uint64_t c = 0, uint64_t d = 0, uint64_t e = 0,
+              uint64_t f = 0)
+@@ -26,8 +35,7 @@
+     (void)d;
+     (void)e;
+     (void)f;
+-    if (number != SYS_MUNMAP && ++step == fail_step) return -5;
+-    if (number == 32)
++    if (number == SYS_DUP)
+     {
+         assert(a == 9);
+         if (fail_dup) return -24;
+@@ -44,6 +52,7 @@
+         memcpy(reinterpret_cast<void *>(request.pixels), storage, sizeof(storage));
+         return 0;
+     }
++    if (number != SYS_MUNMAP && ++step == fail_step) return -5;
+     if (number == SYS_OPEN)
+     {
+         ++opens;
+@@ -55,12 +64,21 @@
+         {
+             auto &request = *reinterpret_cast<GfxRenderCapture *>(c);
+             assert(request.version == GFX_RENDER_CAPTURE_VERSION && request.prime_fd == 101);
++            capture_flags = request.flags;
+             if (fail_capture) return -5;
+             ++captures;
+             request.image_fd = 102;
+             request.width = request.height = 2;
+             return 0;
+         }
++        if (b == GFX_RENDER_PRIME_IMAGE_QUERY)
++        {
++            auto &request = *reinterpret_cast<GfxRenderPrimeImage *>(c);
++            assert(request.prime_fd == 101 && request.image.version == GFX_RENDER_IMAGE_VERSION);
++            assert(!request.reserved && !request.image.handle);
++            describe_image(request.image);
++            return 0;
++        }
+         if (b == 0xc00c642eU)
+         {
+             *reinterpret_cast<uint32_t *>(c) = 7;
+@@ -70,15 +88,7 @@
+         {
+             auto &i = *reinterpret_cast<GfxRenderImage *>(c);
+             if (!i.handle) return -2;
+-            i = {1,
+-                 7,
+-                 2,
+-                 2,
+-                 8,
+-                 actual_format,
+-                 staging ? 1U : 16U,
+-                 staging ? GFX_RENDER_IMAGE_STAGING : 0U,
+-                 GFX_RENDER_IMAGE_IMPLICIT};
++            describe_image(i);
+             return 0;
+         }
+         if (b == 0xc0106445U)
+@@ -151,6 +161,7 @@
+ int main()
+ {
+     assert(native_dmabuf::available() && opens == closes);
++    gpu_available = false;
+     for (bool use_staging : {false, true})
+     {
+         staging = use_staging;
+@@ -211,6 +222,7 @@
+         native_dmabuf::destroy(nullptr, image);
+         assert(opens == closes && maps == unmaps);
+     }
++    gpu_available = true;
+     // The retained capture is independent of the import and performs no
+     // transfer to CPU until a consumer explicitly requests its pixels.
+     xjwayland::Dmabuf desc{2, 2, 8, 0, actual_format, 0, GFX_RENDER_IMAGE_IMPLICIT};
+@@ -239,6 +251,29 @@
+     assert(image && !native_dmabuf::capture(nullptr, image));
+     native_dmabuf::destroy(nullptr, image);
+     assert(opens == closes && maps == unmaps && duplicates == prime_closes);
++    fail_dup = false;
++    staging = false;
++    for (uint32_t storage_format : {GFX_RENDER_IMAGE_ARGB8888, GFX_RENDER_IMAGE_ABGR8888})
++    {
++        waits = transfers = copies = 0;
++        actual_format = storage_format;
++        desc = {2, 2, 8, 0, storage_format == GFX_RENDER_IMAGE_ARGB8888 ? GFX_RENDER_IMAGE_XRGB8888 :
++                                                                        GFX_RENDER_IMAGE_XBGR8888,
++                1, GFX_RENDER_IMAGE_IMPLICIT};
++        image = native_dmabuf::import(nullptr, 9, desc);
++        assert(image);
++        capture = native_dmabuf::capture(nullptr, image);
++        assert(capture && capture_flags == (GFX_RENDER_CAPTURE_FORCE_OPAQUE | GFX_RENDER_CAPTURE_Y_INVERTED));
++        native_dmabuf::release_capture(nullptr, capture);
++        assert(native_dmabuf::snapshot(nullptr, image, pixels));
++        for (unsigned pixel = 0; pixel < 4; ++pixel) assert(pixels[4 * pixel + 3] == 255);
++        native_dmabuf::destroy(nullptr, image);
++        const uint32_t opaque = desc.format;
++        desc.format = storage_format;
++        actual_format = opaque;
++        assert(!native_dmabuf::import(nullptr, 9, desc)); // An opaque allocation cannot provide alpha.
++    }
++    assert(opens == closes && maps == unmaps && duplicates == prime_closes && captures == capture_closes);
+     puts("Native dma-buf adapter: metadata validation, synchronized transfer, both formats/origins, failure cleanup "
+          "PASS");
+ }

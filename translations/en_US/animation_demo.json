@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "Linear: 0 -> 300 in 1200 ms",
+  "animation_demo.ease_out": "Ease out cubic: same distance and time",
+  "animation_demo.instructions": "Click to replay. Press M to move the window.",
+  "animation_demo.title": "XAPI animation demo"
+}

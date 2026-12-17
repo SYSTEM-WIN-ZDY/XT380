@@ -1,0 +1,26 @@
+#!/usr/bin/bash
+# Xwayland is provided by linux-gui for this desktop session.
+set -eu
+umask 077
+if [[ -z ${DISPLAY:-} || -z ${XAUTHORITY:-} ]]; then
+    printf '%s\n' 'Open Vice City from the XJ380 desktop to start its X11/GLX session.' >&2
+    exit 1
+fi
+if [[ ${HOME:-} != /* || ${#HOME} -gt 160 || ! -d $HOME ]]; then
+    printf '%s\n' 'Vice City needs a writable XJ380 user home.' >&2
+    exit 1
+fi
+export GTAVC_USER="$HOME/.gtavc"
+export GTAVC_INI="$HOME/.reVC.ini"
+if [[ ! -e $GTAVC_INI ]]; then
+    (set -C; printf '%s\n' '[VideoMode]' 'Width=800' 'Height=600' 'Depth=32' 'Windowed=1' \
+        '[Graphics]' 'FrameLimiter=1' 'VSync=0' 'PS2AlphaTest=0' '[Display]' 'DrawDistance=0.9' > "$GTAVC_INI") || [[ -f $GTAVC_INI ]]
+fi
+cd /opt/gtavc
+export LD_LIBRARY_PATH=/opt/gtavc/lib
+export LD_PRELOAD=/opt/gtavc/xj380-audio/libxj380_oss.so
+export ALSOFT_CONF=/opt/gtavc/xj380-audio/alsoft.conf
+export ALSOFT_DRIVERS=oss
+export XDG_SESSION_TYPE=x11
+unset WAYLAND_DISPLAY WAYLAND_SOCKET
+exec ./reVC

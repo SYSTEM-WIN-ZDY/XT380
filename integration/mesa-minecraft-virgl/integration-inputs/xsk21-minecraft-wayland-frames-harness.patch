@@ -1,0 +1,76 @@
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -25,11 +25,17 @@
+
+ sys.path.insert(0, str(workspace / "integration/mesa-minecraft-virgl/diagnostics"))
+ from minecraft_vsync import LAUNCHER, OPTIONS, native_launcher, options_for
++import wayland_frame_trial as frames
+
+ vsync_arm = os.environ.get("XJ380_MINECRAFT_VSYNC")
+ assert vsync_arm in (None, "on", "off")
++frame_elf, frame_lib = (os.environ.get("XJ380_WAYLAND_FRAME_" + key) for key in ("ELF", "LIBRARY"))
++assert bool(frame_elf) == bool(frame_lib)
++if frame_elf:
++    assert not vsync_arm and os.environ.get("XJ380_MINECRAFT_SCANOUT_TRACE") == "1"
++    frames.validate_payloads(frame_elf, frame_lib)
+ native_payload = None
+-if vsync_arm:
++if frame_elf or vsync_arm:
+     baseline = json.loads((case / "perf-used-ring-verified/identity.json").read_text())
+     native_payload = native_launcher(reference, baseline[LAUNCHER])
+
+@@ -140,10 +146,15 @@
+         if guest == '/system/kernel.krl' and worker_placement:
+             expected_hash = placement_kernels['kernel_sha256'][worker_placement]
+         assert pair.digest(artifact) == expected_hash, artifact
++if frame_elf:
++    assert reply_polling == "used-ring" and not worker_placement and not window_damage
++    assert not os.environ.get("XJ380_GLFW_DIAGNOSTIC")
++    frames.require_fresh(pair.debug(root, "ls -p " + frames.GAME).stdout)
++    payloads.update({frames.WAYLAND: Path(frame_elf), frames.LIBRARY: Path(frame_lib)})
+ if native_payload is not None:
+     assert launcher_path == LAUNCHER
+     profile = work / "source" / "native-launcher"
+-    profile.write_bytes(native_payload)
++    profile.write_bytes(frames.launcher_with_trace(native_payload) if frame_elf else native_payload)
+     profile.chmod(0o755)
+     subprocess.run(["bash", "-n", str(profile)], check=True)
+     payloads[launcher_path] = profile
+@@ -212,6 +223,7 @@
+     "client_timeout_seconds": 1200, "client_heap_mib": 2048, "initial_heap_mib": 128,
+     "client_backend": "wayland", "scope": "ordinary-desktop-demo-client", "demo": True,
+     "drm_ioctl_trace": False, "variant": "candidate",
+-    **({"guest_vsync": vsync_arm == "on"} if vsync_arm else {})
++    **({"guest_vsync": vsync_arm == "on"} if vsync_arm else {}),
++    **({"wayland_frame_timing": True} if frame_elf else {})
+ })
+ print(work / "prepared.json", flush=True)
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -20,9 +20,13 @@
+ diagnostics=worktree/'integration/mesa-minecraft-virgl/diagnostics'
+ sys.path.insert(0,str(diagnostics))
+ import qemu_trace_window
++import wayland_frame_trial
+ window_trace=os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE')=='1'
+-vsync_trial='guest_vsync' in json.loads((work/'prepared.json').read_text())
++prepared_settings=json.loads((work/'prepared.json').read_text())
++vsync_trial='guest_vsync' in prepared_settings
++frame_timing=prepared_settings.get('wayland_frame_timing',False)
+ assert not (vsync_trial and window_trace)
++assert not frame_timing or window_trace
+ original_require_idle=observer.require_host_idle
+ def require_idle(root):
+     if window_trace or vsync_trial:
+@@ -72,6 +76,11 @@
+         if payload:
+             (work/local).write_bytes(payload)
+             metadata[local]=game+'/'+tail
++    if frame_timing:
++        try:
++            wayland_frame_trial.read_traces(read,work)
++        except ValueError as error:
++            metadata['frame_timing_error']=str(error)
+     (work/'desktop-extracted.json').write_text(json.dumps(metadata,indent=2)+'\n')
+ observer.partition=extract_desktop_user
+ original_observations=observer.observations

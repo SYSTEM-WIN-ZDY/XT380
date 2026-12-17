@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Traced attribution only. This run is excluded from FPS comparison.",
+  "source": {
+    "xj380_branch": "codex/mesa-minecraft-virgl",
+    "xj380_head": "3605a5dcb5e679c4c0898bb154c289f2e5928be8",
+    "product_base": "6bf82551d11fd098e3c9d29520438f624912efae",
+    "provider_base": "ca7f9d498439a45a31d14905a63693c8ff71e3c1",
+    "mesa": "26.2.7"
+  },
+  "scene": {
+    "minecraft": "1.20.4",
+    "java_major": 17,
+    "backend": "native Wayland EGL",
+    "window_pixels": [
+      854,
+      480
+    ],
+    "render_distance": 12,
+    "visible_chunks": 383,
+    "vsync": false,
+    "fps_limit": 120,
+    "host_accel": "KVM/VirGL"
+  },
+  "qualification": {
+    "duration_seconds": 60.000090609,
+    "performance_eligible": false,
+    "host_contended": true,
+    "host_interference": {
+      "checkpoint_count": 4,
+      "other_qemu_pid": 6277,
+      "other_qemu_start_ticks": 56869,
+      "available_memory_kib_range": [
+        5834828,
+        5857660
+      ],
+      "initial_admission_had_other_vm": false
+    },
+    "f3_median_fps": 8.0,
+    "f3_range_fps": [
+      7,
+      11
+    ],
+    "note": "F3 values are retained for provenance and are not a performance result."
+  },
+  "coverage": {
+    "wayland_ledger_total_frames": 5191,
+    "frames_in_sample": 505,
+    "wayland_to_qemu_capture_pairs": 505,
+    "qemu_capture_sequences": 505,
+    "adjacent_publish_intervals": 504,
+    "display_sync_requests": 504,
+    "sync_requests_accepted_before_next_capture": 504,
+    "mesa_client_swaps_matched": 505,
+    "mesa_client_intervals_matched": 504,
+    "callback_threads": [
+      32
+    ],
+    "qemu_render_submits": 1011,
+    "matched_qemu_render_submits": 1011,
+    "render_thread_spans": 17596,
+    "render_thread_spans_dropped": 0,
+    "five_second_submit_matches": [
+      [
+        92,
+        92
+      ],
+      [
+        85,
+        85
+      ],
+      [
+        79,
+        79
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        89,
+        89
+      ],
+      [
+        72,
+        72
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        87,
+        87
+      ],
+      [
+        88,
+        88
+      ]
+    ]
+  },
+  "timing_ms": {
+    "publish_interval": {
+      "median": 119.665,
+      "p95": 193.008,
+      "p99_nearest_rank": 247.986,
+      "max": 383.218
+    },
+    "publish_to_next_capture": {
+      "median": 88.271,
+      "p95": 149.032,
+      "max": 347.651
+    },
+    "sync_enqueue_to_socket_accept": {
+      "median": 0.03,
+      "p95": 0.042,
+      "max": 0.299
+    },
+    "sync_enqueue_to_client_callback": {
+      "median": 82.789,
+      "p95": 144.593,
+      "max": 340.124
+    },
+    "client_callback_to_next_commit": {
+      "median": 0.12,
+      "p95": 0.215,
+      "max": 3.877
+    },
+    "next_swap_drawable_flush": {
+      "median": 36.624,
+      "p95": 71.169,
+      "p99_nearest_rank": 85.321,
+      "max": 104.43
+    },
+    "flush_overlap_across_504_swaps": {
+      "render_submit_exec": {
+        "median": 34.135,
+        "p95": 69.026,
+        "p99_nearest_rank": 82.657,
+        "max": 102.477
+      },
+      "other_drm_ioctls": {
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "wayland_calls": {
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "poll_calls": {
+        "p95": 0.0,
+        "max": 0.749
+      },
+      "outside_observed_calls": {
+        "median": 2.022,
+        "p95": 4.616,
+        "p99_nearest_rank": 10.535,
+        "max": 30.839
+      }
+    }
+  },
+  "longest_interval": {
+    "frames": [
+      2199,
+      2200
+    ],
+    "publish_interval_ms": 383.218,
+    "before_next_capture_ms": 347.651,
+    "between_swaps_ms": 408.334,
+    "sync_enqueue_to_socket_accept_ms": 0.098,
+    "sync_enqueue_to_client_callback_ms": 340.124,
+    "callback_to_next_commit_ms": 0.129,
+    "next_swap_flush_ms": 38.027,
+    "render_submit_overlap_in_flush_ms": 34.395,
+    "other_drm_overlap_in_flush_ms": 0.0,
+    "observed_calls_union_before_capture_ms": 87.41,
+    "outside_observed_calls_before_capture_ms": 260.241,
+    "host_vcpu_schedstat_bracket": {
+      "sample_offset_range_s": [30.419, 45.411],
+      "longest_interval_start_offset_s": 35.313,
+      "vcpu_run_queue_wait_ms": [0.241, 0.017, 2.494, 0.211],
+      "sum_vcpu_run_queue_wait_ms": 2.963,
+      "scope": "Host Linux runnable wait for the four QEMU vCPU threads. Guest scheduling, QEMU or KVM blocking and WSL/Windows scheduling are outside this counter."
+    },
+    "largest_uncovered_spans_relative_to_previous_publish_end_ms": [
+      {
+        "start": 47.718,
+        "end": 164.836,
+        "duration": 117.118,
+        "previous": "DRM_IOCTL_VIRTGPU_EXECBUFFER return",
+        "next": "DRM_IOCTL_VIRTGPU_WAIT entry"
+      },
+      {
+        "start": 230.507,
+        "end": 304.168,
+        "duration": 73.661,
+        "previous": "DRM_IOCTL_VIRTGPU_WAIT return",
+        "next": "DRM_IOCTL_VIRTGPU_EXECBUFFER entry"
+      }
+    ]
+  },
+  "thread_cpu_clock": {
+    "clock_id": 3,
+    "unsupported_serial_messages": 13092,
+    "exec_records": 6546,
+    "cpu_timestamp_spans_nonzero": 0,
+    "cpu_timestamp_spans_total": 17596,
+    "diagnosis": "CLOCK_THREAD_CPUTIME_ID returned unsupported. The per-thread running time is unknown, and the repeated failed probes may add trace overhead."
+  },
+  "prior_scheduler_cross_check": {
+    "evidence": "minecraft-render-scheduler-20261205.json",
+    "sample_is_same_run": false,
+    "steady_successful_wakes_paired": 2484,
+    "steady_wait_resume_p95_ms": 0.565,
+    "steady_wait_resume_max_ms": 23.906,
+    "warmup_outlier_ms": 268.11,
+    "warmup_outlier_request_to_first_reschedule_ms": 267.808,
+    "meaning": "Supports scheduler investigation as a lead. It does not attribute this run’s 260.241 ms interval."
+  },
+  "integrity": {
+    "recomputed_audit_matches_archive": true,
+    "recomputed_audit_sha256": "084b468023ad3d63ab567c024e66492dcd5577e54fd5885283bd98b6f5ebca6a",
+    "raw_files": {
+      "wayland-frame-4.bin": "6bdcd1f66db5087ec7b0edad12bdc992ef75c5baae82da5c8913bfd546511d64",
+      "wayland-sync-4.bin": "5050061334d1a5a9e70e9570527b511c637cee5a766d6e3b4e79f443a2637d0c",
+      "mesa-wayland-client.bin": "7724d2c56144414ccbb8cde22c460d02cd93620ae9c997de177f61085968a0d0",
+      "mesa-render-thread.bin": "c8f3f65ecd9b4437c831a0c45b6f26241731df77c9e51a7bbcf1833942423745",
+      "virgl-submit.bin": "cd18aa42472d624f24cee0825902f882d2866d49082e13f646f04dd1eef0dbc6",
+      "minecraft-scanout.trace": "af1c89078c64c9864c8da664a695994a3ade0877079d245b63bf7c344630f0ff"
+    }
+  },
+  "shutdown_and_cleanup": {
+    "guest_poweroff": true,
+    "qemu_exit": 0,
+    "readonly_ext4_fsck_exit": 0,
+    "bytes_reclaimed": 4258635776,
+    "gib_reclaimed": 3.97
+  },
+  "raw_run": "out/xsk21-minecraft.UF87lYKN/mesa-client-vsync-off-verified",
+  "replay_command": "PYTHONDONTWRITEBYTECODE=1 python3 integration/mesa-minecraft-virgl/diagnostics/attribute_wayland_frames.py out/xsk21-minecraft.UF87lYKN/mesa-client-vsync-off-verified"
+}

@@ -1,0 +1,559 @@
+{
+  "minecraft": "1.20.4",
+  "java": 17,
+  "mesa": "26.2.7",
+  "demo": true,
+  "window": [
+    854,
+    480
+  ],
+  "render_distance": 12,
+  "host": "KVM/VirGL, WSLg D3D12",
+  "candidate_boot_difference": [
+    "apps/system/login/login.elf"
+  ],
+  "paired_builds_sha256": {
+    "system/kernel.krl": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+    "system/mod/graphics.sys": "2d54cc8622f868afc3d323c7fceb44249b7c2f2e1ada57481fb30246afb6812d",
+    "apps/system/x11/x11.elf": "5e38185819b09ad071d7fdcb2b97ab1c6a53ab56523a768a0d21b10b9ed32412",
+    "apps/system/linux-gui/linux-gui.elf": "4d327d2f4c7ce95bf73f576faf7d6cece3de6e9787478197875b84d1d677252b",
+    "apps/system/wayland/wayland.elf": "fd3ad562828284b7e111c2711ec361da556d4ffdafd28f8c4457e6d8a7e4f7f4"
+  },
+  "patches_sha256": {
+    "openxj380-wayland-dmabuf-feedback.patch": "23924d66282670a1c9c4e048995972db70a27dffb6594a804634447b40ae5deb",
+    "mesa-wayland-dmabuf-feedback.patch": "c41e58d018842729a907a7c6fc938c634a18a572f777db75bf3f3990d4543edd",
+    "mesa-wayland-opaque-capture.patch": "ea0df369117ef74a492981672415f90839e138a090845442ee6eef52bf3b49b4",
+    "minecraft-wayland-client.patch": "10064432c990a06d5db0226879eeaeba69ffeed78eecab3daea88638def82e9a",
+    "minecraft-wayland-runtime.patch": "8566363bd945a2d734ffadb0844bdc1b8aab9a507f890794e82ec28d3550c6d0"
+  },
+  "base": {
+    "outer_recovery": "eb452163",
+    "openxj380_recovery": "4f7e8d3a",
+    "render_baseline": "2967f4bc",
+    "global_kernel_symbols": 3726
+  },
+  "egl_before": {
+    "dri_screens": [
+      "MINECRAFT_EGL_PROBE DRI caller=/usr/lib/libEGL_mesa.so.0 fd=-1 stat=-1 rdev=0:0 dup=-1 errno=9 type=0 multibuffers=1 inferred=0",
+      "MINECRAFT_EGL_PROBE DRI result=failed",
+      "MINECRAFT_EGL_PROBE DRI caller=/usr/lib/libEGL_mesa.so.0 fd=-1 stat=-1 rdev=0:0 dup=-1 errno=9 type=2 multibuffers=1 inferred=0",
+      "MINECRAFT_EGL_PROBE DRI result=failed",
+      "MINECRAFT_EGL_PROBE DRI caller=/usr/lib64/gbm/dri_gbm.so fd=3 stat=0 rdev=226:128 dup=4 errno=0 type=0 multibuffers=1 inferred=0",
+      "MINECRAFT_EGL_PROBE DRI result=ok"
+    ],
+    "egl": [
+      "MINECRAFT_EGL_PROBE platform=wayland result=0 error=0x3001 version=0.0 vendor=",
+      "MINECRAFT_EGL_PROBE platform=gbm result=1 error=0x3000 version=1.5 vendor=Mesa Project"
+    ],
+    "client_log_sha256": "d5c19ea610f52eb72b86e69918f40166270dafff4b0ffb417a335b2e41ae6d6d"
+  },
+  "egl_feedback_v4": {
+    "dri_screens": [
+      "MINECRAFT_EGL_PROBE DRI caller=/usr/lib/libEGL_mesa.so.0 fd=5 stat=0 rdev=226:128 dup=6 errno=0 type=0 multibuffers=1 inferred=0",
+      "MINECRAFT_EGL_PROBE DRI result=ok",
+      "MINECRAFT_EGL_PROBE DRI caller=/usr/lib64/gbm/dri_gbm.so fd=3 stat=0 rdev=226:128 dup=4 errno=0 type=0 multibuffers=1 inferred=0",
+      "MINECRAFT_EGL_PROBE DRI result=ok"
+    ],
+    "egl": [
+      "MINECRAFT_EGL_PROBE platform=wayland result=1 error=0x3000 version=1.5 vendor=Mesa Project",
+      "MINECRAFT_EGL_PROBE platform=gbm result=1 error=0x3000 version=1.5 vendor=Mesa Project"
+    ],
+    "client_log_sha256": "978158752c9955f331f0e9ede18111c2bff635bf9838ed913ae4db6668643204"
+  },
+  "first_opaque_view": {
+    "wire_fourcc": "34325258",
+    "storage_fourcc": "34325241"
+  },
+  "wayland_dependencies": {
+    "libxkbcommon.so.0": {
+      "archive": "libxkbcommon-1.13.2_1.x86_64.xbps",
+      "archive_sha256": "91ec9b225d761308abd6837a024a5c98b659e7703fce95989bb6fd0469f0f320",
+      "member": "./usr/lib/libxkbcommon.so.0.13.2",
+      "binary_sha256": "51e8e151fbbbf18b8fc5ba87556ae002388cf71af431524253c99322ad87c655",
+      "needed": [
+        "libc.so.6"
+      ],
+      "license": "MIT",
+      "notice_sha256": "967e97b28658f0037bbe164a237bdfb0c3ec790e67f6c29372ea5b09306f61f3"
+    },
+    "libwayland-cursor.so.0": {
+      "archive": "wayland-1.26.0_1.x86_64.xbps",
+      "archive_sha256": "e75b72ae8be95b483db3a99f92d64eed3ee1b1442b6e39edf7a535f45a683d98",
+      "member": "./usr/lib/libwayland-cursor.so.0.26.0",
+      "binary_sha256": "f1f046abb1eff5da8670d764739032c437aa7cd6aa217afdc8af3ebb55ee5ca0",
+      "needed": [
+        "libwayland-client.so.0",
+        "libc.so.6"
+      ],
+      "license": "MIT",
+      "notice_sha256": "6eefcb023622a463168a5c20add95fd24a38c7482622a9254a23b99b7c153061"
+    }
+  },
+  "compose_input": {
+    "archive": "libX11-1.8.14_1.x86_64.xbps",
+    "archive_sha256": "7c8515272d7e9fa7e79f583cd3f8e6a3294886111815837189dd0340e649c2fb"
+  },
+  "tested_installed_runtime": {
+    "tracked_files": 82,
+    "elf_objects": 64,
+    "compose_data_files": 64
+  },
+  "x11": {
+    "backend": "x11",
+    "window_frames": [
+      {
+        "surface": 10,
+        "frames": 5315,
+        "gpu": 5315,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "measurement": {
+      "eligible": true,
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 10,
+        "median": 12.5,
+        "maximum": 14,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "sample_fps": [
+        12,
+        14,
+        11,
+        13,
+        14,
+        12,
+        13,
+        13,
+        12,
+        10,
+        12,
+        14,
+        10,
+        12,
+        12,
+        12,
+        13,
+        13,
+        14,
+        13
+      ],
+      "capture_replies": 734,
+      "capture_replies_per_second": 12.233,
+      "capture_gap_ms": {
+        "count": 733,
+        "p50_ms": 78.091,
+        "p95_ms": 113.948,
+        "p99_ms": 133.237
+      },
+      "window_source_contexts": [
+        "0x5"
+      ],
+      "host_round_trip_fence_ms": {
+        "0x102": {
+          "count": 4,
+          "p50_ms": 0.103,
+          "p95_ms": 0.287,
+          "p99_ms": 0.287
+        },
+        "0x103": {
+          "count": 736,
+          "p50_ms": 0.133,
+          "p95_ms": 0.297,
+          "p99_ms": 0.485
+        },
+        "0x104": {
+          "count": 736,
+          "p50_ms": 0.628,
+          "p95_ms": 0.805,
+          "p99_ms": 0.934
+        },
+        "0x106": {
+          "count": 14,
+          "p50_ms": 0.113,
+          "p95_ms": 0.393,
+          "p99_ms": 0.393
+        },
+        "0x202": {
+          "count": 748,
+          "p50_ms": 0.111,
+          "p95_ms": 0.238,
+          "p99_ms": 1.075
+        },
+        "0x203": {
+          "count": 738,
+          "p50_ms": 0.073,
+          "p95_ms": 0.152,
+          "p99_ms": 0.313
+        },
+        "0x204": {
+          "count": 14,
+          "p50_ms": 0.203,
+          "p95_ms": 0.494,
+          "p99_ms": 0.494
+        },
+        "0x205": {
+          "count": 736,
+          "p50_ms": 0.506,
+          "p95_ms": 1.195,
+          "p99_ms": 1.67
+        },
+        "0x207/0x1": {
+          "count": 2204,
+          "p50_ms": 0.625,
+          "p95_ms": 1.531,
+          "p99_ms": 2.213
+        },
+        "0x207/0x2": {
+          "count": 736,
+          "p50_ms": 0.511,
+          "p95_ms": 1.277,
+          "p99_ms": 1.549
+        },
+        "0x207/0x5": {
+          "count": 1468,
+          "p50_ms": 0.565,
+          "p95_ms": 1.474,
+          "p99_ms": 2.315
+        },
+        "0x207/0x6": {
+          "count": 2200,
+          "p50_ms": 1.363,
+          "p95_ms": 37.128,
+          "p99_ms": 38.943
+        }
+      }
+    },
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_before": [
+      0.0,
+      0.0
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "verified_motion": {
+      "movement": {
+        "before": [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        "after": [
+          -41.007,
+          68.02442,
+          73.055
+        ],
+        "capture": {
+          "file": "after-movement.png",
+          "window": 6291463,
+          "pixels_sha256": "b21f0e6e8268727d62cefe5ef6b58e6bcaf076a1371edec27b90918789d96e07"
+        }
+      },
+      "camera": {
+        "state": {
+          "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+          "fps_line": "4 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 38%",
+          "chunks_line": "C: 399/15000 (s) D: 12, pC: 000, pU: 03, aB: 02",
+          "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+          "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+          "fps": 4,
+          "coords": [
+            -41.007,
+            68.0,
+            83.7
+          ],
+          "camera": [
+            4.8,
+            3.6
+          ],
+          "chunks_visible": 399,
+          "chunk_capacity": 15000,
+          "render_distance": 12,
+          "pending_compiles": 0,
+          "pending_uploads": 3
+        },
+        "delta": [
+          4.800000000000011,
+          3.6
+        ],
+        "virtual_counts": [
+          32,
+          24
+        ],
+        "forward_signs": true,
+        "capture": {
+          "file": "after-mouse.png",
+          "window": 6291463,
+          "pixels_sha256": "00042a1cc2dc405298a7ade47dda8e8c68a78788ff8d1814c72c1034a469fdb0"
+        }
+      }
+    },
+    "world_saved": true,
+    "audio_error": true,
+    "clean_shutdown": {
+      "client_normal_exit": true,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "qemu_exit": 0,
+      "forced": false,
+      "runner_error": null
+    },
+    "qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "files": {
+      "serial.log": "936005a864815f7c9453b41b659b885e58a1d4f2eecf147e70d7706ff495468e",
+      "client.log": "aab37777bb22206f7a8aa71ca00f97ff51f6bf6fcf2aff0f4dde42bf08e54135",
+      "qmp.jsonl": "11fab9a29e9e4cbf08bcb8a2c1b532832e01358b46b606f3a2ce53ab4598fe55",
+      "virtio-resource.trace": "c22c63dae1eaec6045c90d4c4f732aff41d65de7cc21db2a1cb5d6a3b0a72f3b",
+      "identity.json": "19d79e3bc20ed3b9551c91ba2a6ed476843ea9877735f1d65ad757a55cb884f1",
+      "measurement.json": "94b2df28fc34d07bc3781b6e0303e1ab577527d9fa64e06bce9dc410d4aae73e",
+      "saved-level.dat": "94e66180764980390bda9646ca8f28d0ded7ca7d4ed74a9d912fa02ae9eae0bc",
+      "after-mouse.png": "cafe13c9771fd9b5e08e37ca5fd7108e7bc35c68c9d427d770bb5273da18d478",
+      "stabilized-world.png": "eeba7a3da4aabbef3f8d7622ae25b7201da2f9fff4d98acb0b5a7b59ab78f8ff",
+      "disk-cleanup.json": "fc2b1ddb2d20a72c8349f25848f10a2caea29e8ee0068ed96b9a776288cbadd7"
+    }
+  },
+  "wayland": {
+    "backend": "wayland",
+    "window_frames": [
+      {
+        "surface": 17,
+        "frames": 7644,
+        "gpu": 7644,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "measurement": {
+      "eligible": true,
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 7,
+        "median": 12.0,
+        "maximum": 14,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          372,
+          376,
+          383
+        ]
+      },
+      "sample_fps": [
+        14,
+        9,
+        14,
+        12,
+        12,
+        11,
+        7,
+        12,
+        11,
+        13,
+        12,
+        13,
+        12,
+        12,
+        11,
+        14,
+        12,
+        10,
+        12,
+        11
+      ],
+      "capture_replies": 696,
+      "capture_replies_per_second": 11.6,
+      "capture_gap_ms": {
+        "count": 695,
+        "p50_ms": 84.047,
+        "p95_ms": 137.49,
+        "p99_ms": 188.434
+      },
+      "window_source_contexts": [
+        "0x6"
+      ],
+      "host_round_trip_fence_ms": {
+        "0x102": {
+          "count": 6,
+          "p50_ms": 0.19,
+          "p95_ms": 0.293,
+          "p99_ms": 0.293
+        },
+        "0x103": {
+          "count": 703,
+          "p50_ms": 0.135,
+          "p95_ms": 0.309,
+          "p99_ms": 0.402
+        },
+        "0x104": {
+          "count": 703,
+          "p50_ms": 0.676,
+          "p95_ms": 0.835,
+          "p99_ms": 0.977
+        },
+        "0x106": {
+          "count": 34,
+          "p50_ms": 0.141,
+          "p95_ms": 0.591,
+          "p99_ms": 0.812
+        },
+        "0x202": {
+          "count": 730,
+          "p50_ms": 0.147,
+          "p95_ms": 0.355,
+          "p99_ms": 1.208
+        },
+        "0x203": {
+          "count": 702,
+          "p50_ms": 0.091,
+          "p95_ms": 0.248,
+          "p99_ms": 0.33
+        },
+        "0x204": {
+          "count": 34,
+          "p50_ms": 0.304,
+          "p95_ms": 0.916,
+          "p99_ms": 0.958
+        },
+        "0x205": {
+          "count": 703,
+          "p50_ms": 0.701,
+          "p95_ms": 1.766,
+          "p99_ms": 4.13
+        },
+        "0x207/0x1": {
+          "count": 2095,
+          "p50_ms": 0.785,
+          "p95_ms": 1.8,
+          "p99_ms": 3.827
+        },
+        "0x207/0x2": {
+          "count": 703,
+          "p50_ms": 0.672,
+          "p95_ms": 1.804,
+          "p99_ms": 2.648
+        },
+        "0x207/0x6": {
+          "count": 2086,
+          "p50_ms": 2.275,
+          "p95_ms": 38.509,
+          "p99_ms": 40.586
+        }
+      }
+    },
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_before": [
+      0.0,
+      0.0
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "verified_motion": {
+      "movement": {
+        "before": [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        "after": [
+          -41.007,
+          68.0,
+          73.354
+        ],
+        "capture": {
+          "file": "after-movement.png",
+          "window": 6291463,
+          "pixels_sha256": "0c3356da160f26f4f4f3c0cc16914f5f0f50eb2633dc897c4342490140a2eb16"
+        }
+      },
+      "camera": {
+        "state": {
+          "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+          "fps_line": "7 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 52%",
+          "chunks_line": "C: 344/15000 (s) D: 12, pC: 267, pU: 13, aB: 00",
+          "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+          "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+          "fps": 7,
+          "coords": [
+            -41.007,
+            68.0,
+            83.7
+          ],
+          "camera": [
+            4.8,
+            3.6
+          ],
+          "chunks_visible": 344,
+          "chunk_capacity": 15000,
+          "render_distance": 12,
+          "pending_compiles": 267,
+          "pending_uploads": 13
+        },
+        "delta": [
+          4.800000000000011,
+          3.6
+        ],
+        "virtual_counts": [
+          32,
+          24
+        ],
+        "forward_signs": true,
+        "capture": {
+          "file": "after-mouse.png",
+          "window": 6291463,
+          "pixels_sha256": "3f87a6649ffda4f32dde4d09608d6e95f1bde277701642c59792aad5c889bf41"
+        }
+      }
+    },
+    "world_saved": true,
+    "audio_error": true,
+    "clean_shutdown": {
+      "client_normal_exit": true,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "qemu_exit": 0,
+      "forced": false,
+      "runner_error": null
+    },
+    "qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "files": {
+      "serial.log": "8c9cc4a1d5beb2697f1196718ea8fd76ba6b4fe536b768c91d269d80d40a9358",
+      "client.log": "df358ef41e868a9f36b63e3dac64c1c419197b892c830eb92c1ca784c1905a91",
+      "qmp.jsonl": "9572a0404150f5a27defa7f54a5901ac0297dccf32b5bb845aa074b4c65efddb",
+      "virtio-resource.trace": "99bff6888dd96f99aec77a5d48f790f50b11e44f3b30caab069ca46def222ee4",
+      "identity.json": "1da160dd3ff6e37faf252a00581a485a6d822fd0591d130672b4c25c8e39e891",
+      "measurement.json": "b1f071c7e297be38c16dbcfd2226a86ede8a03bc5bea3971c2959ca658692f6a",
+      "saved-level.dat": "a945c243af123e3f1b3fdb378141edd1ccdf3752174c81bf07cb994eed989bc3",
+      "after-mouse.png": "f76af7b5656124aae7c6fe48a70698a22f6142882847016de682b8e2d273f8a9",
+      "stabilized-world.png": "acfa612efd4926384017558640410a218612292e4c026647a60d75a57742ad4a",
+      "disk-cleanup.json": "b8684eaa0566689a324fd36e11db37be66e7dec16498d5b03cdf9456f8ec830a"
+    }
+  }
+}

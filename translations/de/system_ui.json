@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "Dateien",
+  "system_ui.settings": "Einstellungen",
+  "system_ui.terminal": "Terminal",
+  "system_ui.processes": "Prozesse",
+  "system_ui.about": "Über",
+  "system_ui.reboot": "Neu starten",
+  "system_ui.shutdown": "Herunterfahren",
+  "system_ui.refresh": "Aktualisieren",
+  "system_ui.restore": "Wiederherstellen",
+  "system_ui.minimize": "Minimieren",
+  "system_ui.maximize": "Maximieren",
+  "system_ui.close": "Schließen",
+  "system_ui.switch_window": "Fenster wechseln",
+  "system_ui.untitled_window": "Fenster"
+}

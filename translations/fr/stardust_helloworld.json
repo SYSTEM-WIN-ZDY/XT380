@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "Bonjour le monde !",
+  "stardust_helloworld.instructions": "Cliquez sur le bouton ou faites glisser la barre de défilement",
+  "stardust_helloworld.click": "Cliquez ici",
+  "stardust_helloworld.clicked": "Bouton activé !",
+  "stardust_helloworld.scroll_value": "Valeur de la barre de défilement : ",
+  "stardust_helloworld.textbox": "Cette zone de texte accepte désormais plusieurs lignes. Saisissez du texte, appuyez sur Enter pour passer à la ligne et continuez jusqu’à l’apparition de la barre de défilement interne."
+}

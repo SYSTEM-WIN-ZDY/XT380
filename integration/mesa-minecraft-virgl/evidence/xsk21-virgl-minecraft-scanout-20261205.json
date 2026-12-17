@@ -1,0 +1,513 @@
+{
+  "scope": "Native Minecraft Demo, QEMU host scanout attribution",
+  "runtime": {
+    "product": "a0411a17b8377dbb664db3725750dcf388655176",
+    "openxj380": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+    "version": "1.20.4",
+    "java": 17,
+    "demo": true,
+    "native_window_backend": "wayland",
+    "virgl": true,
+    "staged_files_matching_qualified_used_ring_trial": 94,
+    "staged_identity_sha256": "3a704077706524f4856aed725b7f788ebcbad733d0812000a41b9e3106efe209",
+    "scene_input_manifest_sha256": "e56611a7acdadfbb6bba1f8ca8db513f0dc6cc4ce09a49e4314a82b1fa8dd170",
+    "graphics_module_sha256": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab"
+  },
+  "scene": {
+    "window": [
+      854,
+      480
+    ],
+    "scanout": [
+      1280,
+      768
+    ],
+    "render_distance_chunks": 12,
+    "visible_chunks": 383,
+    "fps_limit": 120,
+    "guest_vsync": true,
+    "duration_seconds": 60
+  },
+  "host": {
+    "qemu": "10.2.1",
+    "accel": "kvm",
+    "guest_memory_mib": 6144,
+    "guest_vcpus": 4,
+    "display": "sdl,gl=core",
+    "gl": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "fence_poll_ms": 1,
+    "virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "admission": {
+      "initial": {
+        "host_ns": 1796453410332843461,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 7518092,
+        "free_swap_kib": 6868716
+      },
+      "before_qemu_spawn": {
+        "host_ns": 1796453413267430390,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 7500292,
+        "free_swap_kib": 6868716
+      }
+    }
+  },
+  "trace": {
+    "filename": "minecraft-scanout.trace",
+    "size": 4427448,
+    "sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c",
+    "game_ctx": "0x9",
+    "game_context_submissions_from_guest_serial": 17211,
+    "game_context_correlation": "Context 9 was the busy game render node; context 10 reported no render submits.",
+    "complete_sequences_only": true,
+    "coverage": "Union of observed fenced handler-entry to reply spans"
+  },
+  "performance_comparison_qualified": false,
+  "windows": [
+    {
+      "measurement": "contended-measurement/measurement.json",
+      "measurement_sha256": "7fb0a730cb3a5a698d2acd6b01ff82c6350ebaa8189c4e0d113d923a21b5e5a9",
+      "summary_sha256": "42674a3287100414d986a2527e12699d3ed727e538158c56a6016300cad82fa2",
+      "f3": {
+        "minimum": 7,
+        "median": 17.5,
+        "maximum": 23,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "fps_samples": [
+        16,
+        7,
+        14,
+        11,
+        18,
+        16,
+        17,
+        18,
+        22,
+        17,
+        17,
+        20,
+        19,
+        17,
+        22,
+        23,
+        22,
+        15,
+        19,
+        19
+      ],
+      "trace_gate": {
+        "qemu_pid": 254399,
+        "events": [
+          "virtio_gpu_cmd_ctx_submit",
+          "virtio_gpu_cmd_ctx_res_attach",
+          "virtio_gpu_cmd_ctx_res_detach",
+          "virtio_gpu_cmd_set_scanout",
+          "virtio_gpu_cmd_res_flush",
+          "virtio_gpu_fence_ctrl",
+          "virtio_gpu_fence_resp"
+        ],
+        "enable_started": {
+          "host_ns": 1796453794819744141,
+          "monotonic_ns": 13744867163773
+        },
+        "enabled": {
+          "host_ns": 1796453794828995067,
+          "monotonic_ns": 13744876406135
+        },
+        "disable_started": {
+          "host_ns": 1796453854829168704,
+          "monotonic_ns": 13804876580887
+        },
+        "disabled": {
+          "host_ns": 1796453854838404839,
+          "monotonic_ns": 13804885815958
+        }
+      },
+      "peer_processes_observed": {
+        "linux_vms": [
+          "qemu-system-x86_64"
+        ],
+        "windows_vms": [],
+        "active_peer_test_jobs": [
+          "python3"
+        ],
+        "build_or_archive_jobs": []
+      },
+      "scanout": {
+        "matched": 798,
+        "per_second": 13.3,
+        "excluded": {},
+        "resources": {
+          "13": 399,
+          "6": 399
+        },
+        "timing_us": {
+          "host_draw_handler_us": {
+            "median": 197.5,
+            "p95": 356
+          },
+          "host_draw_fence_us": {
+            "median": 620.0,
+            "p95": 1611
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 248.5,
+            "p95": 3352
+          },
+          "host_set_handler_us": {
+            "median": 134.0,
+            "p95": 219
+          },
+          "host_set_fence_us": {
+            "median": 134.5,
+            "p95": 218
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 382.0,
+            "p95": 610
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 106.0,
+            "p95": 222
+          },
+          "host_flush_handler_us": {
+            "median": 2042.0,
+            "p95": 3224
+          },
+          "host_flush_fence_us": {
+            "median": 734.0,
+            "p95": 1066
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 3226.0,
+            "p95": 4551
+          },
+          "draw_entry_to_flush_reply": {
+            "median": 4701.5,
+            "p95": 9091
+          }
+        }
+      },
+      "capture_shaped_sequences": {
+        "matched": 1005,
+        "per_second": 16.75,
+        "copies_by_source": {
+          "0x6c": 503,
+          "0x65": 502
+        },
+        "timing_us": {
+          "attach_to_reply": {
+            "median": 130,
+            "p95": 237
+          },
+          "copy_to_reply": {
+            "median": 1150,
+            "p95": 2020
+          },
+          "detach_to_reply": {
+            "median": 86,
+            "p95": 164
+          },
+          "attach_entry_to_detach_reply": {
+            "median": 1773,
+            "p95": 7551
+          }
+        },
+        "scope": "Matches the pinned context 1 attach/copy/detach pattern. The trace does not record source dimensions."
+      },
+      "game_render_submit_at_least_256_kib": {
+        "count": 1005,
+        "entry_to_reply_us": {
+          "median": 13857,
+          "p95": 45485
+        },
+        "handler_us": {
+          "median": 2484,
+          "p95": 3692
+        },
+        "fence_us": {
+          "median": 11332,
+          "p95": 42448
+        }
+      },
+      "longest_scanout_reply_gap": {
+        "start_ns": 1796453795226403000,
+        "end_ns": 1796453795983841000,
+        "duration_ms": 757.438,
+        "observed_fenced_command_span_union_ms": 114.582,
+        "observed_submit_span_union_ms_by_context": {
+          "0x1": 4.537,
+          "0x2": 2.183,
+          "0x9": 92.863
+        }
+      }
+    },
+    {
+      "measurement": "measurement.json",
+      "measurement_sha256": "8b071b1080612cb26d2918dcbe1f8dd3d6b770f01643d0793f6d291dfdec932a",
+      "summary_sha256": "321453dcd92c26563bd7a1dbcb30ace488614efbc415ff3fc6ab020d45313400",
+      "f3": {
+        "minimum": 11,
+        "median": 16.5,
+        "maximum": 23,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "fps_samples": [
+        19,
+        14,
+        20,
+        18,
+        12,
+        13,
+        16,
+        21,
+        20,
+        11,
+        22,
+        21,
+        13,
+        15,
+        12,
+        17,
+        13,
+        23,
+        20,
+        16
+      ],
+      "trace_gate": {
+        "qemu_pid": 254399,
+        "events": [
+          "virtio_gpu_cmd_ctx_submit",
+          "virtio_gpu_cmd_ctx_res_attach",
+          "virtio_gpu_cmd_ctx_res_detach",
+          "virtio_gpu_cmd_set_scanout",
+          "virtio_gpu_cmd_res_flush",
+          "virtio_gpu_fence_ctrl",
+          "virtio_gpu_fence_resp"
+        ],
+        "enable_started": {
+          "host_ns": 1796454047907970382,
+          "monotonic_ns": 13997955382119
+        },
+        "enabled": {
+          "host_ns": 1796454047916518775,
+          "monotonic_ns": 13997963929725
+        },
+        "disable_started": {
+          "host_ns": 1796454107916653615,
+          "monotonic_ns": 14057964065462
+        },
+        "disabled": {
+          "host_ns": 1796454107927476111,
+          "monotonic_ns": 14057974886877
+        }
+      },
+      "peer_processes_observed": {
+        "linux_vms": [
+          "qemu-system-x86_64"
+        ],
+        "windows_vms": [],
+        "active_peer_test_jobs": [
+          "python3"
+        ],
+        "build_or_archive_jobs": []
+      },
+      "scanout": {
+        "matched": 614,
+        "per_second": 10.23,
+        "excluded": {},
+        "resources": {
+          "6": 307,
+          "13": 307
+        },
+        "timing_us": {
+          "host_draw_handler_us": {
+            "median": 185.0,
+            "p95": 332
+          },
+          "host_draw_fence_us": {
+            "median": 608.0,
+            "p95": 1587
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 229.5,
+            "p95": 4954
+          },
+          "host_set_handler_us": {
+            "median": 136.0,
+            "p95": 237
+          },
+          "host_set_fence_us": {
+            "median": 137.0,
+            "p95": 242
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 392.0,
+            "p95": 613
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 106.0,
+            "p95": 205
+          },
+          "host_flush_handler_us": {
+            "median": 2083.0,
+            "p95": 3316
+          },
+          "host_flush_fence_us": {
+            "median": 712.0,
+            "p95": 1020
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 3261.5,
+            "p95": 4747
+          },
+          "draw_entry_to_flush_reply": {
+            "median": 4981.5,
+            "p95": 11162
+          }
+        }
+      },
+      "capture_shaped_sequences": {
+        "matched": 938,
+        "per_second": 15.63,
+        "copies_by_source": {
+          "0x6c": 469,
+          "0x65": 469
+        },
+        "timing_us": {
+          "attach_to_reply": {
+            "median": 122.5,
+            "p95": 277
+          },
+          "copy_to_reply": {
+            "median": 1070.5,
+            "p95": 2004
+          },
+          "detach_to_reply": {
+            "median": 90.0,
+            "p95": 234
+          },
+          "attach_entry_to_detach_reply": {
+            "median": 1891.5,
+            "p95": 13752
+          }
+        },
+        "scope": "Matches the pinned context 1 attach/copy/detach pattern. The trace does not record source dimensions."
+      },
+      "game_render_submit_at_least_256_kib": {
+        "count": 938,
+        "entry_to_reply_us": {
+          "median": 13827.0,
+          "p95": 45855
+        },
+        "handler_us": {
+          "median": 2480.5,
+          "p95": 3826
+        },
+        "fence_us": {
+          "median": 11278.5,
+          "p95": 42828
+        }
+      },
+      "longest_scanout_reply_gap": {
+        "start_ns": 1796454090235679000,
+        "end_ns": 1796454090563555000,
+        "duration_ms": 327.876,
+        "observed_fenced_command_span_union_ms": 49.837,
+        "observed_submit_span_union_ms_by_context": {
+          "0x1": 3.04,
+          "0x2": 1.624,
+          "0x9": 40.09
+        }
+      }
+    }
+  ],
+  "diagnostic_limit": "Both instrumented windows overlapped peer activity. Handler and completion intervals include host/guest scheduling; they do not measure GPU execution alone.",
+  "playability": {
+    "native_desktop": true,
+    "java_normal_exit": true,
+    "qmp_guest_shutdown": true,
+    "qemu_exit": 0,
+    "readonly_fsck_exit": 0,
+    "mouse_deltas_degrees": [
+      [
+        4.8,
+        3.6
+      ],
+      [
+        -4.8,
+        -3.6
+      ]
+    ],
+    "readback": {
+      "scope": "Minecraft playerdata read back via debugfs after guest shutdown",
+      "partition_sha256": "622047f20716c32cebc5e07b7750bcb1084fc26b5b6c9af10e97e48103fb1475",
+      "level_sha256": "99e5b8efba1f280e45f8984aa9a72347cc504b1baf0ebae8233e629c899882f7",
+      "player_sha256": "24cffadab90b909200b910e237f8d4b66e44037fdebe4f8cb8cda5a0f1c415e4",
+      "before": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_rotation": [
+        0.0,
+        0.0
+      ],
+      "observed_position_error": 0.00017985344285592115,
+      "observed_rotation_error": 0.0,
+      "same_player": true,
+      "native_gpu_window_frames": 10524,
+      "cpu_window_frames": 0,
+      "cpu_capture_reads": 0,
+      "qmp_guest_shutdown": true,
+      "e2fsck_fn_exit": 0
+    },
+    "verified_ui_sound_matches": 3,
+    "hda_output_loss_events": 10,
+    "openal_initializations": 11
+  },
+  "cleanup": {
+    "guest_poweroff": true,
+    "bytes_reclaimed": 4278226944,
+    "allocated_bytes_by_artifact": {
+      "game.img": 2385956864,
+      "extracted/minecraft-extracted-j941vipq/root-partition.img": 1732251648,
+      "candidate/game.wav": 109850624,
+      "owned_world_bytes": 16355328,
+      "screenshot_bytes": 33812480
+    },
+    "screenshots_removed": 55,
+    "raw_trace_sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c"
+  }
+}

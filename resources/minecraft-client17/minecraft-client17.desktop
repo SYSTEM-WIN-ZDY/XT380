@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Minecraft 1.20.4
+Exec=/usr/bin/minecraft-client17
+TryExec=/usr/bin/minecraft-client17
+Terminal=false
+Categories=Game;

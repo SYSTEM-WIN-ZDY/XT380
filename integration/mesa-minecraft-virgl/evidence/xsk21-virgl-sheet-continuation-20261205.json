@@ -1,0 +1,112 @@
+{
+  "baseline_product": "a0411a17",
+  "baseline_provider": "cab714db",
+  "evidence_type": "Offline join of the two retained 60-second traced windows from the same contended boot",
+  "output_geometry": "1280x768",
+  "game_geometry": "854x480",
+  "windows": {
+    "initial": {
+      "qemu_pid": 254399,
+      "trace_sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c",
+      "start_ns": 1796453794829000198,
+      "end_ns": 1796453854829000198,
+      "scene_host_uncontended": false,
+      "measurement_sha256": "7fb0a730cb3a5a698d2acd6b01ff82c6350ebaa8189c4e0d113d923a21b5e5a9",
+      "guest_log_limit_reached": true,
+      "guest_log_sha256": "d5be06ff982e58929ef9bf1d1eb098cff1bdca2d39e1ec1e11671784cd413391",
+      "full_scene_sheet_frames": {
+        "matched": 784,
+        "scanouts_in_sample": 798,
+        "excluded": {
+          "other_sheet_path": 14
+        },
+        "timings": {
+          "first_request_to_start_us": {
+            "median": 31799.5,
+            "p95": 89359
+          },
+          "latest_request_to_start_us": {
+            "median": 23050.5,
+            "p95": 66693
+          },
+          "frame_wall_us": {
+            "median": 56351.5,
+            "p95": 127872
+          },
+          "compose_including_present_us": {
+            "median": 18505.5,
+            "p95": 30871
+          },
+          "direct_present_inside_compose_us": {
+            "median": 7228.5,
+            "p95": 12731
+          },
+          "frame_wall_outside_timed_calls_us": {
+            "median": 37312.0,
+            "p95": 98756
+          },
+          "non_cpu_yields": {
+            "median": 8.0,
+            "p95": 30
+          }
+        },
+        "scope": "Only retained full-screen direct frames with consecutive sheet completions and one intervening VirGL output matched by draw fence. Present API time is included in compose time. Time outside the timed calls includes continuation waits and other guest work; it does not establish scheduler delay, GPU idle, or the identity of the displayed window buffer."
+      }
+    },
+    "repeat": {
+      "qemu_pid": 254399,
+      "trace_sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c",
+      "start_ns": 1796454047916522267,
+      "end_ns": 1796454107916522267,
+      "scene_host_uncontended": false,
+      "measurement_sha256": "8b071b1080612cb26d2918dcbe1f8dd3d6b770f01643d0793f6d291dfdec932a",
+      "guest_log_limit_reached": true,
+      "guest_log_sha256": "d5be06ff982e58929ef9bf1d1eb098cff1bdca2d39e1ec1e11671784cd413391",
+      "full_scene_sheet_frames": {
+        "matched": 328,
+        "scanouts_in_sample": 614,
+        "excluded": {
+          "ambiguous_guest_output": 4,
+          "missing_guest_output": 273,
+          "other_sheet_path": 9
+        },
+        "timings": {
+          "first_request_to_start_us": {
+            "median": 53980.0,
+            "p95": 146501
+          },
+          "latest_request_to_start_us": {
+            "median": 21403.5,
+            "p95": 75544
+          },
+          "frame_wall_us": {
+            "median": 79459.0,
+            "p95": 173589
+          },
+          "compose_including_present_us": {
+            "median": 21146.0,
+            "p95": 42364
+          },
+          "direct_present_inside_compose_us": {
+            "median": 8304.0,
+            "p95": 21633
+          },
+          "frame_wall_outside_timed_calls_us": {
+            "median": 59332.0,
+            "p95": 144742
+          },
+          "non_cpu_yields": {
+            "median": 12.0,
+            "p95": 43
+          }
+        },
+        "scope": "Only retained full-screen direct frames with consecutive sheet completions and one intervening VirGL output matched by draw fence. Present API time is included in compose time. Time outside the timed calls includes continuation waits and other guest work; it does not establish scheduler delay, GPU idle, or the identity of the displayed window buffer."
+      }
+    }
+  },
+  "source_observations": [
+    "On the pinned full-screen path, the present API runs inside the timed compose call. A queued backend draw can run outside that call.",
+    "The 16.67 ms cadence gate starts new sheet frames; active continuations return before that gate.",
+    "The display worker services GPU/display work before checking whether to yield or enter a 1 ms timed sleep. Retained frame totals do not show when the awaited work became ready."
+  ]
+}

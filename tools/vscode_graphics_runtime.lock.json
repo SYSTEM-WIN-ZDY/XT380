@@ -1,0 +1,2046 @@
+{
+  "schema": 1,
+  "repository": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current",
+  "packages": [
+    {
+      "name": "alsa-lib",
+      "archive": "alsa-lib-1.2.16.1_1.x86_64.xbps",
+      "sha256": "afc6bcabe5f8ddc6c2962ff7e8b61ef405c71432b494acc346c138aa46f99057",
+      "source_revision": "alsa-lib:1c164117b17",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "at-spi2-atk",
+      "archive": "at-spi2-atk-2.56.5_1.x86_64.xbps",
+      "sha256": "291369e592280a3f6bac625af0a8bc369280e776978167c0574dbcfba5e741e5",
+      "source_revision": "at-spi2-core:b08d539d7e6",
+      "license_metadata": "GPL-2.0-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "at-spi2-core",
+      "archive": "at-spi2-core-2.56.5_1.x86_64.xbps",
+      "sha256": "c515a98f78610f5d046760664f335247c860008fddfa41ee221ba45536676de1",
+      "source_revision": "at-spi2-core:b08d539d7e6",
+      "license_metadata": "GPL-2.0-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "atk",
+      "archive": "atk-2.56.5_1.x86_64.xbps",
+      "sha256": "4d4d03e0ceebc05ed42cc73e814642c7407662683165aa7c0c8d577a3bd9556b",
+      "source_revision": "at-spi2-core:b08d539d7e6",
+      "license_metadata": "GPL-2.0-or-later",
+      "license_choice": "LGPL-2.0-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "avahi-libs",
+      "archive": "avahi-libs-0.8_2.x86_64.xbps",
+      "sha256": "2e29cf513c3fbd94898b92edac07d9a0d96efe22cf6a8f2914b9746011273c1c",
+      "source_revision": "avahi:7074501341",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "brotli",
+      "archive": "brotli-1.2.1_1.x86_64.xbps",
+      "sha256": "d45530e73e56c699078cca79fab25dbc145d9065941dcf1cac8ad2458e6455f9",
+      "source_revision": "brotli:cb512eda7a8",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "bzip2",
+      "archive": "bzip2-1.0.8_2.x86_64.xbps",
+      "sha256": "ba64d518ee9bc423c4a94e72ff797a467cac444e1d770b4dc0931f3904dd7035",
+      "source_revision": "bzip2:1782b7de4c",
+      "license_metadata": "bzip2-1.0.6",
+      "license_choice": "bzip2-1.0.6",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "cairo",
+      "archive": "cairo-1.18.4_2.x86_64.xbps",
+      "sha256": "5af94ea03f5fff37472372ee2883a4885ceda401f06c05ce514a5fee1290fd8e",
+      "source_revision": "cairo:3ce62704c2b",
+      "license_metadata": "LGPL-2.1-or-later, MPL-1.1",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "dbus-libs",
+      "archive": "dbus-libs-1.16.4_1.x86_64.xbps",
+      "sha256": "c2b7e36a35723ee2524c007111d610c8a75283489e7799f90b910011e41160f5",
+      "source_revision": "dbus:7d47c2b5654",
+      "license_metadata": "GPL-2.0-or-later",
+      "license_choice": "AFL-2.1",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "expat",
+      "archive": "expat-2.10.0_1.x86_64.xbps",
+      "sha256": "5043aa438e78a79d1579a4455e813f6928dd5abf625ac84d291ae6b942793819",
+      "source_revision": "expat:9b068ff646d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "fontconfig",
+      "archive": "fontconfig-2.18.3_1.x86_64.xbps",
+      "sha256": "dd1b03a4bfc922b7364732bc52fd3800d687269eeec250aa68d86c514e956005",
+      "source_revision": "fontconfig:6591f8d3593",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "freetype",
+      "archive": "freetype-2.15.0_1.x86_64.xbps",
+      "sha256": "3a3050f15614f50b7f63c8488515f312d6f2dfa6f221d76a8fa438f07fe1abb0",
+      "source_revision": "freetype:ba93666b98d",
+      "license_metadata": "GPL-2.0-or-later OR FTL",
+      "license_choice": "FTL",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "fribidi",
+      "archive": "fribidi-1.0.18_1.x86_64.xbps",
+      "sha256": "8ff909469113a0d69d6e5967c3710b2d14915319ffd82caa6a6e7ffd63689500",
+      "source_revision": "fribidi:bf8c12744a2",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "gdk-pixbuf",
+      "archive": "gdk-pixbuf-2.42.12_2.x86_64.xbps",
+      "sha256": "b1c0cd3e199d2f1f93b24a7168c54e78956a9bb0da2c85a77faf40efe3f44a51",
+      "source_revision": "gdk-pixbuf:9c42f31b7d4",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "glib",
+      "archive": "glib-2.88.3_1.x86_64.xbps",
+      "sha256": "cbdc6148efd7d12ab775dcd48758884bc403e2c5443fce6de1388daca697943a",
+      "source_revision": "glib:a553a2731e6",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "glibc",
+      "archive": "glibc-2.41_1.x86_64.xbps",
+      "sha256": "c3b7599f11edf98708ff7cbe7520aef8c1948606b467622b267c71a60034d5c5",
+      "source_revision": "glibc:417134f6776",
+      "license_metadata": "GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause",
+      "license_choice": "LGPL-2.1-or-later AND BSD-3-Clause",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "gmp",
+      "archive": "gmp-6.3.0_1.x86_64.xbps",
+      "sha256": "7662998f6e4b1fc09f686153eac4c507c61688a6808e9e47088078bb53d97887",
+      "source_revision": "gmp:0bb1eedd2c",
+      "license_metadata": "LGPL-3.0-or-later",
+      "license_choice": "LGPL-3.0-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "gnutls",
+      "archive": "gnutls-3.8.13_1.x86_64.xbps",
+      "sha256": "2f8a136de50acd5b730148633fc9d19870d9d1215616425e342d2e06a958796c",
+      "source_revision": "gnutls:d32a6765ad61",
+      "license_metadata": "GPL-3.0-only, LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "graphite",
+      "archive": "graphite-1.3.14_1.x86_64.xbps",
+      "sha256": "6bf19edf652ce2fe1ecae580def7190e0aa742293b89c2b30e1218c9824fe766",
+      "source_revision": "graphite:8f254627e0",
+      "license_metadata": "LGPL-2.1-or-later, GPL-2.0-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "gtk+3",
+      "archive": "gtk+3-3.24.52_1.x86_64.xbps",
+      "sha256": "72e41445be8483bd44439f0c195c7806fc21efaae84c468803d9909e0222d719",
+      "source_revision": "gtk+3:4fd5d03311d",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libX11",
+      "archive": "libX11-1.8.14_1.x86_64.xbps",
+      "sha256": "7c8515272d7e9fa7e79f583cd3f8e6a3294886111815837189dd0340e649c2fb",
+      "source_revision": "libX11:f276ad81569",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXau",
+      "archive": "libXau-1.0.12_2.x86_64.xbps",
+      "sha256": "102589e3c3babbf0fbe8f0fbc908ce5dcb5888a0837d05a390110a5ec21bdde2",
+      "source_revision": "libXau:3ce62704c2b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXcomposite",
+      "archive": "libXcomposite-0.4.7_2.x86_64.xbps",
+      "sha256": "a8a3c7b6ac6b1d8a77662e0c695247e8009c205e64036ecee8193e08b078ff60",
+      "source_revision": "libXcomposite:b9e8c9418916",
+      "license_metadata": "X11",
+      "license_choice": "X11",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXcursor",
+      "archive": "libXcursor-1.2.3_2.x86_64.xbps",
+      "sha256": "9ce053b3b38bc0c225330224d2f840e5bd94801fad7f6891b8d54f08d5cf1ba3",
+      "source_revision": "libXcursor:3ce62704c2b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXdamage",
+      "archive": "libXdamage-1.1.7_1.x86_64.xbps",
+      "sha256": "f6ddebfeaa4284dd7688094db7c86b6a722053f93a0994e90a266e08a79b8d5a",
+      "source_revision": "libXdamage:829d478eecc",
+      "license_metadata": "X11",
+      "license_choice": "X11",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXdmcp",
+      "archive": "libXdmcp-1.1.5_1.x86_64.xbps",
+      "sha256": "ce9b172e116ac5e1ce366f12fd05929be816c1dc122d30c255a52c8a9cd5fc9d",
+      "source_revision": "libXdmcp:15edfed513f",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXext",
+      "archive": "libXext-1.3.7_1.x86_64.xbps",
+      "sha256": "53111f83d7524e9310380173859027eff5e38dbea484d2c163537be228ed128a",
+      "source_revision": "libXext:829d478eecc",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXfixes",
+      "archive": "libXfixes-6.0.2_1.x86_64.xbps",
+      "sha256": "6d14e65ca744939e7bbed95f102a8be83ce38dcf38a65c890ae16653face9e76",
+      "source_revision": "libXfixes:cf18250d260c",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXi",
+      "archive": "libXi-1.8.4_1.x86_64.xbps",
+      "sha256": "4acf4ca0a1ff702e9b8e709c7dfc2a79c57e9998190e73e155c14c0426b1f322",
+      "source_revision": "libXi:1bfed084659",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXinerama",
+      "archive": "libXinerama-1.1.6_1.x86_64.xbps",
+      "sha256": "8c05fcda1b8afb20fbb69e07a30ba72dba92ff8cd59da4d15b0c5059650659cd",
+      "source_revision": "libXinerama:7ef2884059a",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXrandr",
+      "archive": "libXrandr-1.5.5_1.x86_64.xbps",
+      "sha256": "289704ef5815a59113d784bbddaeb0d5b1f2c8fddf146dbde713f9b539587246",
+      "source_revision": "libXrandr:ab84a4fe6c3",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libXrender",
+      "archive": "libXrender-0.9.13_1.x86_64.xbps",
+      "sha256": "810a906dbc0ee438de723991e0965fe2dbba72e53558d8e6573bb545aaf37656",
+      "source_revision": "libXrender:1bfed084659",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libblkid",
+      "archive": "libblkid-2.41.4_1.x86_64.xbps",
+      "sha256": "59136798b9b73ee428f0286fec86fa4c80a58c5a9be25cac5c3d47e402ec1db3",
+      "source_revision": "util-linux-common:f78fbf2f1d73",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libcups",
+      "archive": "libcups-2.4.20_1.x86_64.xbps",
+      "sha256": "9b7ff54078e1f6578423c59805d56c183c8829a960b3845f90fb2e721f140ffc",
+      "source_revision": "cups:1c6195a3edc",
+      "license_metadata": "Apache-2.0 WITH custom:GPL-2.0-LGPL-2.0-Exception, Zlib",
+      "license_choice": "Apache-2.0 WITH custom:GPL-2.0-LGPL-2.0-Exception, Zlib",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libdatrie",
+      "archive": "libdatrie-0.2.14_1.x86_64.xbps",
+      "sha256": "d5f5f630e7d0529aed7dfe756e0c9bef3c83eb34fa4c739802fc905da951b640",
+      "source_revision": "libdatrie:0df71b13b637",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libdrm",
+      "archive": "libdrm-2.4.134_1.x86_64.xbps",
+      "sha256": "da6998d6f3ba7f136ac7ab429735da4b256b8687973a745e5994049184d38ff4",
+      "source_revision": "libdrm:9db17c4d1bb",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libepoxy",
+      "archive": "libepoxy-1.5.10_1.x86_64.xbps",
+      "sha256": "d8bbc706dd825a0e6eb30596e65e3cf776b5584ef6525e9fb2b2649c6732f706",
+      "source_revision": "libepoxy:2de0b1a5d1",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libffi",
+      "archive": "libffi-3.3_2.x86_64.xbps",
+      "sha256": "1be771b6d5acfc73cdbfa85007006263ceaaa203a8b348418489fef38939cb17",
+      "source_revision": "libffi:0dfec3b3bb",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libgbm",
+      "archive": "libgbm-26.2.7_1.x86_64.xbps",
+      "sha256": "6cb05d0d40f514b4e96fa1f9c1495ff5e87acaa7e97cca1fed09491ba48b75eb",
+      "source_revision": "mesa:d28c97b3cc1",
+      "license_metadata": "MIT, LGPL-2.1-or-later",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libgcc",
+      "archive": "libgcc-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "85c9cf04a70336f88e0bb5396b4315c7c7aad1d425bee88e72ab2b806540d02f",
+      "source_revision": "gcc:d3793079122",
+      "license_metadata": "GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libharfbuzz",
+      "archive": "libharfbuzz-15.1.0_1.x86_64.xbps",
+      "sha256": "463e678e81225bb113a741ce5ac2662491ce9302c739c8873acc7c8a43d36747",
+      "source_revision": "harfbuzz:e33b0978bd9",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libicu78",
+      "archive": "libicu78-78.3_1.x86_64.xbps",
+      "sha256": "b290e22d81d0c89a99472c1920757f3214e8d5eb53176645d78710a9c0078e7b",
+      "source_revision": "libicu78:2b477a7ce4d",
+      "license_metadata": "ICU",
+      "license_choice": "ICU",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libidn2",
+      "archive": "libidn2-2.3.8_1.x86_64.xbps",
+      "sha256": "9fc5c6754988284895a26195d1d7ca78ee32fe3fcaadb4bfef2032b98bf83912",
+      "source_revision": "libidn2:8b3529fcc0e",
+      "license_metadata": "(GPL-2.0-or-later OR LGPL-3.0-or-later) AND GPL-3.0-or-later",
+      "license_choice": "LGPL-3.0-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "archive": "libjpeg-turbo-3.1.4.1_1.x86_64.xbps",
+      "sha256": "855bff7471ff8933d479aead6d5858eb55ff790bb63db6f445ab8659c8059ce9",
+      "source_revision": "libjpeg-turbo:79147728b022",
+      "license_metadata": "IJG, BSD-3-Clause, Zlib",
+      "license_choice": "IJG, BSD-3-Clause, Zlib",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libmount",
+      "archive": "libmount-2.41.4_1.x86_64.xbps",
+      "sha256": "6b237a7321588c1c5c4616385eb0c5adda16355f19d9026d3d190efd72ee167b",
+      "source_revision": "util-linux-common:f78fbf2f1d73",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libpcre2",
+      "archive": "libpcre2-10.49_1.x86_64.xbps",
+      "sha256": "60bfd085e2e1c9c321f5a92fbf43328df92b9f3950aaffe89fea36d3fd7a26f2",
+      "source_revision": "pcre2:6577cb3bbd7",
+      "license_metadata": "BSD-3-Clause",
+      "license_choice": "BSD-3-Clause",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libpng",
+      "archive": "libpng-1.6.59_1.x86_64.xbps",
+      "sha256": "4585e9cd3a482fda5d99cf1bfcaa5fe0f7018cd9bd0265dc655ed88d0d359dd2",
+      "source_revision": "libpng:bd92e5d7381",
+      "license_metadata": "Libpng",
+      "license_choice": "Libpng",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libstdc++",
+      "archive": "libstdc++-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "df4d6dc251c35022fcfa4e0da7a2ad71c2e34523b81dd2c039d25ad93627a8c6",
+      "source_revision": "gcc:d3793079122",
+      "license_metadata": "GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libtasn1",
+      "archive": "libtasn1-4.21.0_2.x86_64.xbps",
+      "sha256": "7ba168a96ecda0f84a4119bffdf8e56ba4a3a51c4c747c22a9001464a739a1f2",
+      "source_revision": "libtasn1:3cf1c1bb88f8",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libthai",
+      "archive": "libthai-0.1.30_1.x86_64.xbps",
+      "sha256": "8ea8df3e066a9563f43ff8d8a6cd47e1ebcb32d92296d7c54f7807191da33aab",
+      "source_revision": "libthai:a334024a143",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libunistring",
+      "archive": "libunistring-1.0_1.x86_64.xbps",
+      "sha256": "e7e6b40780a057cd2ce26378e11305ad40004f654fbd6b7e2f5a9b26fb8c9897",
+      "source_revision": "libunistring:29ae5a4ba1",
+      "license_metadata": "LGPL-3.0-or-later",
+      "license_choice": "LGPL-3.0-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libxcb",
+      "archive": "libxcb-1.17.0_1.x86_64.xbps",
+      "sha256": "0d03b16b67810b0330a3a6cba499f6506126a46604d3995b152fafc0491b22d1",
+      "source_revision": "libxcb:8471c01cc23",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libxcrypt",
+      "archive": "libxcrypt-4.4.38_1.x86_64.xbps",
+      "sha256": "598cf5256b00325aab7d6e6cc98ccdfbe9bd16d34f19449880931db3d86a9c4a",
+      "source_revision": "libxcrypt:a1c7aef2f50",
+      "license_metadata": "LGPL-2.1-or-later, BSD-3-Clause, BSD-2-Clause, 0BSD, Public Domain",
+      "license_choice": "LGPL-2.1-or-later, BSD-3-Clause, BSD-2-Clause, 0BSD, Public Domain",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libxkbcommon",
+      "archive": "libxkbcommon-1.13.2_1.x86_64.xbps",
+      "sha256": "91ec9b225d761308abd6837a024a5c98b659e7703fce95989bb6fd0469f0f320",
+      "source_revision": "libxkbcommon:79ec2a69b515",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "libxkbfile",
+      "archive": "libxkbfile-1.2.0_1.x86_64.xbps",
+      "sha256": "e7638979f6a1928e76a9179cf4e21a46f37e46d8bf2f7b910fd01bc9cfd99f6f",
+      "source_revision": "libxkbfile:297b5c9f881",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "nettle",
+      "archive": "nettle-3.10.2_1.x86_64.xbps",
+      "sha256": "45862fa3096291ab8015e9677519e13aacf2414ec7db78a76c841e6bd8078aaf",
+      "source_revision": "nettle:34cc8749b59",
+      "license_metadata": "GPL-2.0-or-later, GPL-3.0-or-later",
+      "license_choice": "LGPL-3.0-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "nspr",
+      "archive": "nspr-4.41_1.x86_64.xbps",
+      "sha256": "c0838e9a54fb8cc556224e1a3d3cb1e973d2d725cd35b46f65bfe963e67420cd",
+      "source_revision": "nspr:38192440003",
+      "license_metadata": "MPL-2.0",
+      "license_choice": "MPL-2.0",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "nss",
+      "archive": "nss-3.134_1.x86_64.xbps",
+      "sha256": "b2bf2efa6dec616441ce1a9d0c7126ece760a167025ed9f84777e85ab4e0670f",
+      "source_revision": "nss:38192440003",
+      "license_metadata": "MPL-2.0, MIT, BSD-3-Clause",
+      "license_choice": "MPL-2.0, MIT, BSD-3-Clause",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "p11-kit",
+      "archive": "p11-kit-0.26.4_1.x86_64.xbps",
+      "sha256": "ae3aebb3d3144012963cf9fa2d50fef54a27c48760ae9554bf5917a9ca787338",
+      "source_revision": "p11-kit:8fd21cc3e31",
+      "license_metadata": "BSD-3-Clause",
+      "license_choice": "BSD-3-Clause",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "pango",
+      "archive": "pango-1.56.3_2.x86_64.xbps",
+      "sha256": "f0e1f2cc388fedb1eb987a70174420d0d85190b7a96df33439c45c7994d07fac",
+      "source_revision": "pango:3ce62704c2b",
+      "license_metadata": "LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "pixman",
+      "archive": "pixman-0.46.4_1.x86_64.xbps",
+      "sha256": "c993bba2713bf0fe3818c16b1ecc68514fc8db368a14659675d16f8ac4f13b0a",
+      "source_revision": "pixman:8df1f981006",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "sqlite",
+      "archive": "sqlite-3.54.1_1.x86_64.xbps",
+      "sha256": "2d1874138d32cce0ed0a8e583cb1215afa1bbc119541a69ea254e62457278534",
+      "source_revision": "sqlite:e8b7f96131b",
+      "license_metadata": "Public Domain",
+      "license_choice": "Public Domain",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "wayland",
+      "archive": "wayland-1.26.0_1.x86_64.xbps",
+      "sha256": "e75b72ae8be95b483db3a99f92d64eed3ee1b1442b6e39edf7a535f45a683d98",
+      "source_revision": "wayland:287f0b5c88d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "xkeyboard-config",
+      "archive": "xkeyboard-config-2.49_1.x86_64.xbps",
+      "sha256": "3b3848da06e9c814f66a929bf2068737aa9d623562d04a37bb04d4c53b28492a",
+      "source_revision": "xkeyboard-config:1154da5c51d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT AND LicenseRef-Programmer-Dvorak",
+      "scope": "Only 53 reviewed data files needed for evdev/pc105/us acceptance; unchanged embedded notices and COPYING retained. No xkbcomp or other executables; GPL-labelled layouts are excluded."
+    },
+    {
+      "name": "zlib",
+      "archive": "zlib-1.4_1.x86_64.xbps",
+      "sha256": "935573b214b3abf609dfd55832031cbd49d6219f03ee1ce828d97625b898b5d6",
+      "source_revision": "zlib:d21a72ce7bf",
+      "license_metadata": "Zlib",
+      "license_choice": "Zlib",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    }
+  ],
+  "libraries": {
+    "libstdc++.so.6": {
+      "package": "libstdc++",
+      "member": "./usr/lib/libstdc++.so.6.0.33",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1"
+      ],
+      "sha256": "700faad3e61d01015e1b19ba8aa5558597ed5f72fb54ba55aadcf87796dc0cdf"
+    },
+    "libwayland-client.so.0": {
+      "package": "wayland",
+      "member": "./usr/lib/libwayland-client.so.0.26.0",
+      "needed": [
+        "libffi.so.7",
+        "libc.so.6"
+      ],
+      "sha256": "9ce0596c1690c48198778e2ba9c3b38b367846ce0669c6676eb90a9b0473cadc"
+    },
+    "libgobject-2.0.so.0": {
+      "package": "glib",
+      "member": "./usr/lib/libgobject-2.0.so.0.8800.3",
+      "needed": [
+        "libglib-2.0.so.0",
+        "libffi.so.7",
+        "libc.so.6"
+      ],
+      "sha256": "7c787b33ba0d08a48b248dedc169fb5321f22f5b5c79a0d1928051c90eaa1ac4"
+    },
+    "libasound.so.2": {
+      "package": "alsa-lib",
+      "member": "./usr/lib/libasound.so.2.0.0",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "7a3389a5cfbb84636e7af548290499ff4f900bb328b9ab62a1d21d31fff19965"
+    },
+    "libxkbcommon.so.0": {
+      "package": "libxkbcommon",
+      "member": "./usr/lib/libxkbcommon.so.0.13.2",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "51e8e151fbbbf18b8fc5ba87556ae002388cf71af431524253c99322ad87c655"
+    },
+    "libsoftokn3.so": {
+      "package": "nss",
+      "member": "./usr/lib/libsoftokn3.so",
+      "needed": [
+        "libsqlite3.so.0",
+        "libnssutil3.so",
+        "libplc4.so",
+        "libplds4.so",
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "c8f6e667f014eea7be21969eed0392eb07f70efb565cd72a4ade8f4b55b5e4f3"
+    },
+    "libXext.so.6": {
+      "package": "libXext",
+      "member": "./usr/lib/libXext.so.6.4.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "ef1762861c19e1dec3c30dadb15de1536b5729d38b5a4f86045ce6855c41d5b2"
+    },
+    "libX11.so.6": {
+      "package": "libX11",
+      "member": "./usr/lib/libX11.so.6.4.0",
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "5f3de8ec7e64dd4d97008c24e04f0ea94bf5cbd62bd8f310380f42b6337428af"
+    },
+    "libcups.so.2": {
+      "package": "libcups",
+      "member": "./usr/lib/libcups.so.2",
+      "needed": [
+        "libavahi-common.so.3",
+        "libavahi-client.so.3",
+        "libgnutls.so.30",
+        "libz.so.1",
+        "libm.so.6",
+        "libcrypt.so.2",
+        "libc.so.6"
+      ],
+      "sha256": "020267b259d73044630bd6cb2e29bea93e763fc2cb50286dd52c44fda37d479b"
+    },
+    "libnssckbi.so": {
+      "package": "nss",
+      "member": "./usr/lib/libnssckbi.so",
+      "needed": [
+        "libplc4.so",
+        "libplds4.so",
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "a88246d0261f54c78589974174493cc95a3cd1495cae7b537dfb83b9fcc7a913"
+    },
+    "libdbus-1.so.3": {
+      "package": "dbus-libs",
+      "member": "./usr/lib/libdbus-1.so.3.38.5",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "0511af15c7de21fc5d210bf14d746b0980ef3e3e721c5b5d01c308cfdf88556d"
+    },
+    "libgio-2.0.so.0": {
+      "package": "glib",
+      "member": "./usr/lib/libgio-2.0.so.0.8800.3",
+      "needed": [
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgmodule-2.0.so.0",
+        "libz.so.1",
+        "libmount.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "60c7429c44bf1abcdde1d762a227026dc13bed6c8dd36f3c862ad9dca26a61e0"
+    },
+    "libc.so.6": {
+      "package": "glibc",
+      "member": "./usr/lib/libc.so.6",
+      "needed": [
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "1b7f483ef43aa79955999748b05acf7f489611dd635be5cb106fdddb5c5c337e"
+    },
+    "libfreeblpriv3.so": {
+      "package": "nss",
+      "member": "./usr/lib/libfreeblpriv3.so",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "f40e88013154dd5cc22e80c331fd8bdfa50c388d159841e4fea3633b2d4fcc16"
+    },
+    "ld-linux-x86-64.so.2": {
+      "package": "glibc",
+      "member": "./usr/lib/ld-linux-x86-64.so.2",
+      "needed": [],
+      "sha256": "16d8c82e94bb5867f9b1ff4aaf7f4d7f215fd3a159bc46daaeec251fccdb55c2"
+    },
+    "libgcc_s.so.1": {
+      "package": "libgcc",
+      "member": "./usr/lib/libgcc_s.so.1",
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "48f9006ee9317226590951988123fdf905370c6700b94609fb68c357b4164f6f"
+    },
+    "librt.so.1": {
+      "package": "glibc",
+      "member": "./usr/lib/librt.so.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "d9602a7e0ba48ab1b961c21cb0c1972919fb666613878fd11781035130c0dfef"
+    },
+    "libgbm.so.1": {
+      "package": "libgbm",
+      "member": "./usr/lib/libgbm.so.1.0.0",
+      "needed": [
+        "libdrm.so.2",
+        "libexpat.so.1",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "ddc99954d4753010d62c7dbd209169b97e501b512a090e460bd819214990f74e"
+    },
+    "libexpat.so.1": {
+      "package": "expat",
+      "member": "./usr/lib/libexpat.so.1.13.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "2e04d2e91d5a577d112a3621419daae32f13bb779be0f41612a75b58d49ef650"
+    },
+    "libdl.so.2": {
+      "package": "glibc",
+      "member": "./usr/lib/libdl.so.2",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "30dd9ae4cc985740c97159f835e7049a7e8bb8eb2eb0a15d3dc3a28543e6d208"
+    },
+    "libnssutil3.so": {
+      "package": "nss",
+      "member": "./usr/lib/libnssutil3.so",
+      "needed": [
+        "libplc4.so",
+        "libplds4.so",
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "0f7e1d41dcf1686e0c00c0efe66e1af9fed982531491a231ee080bf59c07b22c"
+    },
+    "libatspi.so.0": {
+      "package": "at-spi2-core",
+      "member": "./usr/lib/libatspi.so.0.0.1",
+      "needed": [
+        "libdbus-1.so.3",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libX11.so.6",
+        "libXi.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "a391b9913bfefaa4fbf563f9469e52634a07b0414db03e4a5e068a43c70663c7"
+    },
+    "libnss3.so": {
+      "package": "nss",
+      "member": "./usr/lib/libnss3.so",
+      "needed": [
+        "libnssutil3.so",
+        "libplc4.so",
+        "libplds4.so",
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "631afc342ad63bd459ded9f405c8a6df8c66fca94583f2e492303f3b8a5d4c31"
+    },
+    "libpango-1.0.so.0": {
+      "package": "pango",
+      "member": "./usr/lib/libpango-1.0.so.0.5600.3",
+      "needed": [
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libfribidi.so.0",
+        "libthai.so.0",
+        "libharfbuzz.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "b4ad85a4d8f0967b1661ee903d73ce9d0ae436c56cc70a8e3f99c39d98d2c07a"
+    },
+    "libxkbfile.so.1": {
+      "package": "libxkbfile",
+      "member": "./usr/lib/libxkbfile.so.1.0.2",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "34a1838254f5e425cf44352726dedbec0590faac757943205347bbcb902d1210"
+    },
+    "libatk-bridge-2.0.so.0": {
+      "package": "at-spi2-atk",
+      "member": "./usr/lib/libatk-bridge-2.0.so.0.0.0",
+      "needed": [
+        "libatspi.so.0",
+        "libatk-1.0.so.0",
+        "libdbus-1.so.3",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "1236524338a80fa7415f10f6d493a716e881917343b0904fa6636df3a4bdc0ef"
+    },
+    "libcairo.so.2": {
+      "package": "cairo",
+      "member": "./usr/lib/libcairo.so.2.11804.4",
+      "needed": [
+        "libm.so.6",
+        "libz.so.1",
+        "libpng16.so.16",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrender.so.1",
+        "libxcb.so.1",
+        "libxcb-render.so.0",
+        "libxcb-shm.so.0",
+        "libpixman-1.so.0",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "5b4efe6242070981f4bea3cc0962de521b3cdb0f588211c97ee669968e03bf9c"
+    },
+    "libXdamage.so.1": {
+      "package": "libXdamage",
+      "member": "./usr/lib/libXdamage.so.1.1.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "84d7cb9419a30b2233bfcff873b63d288341021ddf1e431055e780a833d493a5"
+    },
+    "libpthread.so.0": {
+      "package": "glibc",
+      "member": "./usr/lib/libpthread.so.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "247060f2eb0fdd951f29f0fda2ae10c07ea37db10e9a705ad2dbd8a744ea22b0"
+    },
+    "libatk-1.0.so.0": {
+      "package": "atk",
+      "member": "./usr/lib/libatk-1.0.so.0.25614.1",
+      "needed": [
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "81a9fa54fc5afc40123e6a2339e97b97b4bc86efe6750dfdb0ff0ef39892a4a4"
+    },
+    "libsmime3.so": {
+      "package": "nss",
+      "member": "./usr/lib/libsmime3.so",
+      "needed": [
+        "libnss3.so",
+        "libnssutil3.so",
+        "libplc4.so",
+        "libplds4.so",
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "c01ddaca85b67476bc31bb9c26c526b04f287e87f96f021f3a09828ee8182786"
+    },
+    "libwayland-cursor.so.0": {
+      "package": "wayland",
+      "member": "./usr/lib/libwayland-cursor.so.0.26.0",
+      "needed": [
+        "libwayland-client.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "f1f046abb1eff5da8670d764739032c437aa7cd6aa217afdc8af3ebb55ee5ca0"
+    },
+    "libm.so.6": {
+      "package": "glibc",
+      "member": "./usr/lib/libm.so.6",
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "c44af1dd6690c340b2cfe69592173b5de4889e702302ba1fb834f26e908fcc90"
+    },
+    "libXfixes.so.3": {
+      "package": "libXfixes",
+      "member": "./usr/lib/libXfixes.so.3.1.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "c22e8d7c58590497d77c407965f6c7a5da0ca53236a9c7b5e7aa09e8245bb435"
+    },
+    "libXrandr.so.2": {
+      "package": "libXrandr",
+      "member": "./usr/lib/libXrandr.so.2.2.0",
+      "needed": [
+        "libXext.so.6",
+        "libXrender.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "5fb27c8403d2f678eb03660d3e9606e191bca4c8547b445522ee16459eea8d17"
+    },
+    "libgtk-3.so.0": {
+      "package": "gtk+3",
+      "member": "./usr/lib/libgtk-3.so.0.2420.32",
+      "needed": [
+        "libgdk-3.so.0",
+        "libgmodule-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libpangocairo-1.0.so.0",
+        "libpango-1.0.so.0",
+        "libharfbuzz.so.0",
+        "libcairo.so.2",
+        "libpangoft2-1.0.so.0",
+        "libfontconfig.so.1",
+        "libfribidi.so.0",
+        "libcairo-gobject.so.2",
+        "libgdk_pixbuf-2.0.so.0",
+        "libatk-1.0.so.0",
+        "libepoxy.so.0",
+        "libm.so.6",
+        "libXi.so.6",
+        "libX11.so.6",
+        "libatk-bridge-2.0.so.0",
+        "libXfixes.so.3",
+        "libc.so.6"
+      ],
+      "sha256": "b7207934b411db368878c38fb1da21732d4e60b9de3294753711db76cde2cecb"
+    },
+    "libXcomposite.so.1": {
+      "package": "libXcomposite",
+      "member": "./usr/lib/libXcomposite.so.1.0.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "216a9925cc9513700a44466b340faba2ae2e67479500ec53190f69f5ea091d2a"
+    },
+    "libglib-2.0.so.0": {
+      "package": "glib",
+      "member": "./usr/lib/libglib-2.0.so.0.8800.3",
+      "needed": [
+        "libpcre2-8.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "4683bb8fdc8a2d5b53f16072ce45275b6fe615214fc675f781c273cf6a25f33d"
+    },
+    "libnspr4.so": {
+      "package": "nspr",
+      "member": "./usr/lib/libnspr4.so",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "dbb85d064c372e9bdcbb88da4e397aee099262d98433c457f747ebcc25b335f9"
+    },
+    "libxcb.so.1": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb.so.1.1.0",
+      "needed": [
+        "libXau.so.6",
+        "libXdmcp.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "197e4b2fe135e44677a6161432000b853a9fcc490a9691f02587c6ef196d3954"
+    },
+    "libutil.so.1": {
+      "package": "glibc",
+      "member": "./usr/lib/libutil.so.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "9e504d43aa4569564aa283ba5968ef761c61db12f2a1785e5ee70386953d3375"
+    },
+    "libgmodule-2.0.so.0": {
+      "package": "glib",
+      "member": "./usr/lib/libgmodule-2.0.so.0.8800.3",
+      "needed": [
+        "libglib-2.0.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "903a7b7e69b4bff8a93fb560b09f4679337e0124c3e1c676b1e4eca0ced62cb6"
+    },
+    "libpangoft2-1.0.so.0": {
+      "package": "pango",
+      "member": "./usr/lib/libpangoft2-1.0.so.0.5600.3",
+      "needed": [
+        "libpango-1.0.so.0",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libharfbuzz.so.0",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "72e5b73b49a31aaa167969a177fd53bde6856a07e0a07a86f9042aef6717e168"
+    },
+    "libplds4.so": {
+      "package": "nspr",
+      "member": "./usr/lib/libplds4.so",
+      "needed": [
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "11f2e6a08ea630c35e343210aa86f9708b260f8f9a98e02b9ef42597c124b4a5"
+    },
+    "libpangocairo-1.0.so.0": {
+      "package": "pango",
+      "member": "./usr/lib/libpangocairo-1.0.so.0.5600.3",
+      "needed": [
+        "libpango-1.0.so.0",
+        "libpangoft2-1.0.so.0",
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libharfbuzz.so.0",
+        "libfontconfig.so.1",
+        "libcairo.so.2",
+        "libc.so.6"
+      ],
+      "sha256": "adf3d6391d78dafc209629e626ea4a4d66f27a38e82c1a16e6f3ee2793362222"
+    },
+    "libxcb-shm.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-shm.so.0.0.0",
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "af03f0c918452330f6068e15b618ef214b551784bd44d3f49f65b96b65991648"
+    },
+    "libxcb-render.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-render.so.0.0.0",
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "8383f7270bf6b4f7fc974953969e0c2072a03406d590fcb611b7919f62bcd5aa"
+    },
+    "libplc4.so": {
+      "package": "nspr",
+      "member": "./usr/lib/libplc4.so",
+      "needed": [
+        "libnspr4.so",
+        "libc.so.6"
+      ],
+      "sha256": "42861323438b600b5023882a5fd8ef49c3571f416f6d77e741e347223f0037eb"
+    },
+    "libcairo-gobject.so.2": {
+      "package": "cairo",
+      "member": "./usr/lib/libcairo-gobject.so.2.11804.4",
+      "needed": [
+        "libcairo.so.2",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0"
+      ],
+      "sha256": "62abc83fc75c5a511b8e56e58d820677ce1b7953a3553ba60156dc76e0e674c0"
+    },
+    "libgdk-3.so.0": {
+      "package": "gtk+3",
+      "member": "./usr/lib/libgdk-3.so.0.2420.32",
+      "needed": [
+        "libm.so.6",
+        "libgdk_pixbuf-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libcairo.so.2",
+        "libpango-1.0.so.0",
+        "libfribidi.so.0",
+        "libcairo-gobject.so.2",
+        "libepoxy.so.0",
+        "libfontconfig.so.1",
+        "libgio-2.0.so.0",
+        "libpangocairo-1.0.so.0",
+        "libxkbcommon.so.0",
+        "libwayland-client.so.0",
+        "libwayland-cursor.so.0",
+        "libwayland-egl.so.1",
+        "libX11.so.6",
+        "libXi.so.6",
+        "libXext.so.6",
+        "libXcursor.so.1",
+        "libXdamage.so.1",
+        "libXfixes.so.3",
+        "libXcomposite.so.1",
+        "libXrandr.so.2",
+        "libXinerama.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "311b642a022d6e58f951bac0fd7a92d62f951505f6b09820cd984ce5f4fc1f71"
+    },
+    "libz.so.1": {
+      "package": "zlib",
+      "member": "./usr/lib/libz.so.1.4",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "b7036fe44149b546f998db1227839111103b1d554d394bddfc757ed53ba27043"
+    },
+    "libdrm.so.2": {
+      "package": "libdrm",
+      "member": "./usr/lib/libdrm.so.2.134.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "f778653ce20534d653c1ab2b191f2a1020071e13a00dcf0c0bd1f059302f4319"
+    },
+    "libthai.so.0": {
+      "package": "libthai",
+      "member": "./usr/lib/libthai.so.0.3.2",
+      "needed": [
+        "libdatrie.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "f479604b19de4cd67d5ccc8f4c8f536c22946d668499118d6eda92c240296b13"
+    },
+    "libfontconfig.so.1": {
+      "package": "fontconfig",
+      "member": "./usr/lib/libfontconfig.so.1.16.1",
+      "needed": [
+        "libfreetype.so.6",
+        "libexpat.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "d6484c8ff0af77576d2ad6e8080f028e039fcb4103eb19e5cec63ab192267555"
+    },
+    "libfreetype.so.6": {
+      "package": "freetype",
+      "member": "./usr/lib/libfreetype.so.6.20.7",
+      "needed": [
+        "libz.so.1",
+        "libbz2.so.1",
+        "libpng16.so.16",
+        "libbrotlidec.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "49a1ab5522d863a2098ac7937d3cdd891481a4b5ce03a2e34fa66eb64e51b843"
+    },
+    "libffi.so.7": {
+      "package": "libffi",
+      "member": "./usr/lib/libffi.so.7.1.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "cf53c9be63345407a58215079a74061bff13b2f31d11d1de6b47a0a4e7144400"
+    },
+    "libsqlite3.so.0": {
+      "package": "sqlite",
+      "member": "./usr/lib/libsqlite3.so.3.54.1",
+      "needed": [
+        "libm.so.6",
+        "libz.so.1",
+        "libicui18n.so.78",
+        "libicuuc.so.78",
+        "libicudata.so.78",
+        "libc.so.6"
+      ],
+      "sha256": "1d5cd3ddd5fa3a73afd31dd74aeeb0997da2eaa6ed7dd4caef8dd0172d6fb9b8"
+    },
+    "libpng16.so.16": {
+      "package": "libpng",
+      "member": "./usr/lib/libpng16.so.16.59.0",
+      "needed": [
+        "libz.so.1",
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "5ae7d52f01efa35503ef1c0a421e2f9631b11e543d8fc386ed128a2d7b3e3ed2"
+    },
+    "libmount.so.1": {
+      "package": "libmount",
+      "member": "./usr/lib/libmount.so.1.1.0",
+      "needed": [
+        "libblkid.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "4f01b2239bf1d874f25db2b16131bab4d251f686039ddd04bc369f56d9ddfb85"
+    },
+    "libavahi-client.so.3": {
+      "package": "avahi-libs",
+      "member": "./usr/lib/libavahi-client.so.3.2.9",
+      "needed": [
+        "libdbus-1.so.3",
+        "libavahi-common.so.3",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "1a07b190ca332974b6fad4aab23e5acb57fcc43718d07991a3f9f24c843dbc7e"
+    },
+    "libwayland-egl.so.1": {
+      "package": "wayland",
+      "member": "./usr/lib/libwayland-egl.so.1.26.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "408a6a989a12d3527f41ca0d0bdaa28fe6c55ebfc3d1a3475ba5bb8c91bd3f44"
+    },
+    "libcrypt.so.2": {
+      "package": "libxcrypt",
+      "member": "./usr/lib/libcrypt.so.2.0.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "e7c544e1d1c8fc8c0a5d1103138316f1b20d96d7dc3fb7e7b7035eb35534ea97"
+    },
+    "libepoxy.so.0": {
+      "package": "libepoxy",
+      "member": "./usr/lib/libepoxy.so.0.0.0",
+      "needed": [
+        "libdl.so.2",
+        "libc.so.6"
+      ],
+      "sha256": "3e1364473d44e98928f29c27c0ecbe2aa44ee60be72f0fda0f0384827617d5d2"
+    },
+    "libXrender.so.1": {
+      "package": "libXrender",
+      "member": "./usr/lib/libXrender.so.1.3.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "8ae90ed65330ff4de01a592b8335ad36387734e564fefedc178bb4b74dd0318a"
+    },
+    "libXau.so.6": {
+      "package": "libXau",
+      "member": "./usr/lib/libXau.so.6.0.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "c5c455278d3fee7d37ee2e2d397e9d40d0518a28ae773ee5cd684195898028b7"
+    },
+    "libavahi-common.so.3": {
+      "package": "avahi-libs",
+      "member": "./usr/lib/libavahi-common.so.3.5.4",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "sha256": "88671d19105ec9e433aed11aff37b0174f170860ad0692576406e8de16c90ac7"
+    },
+    "libfribidi.so.0": {
+      "package": "fribidi",
+      "member": "./usr/lib/libfribidi.so.0.4.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "0bc99fc25a232a49c48f3c044e4cf47317871b25e699671bf6b4bb75645175e4"
+    },
+    "libgnutls.so.30": {
+      "package": "gnutls",
+      "member": "./usr/lib/libgnutls.so.30.42.0",
+      "needed": [
+        "libp11-kit.so.0",
+        "libidn2.so.0",
+        "libunistring.so.2",
+        "libtasn1.so.6",
+        "libhogweed.so.6",
+        "libnettle.so.8",
+        "libgmp.so.10",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "298a9e2808fd3e0a8dbef15d6d675f402c6c573e19690181964643ac93c88152"
+    },
+    "libpcre2-8.so.0": {
+      "package": "libpcre2",
+      "member": "./usr/lib/libpcre2-8.so.0.16.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "9bfcab7ec5eab13e56db7d2eee4f15770612057238240dc74a3530cb0581cfda"
+    },
+    "libharfbuzz.so.0": {
+      "package": "libharfbuzz",
+      "member": "./usr/lib/libharfbuzz.so.0.61510.0",
+      "needed": [
+        "libm.so.6",
+        "libfreetype.so.6",
+        "libglib-2.0.so.0",
+        "libgraphite2.so.3",
+        "libc.so.6"
+      ],
+      "sha256": "35e7ef010a8cb29d56cde8c9246507f92dd760d8fc3c95102b96b7cc2827c5b6"
+    },
+    "libpixman-1.so.0": {
+      "package": "pixman",
+      "member": "./usr/lib/libpixman-1.so.0.46.4",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "d46d4700cc1fa3f979bb35b526a08b2b047bd4518d51d81f6d3bc3117e7c3db3"
+    },
+    "libgdk_pixbuf-2.0.so.0": {
+      "package": "gdk-pixbuf",
+      "member": "./usr/lib/libgdk_pixbuf-2.0.so.0.4200.12",
+      "needed": [
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgmodule-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libpng16.so.16",
+        "libjpeg.so.8",
+        "libc.so.6"
+      ],
+      "sha256": "e3fb8f5ed2e806b776e480a32d32e5ffd6ecf0515fae7494e407188179f07f59"
+    },
+    "libXi.so.6": {
+      "package": "libXi",
+      "member": "./usr/lib/libXi.so.6.1.0",
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "b65dcd4b117df666e310b331baea86c374f9d9d47e57a9b865558c9599bb51f4"
+    },
+    "libXdmcp.so.6": {
+      "package": "libXdmcp",
+      "member": "./usr/lib/libXdmcp.so.6.0.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "2a8a99d7a388d1ccd55c356185c935dae843f992fd5c24cb31078083b7ed3d70"
+    },
+    "libXcursor.so.1": {
+      "package": "libXcursor",
+      "member": "./usr/lib/libXcursor.so.1.0.2",
+      "needed": [
+        "libXrender.so.1",
+        "libXfixes.so.3",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "0d90e5f3368d20d24a5ac0a8aa67ea2ddc11d9875faae5ca4a1b7de79faf2d9d"
+    },
+    "libXinerama.so.1": {
+      "package": "libXinerama",
+      "member": "./usr/lib/libXinerama.so.1.0.0",
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "5dc319e539d5d24887de6d61f1f828897580ccad29fa556a8046a7e4264792fe"
+    },
+    "libblkid.so.1": {
+      "package": "libblkid",
+      "member": "./usr/lib/libblkid.so.1.1.0",
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "7b85fa4fa75cdf2ecd03d5081d23ae145d89dae1b3a78c9789e39e4218a768a0"
+    },
+    "libp11-kit.so.0": {
+      "package": "p11-kit",
+      "member": "./usr/lib/libp11-kit.so.0.4.10",
+      "needed": [
+        "libffi.so.7",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "b411fc5424555667b075d1d24db95f79d3bd7a07b6d67d8294dcaa787f33a254"
+    },
+    "libidn2.so.0": {
+      "package": "libidn2",
+      "member": "./usr/lib/libidn2.so.0.4.0",
+      "needed": [
+        "libunistring.so.2",
+        "libc.so.6"
+      ],
+      "sha256": "63ad2c3ed0f4ee974f148a021303dd835ecc535a31e92e1fb76fb00746f947f1"
+    },
+    "libtasn1.so.6": {
+      "package": "libtasn1",
+      "member": "./usr/lib/libtasn1.so.6.6.5",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "62066098fcd9bfb0c665f46f97b9135b21c3dda3e50a3f56c0caf99bf14f8d2c"
+    },
+    "libhogweed.so.6": {
+      "package": "nettle",
+      "member": "./usr/lib/libhogweed.so.6.11",
+      "needed": [
+        "libnettle.so.8",
+        "libgmp.so.10",
+        "libc.so.6"
+      ],
+      "sha256": "152d86c5cfdebc797c76ef418e71dd983c0f0c6caba0da55dc2c7908157c831b"
+    },
+    "libgraphite2.so.3": {
+      "package": "graphite",
+      "member": "./usr/lib/libgraphite2.so.3.2.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "0e4cf2e1cf2c112e16363ecf8d2517b30aaa110a2cf1ace5135b314b04148600"
+    },
+    "libdatrie.so.1": {
+      "package": "libdatrie",
+      "member": "./usr/lib/libdatrie.so.1.4.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "6c1f3f03b03aed712a67d01bb997c880a2e50c184d94bbbee80980f6644e6f74"
+    },
+    "libjpeg.so.8": {
+      "package": "libjpeg-turbo",
+      "member": "./usr/lib/libjpeg.so.8.3.2",
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "ca015a87088c240ed64d9efd9688cb5cbe35ed944f2023855c8debb65d8fe62c"
+    },
+    "libicuuc.so.78": {
+      "package": "libicu78",
+      "member": "./usr/lib/libicuuc.so.78.3",
+      "needed": [
+        "libicudata.so.78",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "sha256": "51e8d673908b0b25b3cac0b176d39bf3159ace6131bc04cb680e2e28f6967a59"
+    },
+    "libbz2.so.1": {
+      "package": "bzip2",
+      "member": "./usr/lib/libbz2.so.1.0.8",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "d12f96568fb0ae85556b36e7cbbeffdba7026e7a4055ca2f0dc7e61dc4952c39"
+    },
+    "libicudata.so.78": {
+      "package": "libicu78",
+      "member": "./usr/lib/libicudata.so.78.3",
+      "needed": [],
+      "sha256": "1ce49ccbebe40c857d21bd6a6120d725ea27c753c84d5867f77c29a692c77160"
+    },
+    "libunistring.so.2": {
+      "package": "libunistring",
+      "member": "./usr/lib/libunistring.so.2.2.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "f989e480154bb82da57525dab0e1dffa46ecf1991f1a981b74bda7aca51480f2"
+    },
+    "libicui18n.so.78": {
+      "package": "libicu78",
+      "member": "./usr/lib/libicui18n.so.78.3",
+      "needed": [
+        "libicuuc.so.78",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "6dcc9ed6c1620638d51e8fc2ce2eb97e78a4d9a9283feb7c9fa9dd4368455ad3"
+    },
+    "libbrotlidec.so.1": {
+      "package": "brotli",
+      "member": "./usr/lib/libbrotlidec.so.1.2.1",
+      "needed": [
+        "libbrotlicommon.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "862e885293e58da0e557c27006f423afa29bee6eb46204fc7a0938fe21d0d0fd"
+    },
+    "libnettle.so.8": {
+      "package": "nettle",
+      "member": "./usr/lib/libnettle.so.8.11",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "c06b33e0b0a915aac4d4f84c5a11b1af17ed0266efb273e141a12ea1f8b99c75"
+    },
+    "libgmp.so.10": {
+      "package": "gmp",
+      "member": "./usr/lib/libgmp.so.10.5.0",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "4b484ee4ffab7aafcc7648c12fc80e4f04e40e27ec172f75ef1294af02c8a57f"
+    },
+    "libbrotlicommon.so.1": {
+      "package": "brotli",
+      "member": "./usr/lib/libbrotlicommon.so.1.2.1",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "5336e5d26f519c73bf45c5ba590aa069cc3beac526005b22640d8522640a6f64"
+    }
+  },
+  "source_library": {
+    "commit": "ee32ac5f6494047b9ece26e7a5920650cdf46655",
+    "url": "https://codeload.github.com/illiliti/libudev-zero/tar.gz/ee32ac5f6494047b9ece26e7a5920650cdf46655",
+    "archive": "libudev-zero-ee32ac5f6494047b9ece26e7a5920650cdf46655.tar.gz",
+    "sha256": "7f24f33a6ca5c817fd66ec21a0017ca6b09b569932c6db834acc233b50bce1b4",
+    "name": "libudev-zero",
+    "license": "ISC",
+    "version": "1.0.3",
+    "binary_sha256": "2b2553f14ec0534881a3d0cd3ace0bd354f808f336fc3be165080e978718361b",
+    "source_files": [
+      {
+        "path": "udev.c",
+        "sha256": "832e92c108971d0a5710990f534ad48c80407f54558b1d372204378ac6518c31",
+        "license": "ISC"
+      },
+      {
+        "path": "udev.h",
+        "sha256": "0e35d3e3a0d852d046104d592b39fe4a400ad7b43ec83f5e6876ab505bba3bd6",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_device.c",
+        "sha256": "1fb18442de21e2040b54264e4685504e3e472409620d9d9e179caeca40ee3396",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_enumerate.c",
+        "sha256": "6c6c240a2e658c3c89c6f3fdffcb94dc1adc6efa50c62f2b2d1f0883a2e6f2db",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_list.c",
+        "sha256": "205144d22010d76425c7c6ea90224fb1b8d317afcb9af413d9d75b41f4544ff9",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_list.h",
+        "sha256": "b987a927d8842be19b43ca67a509b20c3473522107ac65efdb6d97d78732f8bc",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_monitor.c",
+        "sha256": "2fa1f3aabf83509ab6f7f3c4d567859fd032d8e3fbab4a4dde6bc824bdb29dc1",
+        "license": "ISC"
+      }
+    ],
+    "build": {
+      "compiler": "clang",
+      "cflags": "-O2 -fno-ident",
+      "ldflags": "-Wl,--version-script=xj380-abi.map -Wl,--build-id=none",
+      "version_script": "LIBUDEV_183 { global: udev_*; local: *; };\n"
+    }
+  },
+  "usage": "local-compatibility-acceptance",
+  "release_image_inclusion": false,
+  "review_notes": [
+    "Only listed soname members are installed; aggregate package shlib requirements are not treated as the selected closure.",
+    "ATK, AT-SPI and dbind/droute library headers offer LGPL; the package-wide GPL label is not the selected license.",
+    "D-Bus dbus/meson.build selects the client library sources; COPYING and their headers offer AFL-2.1.",
+    "Nettle manual and library headers offer LGPL-3.0-or-later; tools are excluded.",
+    "Cairo main and gobject DSOs have no LZO NEEDED edge; cairo script interpreter and GPL LZO are excluded.",
+    "GdkPixbuf core uses PNG/JPEG; external TIFF loader and GPL jbigkit are excluded.",
+    "GLib selected DSOs have no libelf NEEDED edge; girepository and elfutils are excluded.",
+    "eudev is excluded because its shared build includes a GPL-labelled header; the independent ISC implementation is used instead.",
+    "GCC runtime exception applies only to the unchanged runtime libraries already pinned by the Node runtime; no compiler implementation is linked.",
+    "Authentication extension WebKitGTK/libsoup closure remains unprovided; desktop verification names both omitted modules explicitly.",
+    "The US XKB acceptance subset excludes symbols/ir (a GPL-v2 label) and symbols/fr (out-of-tree GPL provenance comments); only listed unchanged files are installed. Their embedded notices and COPYING remain under their own terms. Only evdev/pc105/us is verified."
+  ],
+  "source_reviews": [
+    {
+      "archive": "at-spi2-core-2.56.5.tar.xz",
+      "url": "https://download.gnome.org/sources/at-spi2-core/2.56/at-spi2-core-2.56.5.tar.xz",
+      "sha256": "0d5bbf324c1d9d89cef4e80879b149c12aa2f4ab9614348b9e6c172261f0fcdd",
+      "notices": [
+        {
+          "member": "at-spi2-core-2.56.5/COPYING",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "destination": "at-spi2-core-2.56.5/COPYING"
+        }
+      ]
+    },
+    {
+      "archive": "dbus-1.16.4.tar.xz",
+      "url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz",
+      "sha256": "d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac",
+      "notices": [
+        {
+          "member": "dbus-1.16.4/COPYING",
+          "sha256": "150e5d08e1cb5e62b65967d7931acad2c42d98ec1bbb584bebb01921cbc853c2",
+          "destination": "dbus-1.16.4/COPYING"
+        },
+        {
+          "member": "dbus-1.16.4/LICENSES/AFL-2.1.txt",
+          "sha256": "93bb4f7417aa775bab9026cc3d0af28aeb64451fc5a8ec651876785edd8eaf9b",
+          "destination": "dbus-1.16.4/LICENSES/AFL-2.1.txt"
+        },
+        {
+          "member": "dbus-1.16.4/LICENSES/MIT.txt",
+          "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+          "destination": "dbus-1.16.4/LICENSES/MIT.txt"
+        }
+      ]
+    },
+    {
+      "archive": "nettle-3.10.2.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz",
+      "sha256": "fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5",
+      "notices": [
+        {
+          "member": "nettle-3.10.2/COPYINGv3",
+          "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195",
+          "destination": "nettle-3.10.2/COPYINGv3"
+        },
+        {
+          "member": "nettle-3.10.2/COPYING.LESSERv3",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+          "destination": "nettle-3.10.2/COPYING.LESSERv3"
+        },
+        {
+          "member": "nettle-3.10.2/COPYINGv2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "destination": "nettle-3.10.2/COPYINGv2"
+        }
+      ]
+    },
+    {
+      "archive": "libidn2-2.3.8.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+      "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+      "notices": [
+        {
+          "member": "libidn2-2.3.8/COPYING.LESSERv3",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+          "destination": "libidn2-2.3.8/COPYING.LESSERv3"
+        },
+        {
+          "member": "libidn2-2.3.8/COPYING.unicode",
+          "sha256": "01d621eef165cf4d3d3dbb737aa0699178d94c6f18cf87e9dde6db3ca7790f46",
+          "destination": "libidn2-2.3.8/COPYING.unicode"
+        },
+        {
+          "member": "libidn2-2.3.8/COPYINGv2",
+          "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+          "destination": "libidn2-2.3.8/COPYINGv2"
+        }
+      ]
+    },
+    {
+      "archive": "graphite2-1.3.14.tgz",
+      "url": "https://github.com/silnrsi/graphite/releases/download/1.3.14/graphite2-1.3.14.tgz",
+      "sha256": "f99d1c13aa5fa296898a181dff9b82fb25f6cc0933dbaa7a475d8109bd54209d",
+      "notices": [
+        {
+          "member": "graphite2-1.3.14/LICENSE",
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "destination": "graphite2-1.3.14/LICENSE"
+        }
+      ]
+    },
+    {
+      "archive": "gnutls-3.8.13.tar.xz",
+      "url": "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.13.tar.xz",
+      "sha256": "ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e",
+      "notices": [
+        {
+          "member": "gnutls-3.8.13/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "destination": "gnutls-3.8.13/COPYING"
+        },
+        {
+          "member": "gnutls-3.8.13/COPYING.LESSERv2",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "destination": "gnutls-3.8.13/COPYING.LESSERv2"
+        }
+      ]
+    }
+  ],
+  "data_files": {
+    "usr/share/xkeyboard-config-2/compat/README": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/README",
+      "sha256": "ab88a02b01ce646a5a3965a05f1876b70b97b24e4d6409973126a0baa59126a5"
+    },
+    "usr/share/xkeyboard-config-2/compat/accessx": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/accessx",
+      "sha256": "e7f0630dbf09f3bb3adf3bb8e8d2464afbd6e616fe0075dbef29b7e82bd2a50d"
+    },
+    "usr/share/xkeyboard-config-2/compat/basic": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/basic",
+      "sha256": "381cdef43f910f7f4ddb476b2ff258afe3af6881051f9c71efa5554108c30b4a"
+    },
+    "usr/share/xkeyboard-config-2/compat/caps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/caps",
+      "sha256": "26f9917f6d36d13d23b5d303e8554e3e4d57ec02576ff47b0d34bc1fed90e5c4"
+    },
+    "usr/share/xkeyboard-config-2/compat/complete": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/complete",
+      "sha256": "11d1fd1f5364ef778eb0edc36b4f1955ca165c1900703f163c1406aa8ae767cd"
+    },
+    "usr/share/xkeyboard-config-2/compat/grab": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/grab",
+      "sha256": "dd2cb97f79b171685828595ce7460c606450faf6b75739e4a947d013e70a000b"
+    },
+    "usr/share/xkeyboard-config-2/compat/grp_led": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/grp_led",
+      "sha256": "dae5c94cf49d642191f3bc5bc7c16d9f964c48a2f1e36d6d224c636658dd1bfb"
+    },
+    "usr/share/xkeyboard-config-2/compat/iso9995": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/iso9995",
+      "sha256": "bfb9feee868fde37f9f5f4ba43924f2b70f621ebe058e1d4c7cef6f7aa4278ca"
+    },
+    "usr/share/xkeyboard-config-2/compat/japan": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/japan",
+      "sha256": "6a3c404ed599ee6d1ac25dcec0f7c924a7ee715e45555f9a851d52cf3d86716b"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledcaps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledcaps",
+      "sha256": "7d3882ccecb24b1621975fde25fc7e90e5c1c00197cf67820622458f35bb34ae"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledcompose": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledcompose",
+      "sha256": "09cae37cfd89ec390045d51bca7c53c865416e881fa209dcd412fb2249d0d9ae"
+    },
+    "usr/share/xkeyboard-config-2/compat/lednum": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/lednum",
+      "sha256": "811b0afbcfe43d891cc53de9d275ba8787363f99c7f601ce2d3e316e58481f78"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledscroll": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledscroll",
+      "sha256": "736397f179253795f116607fa5588a4bc88dc620f87af4c38bbd9bdc20a17db5"
+    },
+    "usr/share/xkeyboard-config-2/compat/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/level5",
+      "sha256": "e07406a8982fa3fc94c9bbedbd6a3e3a0159d3e7426960e3b60d7f5bcb8bba1a"
+    },
+    "usr/share/xkeyboard-config-2/compat/misc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/misc",
+      "sha256": "bfb8a70e078229978475805cd60807bec259a39571b39072a9488d73a5cce35b"
+    },
+    "usr/share/xkeyboard-config-2/compat/mod_led": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/mod_led",
+      "sha256": "3f5e55d28d7cc4f7f92397a40bb601a761ae725d8c541c60f82ca794ac4d9a7f"
+    },
+    "usr/share/xkeyboard-config-2/compat/mousekeys": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/mousekeys",
+      "sha256": "b4de6898f10617c8172f9a35aae362def187793e1d995f5bb646e0c220b31255"
+    },
+    "usr/share/xkeyboard-config-2/compat/olpc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/olpc",
+      "sha256": "e5f6842436020fdac82ea8b48e0bcb0cd936944635a2b69240a96fe5b77cdf98"
+    },
+    "usr/share/xkeyboard-config-2/compat/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/pc",
+      "sha256": "6e1fc869ac431eaa287475c434be6bb1d9eaba79f9592e1949aea60e5605dc96"
+    },
+    "usr/share/xkeyboard-config-2/compat/pc98": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/pc98",
+      "sha256": "5a38d69bc01936edcb19ac2013af10258c020d45bb3391abd0bea59edb88c9c5"
+    },
+    "usr/share/xkeyboard-config-2/compat/xfree86": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/xfree86",
+      "sha256": "ade96d0e9fa4427c48e50ec708407bbd94c1bf4560fd05581391647e5f9ee9bb"
+    },
+    "usr/share/xkeyboard-config-2/compat/xtest": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/xtest",
+      "sha256": "978f3f50180025e7de1bbd3b6cd93fab05e1dfa28d48bcf30b8d10eaddb0363d"
+    },
+    "usr/share/xkeyboard-config-2/keycodes/aliases": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/keycodes/aliases",
+      "sha256": "85f774170fc1526e8a909a1e2952423dae3891b721abc293a27dc450818dcc6d"
+    },
+    "usr/share/xkeyboard-config-2/keycodes/evdev": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/keycodes/evdev",
+      "sha256": "5f48b3c4c5f6d7db41699bc1e7c714743508ee22fe2948640d3660b2c438d4f9"
+    },
+    "usr/share/xkeyboard-config-2/rules/base": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/rules/base",
+      "sha256": "7d51acf50114a22261fd9c31b4d4b6c8fdbc8944da3b178fe21eaf7029ace277"
+    },
+    "usr/share/xkeyboard-config-2/rules/evdev": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/rules/evdev",
+      "sha256": "13f9a7b1c2cdcebb18a375b3a60dd9af7c1c39a0817b9386dfa8d7a8fb980a4e"
+    },
+    "usr/share/xkeyboard-config-2/symbols/altwin": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/altwin",
+      "sha256": "741ec9be2364e684b7a5a2c0d5b9200225c471137970ffec611b4c30a1ad7505"
+    },
+    "usr/share/xkeyboard-config-2/symbols/capslock": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/capslock",
+      "sha256": "77094a9df149092ddc1d749eb30cce9584186871ed99195602bbdf1a4f02a85d"
+    },
+    "usr/share/xkeyboard-config-2/symbols/compose": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/compose",
+      "sha256": "10947142db6939e7adf1004b5cde6b190d577706ff4b7c0f0ca0a0ddb57262d9"
+    },
+    "usr/share/xkeyboard-config-2/symbols/ctrl": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/ctrl",
+      "sha256": "3a423613fe1aa35b5c3e53e00bed25e8e13127b4ddef7569f68f1ca43f6a91bb"
+    },
+    "usr/share/xkeyboard-config-2/symbols/group": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/group",
+      "sha256": "d962772859c00eb77223056cf3ec22e12c11b31ae8204760ca94e1c31f220000"
+    },
+    "usr/share/xkeyboard-config-2/symbols/inet": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/inet",
+      "sha256": "40bc8d95f9a7a134c6d427a4d6274b8157633ae4b85f89cb088b1b600c9b3c89"
+    },
+    "usr/share/xkeyboard-config-2/symbols/keypad": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/keypad",
+      "sha256": "c4044b7ae212b78f9bfa31dbe0deb2d25123d8e8f40b7f241f2b5508cfcf482f"
+    },
+    "usr/share/xkeyboard-config-2/symbols/latin": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/latin",
+      "sha256": "442253255e7aade71aab3caf325041cd2242d248ce856252e7eb364fef30b91b"
+    },
+    "usr/share/xkeyboard-config-2/symbols/level3": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/level3",
+      "sha256": "cdeddada22f8593f89cb8693d728dc02a24abef92d62cf0ce61c4f947b6d47d0"
+    },
+    "usr/share/xkeyboard-config-2/symbols/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/level5",
+      "sha256": "8009418071d2bc55d0f5d38522fc9552a910af4e930945b261a7cdfc2ea7e750"
+    },
+    "usr/share/xkeyboard-config-2/symbols/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/pc",
+      "sha256": "e2e1c1501d8eedf2ba41ca153e244edf29ff8d7d83f9fa1a20d07d4729421794"
+    },
+    "usr/share/xkeyboard-config-2/symbols/shift": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/shift",
+      "sha256": "f78597c70f29261bf49c2254e36e9d11718cc0c3665fb47bf0218d9761ed1605"
+    },
+    "usr/share/xkeyboard-config-2/symbols/srvr_ctrl": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/srvr_ctrl",
+      "sha256": "652d16838143dbeb218aff2997cc603f9e9731e1e55e2300dee910d167e25d85"
+    },
+    "usr/share/xkeyboard-config-2/symbols/terminate": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/terminate",
+      "sha256": "0bf67addb6f096da3de29be0c8fd2ca7546e9164a4d0e874202d95c34d745598"
+    },
+    "usr/share/xkeyboard-config-2/symbols/us": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/us",
+      "sha256": "d70b84ee6b8bc7aa796690d5e93d6a7382d919ddca03f3b05338efc3a4aa2739"
+    },
+    "usr/share/xkeyboard-config-2/types/README": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/README",
+      "sha256": "025721133e20380f998c5c6dce07aea624baad997855cba6e389ca3c26fe05b1"
+    },
+    "usr/share/xkeyboard-config-2/types/basic": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/basic",
+      "sha256": "4c18eb87250a3ba92b9d9881a4f07316bcda47d186c5f4e9c76e6d4fcbfbf948"
+    },
+    "usr/share/xkeyboard-config-2/types/cancel": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/cancel",
+      "sha256": "047acba53c463dc55d40d664210b5ffee85ba061aeb06949c56473ca012c2a68"
+    },
+    "usr/share/xkeyboard-config-2/types/caps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/caps",
+      "sha256": "5ac5228e8b373eeea8095f5877fb18ca1f878629d86798036e5fb97f272beaea"
+    },
+    "usr/share/xkeyboard-config-2/types/complete": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/complete",
+      "sha256": "038d66c8861dbc797b7d2226bc9135698e62adf3d6d9f99f1be60b768f591aee"
+    },
+    "usr/share/xkeyboard-config-2/types/default": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/default",
+      "sha256": "205a4131e04cf5ecb1c4d831c61594c56db731ef46d0eb5844b1c744666b3677"
+    },
+    "usr/share/xkeyboard-config-2/types/extra": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/extra",
+      "sha256": "870b7336a91b4c10a15e9dec5a1485581e2ea9f4853bed1a99b2fcf2fc0133e1"
+    },
+    "usr/share/xkeyboard-config-2/types/iso9995": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/iso9995",
+      "sha256": "37dc0a4905d8eae972fb8e4eb87a2f5b3050a86aa2fcbe217630647163aea975"
+    },
+    "usr/share/xkeyboard-config-2/types/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/level5",
+      "sha256": "61850daaae74dd5603c7820a5c99c86f68e312a6d1f1d3cff271b421b6993861"
+    },
+    "usr/share/xkeyboard-config-2/types/mousekeys": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/mousekeys",
+      "sha256": "8cd68606f38aa725915ea7a0de775f322a27b5b79bcd871569ac72b31b93585f"
+    },
+    "usr/share/xkeyboard-config-2/types/numpad": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/numpad",
+      "sha256": "9d92a9c8f13860f8e4fed8407679d22267b983773d7c96b6d682f024fbe0dc1e"
+    },
+    "usr/share/xkeyboard-config-2/types/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/pc",
+      "sha256": "882301e397455e6e6bf63c744ee65bfeb16d5054649a4263a75f4c0faca5ca69"
+    }
+  },
+  "configuration_files": [
+    {
+      "source": "resources/linux-gui/fonts.conf",
+      "destination": "etc/fonts/fonts.conf",
+      "sha256": "bf94f573af030c52d7b9a3debb7462b2c79d8b9e2116358509d2aec9a34b0c25",
+      "license": "Apache-2.0"
+    },
+    {
+      "source": "resources/linux-gui/mime/magic",
+      "destination": "usr/share/mime/magic",
+      "sha256": "5649437ab7635049c45df0adc83692f5125c401669c35473b32bf31baa28d4af",
+      "license": "Apache-2.0"
+    },
+    {
+      "source": "resources/linux-gui/mime/globs2",
+      "destination": "usr/share/mime/globs2",
+      "sha256": "653b6d79d8a7eb615d5968c9fb7a392e34ca8595361cf15a795f042f4949ca70",
+      "license": "Apache-2.0"
+    },
+    {
+      "source": "resources/linux-gui/mime/types",
+      "destination": "usr/share/mime/types",
+      "sha256": "d058a9481f2d003bb084ae7338c09c5f375b39299119b002edf7a8d0e3c9b159",
+      "license": "Apache-2.0"
+    }
+  ],
+  "standalone_notices": [
+    {
+      "archive": "programmer-dvorak-license.html",
+      "url": "https://www.kaufmann.no/roland/dvorak/license.html",
+      "sha256": "b0587286bbf03a225681988fae2aa47f94fa3f1a783b41c6b9733977903244ba",
+      "destination": "xkeyboard-config/programmer-dvorak-license.html",
+      "scope": "Preserves the separate five-condition permissive license referenced by symbols/us. This unchanged data file is not relabelled Apache-2.0."
+    }
+  ],
+  "package_notices": {
+    "xkeyboard-config/COPYING": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/licenses/xkeyboard-config/COPYING",
+      "sha256": "fc03f6535d16b3fe9beece45b84214a37e6ca4b6550c03cadaed7e1b951fb294"
+    }
+  }
+}

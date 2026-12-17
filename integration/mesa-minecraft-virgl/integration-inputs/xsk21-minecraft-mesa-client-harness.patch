@@ -1,0 +1,55 @@
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -32,6 +32,8 @@
+ assert vsync_arm in (None, "on", "off")
+ frame_elf, frame_lib = (os.environ.get("XJ380_WAYLAND_FRAME_" + key) for key in ("ELF", "LIBRARY"))
+ assert bool(frame_elf) == bool(frame_lib)
++client_egl = os.environ.get("XJ380_MESA_CLIENT_EGL")
++assert not client_egl or frame_elf and vsync_arm == "off"
+ sync_timing = False
+ sheet_fences = os.environ.get(sheet_probe.PROBE_ENV) == "1"
+ if sheet_fences:
+@@ -40,7 +42,7 @@
+     sheet_module, sheet_pin = sheet_probe.module_for(case)
+ if frame_elf:
+     assert vsync_arm and os.environ.get("XJ380_MINECRAFT_SCANOUT_TRACE") == "1"
+-    sync_timing = frames.validate_payloads(frame_elf, frame_lib)
++    sync_timing = frames.validate_payloads(frame_elf, frame_lib, client_egl)
+ native_payload = None
+ if frame_elf or vsync_arm or sheet_fences:
+     baseline = json.loads((case / "perf-used-ring-verified/identity.json").read_text())
+@@ -163,10 +165,12 @@
+     assert not os.environ.get("XJ380_GLFW_DIAGNOSTIC")
+     frames.require_fresh(pair.debug(root, "ls -p " + frames.GAME).stdout)
+     payloads.update({frames.WAYLAND: Path(frame_elf), frames.LIBRARY: Path(frame_lib)})
++    if client_egl:
++        payloads[frames.EGL_VENDOR] = Path(client_egl)
+ if native_payload is not None:
+     assert launcher_path == LAUNCHER
+     profile = work / "source" / "native-launcher"
+-    profile.write_bytes(frames.launcher_with_trace(native_payload)
++    profile.write_bytes(frames.launcher_with_trace(native_payload, client_timing=bool(client_egl))
+                         if frame_elf else native_payload)
+     profile.chmod(0o755)
+     subprocess.run(["bash", "-n", str(profile)], check=True)
+@@ -239,6 +243,7 @@
+     **({"guest_vsync": vsync_arm == "on"} if vsync_arm else {}),
+     **({"wayland_frame_timing": True} if frame_elf else {}),
+     **({"wayland_sync_timing": True} if sync_timing else {}),
++    **({"mesa_client_timing": True} if client_egl else {}),
+     **({"sheet_fence_observation": True} if sheet_fences else {})
+ })
+ print(work / "prepared.json", flush=True)
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -104,7 +104,9 @@
+             metadata[local]=game+'/'+tail
+     if frame_timing:
+         try:
+-            wayland_frame_trial.read_traces(read, work, sync_timing=prepared_settings.get('wayland_sync_timing', False))
++            wayland_frame_trial.read_traces(read, work,
++                                           sync_timing=prepared_settings.get('wayland_sync_timing', False),
++                                           client_timing=prepared_settings.get('mesa_client_timing', False))
+         except ValueError as error:
+             metadata['frame_timing_error']=str(error)
+     (work/'desktop-extracted.json').write_text(json.dumps(metadata,indent=2)+'\n')

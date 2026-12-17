@@ -1,0 +1,236 @@
+--- a/tools/lwjgl_runtime.py
++++ b/tools/lwjgl_runtime.py
+@@ -10,6 +10,7 @@
+ from pathlib import Path, PurePosixPath
+ import shutil
+ import subprocess
++import tarfile
+ import tempfile
+ import urllib.request
+ import zipfile
+@@ -18,19 +19,19 @@
+     from tools import x11_glx_runtime as glx
+     from tools.build_guard import require_unlocked
+     from tools.elf_runtime import Elf, GuestRoot, validate_closure
+-    from tools.terminal_runtime import replace_file
++    from tools.terminal_runtime import package_command, replace_file
+     from tools.vscode_graphics_runtime import reviewed_notices
+ except ModuleNotFoundError:
+     import x11_glx_runtime as glx
+     from build_guard import require_unlocked
+     from elf_runtime import Elf, GuestRoot, validate_closure
+-    from terminal_runtime import replace_file
++    from terminal_runtime import package_command, replace_file
+     from vscode_graphics_runtime import reviewed_notices
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ LOCK = ROOT / "tools/lwjgl_runtime.lock.json"
+ CACHE = ROOT / "Bf/lwjgl-cache"
+-PROFILE = "minecraft-1.20.4-lwjgl-x11"
++PROFILE = "minecraft-1.20.4-lwjgl"
+ LEGAL = "system/licenses/lwjgl/"
+ MANIFEST = LEGAL + "MANIFEST.json"
+ LIBRARY = "usr/lib/lwjgl/3.3.2/"
+@@ -38,6 +39,10 @@
+ MODULES = ("lwjgl", "lwjgl-glfw", "lwjgl-opengl")
+ NATIVES = ("libglfw.so", "liblwjgl_opengl.so", "liblwjgl.so")
+ ROOTS = ["/" + LIBRARY + name for name in NATIVES]
++WAYLAND_LIBRARIES = ("libwayland-cursor.so.0", "libxkbcommon.so.0")
++WAYLAND_ROOTS = ["/usr/lib/" + name for name in (*WAYLAND_LIBRARIES, "libwayland-client.so.0",
++                                                "libwayland-egl.so.1", "libEGL.so.1")]
++LOCALE_DIR = "usr/share/X11/locale/"
+ NOTICES = {
+     "upstream/lwjgl3-3.3.2/LICENSE.md",
+     "upstream/lwjgl3-3.3.2/modules/lwjgl/core/libffi_license.txt",
+@@ -48,7 +53,7 @@
+ 
+ 
+ def inputs(lock):
+-    return [lock["metadata"], *lock["artifacts"], *lock["source_reviews"]]
++    return [lock["metadata"], *lock["artifacts"], *lock["source_reviews"], lock["wayland"]["xkbcommon"]]
+ 
+ 
+ def validate_lock(lock):
+@@ -82,6 +87,16 @@
+     if lock.get("license_choices") != {"lwjgl": "BSD-3-Clause", "glfw": "Zlib", "libffi": "MIT",
+                                         "liburing": "MIT", "khronos_headers": "MIT"}:
+         raise ValueError("unreviewed LWJGL license choices")
++    wayland = lock["wayland"]
++    xkbcommon = wayland["xkbcommon"]
++    if (xkbcommon["name"] != "libxkbcommon" or xkbcommon["license_choice"] != "MIT" or
++            not xkbcommon["source_revision"] or
++            xkbcommon["url"] != "https://repo-default.voidlinux.org/current/" + xkbcommon["archive"] or
++            set(wayland["libraries"]) != set(WAYLAND_LIBRARIES)):
++        raise ValueError("unreviewed LWJGL Wayland dependencies")
++    for spec in (*wayland["libraries"].values(), wayland["notice"]):
++        glx.x11_runtime.safe(spec["member"])
++        glx.checksum(spec["sha256"])
+     return lock
+ 
+ 
+@@ -95,17 +110,68 @@
+         path = cache / item["archive"]
+         if path.is_file() and glx.digest(path) == item["sha256"]:
+             continue
++        existing = ROOT / "out/vscode/cache/runtime" / item["archive"]
+         with tempfile.NamedTemporaryFile(dir=cache, delete=False) as stream:
+             temporary = Path(stream.name)
+             try:
+-                with urllib.request.urlopen(item["url"], timeout=60) as source:
+-                    shutil.copyfileobj(source, stream)
++                if item is lock["wayland"]["xkbcommon"] and existing.is_file() and glx.digest(existing) == item["sha256"]:
++                    with existing.open("rb") as source:
++                        shutil.copyfileobj(source, stream)
++                else:
++                    with urllib.request.urlopen(item["url"], timeout=60) as source:
++                        shutil.copyfileobj(source, stream)
+                 stream.flush()
+                 if glx.digest(temporary) != item["sha256"]:
+                     raise ValueError("LWJGL input checksum mismatch: " + item["archive"])
+                 temporary.replace(path)
+             finally:
+                 temporary.unlink(missing_ok=True)
++
++
++def wayland_payload(cache, lock):
++    wayland = lock["wayland"]
++    base = glx.load_lock()
++    if glx.digest(glx.LOCK) != lock["base_glx_lock_sha256"]:
++        raise ValueError("LWJGL GLX base changed; review Wayland dependencies")
++    packages = {row["name"]: (glx.CACHE, row) for row in base["packages"] if row["name"] in {"wayland", "libX11"}}
++    packages["libxkbcommon"] = cache, wayland["xkbcommon"]
++    result = {}
++    files = {"usr/lib/" + name: spec for name, spec in wayland["libraries"].items()}
++    files[LEGAL + "upstream/libxkbcommon/LICENSE"] = wayland["notice"]
++    for package, (directory, spec) in packages.items():
++        archive = directory / spec["archive"]
++        if not archive.is_file() or glx.digest(archive) != spec["sha256"]:
++            raise ValueError("missing or damaged LWJGL Wayland input: " + spec["archive"])
++        selected = {glx.x11_runtime.safe(row["member"]): (name, row) for name, row in files.items()
++                    if row["package"] == package}
++        with subprocess.Popen(package_command(spec, archive), stdout=subprocess.PIPE) as process:
++            with tarfile.open(fileobj=process.stdout, mode="r|") as stream:
++                for member in stream:
++                    if member.isdir() and member.name in (".", "./"):
++                        continue
++                    source = glx.x11_runtime.safe(member.name)
++                    compose = (package == "libX11" and source.startswith(LOCALE_DIR) and
++                               PurePosixPath(source).name in {"Compose", "compose.dir", "locale.alias"})
++                    if source not in selected and not compose:
++                        continue
++                    name, identity = selected.get(source, (source, None))
++                    if name in result or not member.isfile() or member.size >= 1024 * 1024:
++                        raise ValueError("invalid LWJGL Wayland member: " + name)
++                    data = stream.extractfile(member).read()
++                    if identity and hashlib.sha256(data).hexdigest() != identity["sha256"]:
++                        raise ValueError("LWJGL Wayland member mismatch: " + name)
++                    if name.startswith("usr/lib/"):
++                        binary = Elf(data)
++                        if binary.soname != PurePosixPath(name).name or binary.needed != identity["needed"]:
++                            raise ValueError("LWJGL Wayland ELF metadata mismatch: " + name)
++                    result[name] = data
++            if process.wait():
++                raise ValueError("cannot decompress LWJGL Wayland input: " + spec["archive"])
++    mandatory = set(files) | {LOCALE_DIR + name for name in
++                              ("compose.dir", "locale.alias", "iso8859-1/Compose", "en_US.UTF-8/Compose")}
++    if not mandatory <= result.keys():
++        raise ValueError("incomplete LWJGL Wayland payload")
++    return result
+ 
+ 
+ def payload(cache, lock):
+@@ -142,6 +208,7 @@
+         if hashlib.sha256(data).hexdigest() != lock["files"][name]["sha256"] or len(data) != lock["files"][name]["size"]:
+             raise ValueError("LWJGL selected file mismatch: " + name)
+     result.update({LEGAL + "upstream/" + name: data for name, data in reviewed_notices(cache, lock).items()})
++    result.update(wayland_payload(cache, lock))
+     result[LEGAL + "SOURCE.md"] = (ROOT / "resources/linux-gui/LWJGL_SOURCE.md").read_bytes()
+     return result
+ 
+@@ -155,8 +222,9 @@
+ 
+ 
+ def closure(root):
+-    # Include dlopen dependencies: libglfw has no DT_NEEDED for X11 or libGL.
+-    return validate_closure(root, ROOTS + glx.ROOTS, ("/" + LIBRARY.rstrip("/"), "/usr/lib", "/lib", "/lib64"))
++    # GLFW loads its platform dependencies dynamically.
++    return validate_closure(root, ROOTS + glx.ROOTS + WAYLAND_ROOTS,
++                            ("/" + LIBRARY.rstrip("/"), "/usr/lib", "/lib", "/lib64"))
+ 
+ 
+ def stage(root, cache, lock):
+--- a/tools/lwjgl_runtime.lock.json
++++ b/tools/lwjgl_runtime.lock.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": 1,
+-  "profile": "minecraft-1.20.4-lwjgl-x11",
++  "profile": "minecraft-1.20.4-lwjgl",
+   "architecture": "x86_64",
+   "version": "3.3.2",
+   "minecraft_version": "1.20.4",
+@@ -12,6 +12,35 @@
+     "size": 35078
+   },
+   "base_glx_lock_sha256": "44c87dbea7505ad29aec4ca1b413e7e02491cffe1f40013a23cc520b9faef587",
++  "wayland": {
++    "xkbcommon": {
++      "name": "libxkbcommon",
++      "archive": "libxkbcommon-1.13.2_1.x86_64.xbps",
++      "url": "https://repo-default.voidlinux.org/current/libxkbcommon-1.13.2_1.x86_64.xbps",
++      "sha256": "91ec9b225d761308abd6837a024a5c98b659e7703fce95989bb6fd0469f0f320",
++      "source_revision": "libxkbcommon:79ec2a69b515",
++      "license_choice": "MIT"
++    },
++    "libraries": {
++      "libwayland-cursor.so.0": {
++        "package": "wayland",
++        "member": "./usr/lib/libwayland-cursor.so.0.26.0",
++        "sha256": "f1f046abb1eff5da8670d764739032c437aa7cd6aa217afdc8af3ebb55ee5ca0",
++        "needed": ["libwayland-client.so.0", "libc.so.6"]
++      },
++      "libxkbcommon.so.0": {
++        "package": "libxkbcommon",
++        "member": "./usr/lib/libxkbcommon.so.0.13.2",
++        "sha256": "51e8e151fbbbf18b8fc5ba87556ae002388cf71af431524253c99322ad87c655",
++        "needed": ["libc.so.6"]
++      }
++    },
++    "notice": {
++      "package": "libxkbcommon",
++      "member": "./usr/share/licenses/libxkbcommon/LICENSE",
++      "sha256": "967e97b28658f0037bbe164a237bdfb0c3ec790e67f6c29372ea5b09306f61f3"
++    }
++  },
+   "artifacts": [
+     {
+       "path": "org/lwjgl/lwjgl-glfw/3.3.2/lwjgl-glfw-3.3.2.jar",
+--- a/resources/linux-gui/LWJGL_SOURCE.md
++++ b/resources/linux-gui/LWJGL_SOURCE.md
+@@ -24,6 +24,10 @@
+ 
+ The GLX runtime is independently verified before staging these modules. Its
+ explicit closure roots include the X11 monitor, cursor and input libraries
+-which GLFW loads dynamically. A Java class or library load alone is not a
+-rendering acceptance: real shader/texture/depth rendering, displayed window
+-pixels, input, resource cleanup and renderer identity need runtime evidence.
++which GLFW loads dynamically. The Wayland closure includes EGL, the Wayland
++client, EGL window and cursor libraries, and libxkbcommon. The LWJGL lock
++pins Void's MIT-licensed libxkbcommon 1.13.2 and its notice. The cursor library
++and XKB Compose data come from the pinned Wayland and libX11 packages in the
++base GLX lock. Their notices are installed under `/system/licenses/x11-glx`.
++GPU rendering, displayed pixels, input, and resource cleanup are checked in
++the guest.
+--- a/resources/minecraft-client17/SOURCE.md
++++ b/resources/minecraft-client17/SOURCE.md
+@@ -31,7 +31,9 @@
+ launcher and explicitly labeled full-client and built-in Demo desktop entries.
+ The game and all upstream JARs remain unchanged. The optional
+ `IMAGE_MINECRAFT_CLIENT17=1` image profile also stages the locked Java 17,
+-X11/GLX and LWJGL system runtime using the existing provisioning tools.
++X11/GLX and LWJGL system runtime using the existing provisioning tools. In a
++Linux GUI session, `MINECRAFT_CLIENT_BACKEND=wayland` selects GLFW's native
++Wayland backend and EGL. The launcher defaults to X11/GLX.
+ 
+ The full-client entry reads an owner-only, externally authenticated session
+ properties file. This profile does not implement Microsoft sign-in, verify

@@ -1,0 +1,437 @@
+{
+  "scope": "Minecraft 1.20.4 with Java 17, first 60 seconds of stable sampling, 854x480 native window",
+  "sampling_boundary": "Baseline player position drifted after 66 seconds. The first 60 seconds meet the same warm-up, camera, chunk and host conditions applied to both runs.",
+  "experiment": "Synchronous render-node EXECBUFFER compared with FIFO-owned asynchronous submissions",
+  "host": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11",
+    "requested_sdl_gl_api": "glx",
+    "requested_adapter": "NVIDIA"
+  },
+  "acceleration": "KVM and VirGL with the same 1 ms QEMU fence poll module",
+  "guest_payload_changes": [
+    "system/kernel.krl"
+  ],
+  "efi_root_binding_updated_per_kernel": [
+    {
+      "crc32c": "0x70a0637",
+      "size": 26153392,
+      "binding_sha256": "b3da69c3dfb541be1fffc07e2557d65bb5e427acc89571d021c8ccefa3477d50"
+    },
+    {
+      "crc32c": "0x7bd93a15",
+      "size": 26168792,
+      "binding_sha256": "b2168bbfc1a9640e719c8b082ae1d4cf49fc2ad9baffac27b552cd56d649ed15"
+    }
+  ],
+  "source": {
+    "files": {
+      "kernel/graphics2d/render_async_submit.h": {
+        "baseline_sha256": null,
+        "candidate_sha256": "d58eaad66ae8c1949a83f8c3c8e04c56a7324f5fcecefc36c624ccd30e2eaa4c"
+      },
+      "kernel/graphics2d/render_device.cpp": {
+        "baseline_sha256": "5f55c6bea930f7f0a35b3ed6e1e50b4d12bc51b37beab4a4765d6ea31c47b158",
+        "candidate_sha256": "954aa1ee9640d0b4f7b6677482c5c735609d686b0bd1bf4ce8c7b6abb9e174d5"
+      },
+      "kernel/graphics2d/render_sync_file.h": {
+        "baseline_sha256": "acaf1d5acb61f97ab0691a504b9434e75f91da174c59caf9edf5f67fe469e127",
+        "candidate_sha256": "c460247f97f3d24f628e825717ecb12f400db2c2909c6b10b825bdc24db70433"
+      },
+      "tests/mesa_render_wait_harness.cpp": {
+        "baseline_sha256": "b357033f855ca32d7b4e2288558a35f552d903a6a55be0e0be49f18868470ea9",
+        "candidate_sha256": "701aea3de0cf38a4ef585cce90264aac2743e958f6d33285b1c7bcbdfcc8da95"
+      },
+      "tests/mesa_sync_file_harness.cpp": {
+        "baseline_sha256": "c4debc914980599bb6b82f5ca26e9a79d627dd8474468956803f6c2b3856a6dc",
+        "candidate_sha256": "195cf3085274a399192248ffe6f18dadf38a1bc06a2d05e63370d18838fc860f"
+      },
+      "tests/test_mesa_render.py": {
+        "baseline_sha256": "36e522d3df5cffe34a2e30fdac652aa6d492c789f8d52ef55a15c7892cbd90d2",
+        "candidate_sha256": "337a08aee872211f903abe746b15a9b386e7006204ed2d02c87597f41efd2465"
+      },
+      "tests/test_mesa_sync_file.py": {
+        "baseline_sha256": "5582616839fcfb85dbe5834ba0343d3870b321a624583e08f5e1282b78ff5f99",
+        "candidate_sha256": "8f16392fe87ac08de2968865fa85ae204a6d31c9131cd7fadceb942a6cfcd8fb"
+      }
+    },
+    "patch_sha256": "d6c3ec6e57be6351e49d653aaf9f78a4cbb6cc7aa16958ad1d81c3f1bafa06a3"
+  },
+  "resource_activity_during_longest_capture_gaps": {
+    "reference": {
+      "sample_resource_unref": 3,
+      "sample_80x1_create": 0,
+      "largest_capture_gaps": [
+        {
+          "starts_seconds": 12.823351771,
+          "duration_ms": 204.684,
+          "resource_unrefs": 0,
+          "context_detachments": 1,
+          "80x1_creations": 0,
+          "max_individual_reply_ms": 10.325,
+          "commands_with_fences": {
+            "0x203": 1,
+            "0x207": 9,
+            "0x205": 1,
+            "0x103": 1,
+            "0x104": 1,
+            "0x202": 1
+          }
+        },
+        {
+          "starts_seconds": 21.507829771,
+          "duration_ms": 193.868,
+          "resource_unrefs": 0,
+          "context_detachments": 1,
+          "80x1_creations": 0,
+          "max_individual_reply_ms": 37.998,
+          "commands_with_fences": {
+            "0x203": 1,
+            "0x205": 1,
+            "0x207": 10,
+            "0x103": 1,
+            "0x104": 1,
+            "0x202": 1
+          }
+        },
+        {
+          "starts_seconds": 33.553321771,
+          "duration_ms": 188.535,
+          "resource_unrefs": 0,
+          "context_detachments": 1,
+          "80x1_creations": 0,
+          "max_individual_reply_ms": 41.566,
+          "commands_with_fences": {
+            "0x203": 1,
+            "0x205": 1,
+            "0x207": 10,
+            "0x103": 1,
+            "0x104": 1,
+            "0x202": 1
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "sample_resource_unref": 1754,
+      "sample_80x1_create": 554,
+      "largest_capture_gaps": [
+        {
+          "starts_seconds": 7.420849975,
+          "duration_ms": 3188.088,
+          "resource_unrefs": 465,
+          "context_detachments": 466,
+          "80x1_creations": 45,
+          "max_individual_reply_ms": 43.01,
+          "commands_with_fences": {
+            "0x203": 466,
+            "0x204": 66,
+            "0x106": 66,
+            "0x202": 67,
+            "0x205": 1,
+            "0x207": 10,
+            "0x103": 1,
+            "0x104": 1,
+            "0x102": 465
+          }
+        },
+        {
+          "starts_seconds": 56.149945975,
+          "duration_ms": 2939.005,
+          "resource_unrefs": 401,
+          "context_detachments": 402,
+          "80x1_creations": 44,
+          "max_individual_reply_ms": 36.849,
+          "commands_with_fences": {
+            "0x203": 402,
+            "0x102": 401,
+            "0x205": 1,
+            "0x207": 9,
+            "0x103": 1,
+            "0x104": 1,
+            "0x204": 63,
+            "0x106": 63,
+            "0x202": 64
+          }
+        },
+        {
+          "starts_seconds": 39.027050975,
+          "duration_ms": 1587.874,
+          "resource_unrefs": 292,
+          "context_detachments": 293,
+          "80x1_creations": 0,
+          "max_individual_reply_ms": 10.838,
+          "commands_with_fences": {
+            "0x203": 293,
+            "0x205": 1,
+            "0x207": 9,
+            "0x204": 4,
+            "0x106": 4,
+            "0x202": 5,
+            "0x103": 1,
+            "0x104": 1,
+            "0x102": 292
+          }
+        }
+      ]
+    }
+  },
+  "retained_kernel_global_symbol_count": 3387,
+  "host_tests": {
+    "test_mesa_render": "passed with ASan, UBSan and LeakSanitizer",
+    "test_mesa_sync_file": "passed with ASan, UBSan and LeakSanitizer"
+  },
+  "observations": {
+    "reference": {
+      "qualified_scene_samples": true,
+      "measurement_seconds": 60.0,
+      "f3_fps": {
+        "minimum": 9,
+        "median": 11.0,
+        "maximum": 12,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "captures_completed": 639,
+      "captures_per_second": 10.65,
+      "capture_spacing_ms": {
+        "count": 638,
+        "p50_ms": 90.715,
+        "p95_ms": 124.996,
+        "p99_ms": 155.115
+      },
+      "host_command_fences_ms": {
+        "0x102": {
+          "count": 3,
+          "p50_ms": 0.096,
+          "p95_ms": 0.121,
+          "p99_ms": 0.121
+        },
+        "0x103": {
+          "count": 642,
+          "p50_ms": 0.123,
+          "p95_ms": 0.335,
+          "p99_ms": 0.532
+        },
+        "0x104": {
+          "count": 642,
+          "p50_ms": 0.704,
+          "p95_ms": 0.885,
+          "p99_ms": 1.168
+        },
+        "0x106": {
+          "count": 10,
+          "p50_ms": 0.105,
+          "p95_ms": 0.143,
+          "p99_ms": 0.143
+        },
+        "0x202": {
+          "count": 649,
+          "p50_ms": 0.116,
+          "p95_ms": 0.276,
+          "p99_ms": 1.103
+        },
+        "0x203": {
+          "count": 642,
+          "p50_ms": 0.074,
+          "p95_ms": 0.166,
+          "p99_ms": 0.311
+        },
+        "0x204": {
+          "count": 10,
+          "p50_ms": 0.181,
+          "p95_ms": 0.259,
+          "p99_ms": 0.259
+        },
+        "0x205": {
+          "count": 642,
+          "p50_ms": 0.497,
+          "p95_ms": 1.092,
+          "p99_ms": 1.47
+        },
+        "0x207/0x1": {
+          "count": 1920,
+          "p50_ms": 0.627,
+          "p95_ms": 1.537,
+          "p99_ms": 1.746
+        },
+        "0x207/0x2": {
+          "count": 642,
+          "p50_ms": 0.498,
+          "p95_ms": 1.129,
+          "p99_ms": 1.591
+        },
+        "0x207/0x5": {
+          "count": 1278,
+          "p50_ms": 0.643,
+          "p95_ms": 1.518,
+          "p99_ms": 1.818
+        },
+        "0x207/0x6": {
+          "count": 1917,
+          "p50_ms": 1.585,
+          "p95_ms": 37.14,
+          "p99_ms": 38.704
+        }
+      },
+      "gpu_native_window_frames": 5931,
+      "cpu_capture_reads": 0,
+      "position_before": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "position_saved": [
+        -41.69999998807907,
+        68.0,
+        83.69999998807907
+      ],
+      "rotation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "guest_audio_error": true,
+      "loaded_qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "kernel_sha256": "d680848b013ef672afe28fe36ef62d0e9e76ad7eaa9de38cacd155b3a6e00911"
+    },
+    "candidate": {
+      "qualified_scene_samples": true,
+      "measurement_seconds": 60.0,
+      "f3_fps": {
+        "minimum": 2,
+        "median": 11.0,
+        "maximum": 12,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "captures_completed": 535,
+      "captures_per_second": 8.917,
+      "capture_spacing_ms": {
+        "count": 534,
+        "p50_ms": 94.811,
+        "p95_ms": 142.72,
+        "p99_ms": 423.734
+      },
+      "host_command_fences_ms": {
+        "0x102": {
+          "count": 1754,
+          "p50_ms": 0.085,
+          "p95_ms": 0.157,
+          "p99_ms": 0.273
+        },
+        "0x103": {
+          "count": 542,
+          "p50_ms": 0.122,
+          "p95_ms": 0.249,
+          "p99_ms": 0.356
+        },
+        "0x104": {
+          "count": 542,
+          "p50_ms": 0.681,
+          "p95_ms": 0.893,
+          "p99_ms": 1.133
+        },
+        "0x106": {
+          "count": 1559,
+          "p50_ms": 0.135,
+          "p95_ms": 0.267,
+          "p99_ms": 0.387
+        },
+        "0x202": {
+          "count": 2094,
+          "p50_ms": 0.066,
+          "p95_ms": 0.131,
+          "p99_ms": 0.269
+        },
+        "0x203": {
+          "count": 2289,
+          "p50_ms": 0.101,
+          "p95_ms": 0.186,
+          "p99_ms": 1.033
+        },
+        "0x204": {
+          "count": 1559,
+          "p50_ms": 0.235,
+          "p95_ms": 0.419,
+          "p99_ms": 0.561
+        },
+        "0x205": {
+          "count": 544,
+          "p50_ms": 0.51,
+          "p95_ms": 1.441,
+          "p99_ms": 2.503
+        },
+        "0x207/0x1": {
+          "count": 1613,
+          "p50_ms": 0.621,
+          "p95_ms": 1.622,
+          "p99_ms": 2.994
+        },
+        "0x207/0x2": {
+          "count": 542,
+          "p50_ms": 0.544,
+          "p95_ms": 1.436,
+          "p99_ms": 2.6
+        },
+        "0x207/0x5": {
+          "count": 1070,
+          "p50_ms": 0.493,
+          "p95_ms": 1.578,
+          "p99_ms": 3.035
+        },
+        "0x207/0x6": {
+          "count": 1604,
+          "p50_ms": 2.397,
+          "p95_ms": 37.706,
+          "p99_ms": 39.875
+        }
+      },
+      "gpu_native_window_frames": 6322,
+      "cpu_capture_reads": 0,
+      "position_before": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "rotation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "guest_audio_error": true,
+      "loaded_qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "kernel_sha256": "a96bf014d268910788f7b55ad63df018f2c6726e7af3f648ae4933540fe41466"
+    }
+  },
+  "physical_hd520_verified": false
+}

@@ -1,0 +1,530 @@
+--- a/kernel/graphics2d/execution.cpp
++++ b/kernel/graphics2d/execution.cpp
+@@ -6,6 +6,7 @@
+ #include <graphics/rect_partition.h>
+
+ #include "internal.h"
++#include "render_return_trace.h"
+
+ namespace {
+ struct ResidentSurface
+@@ -57,6 +58,7 @@
+     G2DExternalRelease external_release;
+     void              *external_context;
+     uint32_t           completion_event;
++    RenderReturnRecord *return_record;
+ };
+
+ namespace {
+@@ -366,7 +368,10 @@
+     __atomic_store_n(&job->status, (int32_t)status, __ATOMIC_RELEASE);
+     g2d_state_unlock();
+     // The queue still owns the fence while external callers wake and drop their references.
++    if (job->return_record) job->return_record->completion_publish = render_return_tick();
+     if (job->external_callback) g2d_platform_notify_completion(&job->completion_event);
++    if (job->return_record)
++        __atomic_store_n(&job->return_record->notify_end, render_return_tick(), __ATOMIC_RELEASE);
+     increment(&statistics.completed);
+     if (status == G2D_CANCELLED) increment(&statistics.cancelled);
+     if (status == G2D_DEPENDENCY_FAILED) increment(&statistics.dependency_failures);
+@@ -1042,8 +1047,8 @@
+     return status;
+ }
+
+-G2DStatus g2d_submit_external(G2DExternalCallback callback, void *context, G2DExternalRelease release,
+-                              G2DFence **completion)
++G2DStatus g2d_submit_external_recorded(G2DExternalCallback callback, void *context, G2DExternalRelease release,
++                                      G2DFence **completion, RenderReturnRecord *record)
+ {
+     if (!completion || !callback || !release) return G2D_INVALID;
+     *completion = nullptr;
+@@ -1057,6 +1062,7 @@
+     job->status = G2D_PENDING;
+     job->external_callback = callback;
+     job->external_context = context;
++    job->return_record = record;
+     status = publish_job(job);
+     if (status != G2D_OK)
+         g2d_fence_release(job);
+@@ -1068,6 +1074,12 @@
+         *completion = job;
+     }
+     return status;
++}
++
++G2DStatus g2d_submit_external(G2DExternalCallback callback, void *context, G2DExternalRelease release,
++                              G2DFence **completion)
++{
++    return g2d_submit_external_recorded(callback, context, release, completion, nullptr);
+ }
+
+ static G2DStatus submit_commands(const G2DCommand *commands, uint32_t count, G2DFence *const *dependencies,
+@@ -1554,8 +1566,12 @@
+         uint64_t elapsed = g2d_platform_now() - started;
+         if (elapsed >= timeout_ns) return G2D_TIMED_OUT;
+         uint64_t remaining = timeout_ns - elapsed;
+-        if (!wait_for_completion ||
+-            !g2d_platform_wait_completion(&fence->completion_event, observed, remaining))
++        const bool completion_wait = wait_for_completion &&
++            (fence->return_record
++                 ? g2d_platform_wait_completion_observed(&fence->completion_event, observed, remaining,
++                                                        &fence->return_record->futex)
++                 : g2d_platform_wait_completion(&fence->completion_event, observed, remaining));
++        if (!completion_wait)
+             g2d_platform_sleep(remaining < 1000000ULL ? remaining : 1000000ULL);
+     }
+ }
+--- a/kernel/graphics2d/internal.h
++++ b/kernel/graphics2d/internal.h
+@@ -65,6 +65,9 @@
+ void      g2d_platform_sleep(uint64_t duration_ns);
+ bool      g2d_platform_wait_completion(uint32_t *event, uint32_t expected, uint64_t duration_ns);
+ void      g2d_platform_notify_completion(uint32_t *event);
++struct KernelFutexObservation;
++bool      g2d_platform_wait_completion_observed(uint32_t *event, uint32_t expected, uint64_t duration_ns,
++                                                KernelFutexObservation *observation);
+ G2DStatus g2d_platform_start_worker();
+ void      g2d_platform_notify_worker();
+ // Drain productive transitions without a timer sleep between queue steps.
+--- a/kernel/graphics2d/platform.cpp
++++ b/kernel/graphics2d/platform.cpp
+@@ -8,6 +8,7 @@
+ #include <task/scheduler.h>
+
+ #include "internal.h"
++#include "render_return_trace.h"
+
+ extern uint64_t nanoTime();
+ extern uint64_t bootNanoTime();
+@@ -73,13 +74,26 @@
+     scheduler_sleep_ns(duration_ns);
+ }
+
+-bool g2d_platform_wait_completion(uint32_t *event, uint32_t expected, uint64_t duration_ns)
++bool g2d_platform_wait_completion_observed(uint32_t *event, uint32_t expected, uint64_t duration_ns,
++                                           KernelFutexObservation *observation)
+ {
+     if (!scheduler_is_enabled()) return false;
+     const uint64_t now = bootNanoTime();
+     const uint64_t deadline = duration_ns > ~0ULL - now ? ~0ULL : now + duration_ns;
+-    const int result = futex_wait_kernel(event, expected, deadline);
++    if (observation && !observation->attempt) observation->attempt = render_return_tick();
++    const int result = observation ? futex_wait_kernel_observed(event, expected, deadline, observation)
++                                   : futex_wait_kernel(event, expected, deadline);
++    if (observation)
++    {
++        observation->resumed = render_return_tick();
++        observation->result = result;
++    }
+     return result == 0 || result == -EAGAIN || result == -ETIMEDOUT;
++}
++
++bool g2d_platform_wait_completion(uint32_t *event, uint32_t expected, uint64_t duration_ns)
++{
++    return g2d_platform_wait_completion_observed(event, expected, duration_ns, nullptr);
+ }
+
+ void g2d_platform_notify_completion(uint32_t *event)
+--- a/kernel/graphics2d/render_device.cpp
++++ b/kernel/graphics2d/render_device.cpp
+@@ -20,9 +20,22 @@
+ #include <user/permissions.h>
+
+ #include "internal.h"
++#include "render_return_trace.h"
+
+ extern bool no_interrupt;
+ int         gfx_render_publish_info(const GpuPciDevice &pci);
++G2DStatus g2d_submit_external_recorded(G2DExternalCallback, void *, G2DExternalRelease, G2DFence **,
++                                      RenderReturnRecord *);
++
++struct RenderReturnLedger
++{
++    uint64_t magic;
++    uint32_t record_bytes, capacity, issued, reserved;
++    RenderReturnRecord records[32768];
++};
++extern "C" {
++alignas(64) RenderReturnLedger xj380_render_return_ledger;
++}
+
+ struct GfxCapturedImage
+ {
+@@ -95,6 +108,45 @@
+     Resource         *retire_after_detach;
+     bool              retirement_quarantined;
+     bool              submission_pending;
++    RenderReturnRecord *return_record;
++};
++
++class RenderReturnScope {
++  public:
++    RenderReturnRecord *record{};
++
++    RenderReturnScope(bool enabled, uint32_t context, uint32_t bytes, uint32_t flags)
++    {
++        if (!enabled) return;
++        auto &ledger = xj380_render_return_ledger;
++        const uint32_t slot = __atomic_fetch_add(&ledger.issued, 1U, __ATOMIC_RELAXED);
++        if (!slot)
++        {
++            ledger.magic = 0x314e5254524a5858ULL; // XXJRTRN1
++            ledger.record_bytes = sizeof(RenderReturnRecord);
++            ledger.capacity = sizeof(ledger.records) / sizeof(*ledger.records);
++        }
++        if (slot >= sizeof(ledger.records) / sizeof(*ledger.records)) return;
++        record = &ledger.records[slot];
++        record->ioctl_entry = render_return_tick();
++        if (!(slot & 127U))
++        {
++            record->anchor_boot = bootNanoTime();
++            record->anchor_after = render_return_tick();
++        }
++        record->context = context;
++        record->tid = uint32_t(get_current_task()->tid);
++        record->bytes = bytes;
++        record->flags = flags;
++        record->result = -EIO;
++    }
++
++    ~RenderReturnScope()
++    {
++        if (!record) return;
++        record->ioctl_end = render_return_tick();
++        __atomic_store_n(&record->caller_done, 1U, __ATOMIC_RELEASE);
++    }
+ };
+
+ // Device ioctls have their own IRQ contract. This scope admits blocking work
+@@ -183,7 +235,9 @@
+ G2DStatus run_call(void *opaque)
+ {
+     auto     *call   = static_cast<Call *>(opaque);
++    if (call->return_record) call->return_record->worker_enter = render_return_tick();
+     G2DStatus status = call->callback(call->device, &call->request);
++    if (call->return_record) call->return_record->backend_complete = render_return_tick();
+     if (status == G2D_OK)
+     {
+         if (call->retire_after_detach) call->retirement_quarantined = release_detached_resource(call);
+@@ -203,7 +257,7 @@
+     free(call);
+ }
+
+-int execute(GfxRenderRequest &request, Resource *retire_after_detach = NULL)
++int execute(GfxRenderRequest &request, Resource *retire_after_detach = NULL, RenderReturnRecord *record = nullptr)
+ {
+     if (retire_after_detach && request.operation != GFX_RENDER_DETACH) return -EINVAL;
+     request.abi_version = GFX_RENDER_ABI_VERSION;
+@@ -214,6 +268,7 @@
+     call->callback            = backend_callback;
+     call->request             = request;
+     call->retire_after_detach = retire_after_detach;
++    call->return_record       = record;
+     if (request.operation == GFX_RENDER_SUBMIT)
+     {
+         // The handle list is advisory. An opaque VirGL submission can use
+@@ -223,9 +278,11 @@
+     }
+     G2DFence *fence = NULL;
+     G2DStatus status;
++    if (record) record->enqueue_attempt = render_return_tick();
+     do
+     {
+-        status = g2d_submit_external(run_call, call, release_call, &fence);
++        status = record ? g2d_submit_external_recorded(run_call, call, release_call, &fence, record)
++                        : g2d_submit_external(run_call, call, release_call, &fence);
+         if (status == G2D_BUSY) scheduler_sleep_ns(1000000);
+     } while (status == G2D_BUSY);
+     if (status != G2D_OK)
+@@ -240,6 +297,7 @@
+     // observer wait. Poll completion separately so a timed-out GPU job unwinds.
+     while ((status = g2d_fence_poll(fence)) == G2D_PENDING)
+         g2d_fence_wait(fence, 1000000000ULL);
++    if (record) record->wait_complete = render_return_tick();
+     request = call->request;
+     // Preserve the previous quarantine behavior, but leave potentially blocking
+     // serial output on the producer after the worker has published completion.
+@@ -762,7 +820,7 @@
+            args.handle_count <= 16384;
+ }
+
+-int submit(RenderFile *file, const Submit &args, void *commands, const uint32_t *handles)
++int submit(RenderFile *file, const Submit &args, void *commands, const uint32_t *handles, RenderReturnRecord *record)
+ {
+     for (uint32_t index = 0; index < args.handle_count; ++index)
+         if (!find_buffer(file, handles[index])) return -ENOENT;
+@@ -770,7 +828,7 @@
+     auto request  = operation(file, GFX_RENDER_SUBMIT);
+     request.data  = commands;
+     request.bytes = args.bytes;
+-    int result    = execute(request);
++    int result    = execute(request, nullptr, record);
+     if (!result)
+     {
+         ++file->submissions;
+@@ -1246,6 +1304,10 @@
+         if (busy) return -EBUSY;
+         return copy_out(user, &args, bytes) ? 0 : -EFAULT;
+     }
++    RenderReturnScope return_trace(number == 0x42, file->context,
++                                    number == 0x42 ? args.submit.bytes : 0,
++                                    number == 0x42 ? args.submit.flags : 0);
++    auto *record = return_trace.record;
+     void       *commands = NULL, *nested_output = NULL;
+     uint32_t    nested_bytes = 0;
+     uint32_t   *handles      = NULL;
+@@ -1287,7 +1349,9 @@
+         }
+     }
+     {
++        if (record) record->lock_attempt = render_return_tick();
+         FileLock lock(&file->lock);
++        if (record) record->locked = render_return_tick();
+         switch (number)
+         {
+         case 9: {
+@@ -1303,7 +1367,7 @@
+             if (!find_buffer(file, args.map.handle) || args.map.padding) return -EINVAL;
+             args.map.offset = uint64_t(args.map.handle) * map_slot;
+             break;
+-        case 0x42: result = submit(file, args.submit, commands, handles); break;
++        case 0x42: result = submit(file, args.submit, commands, handles, record); break;
+         case 0x44:
+             result = create_buffer(file, args.create);
+             if (result && !file->reported_create_error)
+@@ -1391,15 +1455,18 @@
+         default: return unsupported_ioctl(file, request);
+         }
+     }
++    if (record) record->unlocked = render_return_tick();
+     free(commands);
+     free(handles);
+     if (!result && number == 0x42 && (args.submit.flags & 2U))
+     {
++        if (record) record->sync_begin = render_return_tick();
+         CompletedSync completed{};
+         completed.timestamp_ns = bootNanoTime();
+         const char name[] = "virgl-submit";
+         memcpy(completed.name, name, sizeof(name));
+         int fd = publish_completed_sync(completed, output_fence);
++        if (record) record->sync_end = render_return_tick();
+         if (fd < 0)
+             result = fd;
+         else
+@@ -1427,6 +1494,11 @@
+             withdraw_sync_file(args.submit.fence_fd, output_fence);
+         result = -EFAULT;
+     }
++    if (record)
++    {
++        record->copy_end = render_return_tick();
++        record->result = result;
++    }
+     return result;
+ }
+
+--- /dev/null
++++ b/kernel/graphics2d/render_return_trace.h
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <stdint.h>
++#include <task/futex.h>
++
++// Boot-lifetime storage for the diagnostic kernel. The caller and executor
++// own separate fields. The two end stamps commit their respective writes.
++struct RenderReturnRecord
++{
++    uint64_t ioctl_entry, anchor_after, anchor_boot, lock_attempt, locked;
++    uint64_t enqueue_attempt, worker_enter, backend_complete, completion_publish, notify_end;
++    uint64_t wait_complete, unlocked, sync_begin, sync_end, copy_end, ioctl_end;
++    KernelFutexObservation futex;
++    uint32_t context, tid, bytes, flags;
++    int32_t  result;
++    uint32_t caller_done;
++};
++static_assert(sizeof(RenderReturnRecord) == 200, "Render return recorder format");
++
++inline uint64_t render_return_tick()
++{
++    uint32_t low, high;
++    asm volatile("lfence; rdtsc; lfence" : "=a"(low), "=d"(high) :: "memory");
++    return uint64_t(high) << 32 | low;
++}
+--- a/tests/test_futex_exit.py
++++ b/tests/test_futex_exit.py
+@@ -9,6 +9,13 @@
+
+ ROOT = Path(__file__).resolve().parents[1]
+
++def add_observation_stub(work):
++    header = (ROOT / "OpenXJ380/include/task/futex.h").read_text()
++    path = work / "task/futex.h"
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text("#pragma once\n" + header[header.index("struct KernelFutexObservation"):
++                                              header.index("int futex_wait_kernel_observed")])
++
+
+ class FutexExitTests(unittest.TestCase):
+     def test_kernel_events_broadcast_races_cancellation_and_fallback(self):
+@@ -19,6 +26,7 @@
+                 path = work / name
+                 path.parent.mkdir(parents=True, exist_ok=True)
+                 path.write_text("#pragma once\n")
++            add_observation_stub(work)
+             source = (ROOT / 'OpenXJ380/kernel/task/poll.cpp').read_text()
+             (work / 'poll_event_production.inc').write_text(source[source.index('static uint32_t readiness_generation;'):
+                                                                  source.index('uint32_t epoll_to_poll_comp(')])
+@@ -43,6 +51,7 @@
+                 path = work / name
+                 path.parent.mkdir(parents=True, exist_ok=True)
+                 path.write_text("#pragma once\n")
++            add_observation_stub(work)
+             harness = (ROOT / "tests/futex_exit_harness.cpp").read_text().replace(
+                 "FUTEX_PRODUCTION_SOURCE", str(ROOT / "OpenXJ380/kernel/task/futex.cpp"))
+             signal = (ROOT / "OpenXJ380/kernel/syscall/signal.cpp").read_text()
+--- a/tests/futex_exit_harness.cpp
++++ b/tests/futex_exit_harness.cpp
+@@ -7,7 +7,7 @@
+ #include <stdexcept>
+
+ enum TaskStatus { RUNNING, START, WAIT, DEATH, OUT };
+-struct Task { TaskStatus status; bool kernel_exit_pending; uint64_t signal, blocked; } task;
++struct Task { TaskStatus status; bool kernel_exit_pending; uint64_t signal, blocked; unsigned cpu_id = 2; } task;
+ using tcb_t = Task *;
+ struct page_directory_t {} directory;
+ struct spin_t { bool locked; };
+@@ -157,7 +157,10 @@
+         futex_notify_kernel_reschedule(&value);
+         assert(*event == 1 && task.status == START && reschedules == 1);
+     };
+-    assert(futex_wait_kernel(&value, 0, ~0ULL) == 0 && waits == 1 && wakes == 1);
++    KernelFutexObservation observed{};
++    assert(futex_wait_kernel_observed(&value, 0, ~0ULL, &observed) == 0 && waits == 1 && wakes == 1);
++    assert(observed.queued && observed.registrations == 1 && observed.notifications == 1);
++    assert(observed.wait_cpu == 2 && observed.status_on_notify == WAIT && observed.wake_cpu == 2);
+     reset();
+     value = 0;
+     on_wait = [&](const uint32_t *event) {
+--- a/tests/kernel_event_harness.cpp
++++ b/tests/kernel_event_harness.cpp
+@@ -16,6 +16,7 @@
+ {
+     TaskStatus status = RUNNING;
+     bool interrupted = false;
++    unsigned cpu_id = 1;
+     std::mutex queue;
+     std::condition_variable ready;
+ };
+--- a/tests/test_mesa_render.py
++++ b/tests/test_mesa_render.py
+@@ -5,6 +5,7 @@
+ import tempfile
+ import unittest
+ from test_elf_loader import function
++from test_futex_exit import add_observation_stub
+
+ ROOT = Path(__file__).resolve().parents[1]
+
+@@ -12,17 +13,18 @@
+ class MesaRenderWaitTests(unittest.TestCase):
+     def test_device_timeout_completes_instead_of_being_retried_forever(self):
+         source = (ROOT / "kernel/graphics2d/render_device.cpp").read_text()
+-        declaration = source[source.index("struct Call\n"):source.index("// Device ioctls")]
++        declaration = source[source.index("struct Call\n"):source.index("class RenderReturnScope")]
+         declaration += "\nbool release_detached_resource(Call *call);\n"
+         body = declaration + "\n" + "\n".join(function(source, name) for name in (
+             "void finish_submission(", "G2DStatus run_call(", "void release_call(", "int execute("))
+         with tempfile.TemporaryDirectory(prefix="xj380-render-wait-") as temporary:
+             work = Path(temporary)
++            add_observation_stub(work)
+             (work / "mesa_render_wait.inc").write_text(body)
+             binary = work / "render-wait"
+             subprocess.run([os.environ.get("CXX", "clang++"), "-std=gnu++17", "-O1", "-g",
+                             "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
+-                            "-fno-omit-frame-pointer", "-idirafter", str(ROOT / "include"), "-I", str(work),
++                            "-fno-omit-frame-pointer", "-idirafter", str(ROOT / "include"), "-I", str(work), "-I", str(ROOT),
+                             str(ROOT / "tests/mesa_render_wait_harness.cpp"), "-o", str(binary)], check=True)
+             subprocess.run([str(binary)], check=True, timeout=15)
+
+--- a/tests/mesa_render_wait_harness.cpp
++++ b/tests/mesa_render_wait_harness.cpp
+@@ -7,6 +7,7 @@
+ #include <cstdlib>
+ #include <graphics/accel2d_external.h>
+ #include <graphics/render_device.h>
++#include "kernel/graphics2d/render_return_trace.h"
+
+ struct G2DFence
+ {
+@@ -54,6 +55,12 @@
+     if (rejected_result != G2D_OK) return rejected_result;
+     *output = new G2DFence{callback, release, context, G2D_PENDING};
+     return G2D_OK;
++}
++
++G2DStatus g2d_submit_external_recorded(G2DExternalCallback callback, void *context, G2DExternalRelease release,
++                                      G2DFence **output, RenderReturnRecord *)
++{
++    return g2d_submit_external(callback, context, release, output);
+ }
+
+ extern "C" G2DStatus g2d_fence_poll(const G2DFence *fence)
+--- a/tests/test_mesa_sync_file.py
++++ b/tests/test_mesa_sync_file.py
+@@ -6,6 +6,7 @@
+ import unittest
+
+ from test_elf_loader import function
++from test_futex_exit import add_observation_stub
+
+ ROOT = Path(__file__).resolve().parents[1]
+
+@@ -14,9 +15,12 @@
+     def test_completion_publication_and_retirement(self):
+         source = (ROOT / 'kernel/graphics2d/render_device.cpp').read_text()
+         declarations = source[source.index('struct Resource\n'):source.index('struct Call\n')]
++        declarations += source[source.index('struct RenderReturnLedger\n'):source.index('struct GfxCapturedImage\n')]
++        declarations += source[source.index('class RenderReturnScope'):source.index('// Device ioctls')]
+         declarations += source[source.index('struct Version\n'):source.index('int export_prime(')]
+         with tempfile.TemporaryDirectory(prefix='xj380-sync-file-') as temporary:
+             work = Path(temporary)
++            add_observation_stub(work)
+             (work / 'render-types.inc').write_text(declarations)
+             (work / 'render-ioctl.inc').write_text('\n\n'.join(function(source, name) for name in (
+                 'GfxRenderRequest operation(', 'Buffer *find_buffer(', 'bool valid_submit(', 'int submit(',
+--- a/tests/mesa_sync_file_harness.cpp
++++ b/tests/mesa_sync_file_harness.cpp
+@@ -11,6 +11,7 @@
+ #include <graphics/render_device.h>
+ #include <graphics/render_image.h>
+ #include <graphics/render_capture_abi.h>
++#include "kernel/graphics2d/render_return_trace.h"
+
+ using errno_t = int;
+ using mutex_t = int;
+@@ -47,7 +48,7 @@
+ fd_file_handle *replacement;
+ void close_sync_file(void *);
+
+-struct Task { void *parent_group; } task{&task};
++struct Task { void *parent_group; unsigned tid = 1; } task{&task};
+ Task *get_current_task() { return &task; }
+ void *task_effective_user() { return &task; }
+ uint32_t user_uid(void *) { return 1000; }
+@@ -196,7 +197,13 @@
+ bool gfx_prime_is_file(vfs_node_t) { return false; }
+ void resource_busy(Resource *) {}
+ void resource_idle(Resource *) {}
+-int execute(GfxRenderRequest &request)
++int query_prime_image(RenderFile *, GfxRenderPrimeImage &)
++{
++    assert(false && "The synchronous fence fixture does not query PRIME images");
++    return -EOPNOTSUPP;
++}
++
++int execute(GfxRenderRequest &request, Resource * = nullptr, RenderReturnRecord * = nullptr)
+ {
+     assert(request.operation == GFX_RENDER_SUBMIT && request.data && request.bytes == sizeof(uint32_t));
+     inside_execute = true;

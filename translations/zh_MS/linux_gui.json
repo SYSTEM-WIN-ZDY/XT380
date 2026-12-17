@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Linux 应用",
+  "linux_gui.choose": "选择一个 Linux 应用",
+  "linux_gui.absolute_path": "选择带有绝对路径的应用。",
+  "linux_gui.access_denied": "没有授予请求的文件访问。",
+  "linux_gui.runtime_failed": "私有显示目录不可用。",
+  "linux_gui.peer_failed": "本地显示服务有不同的所有者。",
+  "linux_gui.display_failed": "本地显示服务不可用。",
+  "linux_gui.environment_failed": "应用环境未能准备。",
+  "linux_gui.exec_failed": "应用未能打开。",
+  "linux_gui.picker_failed": "应用选择器未能打开。",
+  "linux_gui.home_failed": "用户家目录未能打开。",
+  "linux_gui.directory_failed": "应用的工作目录未能打开。",
+  "linux_gui.x11_failed": "X11 显示服务未能启动。",
+  "linux_gui.desktop_invalid": "应用快捷方式无效或不受支持。"
+}

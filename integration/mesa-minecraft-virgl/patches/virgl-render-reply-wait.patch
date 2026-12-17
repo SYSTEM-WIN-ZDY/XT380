@@ -1,0 +1,367 @@
+--- a/kmod/graphics/gpu/virtio_transport.h
++++ b/kmod/graphics/gpu/virtio_transport.h
+@@ -25,7 +25,24 @@
+     uint64_t notifications{};
+     uint64_t batch_groups{};
+     uint64_t batch_requests{};
++    uint64_t render_waits{};
++    uint64_t render_status_reads{};
++    uint64_t render_sleeps{};
+ };
++
++enum class VirtioReplyWait { Timed, Scanout, FencedRender };
++
++struct VirtioReplyTiming
++{
++    uint64_t status_start{}, status_end{}, collect_end{};
++};
++
++inline uint64_t virtio_reply_tsc()
++{
++    uint32_t low, high;
++    __asm__ volatile("lfence; rdtsc; lfence" : "=a"(low), "=d"(high) :: "memory");
++    return (uint64_t(high) << 32) | low;
++}
+
+ class VirtioTransport {
+   public:
+@@ -37,7 +54,8 @@
+     G2DStatus submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token);
+     G2DStatus collect(uint16_t queue, uint64_t token, void *response, uint32_t capacity, uint32_t *bytes);
+     G2DStatus exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity, uint32_t *received,
+-                       uint64_t timeout_ns = G2D_DEVICE_TIMEOUT_NS, bool poll_short_reply = false);
++                       uint64_t timeout_ns = G2D_DEVICE_TIMEOUT_NS, VirtioReplyWait wait = VirtioReplyWait::Timed,
++                       VirtioReplyTiming *timing = nullptr);
+     // Equally sized control requests and replies. Notify once per group of
+     // available descriptors and retire every response before returning OK.
+     G2DStatus exchange_batch(const void *requests, uint32_t request_bytes, void *responses, uint32_t response_bytes,
+@@ -79,6 +97,8 @@
+     VirtioTransportStats stats_{};
+     bool              live_{}, bound_{}, reset_acknowledged_{};
+     SplitQueue        queues_[2];
++    G2DStatus         wait_render_reply(uint64_t token, void *response, uint32_t capacity, uint32_t *received,
++                                        uint64_t started, uint64_t timeout_ns, VirtioReplyTiming *timing);
+     G2DStatus         discover();
+     G2DStatus         activate(uint64_t required, uint64_t optional);
+ };
+--- a/kmod/graphics/gpu/virtio_transport.cpp
++++ b/kmod/graphics/gpu/virtio_transport.cpp
+@@ -2,6 +2,8 @@
+
+ namespace gpu {
+ namespace {
++constexpr uint64_t kRenderStatusIntervalNs = 8000000;
++
+ uint32_t read(volatile uint8_t *base, unsigned offset, unsigned width)
+ {
+     if (width == 1) return base[offset];
+@@ -193,13 +195,16 @@
+ }
+
+ G2DStatus VirtioTransport::exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity,
+-                                    uint32_t *received, uint64_t timeout_ns, bool poll_short_reply)
++                                    uint32_t *received, uint64_t timeout_ns, VirtioReplyWait wait,
++                                    VirtioReplyTiming *timing)
+ {
+     uint64_t  token;
+     G2DStatus status = submit(0, request, bytes, capacity, &token);
+     if (status != G2D_OK) return status;
+     uint64_t started = gpu_now_ns();
+-    if (poll_short_reply)
++    if (wait == VirtioReplyWait::FencedRender)
++        return wait_render_reply(token, response, capacity, received, started, timeout_ns, timing);
++    if (wait == VirtioReplyWait::Scanout)
+     {
+         // SET_SCANOUT usually returns before a timed sleep would resume. Check
+         // only the coherent used ring in this short window, without PCI MMIO
+@@ -218,6 +223,41 @@
+         status = collect(0, token, response, capacity, received);
+         if (status != G2D_PENDING) return status;
+         if (gpu_now_ns() - started >= timeout_ns) return G2D_TIMED_OUT;
++        gpu_sleep_ns(100000ULL);
++    }
++}
++
++G2DStatus VirtioTransport::wait_render_reply(uint64_t token, void *response, uint32_t capacity, uint32_t *received,
++                                            uint64_t started, uint64_t timeout_ns, VirtioReplyTiming *timing)
++{
++    ++stats_.render_waits;
++    uint64_t last_status = started;
++    for (;;)
++    {
++        // The used index is a coherent hint. Check PCI status periodically
++        // while idle and before consuming any completion or reporting timeout.
++        const bool ready = kRenderStatusIntervalNs != 0 && queues_[0].completion_visible();
++        uint64_t now = kRenderStatusIntervalNs != 0 && !ready ? gpu_now_ns() : started;
++        if (kRenderStatusIntervalNs == 0 || ready || now - last_status >= kRenderStatusIntervalNs ||
++            now - started >= timeout_ns)
++        {
++            if (!live_) return G2D_DEVICE_LOST;
++            ++stats_.render_status_reads;
++            const uint64_t before = timing ? virtio_reply_tsc() : 0;
++            const uint8_t device_status = read(common_, 20, 1);
++            const uint64_t after = timing ? virtio_reply_tsc() : 0;
++            if (device_status & 0xc0) return G2D_DEVICE_LOST;
++            const G2DStatus status = queues_[0].collect(token, response, capacity, received);
++            if (status != G2D_PENDING)
++            {
++                if (timing && status == G2D_OK) *timing = {before, after, virtio_reply_tsc()};
++                return status;
++            }
++            now = gpu_now_ns();
++            last_status = now;
++        }
++        if (now - started >= timeout_ns) return G2D_TIMED_OUT;
++        ++stats_.render_sleeps;
+         gpu_sleep_ns(100000ULL);
+     }
+ }
+--- a/kmod/graphics/gpu/virtio_gpu.h
++++ b/kmod/graphics/gpu/virtio_gpu.h
+@@ -132,6 +132,22 @@
+     uint64_t        render_retired_generation_{};
+     bool            render_online_{};
+     uint32_t        next_render_context_{2};
++    struct ReplySample
++    {
++        uint32_t context;
++        uint64_t fence;
++        VirtioReplyTiming timing;
++    };
++    struct ReplyClock
++    {
++        uint64_t before, boot, after;
++    };
++    static constexpr uint32_t kReplySamples = 768;
++    static ReplyClock reply_clock();
++    void            report_reply_samples(uint32_t context);
++    ReplySample     reply_samples_[kReplySamples]{};
++    ReplyClock      reply_clock_start_{};
++    uint32_t        reply_submits_{}, reply_samples_used_{}, reply_samples_dropped_{};
+     G2DStatus       rpc(void *request, uint32_t bytes, uint32_t expected, void *response, uint32_t capacity,
+                          bool user_command = false);
+     G2DStatus       command(void *request, uint32_t bytes, bool user_command = false);
+--- a/kmod/graphics/gpu/virtio_gpu.cpp
++++ b/kmod/graphics/gpu/virtio_gpu.cpp
+@@ -3,6 +3,7 @@
+ #include "virgl_pixel.h"
+ #include <graphics/accel2d_driver3.h>
+ extern void write_serial_fmt(const char *, ...);
++extern uint64_t bootNanoTime();
+
+ extern "C" void *malloc(__SIZE_TYPE__);
+ extern "C" void  free(void *);
+@@ -142,6 +143,40 @@
+         memcpy(backing + y * stride + x_offset, pixels + y * host.desc.stride_bytes + x_offset, row_bytes);
+ }
+ } // namespace
++
++VirtioGpu::ReplyClock VirtioGpu::reply_clock()
++{
++    const uint64_t before = virtio_reply_tsc();
++    const uint64_t boot = bootNanoTime();
++    return {before, boot, virtio_reply_tsc()};
++}
++
++void VirtioGpu::report_reply_samples(uint32_t context)
++{
++    if (!reply_samples_used_) return;
++    const auto end = reply_clock();
++    const auto start = reply_clock_start_;
++    write_serial_fmt("virgl reply anchors %u %llu %llu %llu %llu %llu %llu %u\n", context,
++                     start.before, start.boot, start.after, end.before, end.boot, end.after, reply_samples_dropped_);
++    uint32_t retained = 0;
++    uint32_t emitted = 0;
++    for (uint32_t index = 0; index < reply_samples_used_; ++index)
++    {
++        const auto &sample = reply_samples_[index];
++        if (sample.context != context)
++        {
++            reply_samples_[retained++] = sample;
++            continue;
++        }
++        const auto &timing = sample.timing;
++        write_serial_fmt("virgl reply sample %u %llu %llu %llu %llu\n", context, sample.fence,
++                         timing.status_start, timing.status_end, timing.collect_end);
++        ++emitted;
++    }
++    reply_samples_used_ = retained;
++    if (!retained) reply_clock_start_ = {};
++    write_serial_fmt("virgl reply samples %u %u\n", context, emitted);
++}
+
+ G2DStatus VirtioGpu::rpc(void *request, uint32_t bytes, uint32_t expected, void *response, uint32_t capacity,
+                         bool user_command)
+@@ -155,8 +190,17 @@
+     // Only a primary GL scanout switch has both frequent use and a measured
+     // short host reply. Leave resource work, flush and basic VirtIO unchanged.
+     const bool short_reply = header->type == 0x103 && header->context == 0 && !user_command && has_3d() && context_ == 2;
++    const bool render_submit = header->type == 0x207 && header->context > 2 && user_command;
++    auto wait = VirtioReplyWait::Timed;
++    if (render_submit) wait = VirtioReplyWait::FencedRender;
++    else if (short_reply) wait = VirtioReplyWait::Scanout;
++    // Sample only 1/32 render replies. Keep serial output off the hot path
++    // and anchor the TSC to the guest monotonic clock outside the wait loop.
++    const bool sample = render_submit && ((reply_submits_++ & 31U) == 0);
++    if (sample && !reply_clock_start_.boot) reply_clock_start_ = reply_clock();
++    VirtioReplyTiming timing{};
+     G2DStatus status = transport_.exchange(request, bytes, response, capacity, &received,
+-                                           G2D_DEVICE_TIMEOUT_NS, short_reply);
++                                           G2D_DEVICE_TIMEOUT_NS, wait, sample ? &timing : nullptr);
+     if (status == G2D_OK)
+     {
+         auto *reply = static_cast<const Header *>(response);
+@@ -167,6 +211,13 @@
+             return G2D_INVALID;
+         if (received < capacity || reply->type != expected || !(reply->flags & 1) || reply->fence != fence)
+             status = G2D_DEVICE_LOST;
++    }
++    if (sample && status == G2D_OK && timing.collect_end)
++    {
++        if (reply_samples_used_ < kReplySamples)
++            reply_samples_[reply_samples_used_++] = {header->context, fence, timing};
++        else
++            ++reply_samples_dropped_;
+     }
+     if (status != G2D_OK)
+     {
+@@ -897,6 +948,9 @@
+                          "batch_requests=%llu close_status=%d\n",
+                          request->context, stats.requests, stats.notifications, stats.batch_groups,
+                          stats.batch_requests, int(status));
++        write_serial_fmt("virgl reply counters %u %llu %llu %llu\n", request->context, stats.render_waits,
++                         stats.render_status_reads, stats.render_sleeps);
++        device.report_reply_samples(request->context);
+         break;
+     }
+     case GFX_RENDER_CAPS: {
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -40,6 +40,7 @@
+     bool short_reply{};
+     uint8_t status_after_reply{};
+     bool reply_after_wait{};
++    unsigned reply_after_sleeps{1}, reset_after_sleeps{};
+     unsigned set_reply_after_probes{}, set_probes{};
+
+     void probe_set()
+@@ -192,7 +193,9 @@
+     now += 1000000;
+     ++sleeps;
+     status_update();
+-    if (active_transfer && active_transfer->reply_after_wait) active_transfer->reply();
++    if (active_transfer && active_transfer->reply_after_wait && sleeps >= active_transfer->reply_after_sleeps)
++        active_transfer->reply();
++    if (active_transfer && active_transfer->reset_after_sleeps == sleeps) common[20] = common[20] | 0x40;
+ }
+
+ extern "C" G2DStatus gpu_dma_allocate(uint64_t bytes, GpuDmaBuffer *buffer)
+@@ -242,6 +245,7 @@
+ }
+
+ void write_serial_fmt(const char *, ...) {}
++uint64_t bootNanoTime() { return gpu_now_ns(); }
+
+ namespace {
+ void scanout_rpc_busy_is_a_device_fault()
+@@ -264,6 +268,51 @@
+     assert(d.gpu.stop() == G2D_OK && live.empty());
+     resetting = false;
+
++}
++
++void fenced_render_wait()
++{
++    for (unsigned scenario = 0; scenario < 4; ++scenario)
++    {
++        Device d;
++        auto &transport = d.gpu.transport_;
++        transport.notify_ = d.registers.data() + 224;
++        auto &queue = transport.queues_[0];
++        assert(queue.initialize(4) == G2D_OK);
++        now = sleeps = 0;
++        TransferModel model{queue};
++        model.reply_after_wait = true;
++        model.reply_after_sleeps = scenario < 2 ? 10 : ~0U;
++        if (scenario == 1) model.status_after_reply = 0x40;
++        if (scenario == 3) model.reset_after_sleeps = 1;
++        active_transfer = &model;
++        const uint32_t request[6] = {0x207, 1, 20, 0, 3, 0};
++        uint32_t response[6]{};
++        uint32_t received = 0;
++        gpu::VirtioReplyTiming timing{};
++        const G2DStatus expected[] = {G2D_OK, G2D_DEVICE_LOST, G2D_TIMED_OUT, G2D_DEVICE_LOST};
++        assert(transport.exchange(request, sizeof(request), response, sizeof(response), &received, 12000000,
++                                  gpu::VirtioReplyWait::FencedRender, &timing) == expected[scenario]);
++        const auto stats = transport.stats();
++        assert(stats.render_waits == 1 && stats.render_sleeps == sleeps && stats.render_status_reads > 0);
++        if (!scenario)
++        {
++            assert(received == sizeof(response) && response[0] == 0x1100 && response[2] == request[2]);
++            assert(sleeps == 10 && timing.status_start <= timing.status_end && timing.status_end <= timing.collect_end);
++            assert(timing.status_start && queue.outstanding_ == 0);
++        }
++        else
++        {
++            assert(!received && !timing.collect_end && queue.outstanding_ == 1);
++            if (scenario == 1) assert(sleeps == 10 && queue.completion_visible());
++            if (scenario == 2) assert(sleeps == 12 && !queue.completion_visible());
++            if (scenario == 3) assert(sleeps <= 8 && !queue.completion_visible());
++        }
++        active_transfer = nullptr;
++        d.reset_behavior(0);
++        assert(d.gpu.stop() == G2D_OK && live.empty());
++        resetting = false;
++    }
+ }
+
+ void fenced_scanout()
+@@ -1005,6 +1054,7 @@
+     reuse_retired_desktop_surface();
+     reuse_completed_capture_target();
+     capture_spare_view_failure_keeps_backing();
++    fenced_render_wait();
+     fenced_scanout();
+     scanout_rpc_busy_is_a_device_fault();
+     texture_uploads();
+--- a/tests/virgl_caps_harness.cpp
++++ b/tests/virgl_caps_harness.cpp
+@@ -155,7 +155,7 @@
+ }
+
+ G2DStatus VirtioTransport::exchange(const void *opaque, uint32_t bytes, void *output, uint32_t capacity,
+-                                    uint32_t *received, uint64_t, bool)
++                                    uint32_t *received, uint64_t, VirtioReplyWait, VirtioReplyTiming *)
+ {
+     ++exchanges;
+     auto &input = *static_cast<const Header *>(opaque);
+@@ -227,6 +227,18 @@
+     return G2D_UNSUPPORTED;
+ }
+
++G2DStatus VirtioTransport::submit(uint16_t, const void *, uint32_t, uint32_t, uint64_t *)
++{
++    assert(false && "The capset fixture does not submit asynchronous work");
++    return G2D_UNSUPPORTED;
++}
++
++G2DStatus VirtioTransport::collect(uint16_t, uint64_t, void *, uint32_t, uint32_t *)
++{
++    assert(false && "The capset fixture does not have asynchronous work to collect");
++    return G2D_UNSUPPORTED;
++}
++
+ G2DStatus VirtioTransport::stop()
+ {
+     live_               = false;
+@@ -236,6 +248,10 @@
+ } // namespace gpu
+
+ void write_serial_fmt(const char *, ...) {}
++uint64_t bootNanoTime() { return 1; }
++extern "C" uint64_t gpu_now_ns() { assert(false); return 0; }
++extern "C" void gpu_sleep_ns(uint64_t) { assert(false); }
++extern "C" void gpu_dma_release(GpuDmaBuffer *) { assert(false); }
+
+ int main()
+ {

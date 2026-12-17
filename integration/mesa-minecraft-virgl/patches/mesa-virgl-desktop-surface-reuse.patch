@@ -1,0 +1,333 @@
+diff --git a/kmod/graphics/gpu/virgl_backend.cpp b/kmod/graphics/gpu/virgl_backend.cpp
+index 2b733355..c3a16cea 100644
+--- a/kmod/graphics/gpu/virgl_backend.cpp
++++ b/kmod/graphics/gpu/virgl_backend.cpp
+@@ -549,7 +549,9 @@ G2DStatus VirglBackend::create(void *context, const G2DSurfaceDesc *desc, void *
+     *object                  = nullptr;
+     VirtioResource *resource = nullptr;
+     auto           &self     = *static_cast<VirglBackend *>(context);
+-    G2DStatus       status   = self.device_.create(*desc, true, 10, &resource);
++    const bool desktop = desc->width == self.display_width_ && desc->height == self.display_height_;
++    G2DStatus status = desktop ? self.device_.create_desktop_surface(*desc, &resource)
++                               : self.device_.create(*desc, true, 10, &resource);
+     if (status == G2D_OK) *object = resource;
+     return status;
+ }
+@@ -558,7 +560,11 @@ void VirglBackend::release(void *context, void *object)
+ {
+     auto &self = *static_cast<VirglBackend *>(context);
+     auto *resource = static_cast<VirtioResource *>(object);
+-    if (!self.device_.cache_capture_target(resource)) self.device_.release(resource);
++    if (self.device_.cache_capture_target(resource)) return;
++    if (resource && resource->desc.width == self.display_width_ && resource->desc.height == self.display_height_ &&
++        self.device_.cache_desktop_surface(resource))
++        return;
++    self.device_.release(resource);
+ }
+ 
+ G2DStatus VirglBackend::capture(void *context, const G2DImageSource *source, void **object)
+diff --git a/kmod/graphics/gpu/virtio_gpu.cpp b/kmod/graphics/gpu/virtio_gpu.cpp
+index e6d2d3ec..d52554f2 100644
+--- a/kmod/graphics/gpu/virtio_gpu.cpp
++++ b/kmod/graphics/gpu/virtio_gpu.cpp
+@@ -13,6 +13,7 @@ namespace {
+ // Wire definitions follow the OASIS VirtIO 1.2 GPU protocol. See NOTICE and docs/GRAPHICS_GPU.md.
+ constexpr uint64_t kVirglFeature = 1ULL << 0;
+ constexpr uint64_t kCaptureSpareBytes = 8ULL * 1024 * 1024;
++constexpr uint64_t kDesktopSpareBytes = 8ULL * 1024 * 1024;
+ 
+ struct Header
+ {
+@@ -358,7 +359,13 @@ G2DStatus VirtioGpu::create(const G2DSurfaceDesc &desc, bool three_dimensional,
+     entry->id                = ++next_resource_;
+     entry->three_dimensional = three_dimensional;
+     entry->top_origin        = three_dimensional && (bind & (1U << 18));
+-    G2DStatus status         = gpu_dma_allocate(uint64_t(desc.width) * 4 * desc.height, &entry->backing);
++    const uint64_t bytes = uint64_t(desc.width) * 4 * desc.height;
++    G2DStatus status = gpu_dma_allocate(bytes, &entry->backing);
++    if (status == G2D_NO_MEMORY && desktop_spare_)
++    {
++        retire_spare(desktop_spare_);
++        status = healthy_ ? gpu_dma_allocate(bytes, &entry->backing) : G2D_DEVICE_LOST;
++    }
+     if (status != G2D_OK)
+     {
+         free(entry);
+@@ -408,6 +415,37 @@ G2DStatus VirtioGpu::create(const G2DSurfaceDesc &desc, bool three_dimensional,
+     return G2D_OK;
+ }
+ 
++G2DStatus VirtioGpu::create_desktop_surface(const G2DSurfaceDesc &desc, VirtioResource **resource)
++{
++    if (!resource) return G2D_INVALID;
++    *resource = nullptr;
++    if (!healthy_ || stopped_ || pending_token_) return G2D_DEVICE_LOST;
++    if (context_ == 1 && desktop_spare_)
++    {
++        if (desktop_spare_->matches_layout(desc))
++        {
++            *resource = desktop_spare_;
++            desktop_spare_ = nullptr;
++            return G2D_OK;
++        }
++        // A different desktop layout must be able to refill the single slot.
++        retire_spare(desktop_spare_);
++    }
++    return create(desc, true, 10, resource);
++}
++
++bool VirtioGpu::cache_desktop_surface(VirtioResource *resource)
++{
++    if (!resource || !healthy_ || stopped_ || pending_token_ || desktop_spare_ || resource->capture_target ||
++        resource->top_origin || !resource->render_view[0] || !resource->sampler_view[0] ||
++        resource->desc.stride_bytes != uint64_t(resource->desc.width) * 4 || resource->backing.bytes > kDesktopSpareBytes)
++        return false;
++    // The executor has retired the last user. Keep the texture and its views
++    // private until a new surface initializes every pixel.
++    desktop_spare_ = resource;
++    return true;
++}
++
+ G2DStatus VirtioGpu::capture_image(const G2DImageSource &source, VirtioResource **resource)
+ {
+     if (!resource) return G2D_INVALID;
+@@ -418,7 +456,7 @@ G2DStatus VirtioGpu::capture_image(const G2DImageSource &source, VirtioResource
+     if (!source.resource || (source.flags & ~G2D_IMAGE_Y_INVERTED) ||
+         source.desc.stride_bytes != uint64_t(source.desc.width) * 4)
+         return G2D_INVALID;
+-    if (capture_spare_ && !capture_spare_->matches_capture(source.desc)) retire_capture_spare();
++    if (capture_spare_ && !capture_spare_->matches_layout(source.desc)) retire_spare(capture_spare_);
+     const uint32_t previous = context_;
+     G2DStatus status = select_context(1);
+     VirtioResource *target = capture_spare_;
+@@ -489,10 +527,10 @@ bool VirtioGpu::cache_capture_target(VirtioResource *resource)
+     return true;
+ }
+ 
+-void VirtioGpu::retire_capture_spare()
++void VirtioGpu::retire_spare(VirtioResource *&slot)
+ {
+-    auto *spare = capture_spare_;
+-    capture_spare_ = nullptr; // release() can enter stop() on a transport failure.
++    auto *spare = slot;
++    slot = nullptr; // release() can enter stop() on a transport failure.
+     if (!spare) return;
+     spare->exposed = false;
+     release(spare);
+@@ -790,7 +828,9 @@ G2DStatus VirtioGpu::stop()
+     capset_bytes_ = 0;
+     for (auto &bounds : capset_bounds_)
+         bounds = {};
+-    retire_capture_spare(); // Reset proved idle, and the slot has no client owner.
++    // Reset proved idle, and neither slot has a client owner.
++    retire_spare(capture_spare_);
++    retire_spare(desktop_spare_);
+     // Other CPU wrapper handles survive reset for release by their core/cache owner.
+     // Do not reclaim even unpublished orphans here: stop may be nested inside
+     // release(resource). Restart can reap those only after release has returned.
+@@ -850,7 +890,7 @@ G2DStatus VirtioGpu::render_request(void *opaque, GfxRenderRequest *request)
+             // Close can arrive before the last window reference retires. Only
+             // another successful capture may start caching released textures.
+             device.capture_reuse_enabled_ = false;
+-            device.retire_capture_spare();
++            device.retire_spare(device.capture_spare_);
+         }
+         const auto stats = device.transport_.stats();
+         write_serial_fmt("render virtio: context=%u requests=%llu notifications=%llu batch_groups=%llu "
+diff --git a/kmod/graphics/gpu/virtio_gpu.h b/kmod/graphics/gpu/virtio_gpu.h
+index d4be0837..a763e81a 100644
+--- a/kmod/graphics/gpu/virtio_gpu.h
++++ b/kmod/graphics/gpu/virtio_gpu.h
+@@ -28,11 +28,10 @@ struct VirtioResource
+     bool            three_dimensional, top_origin, exposed, capture_target;
+     VirtioResource *next;
+ 
+-    bool matches_capture(const G2DSurfaceDesc &source) const
++    bool matches_layout(const G2DSurfaceDesc &layout) const
+     {
+-        return capture_target && desc.width == source.width && desc.height == source.height &&
+-               desc.stride_bytes == source.stride_bytes && desc.format == source.format &&
+-               desc.alpha_mode == source.alpha_mode;
++        return desc.width == layout.width && desc.height == layout.height && desc.stride_bytes == layout.stride_bytes &&
++               desc.format == layout.format && desc.alpha_mode == layout.alpha_mode;
+     }
+ };
+ 
+@@ -55,6 +54,10 @@ class VirtioGpu {
+     G2DStatus capture_image(const G2DImageSource &source, VirtioResource **resource);
+     // FIFO-only handoff after the last user/fence of a private capture retires.
+     bool cache_capture_target(VirtioResource *resource);
++    // Executor only. A new G2D surface must upload or fully overwrite this
++    // private allocation before reading its pixels.
++    G2DStatus create_desktop_surface(const G2DSurfaceDesc &desc, VirtioResource **resource);
++    bool      cache_desktop_surface(VirtioResource *resource);
+     uint32_t  current_context() const
+     {
+         return context_;
+@@ -111,6 +114,7 @@ class VirtioGpu {
+     VirtioTransport transport_;
+     VirtioResource *resources_{};
+     VirtioResource *capture_spare_{};
++    VirtioResource *desktop_spare_{};
+     bool            capture_reuse_enabled_{};
+     void           *capset_{};
+     // Both VirGL capsets use the existing VirGL context type. Keep their
+@@ -132,7 +136,7 @@ class VirtioGpu {
+                          bool user_command = false);
+     G2DStatus       command(void *request, uint32_t bytes, bool user_command = false);
+     G2DStatus       finish_start();
+-    void            retire_capture_spare();
++    void            retire_spare(VirtioResource *&slot);
+     G2DStatus       retire_views(VirtioResource &resource);
+     G2DStatus       upload_pixels(VirtioResource *resource, const G2DSurfaceView &host, const G2DRect &rect,
+                                   const DisplayPatch *patch);
+diff --git a/tests/virtio_restart_harness.cpp b/tests/virtio_restart_harness.cpp
+index a5e02b4f..da7d3115 100644
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -17,7 +17,7 @@ namespace {
+ volatile uint8_t                    *common;
+ uint64_t                             now, next_address = 0x100000;
+ unsigned                             sleeps, acknowledge_after, allocations, releases;
+-bool                                 resetting;
++bool                                 resetting, fail_next_dma;
+ unsigned                             fail_dma_after = ~0U;
+ std::array<uint32_t, 64>             pci{};
+ std::unordered_map<void *, uint64_t> live;
+@@ -197,6 +197,11 @@ extern "C" void gpu_sleep_ns(uint64_t duration)
+ 
+ extern "C" G2DStatus gpu_dma_allocate(uint64_t bytes, GpuDmaBuffer *buffer)
+ {
++    if (fail_next_dma)
++    {
++        fail_next_dma = false;
++        return G2D_NO_MEMORY;
++    }
+     if (allocations >= fail_dma_after) return G2D_NO_MEMORY;
+     void *data = nullptr;
+     assert(posix_memalign(&data, 4096, (bytes + 4095) & ~4095ULL) == 0);
+@@ -775,6 +780,90 @@ void assert_destroy_views(const ControlPacket &packet, uint32_t context, uint32_
+     assert(!std::memcmp(packet.data() + 8, unbind_and_destroy, sizeof(unbind_and_destroy)));
+ }
+ 
++void reuse_retired_desktop_surface()
++{
++    Device d;
++    auto &transport = d.gpu.transport_;
++    transport.notify_ = d.registers.data() + 224;
++    assert(transport.queues_[0].initialize(8) == G2D_OK);
++    d.gpu.context_ = 1;
++    d.gpu.contexts_ = 3;
++    TransferModel model{transport.queues_[0]};
++    active_transfer = &model;
++
++    const G2DSurfaceDesc desc{1280, 768, 1280 * 4, G2D_RGBA8888, G2D_ALPHA_STRAIGHT};
++    gpu::VirtioResource *surface = nullptr;
++    assert(d.gpu.create_desktop_surface(desc, &surface) == G2D_OK && surface);
++    assert(!d.gpu.cache_desktop_surface(surface)); // There are no views worth retaining yet.
++    surface->render_view[0] = 16;
++    surface->sampler_view[0] = 17;
++    assert(d.gpu.select_context(2) == G2D_OK && d.gpu.attach_context(surface) == G2D_OK);
++    surface->render_view[1] = 18;
++    surface->sampler_view[1] = 19;
++    assert(d.gpu.select_context(1) == G2D_OK);
++
++    const auto old_id = surface->id;
++    assert(d.gpu.cache_desktop_surface(surface));
++    const size_t before_reuse = model.packets.size();
++    const unsigned before_allocations = allocations;
++    gpu::VirtioResource *result = nullptr;
++    assert(d.gpu.create_desktop_surface(desc, &result) == G2D_OK && result == surface);
++    assert(model.packets.size() == before_reuse && allocations == before_allocations);
++    assert(result->render_view[0] == 16 && result->sampler_view[0] == 17 &&
++           result->render_view[1] == 18 && result->sampler_view[1] == 19);
++    assert(!d.gpu.desktop_spare_ && d.gpu.cache_desktop_surface(result));
++
++    const uint32_t nop = 0;
++    const G2DDriverFence fence{1, 23};
++    assert(d.gpu.submit_3d(&nop, 1, fence) == G2D_PENDING);
++    assert(d.gpu.create_desktop_surface(desc, &result) == G2D_DEVICE_LOST && !result);
++    assert(d.gpu.desktop_spare_ == surface);
++    model.reply();
++    assert(d.gpu.poll(fence) == G2D_OK);
++
++    auto changed = desc;
++    changed.format = G2D_BGRA8888;
++    const size_t before_switch = model.packets.size();
++    assert(d.gpu.create_desktop_surface(changed, &result) == G2D_OK && !d.gpu.desktop_spare_);
++    assert(result->id != old_id && result->matches_layout(changed));
++    assert(model.packets.size() == before_switch + 8);
++    assert_destroy_views(model.packets[before_switch], 1, 16, 17);
++    assert_destroy_views(model.packets[before_switch + 1], 2, 18, 19);
++    assert(model.packets[before_switch + 4][0] == 0x102 && model.packets[before_switch + 4][6] == old_id);
++
++    gpu::VirtioResource *other = nullptr;
++    assert(d.gpu.create_desktop_surface(changed, &other) == G2D_OK && other != result);
++    result->render_view[0] = 20;
++    result->sampler_view[0] = 21;
++    assert(d.gpu.cache_desktop_surface(result));
++    other->render_view[0] = 22;
++    other->sampler_view[0] = 23;
++    assert(!d.gpu.cache_desktop_surface(other)); // The idle slot already has an owner.
++    d.gpu.release(other);
++
++    const uint32_t retired_id = result->id;
++    const size_t before_pressure = model.packets.size();
++    fail_next_dma = true;
++    assert(d.gpu.create(changed, true, 10, &result) == G2D_OK && !d.gpu.desktop_spare_);
++    assert(result->id != retired_id && result->matches_layout(changed));
++    assert(model.packets.size() == before_pressure + 6);
++    assert_destroy_views(model.packets[before_pressure], 1, 20, 21);
++    assert(model.packets[before_pressure + 2][0] == 0x102 && model.packets[before_pressure + 2][6] == retired_id);
++
++    result->render_view[0] = 24;
++    result->sampler_view[0] = 25;
++    assert(d.gpu.cache_desktop_surface(result));
++    void *const backing = result->backing.data;
++    active_transfer = nullptr;
++    d.reset_behavior(~0U);
++    assert(d.gpu.stop() == G2D_TIMED_OUT && live.count(backing) == 1);
++    assert(d.gpu.desktop_spare_ == result);
++    d.reset_behavior(0);
++    assert(d.gpu.stop() == G2D_OK && !d.gpu.desktop_spare_ && live.empty());
++    resetting = false;
++    std::puts("PASS desktop spare: view reuse, layout change, allocation pressure and acknowledged reset");
++}
++
+ void reuse_completed_capture_target()
+ {
+     Device d;
+@@ -791,7 +880,7 @@ void reuse_completed_capture_target()
+                           {4, 3, 16, G2D_RGBA8888, G2D_ALPHA_STRAIGHT}};
+     gpu::VirtioResource *target = nullptr;
+     assert(d.gpu.capture_image(source, &target) == G2D_OK);
+-    assert(target && target->matches_capture(source.desc) && d.gpu.current_context() == 2);
++    assert(target && target->capture_target && target->matches_layout(source.desc) && d.gpu.current_context() == 2);
+     assert(model.packets.size() == 6);
+     const auto &copy = model.packets[4];
+     assert(copy[0] == 0x207 && copy[4] == 1 && copy[8] == (17U | (13U << 16)));
+@@ -803,6 +892,7 @@ void reuse_completed_capture_target()
+     target->sampler_view[0] = 17;
+     target->render_view[1] = 18;
+     target->sampler_view[1] = 19;
++    assert(!d.gpu.cache_desktop_surface(target)); // Captures keep their own spare.
+     const unsigned previous_allocations = allocations;
+     const size_t before_reuse = model.packets.size();
+     assert(d.gpu.cache_capture_target(target));
+@@ -825,7 +915,7 @@ void reuse_completed_capture_target()
+     const size_t before_resize = model.packets.size();
+     assert(d.gpu.cache_capture_target(target));
+     ++source.desc.height;
+-    assert(!target->matches_capture(source.desc));
++    assert(!target->matches_layout(source.desc));
+     gpu::VirtioResource *late = nullptr;
+     assert(d.gpu.capture_image(source, &late) == G2D_OK && late->id != old_id);
+     assert(model.packets.size() == before_resize + 11);
+@@ -912,6 +1002,7 @@ int main()
+ {
+     batched_control_transaction();
+     render_create_keeps_resource_for_failed_attach_cleanup();
++    reuse_retired_desktop_surface();
+     reuse_completed_capture_target();
+     capture_spare_view_failure_keeps_backing();
+     fenced_scanout();

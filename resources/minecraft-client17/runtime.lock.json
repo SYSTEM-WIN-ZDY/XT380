@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "version": "1.20.4",
+  "architecture": "x86_64",
+  "java_major": 17,
+  "home": "usr/share/minecraft-client/1.20.4",
+  "metadata": {
+    "url": "https://piston-meta.mojang.com/v1/packages/417a1afaf3fc8a3c35e573e9d3c76a90a7fc7330/1.20.4.json",
+    "size": 35078,
+    "sha1": "417a1afaf3fc8a3c35e573e9d3c76a90a7fc7330",
+    "sha256": "bb3e1e8935d115e6450664613a3a7d9cd1c89f6fcf9c34c84f324e825cd413f6"
+  }
+}

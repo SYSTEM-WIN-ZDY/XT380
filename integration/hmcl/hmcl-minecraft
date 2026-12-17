@@ -1,0 +1,18 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+# HMCL passes the JVM followed by the full game argument vector.
+set -eu
+if [[ ${1:-} != /usr/lib/jvm/jdk-17/bin/java ]]; then
+    printf 'Select the packaged Java 17 runtime for the XJ380 instance.\n' >&2
+    exit 2
+fi
+shift
+# The bundled GLFW probes X11 before Wayland. Restrict this to the game.
+unset DISPLAY XAUTHORITY GDK_BACKEND
+export EGL_PLATFORM=wayland
+audio=/usr/share/minecraft-client/1.20.4/xj380-audio
+export LD_PRELOAD="$audio/libxj380_oss.so"
+export ALSOFT_CONF="$audio/alsoft.conf"
+export ALSOFT_DRIVERS=oss
+exec /usr/bin/java17 "-Duser.home=$HOME" -Djava.security.egd=file:/dev/urandom \
+    -Djava.net.preferIPv4Stack=true "$@"

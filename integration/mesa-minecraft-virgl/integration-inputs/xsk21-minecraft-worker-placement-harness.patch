@@ -1,0 +1,227 @@
+--- a/audit_reply_polling.py
++++ b/audit_reply_polling.py
+@@ -22,11 +22,12 @@
+ def read(name):
+     return json.loads((work/name).read_text())
+ 
+-variant=read('prepared.json')['virgl_reply_polling']
+-placement=read('prepared.json').get('graphics_worker_placement')
+-damage=read('prepared.json').get('graphics_window_damage')
+-sheet_fences=read('prepared.json').get('sheet_fence_observation',False)
+-assert variant in ('poll-every','used-ring') and not read('prepared.json')['glfw_probe']
++prepared=read('prepared.json')
++variant=prepared['virgl_reply_polling']
++placement=prepared.get('graphics_worker_placement')
++damage=prepared.get('graphics_window_damage')
++sheet_fences=prepared.get('sheet_fence_observation',False)
++assert variant in ('poll-every','used-ring') and not prepared['glfw_probe']
+ result=read('result.json')
+ assert result['guest_poweroff'] and not result['forced'] and not result['runner_error'] and result['readonly_fsck']==0
+ assert result['qemu_exit']==0 and result['display_virgl']
+@@ -47,7 +48,8 @@
+ binary=module_path.read_bytes()
+ assert identity['/system/mod/graphics.sys']==hashlib.sha256(binary).hexdigest()
+ if placement:
+-    hashes=json.loads((case/'perf/worker-placement/kernels.json').read_text())['kernel_sha256']
++    placement_dir = 'worker-placement-untraced' if 'frame_time_clock_anchor' in prepared else 'worker-placement'
++    hashes=json.loads((case/'perf'/placement_dir/'kernels.json').read_text())['kernel_sha256']
+     assert identity['/system/kernel.krl']==hashes[placement]
+ serial=(work/'serial.log').read_text(errors='replace')
+ if sheet_fences:
+@@ -134,8 +136,10 @@
+                         'highest_runtime_tasks':[{k:row[k] for k in ('process','thread','tick_delta')}
+                                                 for row in active[:5]]})
+     out['guest_task_profile']=profile|{'per_vcpu':summary}
++    workers=[row for row in tasks if row['thread']=='graphics2d']
++    if len(workers)==1:
++        out['graphics2d_vcpu']=workers[0]['cpu']
+     if placement:
+-        workers=[row for row in tasks if row['thread']=='graphics2d']
+         assert len(workers)==1
+         out['graphics_worker_placement']=placement
+ (work/'reply-polling-audit.json').write_text(json.dumps(out,indent=2)+'\n')
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -25,6 +25,7 @@
+ from qemu_host_guard import snapshot
+ from qemu_trace_window import trace_window
+ from minecraft_lifecycle import java_exit_observed, java_group_exit
++from minecraft_frame_time import guest_clock, sample_bounds
+ 
+ TARGET_POSITION = (-41.007, 67.0, 71.3)
+ TITLE = 'Minecraft 1.20.4 (1.20.4/vanilla)'
+@@ -184,7 +185,7 @@
+             time.sleep(2)
+         raise RuntimeError(f'No verified {description} while observing the owned VM')
+ 
+-    def commands(self,commands):
++    def commands(self,commands,*,delay=.060):
+         replies=[]
+         with socket.socket(socket.AF_UNIX) as monitor:
+             monitor.settimeout(15)
+@@ -207,7 +208,8 @@
+                 if 'unknown command' in result or 'invalid parameter' in result:
+                     raise RuntimeError(result)
+                 replies.append(result)
+-                time.sleep(.060)
++                if delay:
++                    time.sleep(delay)
+         return replies
+ 
+     def identify_qemu_cpu_threads(self):
+@@ -344,13 +346,21 @@
+ 
+         gate = (trace_window(self.socket.with_name('trace.sock'), self.vmid['pid'], self.alive)
+                 if os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE') == '1' else nullcontext())
++        anchor = self.prepared.get('frame_time_clock_anchor')
+         with gate as trace:
++            started_ns = time.monotonic_ns()
+             report={'arm':self.arm,'start_ns':time.time_ns(),'warmup_seconds':time.monotonic()-started,
+                 'samples':[],'host_observations':[],'qemu_cpu_times':[]}
+-            start=time.monotonic()
++            start=started_ns/1e9
+             next_host=0
+             if trace is not None:
+                 report['trace_window'] = trace
++            start_clock = None
++            if anchor is not None:
++                try:
++                    start_clock = guest_clock(self, anchor)
++                except (OSError, RuntimeError, ValueError) as error:
++                    report['frame_time_clock_error'] = str(error)
+             self.stage('SAMPLING')
+             for index in range(MEASUREMENT_SECONDS//3):
+                 due=start+index*3
+@@ -375,10 +385,31 @@
+                     next_host+=15
+                 if index%5==0:
+                     write_json(self.work/'measurement.json',report)
++            end_ns = started_ns + MEASUREMENT_SECONDS * 10**9
++            end_clock = None
++            if start_clock is not None and len(report['samples']) == MEASUREMENT_SECONDS // 3:
++                # Read as close to the sample end as possible, keeping the
++                # accepted counter read on the inside of the sample.
++                delay = (end_ns - time.monotonic_ns()) / 1e9 - .05
++                if delay > 0:
++                    time.sleep(delay)
++                try:
++                    end_clock = guest_clock(self, anchor)
++                except (OSError, RuntimeError, ValueError) as error:
++                    report['frame_time_clock_error'] = str(error)
+             remaining=start+MEASUREMENT_SECONDS-time.monotonic()
+             if remaining>0 and len(report['samples'])==MEASUREMENT_SECONDS//3:
+                 time.sleep(remaining)
+             duration=time.monotonic()-start
++            if start_clock is not None and end_clock is not None:
++                window = {'start_monotonic_ns': started_ns, 'end_monotonic_ns': end_ns,
++                          'before': start_clock, 'after': end_clock}
++                try:
++                    sample_bounds(window)
++                except ValueError as error:
++                    report['frame_time_clock_error'] = str(error)
++                else:
++                    report['frame_time_window'] = window
+         report.update(end_ns=report['start_ns']+int(min(duration,MEASUREMENT_SECONDS)*1e9),duration_seconds=duration)
+         samples=report['samples']
+         chunks=[row['chunks_visible'] for row in samples]
+@@ -473,7 +504,8 @@
+         self.stage('SHORTCUT_DOUBLE_CLICK',path='/users/guiapp/desktop/Minecraft.desktop',x=1175,y=177)
+ 
+     def wait_title_and_approve(self):
+-        deadline=time.monotonic()+(420 if self.arm=='packaged' or self.prepared.get('graphics_window_damage') else 250)
++        deadline=time.monotonic()+(420 if self.arm=='packaged' or
++            self.prepared.get('graphics_window_damage') or self.prepared.get('graphics_worker_placement') else 250)
+         approvals=0
+         unique_prompts=set()
+         if self.arm=='packaged':
+--- a/guest_runtime.py
++++ b/guest_runtime.py
+@@ -110,7 +110,8 @@
+     placement = trial.prepared.get('graphics_worker_placement')
+     if placement:
+         assert placement in ('default', 'ap')
+-        layout_file = perf / 'worker-placement' / f'{placement}-scheduler-layout.json'
++        placement_dir = 'worker-placement-untraced' if 'frame_time_clock_anchor' in trial.prepared else 'worker-placement'
++        layout_file = perf / placement_dir / f'{placement}-scheduler-layout.json'
+     else:
+         layout_file = perf / 'guest-scheduler-layout.json'
+     layout = json.loads(layout_file.read_text())
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -21,6 +21,7 @@
+ sys.path.insert(0,str(diagnostics))
+ import qemu_trace_window
+ import wayland_frame_trial
++from minecraft_frame_time import HEADER, LEDGER, MAGIC, MAX_BYTES
+ from minecraft_lifecycle import java_exit_observed
+ from minecraft_vsync import wait_for_idle_host
+ from qemu_host_guard import require_clear, snapshot
+@@ -109,6 +110,14 @@
+                                            client_timing=prepared_settings.get('mesa_client_timing', False))
+         except ValueError as error:
+             metadata['frame_timing_error']=str(error)
++    if 'frame_time_clock_anchor' in prepared_settings:
++        name = Path(LEDGER).name
++        if name in wayland_frame_trial.names(read('ls -p ' + game)):
++            payload = read('cat ' + LEDGER)
++            if payload.startswith(MAGIC) and HEADER.size < len(payload) <= MAX_BYTES:
++                with (work / name).open('xb') as stream:
++                    stream.write(payload)
++                metadata[name] = LEDGER
+     (work/'desktop-extracted.json').write_text(json.dumps(metadata,indent=2)+'\n')
+ observer.partition=extract_desktop_user
+ original_observations=observer.observations
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -25,6 +25,7 @@
+ 
+ sys.path.insert(0, str(workspace / "integration/mesa-minecraft-virgl/diagnostics"))
+ from minecraft_vsync import LAUNCHER, OPTIONS, native_launcher, options_for
++from minecraft_frame_time import AGENT, LEDGER, clock_anchor, launcher_with_frame_timing
+ import sheet_fence_trial as sheet_probe
+ import wayland_frame_trial as frames
+ 
+@@ -126,13 +127,19 @@
+     assert reply_polling in ("poll-every", "used-ring")
+     payloads["/system/mod/graphics.sys"] = case / "perf" / (reply_polling + "-graphics.sys")
+ worker_placement = os.environ.get("XJ380_GFX_WORKER_PLACEMENT")
++frame_agent = os.environ.get("XJ380_MINECRAFT_FRAME_AGENT")
+ if worker_placement:
+     assert worker_placement in ("default", "ap") and reply_polling == "used-ring"
+-    placement_run = case / "perf/worker-placement"
++    placement_dir = "worker-placement-untraced" if frame_agent else "worker-placement"
++    placement_run = case / "perf" / placement_dir
+     placement_kernels = json.loads((placement_run / "kernels.json").read_text())
+     kernel = placement_run / f"{worker_placement}-kernel.krl"
+     assert pair.digest(kernel) == placement_kernels["kernel_sha256"][worker_placement]
+     payloads["/system/kernel.krl"] = kernel
++if frame_agent:
++    assert worker_placement and vsync_arm == "off" and not frame_elf and not sheet_fences
++    assert Path(LEDGER).name not in frames.names(pair.debug(root, "ls -p " + data_root).stdout)
++    payloads[AGENT] = Path(frame_agent)
+ window_damage = os.environ.get('XJ380_WINDOW_GPU_DAMAGE')
+ if window_damage:
+     assert reply_polling == 'used-ring' and not worker_placement
+@@ -170,8 +177,11 @@
+ if native_payload is not None:
+     assert launcher_path == LAUNCHER
+     profile = work / "source" / "native-launcher"
+-    profile.write_bytes(frames.launcher_with_trace(native_payload, client_timing=bool(client_egl))
+-                        if frame_elf else native_payload)
++    if frame_elf:
++        native_payload = frames.launcher_with_trace(native_payload, client_timing=bool(client_egl))
++    elif frame_agent:
++        native_payload = launcher_with_frame_timing(native_payload)
++    profile.write_bytes(native_payload)
+     profile.chmod(0o755)
+     subprocess.run(["bash", "-n", str(profile)], check=True)
+     payloads[launcher_path] = profile
+@@ -241,6 +251,8 @@
+     "client_backend": "wayland", "scope": "ordinary-desktop-demo-client", "demo": True,
+     "drm_ioctl_trace": False, "variant": "candidate",
+     **({"guest_vsync": vsync_arm == "on"} if vsync_arm else {}),
++    **({"frame_time_clock_anchor": clock_anchor(kernel),
++        "placement_sources": placement_kernels["pinned_build_sources"]} if frame_agent else {}),
+     **({"wayland_frame_timing": True} if frame_elf else {}),
+     **({"wayland_sync_timing": True} if sync_timing else {}),
+     **({"mesa_client_timing": True} if client_egl else {}),

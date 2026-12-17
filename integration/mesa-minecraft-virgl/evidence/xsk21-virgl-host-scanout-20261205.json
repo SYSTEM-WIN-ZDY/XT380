@@ -1,0 +1,950 @@
+{
+  "scope": "Mesa gears; no Minecraft frame-rate measurement in this series.",
+  "guest_runtime": "Mesa 26.2.7, native Wayland client via VirGL and DMA-BUF/PRIME",
+  "baseline_product_revision": "a0411a17b8377dbb664db3725750dcf388655176",
+  "provider_revision": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)",
+  "qemu_virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+  "qemu_virgl_fence_poll_ms": 1,
+  "glx_host_context": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11"
+  },
+  "fixture": {
+    "baseline": "a0411a17b8377dbb664db3725750dcf388655176",
+    "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+    "donor_sha256": "907a4896a9e396826a0c816e37ffe32e528893e7ac3ee6dd09e0503ca09af20b",
+    "disk_sha256": "cd15970677f049556dc0173042de544d0fdb5350af2b695247136fe2aa000a39",
+    "boot": {
+      "crc32c": "0x4a96c7a3",
+      "size": 25685312,
+      "binding_sha256": "5c62352c13e3a7926fbf32b891119521a852a0bdf308982181b0a2578dbb815d"
+    },
+    "payloads": {
+      "/apps/mesa-test/launcher.elf": "ae96999b349090bd9acfa558c07ea5689d0b2b5a30e1a6ece880aa19bff0db53",
+      "/apps/system/login/login.elf": "deeb0f0aeeab7f421c6be609b4bf6203c5629d1f3a9fc42eb4186310d00e704f",
+      "/apps/mesa-test/drm-probe": "7fb0fb8a98b5f6fec7fd0f513d0d39d854784aab3d9105d51e01749fa5fb27a3",
+      "/apps/mesa-test/lifecycle": "fbe68a4ed258b2f09c8d26eadeadc9e58ef5d50f84f40d9b21ae56df5f99e0d9",
+      "/config/graphics/backend.conf": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5",
+      "/system/mod/graphics.sys": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab",
+      "/system/kernel.krl": "d5c0dbdc481e9cd294da0ccb5da4409e88db9af2335623d055ff3147f27550bd",
+      "/apps/system/wayland/wayland.elf": "21921f9e1233a501938d5161d92bb563839ff9ba9f0721e90671a49324a2d2be",
+      "/apps/system/linux-gui/linux-gui.elf": "5eb0b61a171a6cc94ad53722732443ef6f97f33e8c07ee75e3e567599d67ea9d",
+      "/system/mod/e1000.sys": "2ec50fad47907f0fd8da8bd6058735548342fe7e1a8e56925c65468339c2cc66",
+      "/system/mod/rtl8139.sys": "33b1c6c653cfcb62a05475927c8ffa3da9a7bc8c7af2610e6537bd55e2ac49a4",
+      "/system/mod/virtio-net.sys": "381867f7ad663b50c06a874abbb9f54bbe20acf45018f8a66358b7ec41d84ad8",
+      "/system/mod/netserver.sys": "9b7b4d0a23a7bbe9202a4f491ba808b6645e165dcb711c0551ee3f914ad4d4b5",
+      "/EFI/BOOT/BOOTX64.EFI": "5ff93807282a168924ca7177f44beffa2f937682d039069a14bdbcaff44d42c8"
+    },
+    "staging_bytes_reclaimed": 531718144,
+    "pinned_gears": "30131f27d257087f169e1bb8a087930088cdf34edc76116147474b1139cf839b",
+    "readonly_readback": {
+      "verified": 14,
+      "esp_kernel_matches_root": true,
+      "mesa_gears_matches": true,
+      "verification_scratch_bytes_reclaimed": 532680704
+    }
+  },
+  "runs": {
+    "baseline": {
+      "host_display": "SDL2/X11 GLX",
+      "result": "PASS",
+      "kvm": true,
+      "qemu_exit": 0,
+      "observation_timeout": false,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": true,
+      "complete_lifecycle_verified": true,
+      "raw_sha256": {
+        "serial.log": "993c34e1d766c8f5257e21cb8eb8674121548bf9d38fb25a81098503de9f74f2",
+        "qemu.log": "e94cdbe153fd2f240d02c3e86bb4e3ffc4ac4da92718e436ed6c56a6d8aca8c2",
+        "result.json": "7973ee9242aecd52136cecd46b854c619aeefb9705d4e1c1348ad5f7fe615e8b",
+        "fsck.log": "18edb8d6bd5027d7c7e36551fd3f2b672a2ff38826c8b5413e47b4cd76372f3d"
+      }
+    },
+    "repeat-baseline": {
+      "host_display": "SDL2/X11 GLX",
+      "result": "PASS",
+      "kvm": true,
+      "qemu_exit": 0,
+      "observation_timeout": false,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": true,
+      "complete_lifecycle_verified": true,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "3083326dde80bfad9c4bfbc7f494d6486cbd309be4fe2c487d584331bd8555de",
+        "guest_log_bytes": 214057,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "be5961a7d2c37e6371165f7f6955364af3cdb90bc9474baebec75c838b1a6b9b",
+        "host_fences": 5008,
+        "matched": 364,
+        "unmatched": {},
+        "scanout_resources": {
+          "9": 182,
+          "6": 182
+        },
+        "flush_sizes": {
+          "1280x768": 364
+        },
+        "full_gpu_copy": 255,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 3722.5,
+            "p95": 7935
+          },
+          "guest_set_us": {
+            "median": 427.5,
+            "p95": 776
+          },
+          "guest_flush_us": {
+            "median": 6064.0,
+            "p95": 11596
+          },
+          "guest_set_through_flush_us": {
+            "median": 6522.0,
+            "p95": 12135
+          },
+          "host_draw_handler_us": {
+            "median": 229.0,
+            "p95": 349
+          },
+          "host_draw_fence_us": {
+            "median": 1580.5,
+            "p95": 4730
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 1720.5,
+            "p95": 3840
+          },
+          "host_set_handler_us": {
+            "median": 150.5,
+            "p95": 277
+          },
+          "host_set_fence_us": {
+            "median": 140.5,
+            "p95": 298
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 415.5,
+            "p95": 733
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 108.0,
+            "p95": 223
+          },
+          "host_flush_handler_us": {
+            "median": 4576.0,
+            "p95": 8493
+          },
+          "host_flush_fence_us": {
+            "median": 704.0,
+            "p95": 1112
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 5781.5,
+            "p95": 10480
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply."
+      },
+      "raw_sha256": {
+        "serial.log": "5b67bc647b98eef7818f9a3202058011db1ec5dcb141dad175fdf69997fb04ed",
+        "qemu.log": "e94cdbe153fd2f240d02c3e86bb4e3ffc4ac4da92718e436ed6c56a6d8aca8c2",
+        "result.json": "346b1d76fc6eecf3a4419982f80c317c268f0fdefcfe294bb8e71ec3c6b1e9fd",
+        "fsck.log": "a9e7639e966b6c2731101e50a24927fa31a76e62d96c0ef9d5d27b93f9092520"
+      }
+    },
+    "sdl-glx": {
+      "host_display": "SDL2/X11 GLX",
+      "result": "PASS",
+      "kvm": true,
+      "qemu_exit": 0,
+      "observation_timeout": false,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": true,
+      "complete_lifecycle_verified": true,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "bb8e43e2211c0ab62fc7ab59c9c7d96813a73d6cf0888aca5434668a109ae877",
+        "guest_log_bytes": 222329,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "abe286a654ef54402e9bd68615a581caa39f59ebeabdb9ddf34a85e04c353b10",
+        "host_fences": 5360,
+        "matched": 402,
+        "unmatched": {},
+        "scanout_resources": {
+          "9": 201,
+          "6": 201
+        },
+        "flush_sizes": {
+          "1280x768": 402
+        },
+        "full_gpu_copy": 255,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 2793.5,
+            "p95": 7920
+          },
+          "guest_set_us": {
+            "median": 534.0,
+            "p95": 1278
+          },
+          "guest_flush_us": {
+            "median": 5537.0,
+            "p95": 11772
+          },
+          "guest_set_through_flush_us": {
+            "median": 6088.0,
+            "p95": 13604
+          },
+          "host_draw_handler_us": {
+            "median": 291.0,
+            "p95": 547
+          },
+          "host_draw_fence_us": {
+            "median": 1315.0,
+            "p95": 5139
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 611.5,
+            "p95": 3535
+          },
+          "host_set_handler_us": {
+            "median": 181.0,
+            "p95": 348
+          },
+          "host_set_fence_us": {
+            "median": 183.0,
+            "p95": 374
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 521.0,
+            "p95": 1192
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 148.0,
+            "p95": 432
+          },
+          "host_flush_handler_us": {
+            "median": 3960.5,
+            "p95": 8280
+          },
+          "host_flush_fence_us": {
+            "median": 634.0,
+            "p95": 1883
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 5210.0,
+            "p95": 10944
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply."
+      },
+      "raw_sha256": {
+        "serial.log": "cb899734c3f04cb153819b3aeafc7b9078e5e28915e1d946b3de0f80d533dd23",
+        "qemu.log": "e94cdbe153fd2f240d02c3e86bb4e3ffc4ac4da92718e436ed6c56a6d8aca8c2",
+        "result.json": "4573c62ce1e3ea4ecfb5c0ace0495dd58eed5c33c3c7b82e56c5554824d11acf",
+        "fsck.log": "313ed648695a376b1b0c4bf234ec5755ab254e5245adf1390b458f623475fa24"
+      }
+    },
+    "sdl-glx-probe": {
+      "host_display": "SDL2/X11 GLX + SDL timing",
+      "result": "PASS",
+      "kvm": true,
+      "qemu_exit": 0,
+      "observation_timeout": false,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": true,
+      "complete_lifecycle_verified": true,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "bae3e7312bb661c1cbb82698c6380e3387a68f8684d6975fd1f18fde45597f83",
+        "guest_log_bytes": 208559,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "3e447dbd2b4d7d95a6d99ac04024109407c24cc074bebae365e52b9ebfbca9da",
+        "host_fences": 4991,
+        "matched": 362,
+        "unmatched": {},
+        "scanout_resources": {
+          "16": 181,
+          "6": 181
+        },
+        "flush_sizes": {
+          "1280x768": 362
+        },
+        "full_gpu_copy": 244,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 3467.5,
+            "p95": 7958
+          },
+          "guest_set_us": {
+            "median": 441.5,
+            "p95": 670
+          },
+          "guest_flush_us": {
+            "median": 3919.0,
+            "p95": 8385
+          },
+          "guest_set_through_flush_us": {
+            "median": 4447.0,
+            "p95": 9289
+          },
+          "host_draw_handler_us": {
+            "median": 245.0,
+            "p95": 367
+          },
+          "host_draw_fence_us": {
+            "median": 1329.0,
+            "p95": 4566
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 1525.5,
+            "p95": 3537
+          },
+          "host_set_handler_us": {
+            "median": 154.0,
+            "p95": 255
+          },
+          "host_set_fence_us": {
+            "median": 155.0,
+            "p95": 245
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 430.5,
+            "p95": 685
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 113.0,
+            "p95": 223
+          },
+          "host_flush_handler_us": {
+            "median": 2405.5,
+            "p95": 6413
+          },
+          "host_flush_fence_us": {
+            "median": 804.0,
+            "p95": 1207
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 3816.0,
+            "p95": 7888
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply.",
+        "sdl": {
+          "probe_sha256": "be9598f287e66f03cd872db8dcf03e47127b6ea49f1b05c62cc4adc574fb3cd0",
+          "qemu_pid": 200325,
+          "calls_attempted": 18020,
+          "calls_retained": 16384,
+          "calls_unrecorded": 1636,
+          "retained_by_phase": {
+            "make_current": 15701,
+            "set_swap_interval": 2,
+            "swap_window": 681
+          },
+          "swap_interval_requests": [
+            {
+              "interval": 0,
+              "result": -1,
+              "calls": 2
+            }
+          ],
+          "matched_flushes": 324,
+          "unmatched_flushes": {
+            "past_retained_sdl_calls": 38
+          },
+          "timing": {
+            "host_flush_handler_us": {
+              "median": 2438.5,
+              "p95": 6541.0
+            },
+            "swap_window_us": {
+              "median": 2340.022,
+              "p95": 6461.401
+            },
+            "make_current_us": {
+              "median": 57.215,
+              "p95": 90.293
+            },
+            "other_handler_us": {
+              "median": 29.4705,
+              "p95": 44.786
+            },
+            "swap_share_percent": {
+              "median": 96.70147442183531,
+              "p95": 98.69490030674847
+            }
+          },
+          "scope": "Time spent in the host SDL calls, including any waiting in the driver. This does not measure vblank or independently time GPU work."
+        }
+      },
+      "raw_sha256": {
+        "serial.log": "a67322c5c13309fc8270e98595c4be673e567c8e5bfb092da8ab5f2ed57e00fb",
+        "qemu.log": "e94cdbe153fd2f240d02c3e86bb4e3ffc4ac4da92718e436ed6c56a6d8aca8c2",
+        "result.json": "7c99ed19174b967960513c68511db2298bdcc8a156b3b5e0c095979ec6bdc2c1",
+        "fsck.log": "b54bda1035c4cba619318e7c936d7a8007f154c017e5ff890ff47aa702e56d9e"
+      }
+    },
+    "sdl-egl": {
+      "host_display": "SDL2/X11 EGL",
+      "result": "FAIL",
+      "kvm": true,
+      "qemu_exit": -9,
+      "observation_timeout": true,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": true,
+      "complete_lifecycle_verified": true,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "b108ce911998247af8d03afedf421a776396265ff9fa395a36e33d14e6a478c4",
+        "guest_log_bytes": 218421,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "8fb5d1ab1d15aab85cdf4a1679e02862069399033f351556c33afb876fb52551",
+        "host_fences": 5196,
+        "matched": 395,
+        "unmatched": {},
+        "scanout_resources": {
+          "9": 198,
+          "6": 197
+        },
+        "flush_sizes": {
+          "1280x768": 395
+        },
+        "full_gpu_copy": 258,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 2482,
+            "p95": 7635
+          },
+          "guest_set_us": {
+            "median": 341,
+            "p95": 617
+          },
+          "guest_flush_us": {
+            "median": 4756,
+            "p95": 10656
+          },
+          "guest_set_through_flush_us": {
+            "median": 5131,
+            "p95": 11242
+          },
+          "host_draw_handler_us": {
+            "median": 207,
+            "p95": 302
+          },
+          "host_draw_fence_us": {
+            "median": 1061,
+            "p95": 3445
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 749,
+            "p95": 3448
+          },
+          "host_set_handler_us": {
+            "median": 103,
+            "p95": 188
+          },
+          "host_set_fence_us": {
+            "median": 99,
+            "p95": 200
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 328,
+            "p95": 594
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 114,
+            "p95": 280
+          },
+          "host_flush_handler_us": {
+            "median": 2140,
+            "p95": 7320
+          },
+          "host_flush_fence_us": {
+            "median": 1668,
+            "p95": 2276
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 4390,
+            "p95": 9802
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply."
+      },
+      "raw_sha256": {
+        "serial.log": "513475813cad29fa7d618c4ee09a3312051a033f703303d839177493b8692262",
+        "qemu.log": "d3e0edb0a9570ce3cc831d55d5c0220597a0c277526a1ed7cc84b68d8ca9e61a",
+        "result.json": "ebdfd97ce84634dd225370f911d88993549aa67c58167e780f5abf57a2dcd22e",
+        "fsck.log": "c06119bc2ac8fdbeb31dc6fa4e4a0c707ac112fa869bf5fd5a7827ea9e526364"
+      }
+    },
+    "sdl-wayland": {
+      "host_display": "SDL2/Wayland EGL",
+      "result": "FAIL",
+      "kvm": true,
+      "qemu_exit": -9,
+      "observation_timeout": true,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": false,
+      "complete_lifecycle_verified": false,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "d916e6885e1327879fdacca9bfe676eb6caff6e7149291e234dd9fded17d7f5d",
+        "guest_log_bytes": 213579,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "f62327142595a94d329f59e05cbe830fd561418d4e15246005e36d4cdbb153b8",
+        "host_fences": 4976,
+        "matched": 356,
+        "unmatched": {},
+        "scanout_resources": {
+          "16": 178,
+          "6": 178
+        },
+        "flush_sizes": {
+          "1280x768": 356
+        },
+        "full_gpu_copy": 245,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 3505.5,
+            "p95": 7753
+          },
+          "guest_set_us": {
+            "median": 258.0,
+            "p95": 405
+          },
+          "guest_flush_us": {
+            "median": 3073.0,
+            "p95": 7648
+          },
+          "guest_set_through_flush_us": {
+            "median": 3368.5,
+            "p95": 8345
+          },
+          "host_draw_handler_us": {
+            "median": 104.0,
+            "p95": 161
+          },
+          "host_draw_fence_us": {
+            "median": 1271.0,
+            "p95": 4523
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 1486.5,
+            "p95": 3541
+          },
+          "host_set_handler_us": {
+            "median": 31.0,
+            "p95": 57
+          },
+          "host_set_fence_us": {
+            "median": 98.0,
+            "p95": 174
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 244.5,
+            "p95": 388
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 107.0,
+            "p95": 210
+          },
+          "host_flush_handler_us": {
+            "median": 2706.0,
+            "p95": 6438
+          },
+          "host_flush_fence_us": {
+            "median": 111.0,
+            "p95": 180
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 3099.5,
+            "p95": 6970
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply."
+      },
+      "capture_limitation": "The preload sampled the SDL parallel0 text console. These captures do not verify visible gear pixels.",
+      "host_wayland_protocol_counts": {
+        "attach": 468,
+        "commit": 469,
+        "release": 435
+      },
+      "raw_sha256": {
+        "serial.log": "f4eca0dab36b867d310045cb6a1ab98436b0e4c5b0d8307202a137a3edac4e79",
+        "qemu.log": "7f7547138f6a6ed272dcb4e52968e3174c9dead618bd88348ba11d2aaa79daf2",
+        "result.json": "abcc98d8f513cda2d8337f95a0d80ef2bed4cded398c43ebab19e3a156c6f678",
+        "fsck.log": "357e3217fd470e81313230aa75f5479f1e2519e6d9018e6f6a9318dc9dc69bbc"
+      }
+    },
+    "sdl-wayland-repeat": {
+      "host_display": "SDL2/Wayland EGL (QMP)",
+      "result": "FAIL",
+      "kvm": true,
+      "qemu_exit": -9,
+      "observation_timeout": true,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+      "guest_application_exit_zero": true,
+      "gpu_window_frames": 141,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": true,
+      "phases": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "9",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "1"
+        ]
+      ],
+      "prime_verified": true,
+      "dmabuf_verified": true,
+      "host_visible_gears_verified": false,
+      "complete_lifecycle_verified": false,
+      "scanout_timing": {
+        "scope": "all retained completed presents, including startup; not a game FPS measurement",
+        "guest_log_sha256": "be994bf0796343f139545201f47236fffe86c01d43e3963d542bde327ddaf974",
+        "guest_log_bytes": 214832,
+        "guest_log_limit_reached": false,
+        "host_trace_sha256": "dc92bc807a55fd8eb1da03bd9aadaadc21eea15c500d15b2e76045090a42dfb8",
+        "host_fences": 5162,
+        "matched": 381,
+        "unmatched": {},
+        "scanout_resources": {
+          "9": 191,
+          "6": 190
+        },
+        "flush_sizes": {
+          "1280x768": 381
+        },
+        "full_gpu_copy": 256,
+        "timing_us": {
+          "guest_draw_us": {
+            "median": 2926,
+            "p95": 7909
+          },
+          "guest_set_us": {
+            "median": 281,
+            "p95": 438
+          },
+          "guest_flush_us": {
+            "median": 3303,
+            "p95": 9262
+          },
+          "guest_set_through_flush_us": {
+            "median": 3598,
+            "p95": 9529
+          },
+          "host_draw_handler_us": {
+            "median": 127,
+            "p95": 184
+          },
+          "host_draw_fence_us": {
+            "median": 1282,
+            "p95": 4378
+          },
+          "draw_reply_to_set_entry_us": {
+            "median": 971,
+            "p95": 3428
+          },
+          "host_set_handler_us": {
+            "median": 37,
+            "p95": 67
+          },
+          "host_set_fence_us": {
+            "median": 102,
+            "p95": 174
+          },
+          "set_entry_to_flush_entry_us": {
+            "median": 275,
+            "p95": 400
+          },
+          "set_reply_to_flush_entry_us": {
+            "median": 133,
+            "p95": 204
+          },
+          "host_flush_handler_us": {
+            "median": 2903,
+            "p95": 7390
+          },
+          "host_flush_fence_us": {
+            "median": 122,
+            "p95": 215
+          },
+          "set_entry_to_flush_reply_us": {
+            "median": 3321,
+            "p95": 7934
+          }
+        },
+        "attribution": "Host callback and fence durations use only the QEMU clock. The interval from a host reply to the next handler includes guest wakeup, submission and host dispatch. A negative value means the next command began before the first reply."
+      },
+      "capture_limitation": "With the parallel console disabled, the probe produced no qualifying GL drawable samples. Wayland protocol commits and guest counters do not verify visible gear pixels.",
+      "qmp_shutdown": {
+        "event": "SHUTDOWN",
+        "data": {
+          "guest": true,
+          "reason": "guest-shutdown"
+        },
+        "timestamp": {
+          "seconds": 1796452103,
+          "microseconds": 463603
+        }
+      },
+      "post_shutdown_waits": [
+        {
+          "seconds_after_event": 0.504,
+          "qemu_main_thread_wait": "dxgkio_wait_sync_object_cpu"
+        },
+        {
+          "seconds_after_event": 2.505,
+          "qemu_main_thread_wait": "dxgkio_wait_sync_object_cpu"
+        },
+        {
+          "seconds_after_event": 5.506,
+          "qemu_main_thread_wait": "dxgkio_wait_sync_object_cpu"
+        }
+      ],
+      "host_wayland_protocol_counts": {
+        "attach": 887,
+        "commit": 888,
+        "release": 854
+      },
+      "raw_sha256": {
+        "serial.log": "4efc101d3264acf9229852fab1ea88d0c4a19dfb53294795c739080f8151c9c1",
+        "qemu.log": "728fa6bdd2fc5cd8992eb261d72fd72eb8fb2f0eab6a953918c54a657b11aa3c",
+        "result.json": "b38bd0b582a2489f11728405dbe6d600fe5127ca9ea2abd5393b8627e3726ea2",
+        "fsck.log": "357e3217fd470e81313230aa75f5479f1e2519e6d9018e6f6a9318dc9dc69bbc",
+        "qmp.jsonl": "ae7bf53fef909ec3b2d7938f60b9d9a2e711a8cceaad595bafaea8c50b37f810",
+        "shutdown-threads.jsonl": "ea3d908de5862ca8c0544ef7bbd8c2c50920c524ab629047ed25707cf9fd5539"
+      }
+    },
+    "gtk-x11": {
+      "host_display": "GTK/X11 GL",
+      "result": "FAIL",
+      "kvm": true,
+      "qemu_exit": -6,
+      "observation_timeout": false,
+      "readonly_ext4_exit": 0,
+      "guest_gl_renderer": null,
+      "guest_application_exit_zero": false,
+      "gpu_window_frames": 0,
+      "cpu_window_frames": 0,
+      "cpu_capture_readbacks": 0,
+      "guest_resize_verified": false,
+      "phases": [],
+      "prime_verified": false,
+      "dmabuf_verified": false,
+      "host_visible_gears_verified": false,
+      "complete_lifecycle_verified": false,
+      "host_failure": "(qemu) qemu-system-x86_64: ../src/dispatch_common.c:872: epoxy_get_proc_address: Assertion `0 && \"Couldn't find current GLX or EGL context.\\n\"' failed.",
+      "raw_sha256": {
+        "serial.log": "ca6f4ce20199f383dbd627fe7a2e03c95bf7bb565b7a8c0f33bc837efb2b8579",
+        "qemu.log": "b37ddfe95390ccb4cee04ccf618309a400c5cb01b9d2bad4b4a8ceff581a7d33",
+        "result.json": "6f16f92cecc66d018b05fbb11582a41f2141bcab16155f46aa3a2d0e14ef925a",
+        "fsck.log": "34b7edacb3f245b27353f0aff201583c9f09ad0117ea0dabe5e8e73f58dd96a6",
+        "qmp.jsonl": "44dfac2a0679c1baef53918ab5de3a87799700cec1d74fe5facf31a0388a24b5"
+      }
+    }
+  },
+  "admission_refusal_spawned_qemu": false,
+  "raw_evidence_relative_to_worktree": "out/virgl-scanout-timing-20261205",
+  "cleanup": {
+    "last_owned_files": {
+      "prepared.img": 845008896,
+      "backend.conf": 4096,
+      "coordinator.elf": 16384,
+      "launcher.elf": 12288,
+      "drm_probe": 28672,
+      "lifecycle": 20480,
+      "matching-root.bin": 4096,
+      "prior-root.bin": 4096,
+      "stage-bootx64.efi": 106496,
+      "qemu_sdl_capture.so": 20480,
+      "qemu_sdl_timing.so": 20480,
+      "sdl-wayland-repeat/drawable/request": 0,
+      "__pycache__/run_gears_trace.cpython-314.pyc": 12288
+    },
+    "run_receipts_bytes": {
+      "baseline": 1462366208,
+      "repeat-baseline": 1459408896,
+      "sdl-glx": 1462362112,
+      "sdl-egl": 1462362112,
+      "sdl-glx-probe": 1462366208,
+      "sdl-glx-admission-refused": 874512384,
+      "sdl-wayland": 1432870912,
+      "sdl-wayland-repeat": 1423974400,
+      "gtk-x11": 1419780096
+    },
+    "stage_bytes": 531718144,
+    "readonly_verify_scratch_bytes": 532680704,
+    "documented_bytes_total": 14369660928,
+    "documented_bytes_current_turn": 5654564864
+  },
+  "decision": "Keep SDL2/X11 GLX. The other host display variants failed the complete lifecycle gate. Retain separate SET_SCANOUT and RESOURCE_FLUSH replies and full flush on a slot switch. The SDL observations locate elapsed time in the host swap call; they do not establish vblank or the impact on Minecraft FPS."
+}

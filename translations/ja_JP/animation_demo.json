@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "線形：1200 ms で 0 -> 300",
+  "animation_demo.ease_out": "3次イーズアウト：距離と時間は同じ",
+  "animation_demo.instructions": "クリックで再生。M キーでウィンドウを移動します。",
+  "animation_demo.title": "XAPI アニメーションのデモ"
+}

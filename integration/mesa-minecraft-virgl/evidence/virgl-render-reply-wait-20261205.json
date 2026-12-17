@@ -1,0 +1,675 @@
+{
+  "scope": "Matched native Wayland Minecraft 1.20.4 and Java 17, 60-second fixed-camera samples",
+  "date": "2026-12-05",
+  "only_changed_guest_file": "system/mod/graphics.sys",
+  "identity_common_files": 80,
+  "host": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11",
+    "requested_sdl_gl_api": "glx",
+    "requested_adapter": "NVIDIA"
+  },
+  "world_input": {
+    "/minecraft-acceptance/game/saves/Demo_World/DIM-1/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/DIM1/data/raids_end.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/advancements/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "d4340e79d0da1e774ba90776a852505c96615900f8c1cdb7cba55f14fa8187c2",
+    "/minecraft-acceptance/game/saves/Demo_World/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/data/random_sequences.dat": "d8e2e8740752b0878f631382ef20f787e59c110eeeb837402989df40886af0c7",
+    "/minecraft-acceptance/game/saves/Demo_World/icon.png": "d46594d5a2a4360387ee965a9d202265ca5af39f7d90689591e137e8c46193c0",
+    "/minecraft-acceptance/game/saves/Demo_World/level.dat": "64c89c60cb37f1bb4b613c4adb032d39ebace0cbe0d3312c221cf46ab52b3ecd",
+    "/minecraft-acceptance/game/saves/Demo_World/level.dat_old": "634d54cdc3464076ff2346613940f902cdc2591d667fe8c3f58e717314ac9efb",
+    "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat": "996988f129c8640a2294a3612e8f0a86a22e410d58707d1e2c57a62387da1a17",
+    "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat_old": "bf6b196b00274b79c1439e2ee7d01bfd04bb5fbe6e55399bab2004671ee52f24",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.-1.mca": "4ee6b2575a96745f36a6025045e7b5a1bfce523a445f0aa2de1968f47afcabf7",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.0.mca": "e2a2ca6c0e73a4189949763299afa890a5b97cb79f3a65ab1c6728a6aa89b52d",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.-1.mca": "4a0768cb00795a2a559fdc01347703bc9ae3cd2780c48cfdaa8034749c12a75b",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.0.mca": "7632f35cfbe5c974a4eed57bad45480d1088ed5806dd30963c55f7934f1615be",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.-1.mca": "4079a88b2dff9366459f2d92c1b3fbd0139e911f3731ff38152bddf7c7097101",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.0.mca": "5f59f69580cca3933d0d847308ce1839f7cf496107231aa9552cb92eeb12f7b4",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.0.-1.mca": "b1b90f0f37ef2a0ba85e920407bc202c80863b4e7cf477c26b7300988434b406",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.0.0.mca": "3a4a14d1a0cfc41795f711d3429f6da321d259545c6c97d6519d86d6cb582a28",
+    "/minecraft-acceptance/game/saves/Demo_World/stats/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "78505d9af40b6af25275fa61a8bc66ff93505f81d08d63550fc74573beb404d9"
+  },
+  "scene_controls": {
+    "removed_benchmark_entity_region_files": 4,
+    "rules_set_to_false": [
+      "doMobSpawning",
+      "doDaylightCycle",
+      "doWeatherCycle",
+      "doInsomnia"
+    ],
+    "first_run_excluded_after_position_drift_seconds": 18.328414991032332,
+    "excluded_run_trace_sha256": "3dbf5255f786aefc8e3c83d52d6147674c85aaf3887d8ebb1f2e4423da1811ed"
+  },
+  "graphics_build": {
+    "reference_graphics_sha256": "09a4e2b3dbc5ca2af0e1cd78253d53c374cf57f65551489d306ccd9b5e412c2e",
+    "candidate_graphics_sha256": "499d82b17dd4be061544caa7d2086523af1f7d928dfcfd85bd962cbabeb35f24",
+    "reference_status_interval_ns": 0,
+    "candidate_status_interval_ns": 8000000,
+    "sample_stride": 32,
+    "sample_capacity": 768
+  },
+  "patch_sha256": "66beb84125ef331244d3b4f194f9c4b260f97a1ab0d6b0daf1922fc7fefe6834",
+  "transport_contract": "Timed waits at the existing cadence, check PCI status every 8 ms while pending, and check status before collecting a visible completion or timing out.",
+  "scope_counters": "Whole device transport since the latest render context opened, printed at the Minecraft context close. Samples use the exact context and device fence ID.",
+  "clock_notes": "The host event timestamps a response before publication of the used ring. The final sample interval includes all work through return to Java.",
+  "host_regression_tests": [
+    "test_virtio_reset_and_restart_ownership",
+    "test_dma_queue_ownership_and_device_responses",
+    "test_capset_versions_bounds_and_legacy_owner"
+  ],
+  "runs": {
+    "reference": {
+      "prepared_image_sha256": "3581e7b371ff3239cfe08b7549d28be212d91bca5c0d9d7f015a09046eb1a6b5",
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "host_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "input_hashes": {
+        "virtio-resource.trace": "d6a3643c7374ddc931abd835f57861baeaa44a2a606464e7697efc4d775385ee",
+        "virgl-submit.bin": "2d22782fe481be28684c73d1b03cd7bda98d681cc1a06128e6b0a7eb1c0aa665",
+        "vm-gc.log": "26b0e1de382f476e50c004eaa0ded42e8efe7bf12f40f0a1da998c94d21ce16f",
+        "measurement.json": "4f4bf747edcb3b5845c56d5f4b392861ae2dca170d758e1379731969848210f1",
+        "client.log": "d8224d67db2e9fa6a69855bbb045d7fca3f02c909293961ce8f8467af9d2d88f",
+        "serial.log": "4c8cbc31fda1a806ea1190e77aaa816f64c943882e94f61ea9431bee1d660004",
+        "saved-level.dat": "28681f0914115a1abee832ac49b1fe987ea846254b521bfe0551d9815c1252d7",
+        "result.json": "c95fac59ac23381f1b7a6f279294ae8a6bb4473a5211b3c8ee052b12588e57d6",
+        "identity.json": "db4df2738568fa9024539c1908dfc7b9467e95b4af805003c92251d5867311a9"
+      },
+      "raw_evidence_directory": "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-virgl-reply-wait.OMRbyFM8/reference",
+      "scene": {
+        "position": [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        "rotation": [
+          0.0,
+          0.0
+        ],
+        "render_distance": 12
+      },
+      "f3": {
+        "minimum": 15,
+        "median": 22.0,
+        "maximum": 27,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "native_window_captures_per_second": 21.233,
+      "native_window_capture_gaps_ms": {
+        "count": 1273,
+        "p50_ms": 41.111,
+        "p95_ms": 86.239,
+        "p99_ms": 122.0
+      },
+      "window_frames": {
+        "surface": 17,
+        "frames": 7966,
+        "gpu": 7966,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "playability": {
+        "movement": {
+          "before": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "after": [
+            -41.007,
+            68.42,
+            73.558
+          ],
+          "capture": {
+            "file": "after-movement.png",
+            "window": 6291463,
+            "pixels_sha256": "4899a0233a2cf6441ff948745cfb42743baa3a7c329a6f06821a0772b3c339fd"
+          }
+        },
+        "camera": {
+          "state": {
+            "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+            "fps_line": "7 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 51%",
+            "chunks_line": "C: 402/15000 (s) D: 12, pC: 000, pU: 00, aB: 04",
+            "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+            "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+            "fps": 7,
+            "coords": [
+              -41.007,
+              68.0,
+              83.7
+            ],
+            "camera": [
+              4.8,
+              3.6
+            ],
+            "chunks_visible": 402,
+            "chunk_capacity": 15000,
+            "render_distance": 12,
+            "pending_compiles": 0,
+            "pending_uploads": 0
+          },
+          "delta": [
+            4.800000000000011,
+            3.6
+          ],
+          "virtual_counts": [
+            32,
+            24
+          ],
+          "forward_signs": true,
+          "capture": {
+            "file": "after-mouse.png",
+            "window": 6291463,
+            "pixels_sha256": "42d42bcbb0b4aea746cefa46bb95c21148306eee5df35619c33e1cffb82d6dd9"
+          }
+        }
+      },
+      "audio_error": true,
+      "same_player": true,
+      "same_version": true,
+      "world_saved": true,
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "orientation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "host_execs_in_sample": 2546,
+      "matched_execs_in_sample": 2546,
+      "host_fence_reply_ms": {
+        "count": 2546,
+        "sum_ms": 22127.678,
+        "median_ms": 9.131,
+        "p95_ms": 37.668,
+        "max_ms": 43.609
+      },
+      "guest_phases": {
+        "accepted_exact_orderings": 2546,
+        "offset_feasible_range_ns": [
+          1796414823190251180,
+          1796414823190513860
+        ],
+        "offset_used_ns": 1796414823190382520,
+        "guest_before_host_receives_submit_ms": {
+          "count": 2546,
+          "sum_ms": 8857.841,
+          "median_ms": 2.893,
+          "p95_ms": 8.464,
+          "max_ms": 36.423
+        },
+        "guest_after_host_sends_reply_ms": {
+          "count": 2546,
+          "sum_ms": 6618.311,
+          "median_ms": 1.854,
+          "p95_ms": 5.495,
+          "max_ms": 44.308
+        }
+      },
+      "reply_sample_phases": {
+        "context": "0x6",
+        "fenced_render_waits_since_last_context_open": 11140,
+        "pci_status_reads_since_last_context_open": 35187,
+        "timed_sleeps_since_last_context_open": 24047,
+        "pci_status_reads_per_render_wait": 3.1586,
+        "reported_samples_whole_context": 349,
+        "sample_capacity_drops_all_contexts": 0,
+        "samples_in_window": 79,
+        "samples_matched_and_ordered": 79,
+        "host_packets_in_window": {
+          "less_than_256_kib": 1273,
+          "at_least_256_kib": 1273
+        },
+        "phase_samples_by_size": {
+          "less_than_256_kib": 79,
+          "at_least_256_kib": 0
+        },
+        "anchor_bracket_ns": 33227,
+        "host_clock_offset_range_ns": [
+          1796414823190251180,
+          1796414823190513860
+        ],
+        "pair_tolerance_ns": 1000000,
+        "timing_samples_qualified": true,
+        "sampled_packets": {
+          "host_reply_to_status_start_ms": {
+            "count": 79,
+            "sum_ms": 1.27,
+            "median_ms": 0.849,
+            "p95_ms": 4.263,
+            "max_ms": 5.497
+          },
+          "status_load_ms": {
+            "count": 79,
+            "sum_ms": 111.409,
+            "median_ms": 0.011,
+            "p95_ms": 7.568,
+            "max_ms": 9.234
+          },
+          "status_end_to_collect_end_ms": {
+            "count": 79,
+            "sum_ms": 0.164,
+            "median_ms": 0.002,
+            "p95_ms": 0.003,
+            "max_ms": 0.004
+          },
+          "host_reply_to_collect_end_ms": {
+            "count": 79,
+            "sum_ms": 112.844,
+            "median_ms": 1.205,
+            "p95_ms": 4.283,
+            "max_ms": 5.518
+          },
+          "collect_end_to_ioctl_return_ms": {
+            "count": 79,
+            "sum_ms": 39.629,
+            "median_ms": 0.514,
+            "p95_ms": 0.88,
+            "max_ms": 1.172
+          }
+        },
+        "packets_less_than_256_kib": {
+          "host_reply_to_status_start_ms": {
+            "count": 79,
+            "sum_ms": 1.27,
+            "median_ms": 0.849,
+            "p95_ms": 4.263,
+            "max_ms": 5.497
+          },
+          "status_load_ms": {
+            "count": 79,
+            "sum_ms": 111.409,
+            "median_ms": 0.011,
+            "p95_ms": 7.568,
+            "max_ms": 9.234
+          },
+          "status_end_to_collect_end_ms": {
+            "count": 79,
+            "sum_ms": 0.164,
+            "median_ms": 0.002,
+            "p95_ms": 0.003,
+            "max_ms": 0.004
+          },
+          "host_reply_to_collect_end_ms": {
+            "count": 79,
+            "sum_ms": 112.844,
+            "median_ms": 1.205,
+            "p95_ms": 4.283,
+            "max_ms": 5.518
+          },
+          "collect_end_to_ioctl_return_ms": {
+            "count": 79,
+            "sum_ms": 39.629,
+            "median_ms": 0.514,
+            "p95_ms": 0.88,
+            "max_ms": 1.172
+          }
+        },
+        "packets_at_least_256_kib": {
+          "host_reply_to_status_start_ms": null,
+          "status_load_ms": null,
+          "status_end_to_collect_end_ms": null,
+          "host_reply_to_collect_end_ms": null,
+          "collect_end_to_ioctl_return_ms": null
+        },
+        "reply_to_java_return_all_matches_by_size_ms": {
+          "less_than_256_kib": {
+            "count": 1273,
+            "sum_ms": 2863.836,
+            "median_ms": 1.667,
+            "p95_ms": 4.97,
+            "max_ms": 42.738
+          },
+          "at_least_256_kib": {
+            "count": 1273,
+            "sum_ms": 3754.475,
+            "median_ms": 2.244,
+            "p95_ms": 5.933,
+            "max_ms": 44.308
+          }
+        },
+        "slowest_sample_after_host_reply": {
+          "fence": 42519,
+          "size": 86696,
+          "reply_to_return_ns": 6641410,
+          "segments_ns": [
+            5456502,
+            11425,
+            1770,
+            1171713
+          ]
+        }
+      },
+      "disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4920193024,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-ccta5y1s/reference.img": 2655264768,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-virgl-reply-wait.OMRbyFM8/extracted/minecraft-extracted-rdb2tcqo": 2264928256,
+          "/tmp/xj380-minecraft-control-_17a7qcb": 0
+        }
+      }
+    },
+    "candidate": {
+      "prepared_image_sha256": "604b3b8cb0a5ee1568579531c00e336358a00ca0a19bab22dcf0ae79548432a3",
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "host_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "input_hashes": {
+        "virtio-resource.trace": "3be2356331e81c963ce50f894f910bc85cbf5c84fbd6859cfa6c0ce5ef3a7959",
+        "virgl-submit.bin": "30b083b4c15f556cb4585622dd47a4ddd543fafeb32b6e0f17e8596dd34b38ba",
+        "vm-gc.log": "c19c3f308edd227bffe7f76310497700fc2ca974bed8b89f334bd2f78c05864c",
+        "measurement.json": "68a2a4aab31ebe3fdc6c05bc583fc55762dd01959ef8135bf535baf0eb4d5c52",
+        "client.log": "bd140fbcaf595282c9234becaeb17da0cd775ee101188b6be0bbd475d8d298b2",
+        "serial.log": "e4017b9691e819b3fbb189d57f033834dd6b08e5a43b2f7c7cfafe2cc34dfdda",
+        "saved-level.dat": "0498a1207d89433f33199b7b1f2d00c2785bfede4eafcd0419f924d696fdf00c",
+        "result.json": "cc0b309672c9026940cf5252cfc210436120a3d9d1d33faa03ad521ac50cc2b1",
+        "identity.json": "9c162ac3ba05d65ee62550bc1fff50b5a22df8830262c74bd4b2cbb6d8f76f22"
+      },
+      "raw_evidence_directory": "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-virgl-reply-wait.OMRbyFM8/candidate",
+      "scene": {
+        "position": [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        "rotation": [
+          0.0,
+          0.0
+        ],
+        "render_distance": 12
+      },
+      "f3": {
+        "minimum": 17,
+        "median": 22.5,
+        "maximum": 28,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "native_window_captures_per_second": 23.55,
+      "native_window_capture_gaps_ms": {
+        "count": 1412,
+        "p50_ms": 36.673,
+        "p95_ms": 82.938,
+        "p99_ms": 116.88
+      },
+      "window_frames": {
+        "surface": 17,
+        "frames": 9459,
+        "gpu": 9459,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "playability": {
+        "movement": {
+          "before": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "after": [
+            -41.007,
+            68.0,
+            73.16
+          ],
+          "capture": {
+            "file": "after-movement.png",
+            "window": 6291463,
+            "pixels_sha256": "d66c941452bb64039003e4a8f337a206d199b2d58e04874ca64d4b7344cc32b2"
+          }
+        },
+        "camera": {
+          "state": {
+            "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+            "fps_line": "12 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 65?",
+            "chunks_line": "C: 402/15000 (s) D: 12, pC: 000, pU: 00, aB: 04",
+            "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+            "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+            "fps": 12,
+            "coords": [
+              -41.007,
+              68.0,
+              83.7
+            ],
+            "camera": [
+              4.8,
+              3.6
+            ],
+            "chunks_visible": 402,
+            "chunk_capacity": 15000,
+            "render_distance": 12,
+            "pending_compiles": 0,
+            "pending_uploads": 0
+          },
+          "delta": [
+            4.800000000000011,
+            3.6
+          ],
+          "virtual_counts": [
+            32,
+            24
+          ],
+          "forward_signs": true,
+          "capture": {
+            "file": "after-mouse.png",
+            "window": 6291463,
+            "pixels_sha256": "82a4c1254db95b446d970173c6a87df7684e9fa148d19a830799fef4fb160d34"
+          }
+        }
+      },
+      "audio_error": true,
+      "same_player": true,
+      "same_version": true,
+      "world_saved": true,
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "orientation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "host_execs_in_sample": 2827,
+      "matched_execs_in_sample": 2827,
+      "host_fence_reply_ms": {
+        "count": 2827,
+        "sum_ms": 23556.929,
+        "median_ms": 8.635,
+        "p95_ms": 37.339,
+        "max_ms": 43.934
+      },
+      "guest_phases": {
+        "accepted_exact_orderings": 2827,
+        "offset_feasible_range_ns": [
+          1796415315333228260,
+          1796415315333478250
+        ],
+        "offset_used_ns": 1796415315333353255,
+        "guest_before_host_receives_submit_ms": {
+          "count": 2827,
+          "sum_ms": 8166.922,
+          "median_ms": 2.199,
+          "p95_ms": 7.39,
+          "max_ms": 18.429
+        },
+        "guest_after_host_sends_reply_ms": {
+          "count": 2827,
+          "sum_ms": 3797.274,
+          "median_ms": 1.051,
+          "p95_ms": 3.325,
+          "max_ms": 21.459
+        }
+      },
+      "reply_sample_phases": {
+        "context": "0x6",
+        "fenced_render_waits_since_last_context_open": 13088,
+        "pci_status_reads_since_last_context_open": 18184,
+        "timed_sleeps_since_last_context_open": 56661,
+        "pci_status_reads_per_render_wait": 1.3894,
+        "reported_samples_whole_context": 410,
+        "sample_capacity_drops_all_contexts": 0,
+        "samples_in_window": 89,
+        "samples_matched_and_ordered": 89,
+        "host_packets_in_window": {
+          "less_than_256_kib": 1414,
+          "at_least_256_kib": 1413
+        },
+        "phase_samples_by_size": {
+          "less_than_256_kib": 89,
+          "at_least_256_kib": 0
+        },
+        "anchor_bracket_ns": 39731,
+        "host_clock_offset_range_ns": [
+          1796415315333228260,
+          1796415315333478250
+        ],
+        "pair_tolerance_ns": 1000000,
+        "timing_samples_qualified": true,
+        "sampled_packets": {
+          "host_reply_to_status_start_ms": {
+            "count": 89,
+            "sum_ms": 105.274,
+            "median_ms": 0.672,
+            "p95_ms": 4.131,
+            "max_ms": 11.049
+          },
+          "status_load_ms": {
+            "count": 89,
+            "sum_ms": 1.127,
+            "median_ms": 0.012,
+            "p95_ms": 0.019,
+            "max_ms": 0.051
+          },
+          "status_end_to_collect_end_ms": {
+            "count": 89,
+            "sum_ms": 0.155,
+            "median_ms": 0.002,
+            "p95_ms": 0.003,
+            "max_ms": 0.007
+          },
+          "host_reply_to_collect_end_ms": {
+            "count": 89,
+            "sum_ms": 106.556,
+            "median_ms": 0.684,
+            "p95_ms": 4.143,
+            "max_ms": 11.065
+          },
+          "collect_end_to_ioctl_return_ms": {
+            "count": 89,
+            "sum_ms": 25.803,
+            "median_ms": 0.198,
+            "p95_ms": 0.391,
+            "max_ms": 4.37
+          }
+        },
+        "packets_less_than_256_kib": {
+          "host_reply_to_status_start_ms": {
+            "count": 89,
+            "sum_ms": 105.274,
+            "median_ms": 0.672,
+            "p95_ms": 4.131,
+            "max_ms": 11.049
+          },
+          "status_load_ms": {
+            "count": 89,
+            "sum_ms": 1.127,
+            "median_ms": 0.012,
+            "p95_ms": 0.019,
+            "max_ms": 0.051
+          },
+          "status_end_to_collect_end_ms": {
+            "count": 89,
+            "sum_ms": 0.155,
+            "median_ms": 0.002,
+            "p95_ms": 0.003,
+            "max_ms": 0.007
+          },
+          "host_reply_to_collect_end_ms": {
+            "count": 89,
+            "sum_ms": 106.556,
+            "median_ms": 0.684,
+            "p95_ms": 4.143,
+            "max_ms": 11.065
+          },
+          "collect_end_to_ioctl_return_ms": {
+            "count": 89,
+            "sum_ms": 25.803,
+            "median_ms": 0.198,
+            "p95_ms": 0.391,
+            "max_ms": 4.37
+          }
+        },
+        "packets_at_least_256_kib": {
+          "host_reply_to_status_start_ms": null,
+          "status_load_ms": null,
+          "status_end_to_collect_end_ms": null,
+          "host_reply_to_collect_end_ms": null,
+          "collect_end_to_ioctl_return_ms": null
+        },
+        "reply_to_java_return_all_matches_by_size_ms": {
+          "less_than_256_kib": {
+            "count": 1414,
+            "sum_ms": 1838.015,
+            "median_ms": 0.971,
+            "p95_ms": 3.391,
+            "max_ms": 11.215
+          },
+          "at_least_256_kib": {
+            "count": 1413,
+            "sum_ms": 1959.259,
+            "median_ms": 1.132,
+            "p95_ms": 3.263,
+            "max_ms": 21.459
+          }
+        },
+        "slowest_sample_after_host_reply": {
+          "fence": 41910,
+          "size": 72784,
+          "reply_to_return_ns": 11215095,
+          "segments_ns": [
+            11049281,
+            13261,
+            2751,
+            149802
+          ]
+        }
+      },
+      "disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4920193024,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-ccta5y1s/candidate.img": 2655264768,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-virgl-reply-wait.OMRbyFM8/extracted/minecraft-extracted-qv33w4rp": 2264928256,
+          "/tmp/xj380-minecraft-control-02_07kdy": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.glavo.site/hmcl/instance-game-settings/1.0.1",
+  "overrideProperties": [
+    "javaType", "customJavaPath", "commandWrapper", "noOptimizingJVMOptions", "notCheckGame",
+    "autoMemory", "minMemory", "maxMemory", "launcherVisibility"
+  ],
+  "javaType": "CUSTOM",
+  "customJavaPath": "/usr/lib/jvm/jdk-17/bin/java",
+  "commandWrapper": "/usr/bin/hmcl-minecraft",
+  "noOptimizingJVMOptions": true,
+  "notCheckGame": true,
+  "autoMemory": false,
+  "minMemory": 128,
+  "maxMemory": 2048,
+  "launcherVisibility": "HIDE_AND_REOPEN"
+}

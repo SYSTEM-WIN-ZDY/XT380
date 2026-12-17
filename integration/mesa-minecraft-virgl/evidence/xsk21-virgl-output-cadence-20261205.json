@@ -1,0 +1,179 @@
+{
+  "baseline_product": "a0411a17",
+  "baseline_provider": "cab714db",
+  "evidence_type": "reanalysis of two 60-second traced windows in one boot",
+  "windows": {
+    "initial": {
+      "trace_sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c",
+      "start_ns": 1796453794829000200,
+      "end_ns": 1796453854829000200,
+      "scene_host_uncontended": false,
+      "instrumented_f3": {
+        "minimum": 7,
+        "median": 17.5,
+        "maximum": 23,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "output_cadence": {
+        "intervals_between_complete_scanouts": 797,
+        "skipped_overlapping_scanouts": 0,
+        "scanout_interval_us": {
+          "median": 65113,
+          "p95": 141078
+        },
+        "previous_flush_reply_to_next_draw_entry_us": {
+          "median": 59903,
+          "p95": 134744
+        },
+        "next_draw_entry_to_flush_reply_us": {
+          "median": 4701,
+          "p95": 8950
+        },
+        "before_draw_percent_of_scanout_intervals": 92.817,
+        "before_draw_observed_fenced_command_union_ms": 29075.755,
+        "before_draw_outside_observed_fenced_commands_ms": 26241.253,
+        "before_draw_submit_union_ms_by_context": {
+          "0x1": 3135.624,
+          "0x2": 0,
+          "0x9": 25660.373
+        },
+        "capture_copy_replies_per_scanout_interval": {
+          "0": 27,
+          "1": 546,
+          "2": 213,
+          "3": 11
+        },
+        "latest_capture_copy_reply_to_flush_reply_us": {
+          "median": 33399,
+          "p95": 79348
+        },
+        "scope": "Timing between matched QEMU output commands. A recorded capture in the same interval does not identify the buffer presented. Time outside observed commands does not establish GPU idle."
+      },
+      "guest_output_timings": {
+        "matched": 798,
+        "scanouts_in_sample": 798,
+        "guest_log_limit_reached": true,
+        "guest_log_sha256": "d5be06ff982e58929ef9bf1d1eb098cff1bdca2d39e1ec1e11671784cd413391",
+        "guest_duration_minus_qemu_entry_to_reply": {
+          "draw": {
+            "timing_us": {
+              "median": 271,
+              "p95": 3309
+            },
+            "less_than_minus_2_us": 0
+          },
+          "set": {
+            "timing_us": {
+              "median": 120,
+              "p95": 250
+            },
+            "less_than_minus_2_us": 0
+          },
+          "flush": {
+            "timing_us": {
+              "median": 1878,
+              "p95": 4363
+            },
+            "less_than_minus_2_us": 0
+          }
+        },
+        "scope": "Only guest output records matched by draw fence. Duration difference can include guest queueing or wakeup, virtualization and host dispatch; it is not isolated guest CPU time."
+      },
+      "set_reply_to_flush_entry_us": {
+        "median": 106,
+        "p95": 222
+      },
+      "capture_shaped_sequences_in_sample": 1005
+    },
+    "repeat": {
+      "trace_sha256": "46bb332757bd79db874c7ba08cc73dd5f5104d065ac7e16162b0fa96d18be23c",
+      "start_ns": 1796454047916522200,
+      "end_ns": 1796454107916522200,
+      "scene_host_uncontended": false,
+      "instrumented_f3": {
+        "minimum": 11,
+        "median": 16.5,
+        "maximum": 23,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "output_cadence": {
+        "intervals_between_complete_scanouts": 613,
+        "skipped_overlapping_scanouts": 0,
+        "scanout_interval_us": {
+          "median": 87379,
+          "p95": 181926
+        },
+        "previous_flush_reply_to_next_draw_entry_us": {
+          "median": 81641,
+          "p95": 173769
+        },
+        "next_draw_entry_to_flush_reply_us": {
+          "median": 4977,
+          "p95": 11133
+        },
+        "before_draw_percent_of_scanout_intervals": 93.991,
+        "before_draw_observed_fenced_command_union_ms": 30208.106,
+        "before_draw_outside_observed_fenced_commands_ms": 26102.087,
+        "before_draw_submit_union_ms_by_context": {
+          "0x1": 2585.017,
+          "0x2": 0,
+          "0x9": 27332.568
+        },
+        "capture_copy_replies_per_scanout_interval": {
+          "0": 5,
+          "1": 297,
+          "2": 293,
+          "3": 18
+        },
+        "latest_capture_copy_reply_to_flush_reply_us": {
+          "median": 33634,
+          "p95": 86587
+        },
+        "scope": "Timing between matched QEMU output commands. A recorded capture in the same interval does not identify the buffer presented. Time outside observed commands does not establish GPU idle."
+      },
+      "guest_output_timings": {
+        "matched": 341,
+        "scanouts_in_sample": 614,
+        "guest_log_limit_reached": true,
+        "guest_log_sha256": "d5be06ff982e58929ef9bf1d1eb098cff1bdca2d39e1ec1e11671784cd413391",
+        "guest_duration_minus_qemu_entry_to_reply": {
+          "draw": {
+            "timing_us": {
+              "median": 259,
+              "p95": 6832
+            },
+            "less_than_minus_2_us": 0
+          },
+          "set": {
+            "timing_us": {
+              "median": 119,
+              "p95": 221
+            },
+            "less_than_minus_2_us": 0
+          },
+          "flush": {
+            "timing_us": {
+              "median": 2496,
+              "p95": 14244
+            },
+            "less_than_minus_2_us": 0
+          }
+        },
+        "scope": "Only guest output records matched by draw fence. Duration difference can include guest queueing or wakeup, virtualization and host dispatch; it is not isolated guest CPU time."
+      },
+      "set_reply_to_flush_entry_us": {
+        "median": 106,
+        "p95": 205
+      },
+      "capture_shaped_sequences_in_sample": 938
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "进入程序路径或命令",
+  "elfrun.status.enter_the_elf_path_to_run": "进入要奔跑的程序",
+  "elfrun.status.launch_failed_check_the_path": "发射遭遇失败。检查路径。",
+  "elfrun.ui.cancel": "取消",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "进入程序路径或命令，然后按 Enter 或确定。",
+  "elfrun.ui.ok": "确定",
+  "elfrun.ui.path": "路径：",
+  "elfrun.ui.run": "奔跑"
+}

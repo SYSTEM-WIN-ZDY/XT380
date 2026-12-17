@@ -1,0 +1,41 @@
+--- a/audit_reply_polling.py
++++ b/audit_reply_polling.py
+@@ -16 +16,2 @@
+-sys.path.insert(0,str(source/'tests'))
++diagnostics=Path(owner['project'])/'integration/mesa-minecraft-virgl/diagnostics'
++sys.path[:0]=[str(diagnostics),str(source/'tests')]
+@@ -17,0 +19 @@
++import sheet_fence_trial as sheet_probe
+@@ -25,0 +28 @@
++sheet_fences=read('prepared.json').get('sheet_fence_observation',False)
+@@ -40,0 +44,3 @@
++if sheet_fences:
++    assert variant=='used-ring' and not placement and not damage
++    module_path,sheet_pin=sheet_probe.module_for(case)
+@@ -46,0 +53,2 @@
++if sheet_fences:
++    sheet_probe.require_same_boot(serial,work/'guest-graphics-current.log',sheet_pin)
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -27,0 +28 @@
++import sheet_fence_trial as sheet_probe
+@@ -33,0 +35,5 @@
++sheet_fences = os.environ.get(sheet_probe.PROBE_ENV) == "1"
++if sheet_fences:
++    assert not vsync_arm and not frame_elf and not os.environ.get("XJ380_GLFW_DIAGNOSTIC")
++    assert os.environ.get("XJ380_MINECRAFT_SCANOUT_TRACE") == "1"
++    sheet_module, sheet_pin = sheet_probe.module_for(case)
+@@ -38 +44 @@
+-if frame_elf or vsync_arm:
++if frame_elf or vsync_arm or sheet_fences:
+@@ -135,0 +142,3 @@
++if sheet_fences:
++    assert reply_polling == "used-ring" and not worker_placement and not window_damage
++    payloads[sheet_probe.GRAPHICS] = sheet_module
+@@ -145,0 +155,2 @@
++        if guest == sheet_probe.GRAPHICS and sheet_fences:
++            expected_hash = sheet_pin['sha256']
+@@ -227 +238,2 @@
+-    **({"wayland_frame_timing": True} if frame_elf else {})
++    **({"wayland_frame_timing": True} if frame_elf else {}),
++    **({"sheet_fence_observation": True} if sheet_fences else {})

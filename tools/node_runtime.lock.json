@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "version": "24.22.3",
+  "home": "usr/lib/nodejs/node-24",
+  "archive": "node-v24.22.3-linux-x64.tar.xz",
+  "sha256": "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb",
+  "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz",
+  "source": "https://github.com/nodejs/node/tree/v24.22.3",
+  "license": "See the original LICENSE for Node.js and its bundled components",
+  "repository": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current",
+  "packages": [
+    {
+      "name": "libstdc++",
+      "archive": "libstdc++-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "df4d6dc251c35022fcfa4e0da7a2ad71c2e34523b81dd2c039d25ad93627a8c6",
+      "source_revision": "gcc:d3793079122",
+      "license": "GCC Runtime Library Exception 3.1; see package notices"
+    },
+    {
+      "name": "libgcc",
+      "archive": "libgcc-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "85c9cf04a70336f88e0bb5396b4315c7c7aad1d425bee88e72ab2b806540d02f",
+      "source_revision": "gcc:d3793079122",
+      "license": "GCC Runtime Library Exception 3.1; see package notices"
+    }
+  ]
+}

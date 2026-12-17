@@ -1,0 +1,136 @@
+--- a/src/egl/drivers/dri2/platform_wayland.c
++++ b/src/egl/drivers/dri2/platform_wayland.c
+@@ -62,6 +62,21 @@
+ #endif
+ #include <wayland-client.h>
+ #include <wayland-egl-backend.h>
++
++#define XJ380_MESA_WAYLAND_CONSUMER
++#define XJ380_MESA_WAYLAND_SYNC_SERIALS 1
++#include "mesa_wayland_client_timing.h"
++
++static void
++xj380_note(uint32_t event, const struct dri2_egl_surface *surf,
++           struct wl_callback *callback, uint32_t value)
++{
++   if (xj380_mesa_wayland_note) {
++      uint32_t surface = wl_proxy_get_id((struct wl_proxy *)surf->wayland_surface.wrapper);
++      uint32_t id = callback ? wl_proxy_get_id((struct wl_proxy *)callback) : 0;
++      xj380_mesa_wayland_note(event, surface, id, value);
++   }
++}
+ 
+ /*
+  * The index of entries in this table is used as a bitmask in
+@@ -1636,8 +1651,19 @@
+    wl_callback_destroy(callback);
+ }
+ 
++static void
++xj380_sync_done(void *data, struct wl_callback *callback, uint32_t serial)
++{
++   xj380_note(XJ380_EGL_SYNC_DONE, data, callback, serial);
++   wayland_throttle_callback(data, callback, serial);
++}
++
+ static const struct wl_callback_listener throttle_listener = {
+    .done = wayland_throttle_callback,
++};
++
++static const struct wl_callback_listener xj380_sync_listener = {
++   .done = xj380_sync_done,
+ };
+ 
+ static struct wl_buffer *
+@@ -1823,8 +1849,8 @@
+  * Called via eglSwapBuffers(), drv->SwapBuffers().
+  */
+ static EGLBoolean
+-dri2_wl_swap_buffers_with_damage(_EGLDisplay *disp, _EGLSurface *draw,
+-                                 const EGLint *rects, EGLint n_rects)
++dri2_wl_swap_buffers_traced(_EGLDisplay *disp, _EGLSurface *draw,
++                            const EGLint *rects, EGLint n_rects)
+ {
+    struct dri2_egl_display *dri2_dpy = dri2_egl_display(disp);
+    struct dri2_egl_surface *dri2_surf = dri2_egl_surface(draw);
+@@ -1850,9 +1876,11 @@
+     */
+    dri2_flush_drawable_for_swapbuffers(disp, draw);
+    dri_invalidate_drawable(dri2_surf->dri_drawable);
++   xj380_note(XJ380_EGL_DRAWABLE_FLUSHED, dri2_surf, NULL, 0);
+ 
+    if (dri2_surf->throttle_callback && throttle(dri2_dpy, dri2_surf) == -1)
+       return -1;
++   xj380_note(XJ380_EGL_THROTTLE_COMPLETE, dri2_surf, NULL, 0);
+ 
+    for (int i = 0; i < ARRAY_SIZE(dri2_surf->color_buffers); i++)
+       if (dri2_surf->color_buffers[i].age > 0)
+@@ -1862,6 +1890,7 @@
+     * rendering. */
+    if (update_buffers_if_needed(dri2_surf, &flow) < 0)
+       return _eglError(EGL_BAD_ALLOC, "dri2_swap_buffers");
++   xj380_note(XJ380_EGL_BUFFER_READY, dri2_surf, NULL, 0);
+ 
+    if (draw->SwapInterval > 0) {
+       dri2_surf->throttle_callback =
+@@ -1931,6 +1960,7 @@
+                                         &dri2_surf->current->wayland_buffer,
+                                         NULL);
+ 
++   xj380_note(XJ380_EGL_COMMIT, dri2_surf, NULL, 0);
+    wl_surface_commit(dri2_surf->wayland_surface.wrapper);
+ 
+    /* If we're not waiting for a frame callback then we'll at least throttle
+@@ -1939,13 +1969,27 @@
+     * buffer */
+    if (dri2_surf->throttle_callback == NULL) {
+       dri2_surf->throttle_callback = wl_display_sync(dri2_surf->wl_dpy_wrapper);
+-      wl_callback_add_listener(dri2_surf->throttle_callback, &throttle_listener,
++      wl_callback_add_listener(dri2_surf->throttle_callback, &xj380_sync_listener,
+                                dri2_surf);
++      xj380_note(XJ380_EGL_SYNC_REQUEST, dri2_surf, dri2_surf->throttle_callback, 0);
+    }
+ 
+    wl_display_flush(dri2_dpy->wl_dpy);
+ 
+    return EGL_TRUE;
++}
++
++static EGLBoolean
++dri2_wl_swap_buffers_with_damage(_EGLDisplay *disp, _EGLSurface *draw,
++                                const EGLint *rects, EGLint n_rects)
++{
++   struct dri2_egl_surface *surf = dri2_egl_surface(draw);
++   if (!surf->wl_win)
++      return _eglError(EGL_BAD_NATIVE_WINDOW, "dri2_swap_buffers");
++   xj380_note(XJ380_EGL_SWAP_BEGIN, surf, NULL, draw->SwapInterval);
++   EGLBoolean result = dri2_wl_swap_buffers_traced(disp, draw, rects, n_rects);
++   xj380_note(XJ380_EGL_SWAP_END, surf, NULL, result);
++   return result;
+ }
+ 
+ static EGLint
+--- /dev/null
++++ b/src/egl/drivers/dri2/mesa_wayland_client_timing.h
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: MIT
++#pragma once
++
++#include <stdint.h>
++
++enum Xj380MesaWaylandEvent
++{
++    XJ380_EGL_SWAP_BEGIN = 1,
++    XJ380_EGL_DRAWABLE_FLUSHED,
++    XJ380_EGL_THROTTLE_COMPLETE,
++    XJ380_EGL_BUFFER_READY,
++    XJ380_EGL_COMMIT,
++    XJ380_EGL_SYNC_REQUEST,
++    XJ380_EGL_SWAP_END,
++    XJ380_EGL_SYNC_DONE,
++};
++
++#ifdef XJ380_MESA_WAYLAND_CONSUMER
++__attribute__((weak))
++#endif
++void xj380_mesa_wayland_note(uint32_t event, uint32_t surface, uint32_t callback, uint32_t value);

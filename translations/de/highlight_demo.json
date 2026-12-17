@@ -1,0 +1,12 @@
+{
+  "highlight_demo.message_0": "Wichtig: Bitte beachten Sie diese Nachricht",
+  "highlight_demo.message_1": "Hinweis: Eine Aufgabe wartet auf Bearbeitung",
+  "highlight_demo.message_2": "Alarm: Bitte prüfen Sie den Systemstatus",
+  "highlight_demo.message_3": "Warnung: Sofortiges Handeln erforderlich",
+  "highlight_demo.message_4": "Erfolg: Der Vorgang wurde abgeschlossen",
+  "highlight_demo.title": "Hervorgehobene Hinweise",
+  "highlight_demo.instructions": "Drücken Sie A / B / C / D / E für die jeweilige Benachrichtigung, Q zum Beenden.",
+  "highlight_demo.ordinary": "Normale Benutzer können nur A, B und E verwenden.",
+  "highlight_demo.restricted": "C und D erfordern Root / System; Admin gehört zu den normalen Benutzern.",
+  "highlight_demo.status": "Stil %c: result=%d (0=eingereiht)"
+}

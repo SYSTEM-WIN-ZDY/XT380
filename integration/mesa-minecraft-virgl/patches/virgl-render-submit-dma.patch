@@ -1,0 +1,397 @@
+--- a/kmod/graphics/gpu/split_queue.cpp
++++ b/kmod/graphics/gpu/split_queue.cpp
+@@ -7,4 +7,6 @@
+ namespace {
+ constexpr uint64_t kPacketPageBytes = 4096;
++constexpr uint64_t kRenderPacketCacheBytes = 512 * 1024;
++constexpr uint32_t kMaximumRequestBytes = 16U * 1024 * 1024;
+
+ struct Descriptor
+@@ -73,10 +75,12 @@
+ }
+
+-G2DStatus SplitQueue::submit(const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token)
++G2DStatus SplitQueue::submit(const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token,
++                             VirtioRequestPayload payload)
+ {
+     if (!token) return G2D_INVALID;
+     *token = 0;
+-    if (!ring_.data || !request || !bytes || !response_bytes || bytes > 16U * 1024 * 1024 ||
+-        response_bytes > 1024U * 1024)
++    if (!ring_.data || !request || !bytes || !response_bytes || bytes > kMaximumRequestBytes ||
++        response_bytes > 1024U * 1024 || (payload.bytes && !payload.data) ||
++        payload.bytes > kMaximumRequestBytes - bytes)
+         return G2D_INVALID;
+     G2DStatus status = reap();
+@@ -87,11 +91,30 @@
+     if (next_token_ == uint64_t(-1)) return G2D_DEVICE_LOST;
+     Slot          &slot            = slots_[index];
+-    const uint32_t response_offset = (bytes + 7) & ~7U;
++    const uint32_t request_bytes   = bytes + payload.bytes;
++    const uint32_t response_offset = (request_bytes + 7) & ~7U;
+     const uint64_t packet_bytes    = uint64_t(response_offset) + response_bytes;
+     const bool     short_request   = packet_bytes <= kPacketPageBytes;
++    const bool     keep_render     = payload.bytes && !short_request && packet_bytes <= kRenderPacketCacheBytes;
+     GpuDmaBuffer  &storage         = short_request ? slot.cached : slot.transient;
++    if (keep_render && render_packet_.data)
++    {
++        if (render_packet_.bytes >= packet_bytes)
++        {
++            storage         = render_packet_;
++            render_packet_  = {};
++            ++render_packet_reuses_;
++        }
++        else
++            gpu_dma_release(&render_packet_);
++    }
+     if (!storage.data)
+     {
+-        status = gpu_dma_allocate(short_request ? kPacketPageBytes : packet_bytes, &storage);
++        const uint64_t allocation_bytes = short_request ? kPacketPageBytes : packet_bytes;
++        status = gpu_dma_allocate(allocation_bytes, &storage);
++        if (status == G2D_NO_MEMORY && render_packet_.data)
++        {
++            gpu_dma_release(&render_packet_);
++            status = gpu_dma_allocate(allocation_bytes, &storage);
++        }
+         if (status != G2D_OK) return status;
+     }
+@@ -103,4 +126,5 @@
+     }
+     memcpy(storage.data, request, bytes);
++    if (payload.bytes) memcpy(static_cast<uint8_t *>(storage.data) + bytes, payload.data, payload.bytes);
+     slot.token           = ++next_token_;
+     slot.response_offset = response_offset;
+@@ -109,7 +133,8 @@
+     slot.live            = true;
+     slot.done            = false;
++    slot.keep_render_packet = keep_render;
+     auto    *desc        = static_cast<Descriptor *>(ring_.data);
+     unsigned head        = index * 2;
+-    desc[head]           = {storage.physical, bytes, 1, uint16_t(head + 1)};
++    desc[head]           = {storage.physical, request_bytes, 1, uint16_t(head + 1)};
+     desc[head + 1]       = {storage.physical + response_offset, response_bytes, 2, 0};
+     auto *avail = reinterpret_cast<volatile uint16_t *>(static_cast<uint8_t *>(ring_.data) + available_offset_);
+@@ -138,5 +163,14 @@
+         memcpy(response, static_cast<const uint8_t *>(storage.data) + slot.response_offset, slot.length);
+         *bytes = slot.length;
+-        if (slot.transient.data) gpu_dma_release(&slot.transient);
++        if (slot.keep_render_packet && slot.transient.bytes > render_packet_.bytes)
++        {
++            // The used ring has returned this descriptor. Preserve only the
++            // largest idle render packet, within the submit-time cache limit.
++            gpu_dma_release(&render_packet_);
++            render_packet_ = slot.transient;
++            slot.transient = {};
++        }
++        else if (slot.transient.data)
++            gpu_dma_release(&slot.transient);
+         slot.live = slot.done = false;
+         return G2D_OK;
+@@ -153,5 +187,7 @@
+         slot = {};
+     }
++    gpu_dma_release(&render_packet_);
+     gpu_dma_release(&ring_);
++    render_packet_reuses_                        = 0;
+     size_ = producer_ = consumer_ = outstanding_ = 0;
+     failed_                                      = false;
+--- a/kmod/graphics/gpu/split_queue.h
++++ b/kmod/graphics/gpu/split_queue.h
+@@ -4,4 +4,10 @@
+
+ namespace gpu {
++struct VirtioRequestPayload
++{
++    const void *data{};
++    uint32_t    bytes{};
++};
++
+ // Original implementation of VirtIO 1.2 split rings, without indirect/event-index features.
+ // A single preemptible owner drives this queue; DMA is the only concurrent writer.
+@@ -10,5 +16,8 @@
+     static constexpr uint16_t kMaxSize = 128;
+     G2DStatus                 initialize(uint16_t size);
+-    G2DStatus                 submit(const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token);
++    // A render command can provide its header and payload separately. Both
++    // pieces are copied into one device-readable descriptor before publication.
++    G2DStatus                 submit(const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token,
++                                     VirtioRequestPayload payload = {});
+     G2DStatus                 collect(uint64_t token, void *response, uint32_t capacity, uint32_t *bytes);
+     // Cheap DMA progress hint for a bounded wait. Only collect() validates a reply.
+@@ -33,4 +42,12 @@
+         return size_;
+     }
++    uint64_t render_packet_reuses() const
++    {
++        return render_packet_reuses_;
++    }
++    void reset_render_packet_stats()
++    {
++        render_packet_reuses_ = 0;
++    }
+
+   private:
+@@ -40,8 +57,8 @@
+         uint64_t     token;
+         uint32_t     response_offset, capacity, length;
+-        bool         live, done;
++        bool         live, done, keep_render_packet;
+     } slots_[kMaxSize / 2]{};
+-    GpuDmaBuffer ring_{};
+-    uint64_t     next_token_{};
++    GpuDmaBuffer ring_{}, render_packet_{};
++    uint64_t     next_token_{}, render_packet_reuses_{};
+     uint32_t     available_offset_{}, used_offset_{};
+     uint16_t     size_{}, producer_{}, consumer_{}, outstanding_{};
+--- a/kmod/graphics/gpu/virtio_gpu.cpp
++++ b/kmod/graphics/gpu/virtio_gpu.cpp
+@@ -145,5 +145,5 @@
+
+ G2DStatus VirtioGpu::rpc(void *request, uint32_t bytes, uint32_t expected, void *response, uint32_t capacity,
+-                        bool user_command)
++                        bool user_command, VirtioRequestPayload payload)
+ {
+     if (stopped_ || pending_token_ || bytes < sizeof(Header) || next_fence_ == uint64_t(-1)) return G2D_DEVICE_LOST;
+@@ -157,5 +157,8 @@
+     const bool short_reply = header->type == 0x103 && header->context == 0 && !user_command && has_3d() && context_ == 2;
+     G2DStatus status = transport_.exchange(request, bytes, response, capacity, &received,
+-                                           G2D_DEVICE_TIMEOUT_NS, short_reply);
++                                           G2D_DEVICE_TIMEOUT_NS, short_reply, payload);
++    // A split render submit can fail to allocate before publishing DMA. No
++    // command reached the device, so desktop and render contexts stay live.
++    if (payload.bytes && status == G2D_NO_MEMORY) return status;
+     if (status == G2D_OK)
+     {
+@@ -181,8 +184,8 @@
+ }
+
+-G2DStatus VirtioGpu::command(void *request, uint32_t bytes, bool user_command)
++G2DStatus VirtioGpu::command(void *request, uint32_t bytes, bool user_command, VirtioRequestPayload payload)
+ {
+     Header response{};
+-    return rpc(request, bytes, 0x1100, &response, sizeof(response), user_command);
++    return rpc(request, bytes, 0x1100, &response, sizeof(response), user_command, payload);
+ }
+
+@@ -898,4 +901,7 @@
+                          request->context, stats.requests, stats.notifications, stats.batch_groups,
+                          stats.batch_requests, int(status));
++        if (stats.render_packet_reuses)
++            write_serial_fmt("render virtio DMA: context=%u packet_reuses=%llu\n", request->context,
++                             stats.render_packet_reuses);
+         break;
+     }
+@@ -1058,13 +1064,9 @@
+     case GFX_RENDER_SUBMIT:
+     {
+-        if (!request->data || !request->bytes || (request->bytes & 3) || request->bytes > 16U * 1024 * 1024)
++        if (!request->data || !request->bytes || (request->bytes & 3) ||
++            request->bytes > 16U * 1024 * 1024 - sizeof(Submit3D))
+             return G2D_INVALID;
+-        const uint32_t bytes = sizeof(Submit3D) + request->bytes;
+-        auto *submit = static_cast<Submit3D *>(malloc(bytes));
+-        if (!submit) return G2D_NO_MEMORY;
+-        *submit = {{0x207, 0, 0, request->context, 0}, request->bytes, 0};
+-        memcpy(submit + 1, request->data, request->bytes);
+-        status = device.command(submit, bytes, true);
+-        free(submit);
++        Submit3D submit{{0x207, 0, 0, request->context, 0}, request->bytes, 0};
++        status = device.command(&submit, sizeof(submit), true, {request->data, request->bytes});
+         break;
+     }
+--- a/kmod/graphics/gpu/virtio_gpu.h
++++ b/kmod/graphics/gpu/virtio_gpu.h
+@@ -134,6 +134,6 @@
+     uint32_t        next_render_context_{2};
+     G2DStatus       rpc(void *request, uint32_t bytes, uint32_t expected, void *response, uint32_t capacity,
+-                         bool user_command = false);
+-    G2DStatus       command(void *request, uint32_t bytes, bool user_command = false);
++                         bool user_command = false, VirtioRequestPayload payload = {});
++    G2DStatus       command(void *request, uint32_t bytes, bool user_command = false, VirtioRequestPayload payload = {});
+     G2DStatus       finish_start();
+     void            retire_spare(VirtioResource *&slot);
+--- a/kmod/graphics/gpu/virtio_transport.cpp
++++ b/kmod/graphics/gpu/virtio_transport.cpp
+@@ -176,8 +176,8 @@
+
+ G2DStatus VirtioTransport::submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes,
+-                                  uint64_t *token)
++                                  uint64_t *token, VirtioRequestPayload payload)
+ {
+     if (!live_ || queue >= 2 || (read(common_, 20, 1) & 0xc0)) return G2D_DEVICE_LOST;
+-    G2DStatus status = queues_[queue].submit(request, bytes, response_bytes, token);
++    G2DStatus status = queues_[queue].submit(request, bytes, response_bytes, token, payload);
+     if (status != G2D_OK) return status;
+     ++stats_.requests;
+@@ -194,8 +194,9 @@
+
+ G2DStatus VirtioTransport::exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity,
+-                                    uint32_t *received, uint64_t timeout_ns, bool poll_short_reply)
++                                    uint32_t *received, uint64_t timeout_ns, bool poll_short_reply,
++                                    VirtioRequestPayload payload)
+ {
+     uint64_t  token;
+-    G2DStatus status = submit(0, request, bytes, capacity, &token);
++    G2DStatus status = submit(0, request, bytes, capacity, &token, payload);
+     if (status != G2D_OK) return status;
+     uint64_t started = gpu_now_ns();
+--- a/kmod/graphics/gpu/virtio_transport.h
++++ b/kmod/graphics/gpu/virtio_transport.h
+@@ -26,4 +26,5 @@
+     uint64_t batch_groups{};
+     uint64_t batch_requests{};
++    uint64_t render_packet_reuses{};
+ };
+
+@@ -35,8 +36,10 @@
+     // Restart never resets an active owner or treats a failed reset as stopped.
+     G2DStatus restart(uint64_t required, uint64_t optional);
+-    G2DStatus submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token);
++    G2DStatus submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token,
++                     VirtioRequestPayload payload = {});
+     G2DStatus collect(uint16_t queue, uint64_t token, void *response, uint32_t capacity, uint32_t *bytes);
+     G2DStatus exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity, uint32_t *received,
+-                       uint64_t timeout_ns = G2D_DEVICE_TIMEOUT_NS, bool poll_short_reply = false);
++                       uint64_t timeout_ns = G2D_DEVICE_TIMEOUT_NS, bool poll_short_reply = false,
++                       VirtioRequestPayload payload = {});
+     // Equally sized control requests and replies. Notify once per group of
+     // available descriptors and retire every response before returning OK.
+@@ -64,9 +67,12 @@
+     VirtioTransportStats stats() const
+     {
+-        return stats_;
++        auto result = stats_;
++        result.render_packet_reuses = queues_[0].render_packet_reuses();
++        return result;
+     }
+     void reset_stats()
+     {
+         stats_ = {};
++        queues_[0].reset_render_packet_stats();
+     }
+
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -32,7 +32,9 @@
+     ControlPacket packet{};
+     std::vector<ControlPacket> packets{};
++    std::vector<uint8_t> last_request{};
+     std::vector<uint16_t> groups{};
+     std::unordered_map<uint32_t, uint64_t> attached_backing{};
+     std::unordered_set<uint64_t> retired_backing{};
++    std::unordered_set<uint64_t> returned_packets{};
+     uint16_t corrupt_reply{};
+     bool refuse_reset_on_corruption{};
+@@ -71,5 +73,6 @@
+         const uint16_t head = available[2 + completed % queue.size()];
+         assert(head < queue.size() - 1 && head % 2 == 0);
+-        const auto &request = queue.slots_[head / 2].cached;
++        const auto &slot = queue.slots_[head / 2];
++        const auto &request = slot.transient.data ? slot.transient : slot.cached;
+
+         // Decode the two control descriptors independently of the GPU implementation.
+@@ -84,5 +87,5 @@
+         std::memcpy(descriptors, ring + head * sizeof(Descriptor), sizeof(descriptors));
+         assert(descriptors[0].address == request.physical && descriptors[0].flags == 1);
+-        assert(descriptors[0].next == head + 1 && descriptors[0].length <= sizeof(packet) &&
++        assert(descriptors[0].next == head + 1 && descriptors[0].length <= request.bytes &&
+                descriptors[0].length >= 24);
+         assert(descriptors[1].flags == 2 && descriptors[1].length == 24 &&
+@@ -92,8 +95,12 @@
+         packet_bytes = descriptors[0].length;
+         packet.fill(0);
+-        std::memcpy(packet.data(), request.data, packet_bytes);
++        const auto *data = static_cast<const uint8_t *>(request.data);
++        last_request.assign(data, data + packet_bytes);
++        std::memcpy(packet.data(), request.data, packet_bytes < sizeof(packet) ? packet_bytes : sizeof(packet));
+         packets.push_back(packet);
+
+         auto *response = static_cast<uint8_t *>(request.data) + response_offset;
++        if (slot.transient.data)
++            for (unsigned i = 0; i < 24; ++i) assert(response[i] == 0);
+         std::memcpy(response, packet.data(), 24);
+         const uint32_t response_type = completed + 1 == error_reply ? 0x1200 : 0x1100;
+@@ -130,4 +137,5 @@
+         ++completed;
+         std::memcpy(used + 2, &completed, sizeof(completed));
++        if (slot.transient.data) returned_packets.insert(request.physical);
+     }
+ };
+@@ -218,5 +226,6 @@
+     if (!buffer->data) return;
+     const bool retired = active_transfer && active_transfer->retired_backing.erase(buffer->physical);
+-    assert(common && (!common[20] || retired));
++    const bool returned = active_transfer && active_transfer->returned_packets.erase(buffer->physical);
++    assert(common && (!common[20] || retired || returned));
+     assert(live.erase(buffer->data) == 1);
+     std::free(buffer->data);
+@@ -245,4 +254,62 @@
+
+ namespace {
++void render_submit_copies_into_reusable_dma()
++{
++    Device d;
++    auto &transport = d.gpu.transport_;
++    transport.notify_ = d.registers.data() + 224;
++    auto &queue = transport.queues_[0];
++    assert(queue.initialize(8) == G2D_OK);
++    TransferModel model{queue};
++    active_transfer = &model;
++    d.gpu.context_ = 1;
++    d.gpu.render_generation_ = 7;
++    d.gpu.set_render_online(true);
++
++    std::vector<uint32_t> payload(8192, 0x735f1923);
++    GfxRenderRequest request{};
++    request.abi_version = GFX_RENDER_ABI_VERSION;
++    request.struct_size = sizeof(request);
++    request.operation = GFX_RENDER_SUBMIT;
++    request.context = 6;
++    request.generation = 7;
++    request.data = payload.data();
++    request.bytes = uint32_t(payload.size() * sizeof(payload[0]));
++    const unsigned baseline_allocations = allocations;
++
++    fail_next_dma = true;
++    assert(gpu::VirtioGpu::render_request(&d.gpu, &request) == G2D_NO_MEMORY);
++    assert(d.gpu.healthy() && queue.producer_ == 0 && !queue.render_packet_.data);
++    assert(gpu::VirtioGpu::render_request(&d.gpu, &request) == G2D_OK);
++    assert(queue.render_packet_.data && allocations == baseline_allocations + 1);
++    const auto backing = queue.render_packet_;
++    assert(model.packet[0] == 0x207 && model.packet[1] == 1 && model.packet[4] == 6);
++    assert(model.packet[6] == request.bytes && model.packet[7] == 0);
++    assert(model.packet_bytes == request.bytes + 32);
++    assert(std::memcmp(model.last_request.data() + 32, payload.data(), request.bytes) == 0);
++
++    payload.front() ^= 0xffffffffU;
++    request.bytes /= 2;
++    assert(gpu::VirtioGpu::render_request(&d.gpu, &request) == G2D_OK);
++    assert(queue.render_packet_.physical == backing.physical);
++    assert(allocations == baseline_allocations + 1 && transport.stats().render_packet_reuses == 1);
++    assert(model.packet[6] == request.bytes && model.packet_bytes == request.bytes + 32);
++    assert(std::memcmp(model.last_request.data() + 32, payload.data(), request.bytes) == 0);
++
++    const uint32_t header[8]{0x207, 1, 99, 0, 6, 0, request.bytes, 0};
++    uint64_t token = 0;
++    assert(queue.submit(header, sizeof(header), 24, &token, {payload.data(), request.bytes}) == G2D_OK);
++    model.returned_packets.erase(backing.physical);
++    uint32_t response[6]{}, received = 0;
++    assert(queue.collect(token, response, sizeof(response), &received) == G2D_PENDING);
++    assert(!queue.render_packet_.data && live.count(backing.data) == 1);
++    active_transfer = nullptr;
++    d.reset_behavior(~0U);
++    assert(d.gpu.stop() == G2D_TIMED_OUT && live.count(backing.data) == 1);
++    d.reset_behavior(0);
++    assert(d.gpu.stop() == G2D_OK && live.empty());
++    resetting = false;
++}
++
+ void scanout_rpc_busy_is_a_device_fault()
+ {
+@@ -1001,4 +1068,5 @@
+ int main()
+ {
++    render_submit_copies_into_reusable_dma();
+     batched_control_transaction();
+     render_create_keeps_resource_for_failed_attach_cleanup();

@@ -1,0 +1,549 @@
+diff --git a/include/graphics/gpu_platform.h b/include/graphics/gpu_platform.h
+--- a/include/graphics/gpu_platform.h
++++ b/include/graphics/gpu_platform.h
+@@ -24,6 +24,13 @@
+     void    *data;
+ } GpuDmaBuffer;
+ 
++typedef struct GpuVirtioQueueIrq
++{
++    uint32_t        address;
++    uint16_t        data;
++    const uint32_t *generation;
++} GpuVirtioQueueIrq;
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+@@ -42,6 +49,10 @@
+ void      gpu_dma_release(GpuDmaBuffer *buffer);
+ uint64_t  gpu_now_ns(void);
+ void      gpu_sleep_ns(uint64_t ns);
++// One boot-lived completion route for the primary VirtIO GPU. The kernel owns
++// the generation word and the interrupt handler across device resets.
++bool      gpu_reserve_virtio_queue_irq(const GpuPciDevice *device, GpuVirtioQueueIrq *route);
++bool      gpu_wait_virtio_queue_irq(uint32_t observed, uint64_t ns);
+ // The product boot owner publishes this only after its final GOP/debug writes.
+ // Native primary-device reset/takeover must wait for that release.
+ uint32_t  gpu_boot_display_ready(void);
+diff --git a/kernel/graphics2d/platform.cpp b/kernel/graphics2d/platform.cpp
+--- a/kernel/graphics2d/platform.cpp
++++ b/kernel/graphics2d/platform.cpp
+@@ -1,7 +1,10 @@
++#include <apic/irq.h>
+ #include <cpu/lock.h>
+ #include <cpu/regio.h>
++#include <dlinker.h>
+ #include <errno.h>
+ #include <graphics/accel2d_queue.h>
++#include <graphics/gpu_platform.h>
+ #include <task/futex.h>
+ #include <task/kernel_worker.h>
+ #include <task/pcb.h>
+@@ -16,6 +19,18 @@
+ spin_t state_lock = SPIN_INIT;
+ tcb_t  worker_task;
+ uint32_t worker_event;
++spin_t   virtio_irq_lock = SPIN_INIT;
++void    *virtio_irq_device;
++uint32_t virtio_irq_generation;
++bool     virtio_irq_waiting;
++GpuVirtioQueueIrq virtio_irq_route;
++
++LevelIrqResult virtio_queue_completed(void *)
++{
++    const bool waiting = __atomic_load_n(&virtio_irq_waiting, __ATOMIC_ACQUIRE);
++    futex_notify_kernel_reschedule(&virtio_irq_generation);
++    return waiting ? LevelIrqResult::Reschedule : LevelIrqResult::Handled;
++}
+ 
+ void worker(void *)
+ {
+@@ -87,6 +102,36 @@
+     futex_notify_kernel_reschedule(event);
+ }
+ 
++bool gpu_reserve_virtio_queue_irq(const GpuPciDevice *device, GpuVirtioQueueIrq *route)
++{
++    if (!route || !device || !device->cookie || device->vendor != 0x1af4 || device->device != 0x1050 ||
++        !g2d_platform_can_run())
++        return false;
++
++    spin_lock(&virtio_irq_lock);
++    if (!virtio_irq_device &&
++        apic_reserve_message_irq(virtio_queue_completed, nullptr, &virtio_irq_route.address, &virtio_irq_route.data) >= 0)
++    {
++        virtio_irq_route.generation = &virtio_irq_generation;
++        virtio_irq_device           = device->cookie;
++    }
++    const bool reserved = virtio_irq_device == device->cookie;
++    if (reserved) *route = virtio_irq_route;
++    spin_unlock(&virtio_irq_lock);
++    return reserved;
++}
++EXPORT_SYMBOL(gpu_reserve_virtio_queue_irq);
++
++bool gpu_wait_virtio_queue_irq(uint32_t observed, uint64_t ns)
++{
++    if (!g2d_platform_can_run()) return false;
++    __atomic_store_n(&virtio_irq_waiting, true, __ATOMIC_RELEASE);
++    const bool waited = g2d_platform_wait_completion(&virtio_irq_generation, observed, ns);
++    __atomic_store_n(&virtio_irq_waiting, false, __ATOMIC_RELEASE);
++    return waited;
++}
++EXPORT_SYMBOL(gpu_wait_virtio_queue_irq);
++
+ G2DStatus g2d_platform_start_worker()
+ {
+     __SIZE_TYPE__ tid = create_kernel_worker((void *)worker, nullptr, "graphics2d");
+diff --git a/kmod/graphics/gpu/split_queue.cpp b/kmod/graphics/gpu/split_queue.cpp
+--- a/kmod/graphics/gpu/split_queue.cpp
++++ b/kmod/graphics/gpu/split_queue.cpp
+@@ -30,8 +30,14 @@
+     if (status != G2D_OK) return status;
+     size_       = size;
+     auto *avail = reinterpret_cast<uint16_t *>(static_cast<uint8_t *>(ring_.data) + available_offset_);
+-    avail[0]    = 1; // NO_INTERRUPT. No interrupt-dependent progress or event-index negotiation.
++    avail[0]    = 1; // Start with used-ring notifications suppressed.
+     return G2D_OK;
++}
++
++void SplitQueue::set_completion_notifications(bool enable)
++{
++    auto *flags = reinterpret_cast<uint16_t *>(static_cast<uint8_t *>(ring_.data) + available_offset_);
++    __atomic_store_n(flags, enable ? 0 : 1, __ATOMIC_RELEASE);
+ }
+ 
+ bool SplitQueue::completion_visible() const
+diff --git a/kmod/graphics/gpu/split_queue.h b/kmod/graphics/gpu/split_queue.h
+--- a/kmod/graphics/gpu/split_queue.h
++++ b/kmod/graphics/gpu/split_queue.h
+@@ -13,6 +13,7 @@
+     G2DStatus                 collect(uint64_t token, void *response, uint32_t capacity, uint32_t *bytes);
+     // Cheap DMA progress hint for a bounded wait. Only collect() validates a reply.
+     bool                      completion_visible() const;
++    void                      set_completion_notifications(bool enable);
+     // Called only after the transport has acknowledged reset, or before queue publication.
+     // Failed reset leaves every queue/request allocation pinned, even after a caller times out.
+     void                      release_after_reset();
+diff --git a/kmod/graphics/gpu/virtio_gpu.cpp b/kmod/graphics/gpu/virtio_gpu.cpp
+--- a/kmod/graphics/gpu/virtio_gpu.cpp
++++ b/kmod/graphics/gpu/virtio_gpu.cpp
+@@ -790,6 +790,7 @@
+     uint64_t started = gpu_now_ns();
+     do
+     {
++        const uint32_t observed = transport_.completion_generation();
+         status = poll(ticket);
+         if (status != G2D_PENDING) return status;
+         const uint64_t before_sleep = gpu_now_ns();
+@@ -798,7 +799,7 @@
+             healthy_ = false;
+             return G2D_TIMED_OUT;
+         }
+-        gpu_sleep_ns(100000ULL);
++        transport_.wait_for_completion(observed);
+         if (timing)
+         {
+             const uint64_t after_sleep = gpu_now_ns();
+@@ -894,9 +895,10 @@
+         }
+         const auto stats = device.transport_.stats();
+         write_serial_fmt("render virtio: context=%u requests=%llu notifications=%llu batch_groups=%llu "
+-                         "batch_requests=%llu close_status=%d\n",
++                         "batch_requests=%llu close_status=%d irq_enabled=%u irq_waits=%llu irq_progress=%llu\n",
+                          request->context, stats.requests, stats.notifications, stats.batch_groups,
+-                         stats.batch_requests, int(status));
++                         stats.batch_requests, int(status), unsigned(device.transport_.completion_irq_enabled()),
++                         stats.irq_waits, stats.irq_progress);
+         break;
+     }
+     case GFX_RENDER_CAPS: {
+diff --git a/kmod/graphics/gpu/virtio_transport.cpp b/kmod/graphics/gpu/virtio_transport.cpp
+--- a/kmod/graphics/gpu/virtio_transport.cpp
++++ b/kmod/graphics/gpu/virtio_transport.cpp
+@@ -1,7 +1,17 @@
+ #include "virtio_transport.h"
++
++extern "C" bool gpu_reserve_virtio_queue_irq(const GpuPciDevice *, GpuVirtioQueueIrq *) __attribute__((weak));
++extern "C" bool gpu_wait_virtio_queue_irq(uint32_t, uint64_t) __attribute__((weak));
+ 
+ namespace gpu {
+ namespace {
++constexpr uint32_t kMsixEnable = 1U << 31;
++constexpr uint32_t kMsixFunctionMask = 1U << 30;
++constexpr uint32_t kMsixEntryMask = 1U;
++constexpr uint16_t kNoVector = 0xffff;
++constexpr uint64_t kVirglFeature = 1U;
++constexpr uint64_t kCompletionPollNs = 100000ULL;
++
+ uint32_t read(volatile uint8_t *base, unsigned offset, unsigned width)
+ {
+     if (width == 1) return base[offset];
+@@ -39,7 +49,9 @@
+     {
+         if (cap < 0x40 || cap > 0xfc || (cap & 3) || (visited & (1ULL << (cap / 4)))) return G2D_INVALID;
+         visited |= 1ULL << (cap / 4);
+-        if (pci_byte(pci_, cap) == 9)
++        const uint8_t kind = pci_byte(pci_, cap);
++        if (kind == 0x11 && cap <= 0xf4) msix_cap_ = uint8_t(cap);
++        if (kind == 9)
+         {
+             unsigned length = pci_byte(pci_, cap + 2);
+             if (length < 16 || cap + length > 256) return G2D_INVALID;
+@@ -87,8 +99,7 @@
+     for (unsigned index = 0; index < 6; ++index)
+         bar_registers_[index] = gpu_pci_read32(&pci_, 0x10 + index * 4);
+     bound_ = true;
+-    // Only command bits are written; upper status bits are W1C. This polling transport masks INTx
+-    // and leaves MSI-X vectors unassigned. No IRQ path allocates, renders, or waits.
++    // Only command bits are written; upper status bits are W1C. Keep legacy INTx masked.
+     gpu_pci_write32(&pci_, 4, (gpu_pci_read32(&pci_, 4) & 0xffff) | 0x406);
+     status = stop();
+     if (status != G2D_OK) return status;
+@@ -128,7 +139,7 @@
+     write(common_, 12, 4, uint32_t(features_ >> 32));
+     write(common_, 20, 1, 11); // FEATURES_OK
+     if (!(read(common_, 20, 1) & 8)) return G2D_UNSUPPORTED;
+-    write(common_, 16, 2, 0xffff);
++    write(common_, 16, 2, kNoVector);
+     for (unsigned index = 0; index < 2; ++index)
+     {
+         write(common_, 22, 2, index);
+@@ -151,7 +162,7 @@
+         }
+         notify_offset_[index] = uint32_t(notify);
+         write(common_, 24, 2, size);
+-        write(common_, 26, 2, 0xffff);
++        write(common_, 26, 2, kNoVector);
+         address(common_, 32, queues_[index].descriptors());
+         address(common_, 40, queues_[index].available());
+         address(common_, 48, queues_[index].used());
+@@ -164,6 +175,7 @@
+         G2DStatus stopped = stop();
+         return stopped == G2D_OK ? status : stopped;
+     }
++    if (features_ & kVirglFeature) enable_completion_irq();
+     write(common_, 20, 1, 15); // DRIVER_OK
+     live_ = (read(common_, 20, 1) & 0xc4) == 4;
+     if (!live_)
+@@ -172,6 +184,67 @@
+         return G2D_DEVICE_LOST;
+     }
+     return G2D_OK;
++}
++
++void VirtioTransport::enable_completion_irq()
++{
++    if (!msix_cap_ || !gpu_reserve_virtio_queue_irq || !gpu_wait_virtio_queue_irq) return;
++    const uint32_t control = gpu_pci_read32(&pci_, msix_cap_);
++    if (control & kMsixEnable) return;
++    if (!msix_entry_)
++    {
++        const uint32_t table = gpu_pci_read32(&pci_, msix_cap_ + 4);
++        void *entry = nullptr;
++        if (gpu_mmio_map(&pci_, table & 7U, table & ~7U, 16, &entry) != G2D_OK) return;
++        msix_entry_ = static_cast<volatile uint8_t *>(entry);
++    }
++    GpuVirtioQueueIrq route{};
++    if (!gpu_reserve_virtio_queue_irq(&pci_, &route) || !route.generation) return;
++
++    const uint32_t masked = control | kMsixEnable | kMsixFunctionMask;
++    gpu_pci_write32(&pci_, msix_cap_, masked);
++    if ((gpu_pci_read32(&pci_, msix_cap_) & (kMsixEnable | kMsixFunctionMask)) !=
++        (kMsixEnable | kMsixFunctionMask))
++    {
++        gpu_pci_write32(&pci_, msix_cap_, control);
++        return;
++    }
++    // Use only table entry zero for the control queue. The config and cursor
++    // vectors stay unassigned.
++    write(msix_entry_, 12, 4, kMsixEntryMask);
++    write(msix_entry_, 0, 4, route.address);
++    write(msix_entry_, 4, 4, 0);
++    write(msix_entry_, 8, 4, route.data);
++    write(common_, 22, 2, 0);
++    write(common_, 26, 2, 0);
++    if (read(common_, 26, 2) != 0)
++    {
++        disable_completion_irq();
++        return;
++    }
++    write(msix_entry_, 12, 4, 0);
++    (void)read(msix_entry_, 12, 4);
++    gpu_pci_write32(&pci_, msix_cap_, masked & ~kMsixFunctionMask);
++    if ((gpu_pci_read32(&pci_, msix_cap_) & (kMsixEnable | kMsixFunctionMask)) != kMsixEnable)
++    {
++        disable_completion_irq();
++        return;
++    }
++    completion_irq_generation_ = route.generation;
++    queues_[0].set_completion_notifications(true);
++}
++
++void VirtioTransport::disable_completion_irq()
++{
++    queues_[0].set_completion_notifications(false);
++    const uint32_t control = gpu_pci_read32(&pci_, msix_cap_) | kMsixFunctionMask;
++    gpu_pci_write32(&pci_, msix_cap_, control);
++    write(msix_entry_, 12, 4, kMsixEntryMask);
++    (void)read(msix_entry_, 12, 4);
++    write(common_, 22, 2, 0);
++    write(common_, 26, 2, kNoVector);
++    gpu_pci_write32(&pci_, msix_cap_, control & ~kMsixEnable);
++    completion_irq_generation_ = nullptr;
+ }
+ 
+ G2DStatus VirtioTransport::submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes,
+@@ -192,6 +265,23 @@
+     return queues_[queue].collect(token, response, capacity, bytes);
+ }
+ 
++uint32_t VirtioTransport::completion_generation() const
++{
++    return completion_irq_generation_ ? __atomic_load_n(completion_irq_generation_, __ATOMIC_ACQUIRE) : 0;
++}
++
++void VirtioTransport::wait_for_completion(uint32_t observed)
++{
++    // A missed IRQ must still lead to a used-ring check on the original deadline.
++    if (completion_irq_generation_ && gpu_wait_virtio_queue_irq(observed, kCompletionPollNs))
++    {
++        ++stats_.irq_waits;
++        if (completion_generation() != observed) ++stats_.irq_progress;
++        return;
++    }
++    gpu_sleep_ns(kCompletionPollNs);
++}
++
+ G2DStatus VirtioTransport::exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity,
+                                     uint32_t *received, uint64_t timeout_ns, bool poll_short_reply)
+ {
+@@ -215,10 +305,11 @@
+     }
+     for (;;)
+     {
++        const uint32_t observed = completion_generation();
+         status = collect(0, token, response, capacity, received);
+         if (status != G2D_PENDING) return status;
+         if (gpu_now_ns() - started >= timeout_ns) return G2D_TIMED_OUT;
+-        gpu_sleep_ns(100000ULL);
++        wait_for_completion(observed);
+     }
+ }
+ 
+@@ -258,10 +349,11 @@
+             G2DStatus status;
+             for (;;)
+             {
++                const uint32_t observed = completion_generation();
+                 status = collect(0, tokens[i], response, response_bytes, &received);
+                 if (status != G2D_PENDING) break;
+                 if (gpu_now_ns() - started >= G2D_DEVICE_TIMEOUT_NS) return G2D_TIMED_OUT;
+-                gpu_sleep_ns(100000ULL);
++                wait_for_completion(observed);
+             }
+             if (status != G2D_OK || received != response_bytes) return G2D_DEVICE_LOST;
+             response += response_bytes;
+@@ -316,10 +408,11 @@
+             G2DStatus    status;
+             for (;;)
+             {
++                const uint32_t observed = completion_generation();
+                 status = collect(0, tokens[i], item.response, item.response_bytes, &received);
+                 if (status != G2D_PENDING) break;
+                 if (gpu_now_ns() - started >= G2D_DEVICE_TIMEOUT_NS) return G2D_TIMED_OUT;
+-                gpu_sleep_ns(100000ULL);
++                wait_for_completion(observed);
+             }
+             if (status != G2D_OK || received != item.response_bytes) return G2D_DEVICE_LOST;
+         }
+@@ -332,6 +425,7 @@
+ {
+     if (!common_) return G2D_INVALID;
+     live_               = false;
++    if (completion_irq_generation_) disable_completion_irq();
+     reset_acknowledged_ = false;
+     write(common_, 20, 1, 0);
+     uint64_t start = gpu_now_ns();
+diff --git a/kmod/graphics/gpu/virtio_transport.h b/kmod/graphics/gpu/virtio_transport.h
+--- a/kmod/graphics/gpu/virtio_transport.h
++++ b/kmod/graphics/gpu/virtio_transport.h
+@@ -25,6 +25,8 @@
+     uint64_t notifications{};
+     uint64_t batch_groups{};
+     uint64_t batch_requests{};
++    uint64_t irq_waits{};
++    uint64_t irq_progress{};
+ };
+ 
+ class VirtioTransport {
+@@ -36,6 +38,13 @@
+     G2DStatus restart(uint64_t required, uint64_t optional);
+     G2DStatus submit(uint16_t queue, const void *request, uint32_t bytes, uint32_t response_bytes, uint64_t *token);
+     G2DStatus collect(uint16_t queue, uint64_t token, void *response, uint32_t capacity, uint32_t *bytes);
++    // Snapshot before collecting a reply. Only collect() can retire it.
++    uint32_t completion_generation() const;
++    void     wait_for_completion(uint32_t observed);
++    bool     completion_irq_enabled() const
++    {
++        return completion_irq_generation_ != nullptr;
++    }
+     G2DStatus exchange(const void *request, uint32_t bytes, void *response, uint32_t capacity, uint32_t *received,
+                        uint64_t timeout_ns = G2D_DEVICE_TIMEOUT_NS, bool poll_short_reply = false);
+     // Equally sized control requests and replies. Notify once per group of
+@@ -76,10 +85,15 @@
+     uint32_t          notify_bytes_{}, notify_multiplier_{}, notify_offset_[2]{}, config_bytes_{};
+     uint32_t          bar_registers_[6]{};
+     uint64_t          features_{};
++    const uint32_t   *completion_irq_generation_{};
++    volatile uint8_t *msix_entry_{};
++    uint8_t           msix_cap_{};
+     VirtioTransportStats stats_{};
+     bool              live_{}, bound_{}, reset_acknowledged_{};
+     SplitQueue        queues_[2];
+     G2DStatus         discover();
+     G2DStatus         activate(uint64_t required, uint64_t optional);
++    void              enable_completion_irq();
++    void              disable_completion_irq();
+ };
+ } // namespace gpu
+diff --git a/tests/virtio_restart_harness.cpp b/tests/virtio_restart_harness.cpp
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -21,6 +21,12 @@
+ unsigned                             fail_dma_after = ~0U;
+ std::array<uint32_t, 64>             pci{};
+ std::unordered_map<void *, uint64_t> live;
++std::array<uint32_t, 4>             msix_entry{};
++constexpr uint32_t kModelMsixCap = 0x60;
++uint32_t irq_generation;
++bool     msix_model, reject_irq_unmask;
++enum class Completion { Interrupt, MissedInterrupt, Stalled };
++Completion completion;
+ 
+ using ControlPacket = std::array<uint32_t, 32>;
+ 
+@@ -230,20 +236,105 @@
+     return pci[offset / 4];
+ }
+ 
+-extern "C" void gpu_pci_write32(const GpuPciDevice *, uint32_t, uint32_t)
+-{
+-    assert(false && "Restart does not discover or reassign a PCI device");
+-}
+-
+-extern "C" G2DStatus gpu_mmio_map(const GpuPciDevice *, uint32_t, uint64_t, uint64_t, void **)
+-{
+-    assert(false && "Restart reuses the validated binding");
+-    return G2D_UNSUPPORTED;
++extern "C" void gpu_pci_write32(const GpuPciDevice *, uint32_t offset, uint32_t value)
++{
++    assert(msix_model && offset == kModelMsixCap);
++    if (reject_irq_unmask && (value & (1U << 31))) value |= 1U << 30;
++    pci[offset / 4] = value;
++}
++
++extern "C" G2DStatus gpu_mmio_map(const GpuPciDevice *, uint32_t bar, uint64_t offset, uint64_t bytes, void **mapped)
++{
++    assert(msix_model && bar == 4 && offset == 128 && bytes == 16);
++    *mapped = msix_entry.data();
++    return G2D_OK;
++}
++
++extern "C" bool gpu_reserve_virtio_queue_irq(const GpuPciDevice *, GpuVirtioQueueIrq *route)
++{
++    assert(msix_model && route);
++    *route = {0xfee00000, 0x40a1, &irq_generation};
++    return true;
++}
++
++extern "C" bool gpu_wait_virtio_queue_irq(uint32_t observed, uint64_t ns)
++{
++    assert(msix_model && active_transfer && ns == 100000);
++    if (observed != irq_generation) return true;
++    if (completion != Completion::Stalled) active_transfer->reply();
++    if (completion == Completion::Interrupt)
++        ++irq_generation;
++    else
++        now += ns;
++    return true;
+ }
+ 
+ void write_serial_fmt(const char *, ...) {}
+ 
+ namespace {
++void control_queue_interrupt_wait()
++{
++    Device d;
++    auto &transport = d.gpu.transport_;
++    transport.notify_ = d.registers.data() + 224;
++    transport.msix_cap_ = kModelMsixCap;
++    auto &queue = transport.queues_[0];
++    assert(queue.initialize(4) == G2D_OK);
++    const auto *available = reinterpret_cast<uint16_t *>(
++        static_cast<uint8_t *>(queue.ring_.data) + queue.available_offset_);
++    pci[kModelMsixCap / 4] = 0x11;
++    pci[kModelMsixCap / 4 + 1] = 128 | 4;
++    msix_model = true;
++    reject_irq_unmask = true;
++    transport.enable_completion_irq();
++    assert(!transport.completion_irq_enabled() && available[0] == 1);
++    assert(!(pci[kModelMsixCap / 4] & (1U << 31)) && msix_entry[3] == 1);
++    assert(d.registers[26] == 0xff && d.registers[27] == 0xff);
++
++    reject_irq_unmask = false;
++    transport.enable_completion_irq();
++    assert(transport.completion_irq_enabled() && available[0] == 0);
++    assert((pci[kModelMsixCap / 4] >> 30) == 2);
++    assert((msix_entry == std::array<uint32_t, 4>{0xfee00000, 0, 0x40a1, 0}));
++    assert(d.registers[26] == 0 && d.registers[27] == 0);
++
++    TransferModel model{queue};
++    model.reply_after_wait = true;
++    active_transfer = &model;
++    const uint32_t request[6]{0x103, 1, 1, 0, 0, 0};
++    uint32_t response[6]{}, received = 0;
++    sleeps = 0;
++    completion = Completion::Interrupt;
++    assert(transport.exchange(request, sizeof(request), response, sizeof(response), &received) == G2D_OK);
++    assert(received == sizeof(response) && response[0] == 0x1100 && model.completed == 1);
++    assert(transport.stats().irq_waits == 1 && transport.stats().irq_progress == 1 && sleeps == 0);
++
++    const uint32_t before = transport.completion_generation();
++    ++irq_generation;
++    transport.wait_for_completion(before);
++    assert(transport.stats().irq_waits == 2 && transport.stats().irq_progress == 2);
++
++    completion = Completion::MissedInterrupt;
++    assert(transport.exchange(request, sizeof(request), response, sizeof(response), &received) == G2D_OK);
++    assert(transport.stats().irq_waits == 3 && transport.stats().irq_progress == 2 && model.completed == 2);
++
++    completion = Completion::Stalled;
++    assert(transport.exchange(request, sizeof(request), response, sizeof(response), &received, 300000) ==
++           G2D_TIMED_OUT);
++    assert(queue.outstanding_ == 1 && sleeps == 0);
++    const size_t pinned = live.size();
++    active_transfer = nullptr;
++    d.reset_behavior(~0U);
++    assert(d.gpu.stop() == G2D_TIMED_OUT && !d.gpu.stopped_);
++    assert(!transport.completion_irq_enabled() && msix_entry[3] == 1 && available[0] == 1);
++    assert(!(pci[kModelMsixCap / 4] & (1U << 31)) && live.size() == pinned);
++    d.reset_behavior(0);
++    assert(d.gpu.stop() == G2D_OK && live.empty());
++    resetting = false;
++    msix_model = false;
++    std::puts("VirtIO MSI-X: arm rollback, early IRQ, reply validation, polling deadline and reset passed");
++}
++
+ void scanout_rpc_busy_is_a_device_fault()
+ {
+     Device d;
+@@ -1000,6 +1091,7 @@
+ 
+ int main()
+ {
++    control_queue_interrupt_wait();
+     batched_control_transaction();
+     render_create_keeps_resource_for_failed_attach_cleanup();
+     reuse_retired_desktop_surface();

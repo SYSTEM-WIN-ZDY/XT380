@@ -1,0 +1,54 @@
+{
+  "head": "adbbfd8ae059b77cb67e2a0da867264cfee0e1bb",
+  "inputs": {
+    "joint-worktree-resolution.patch": "b4b1e81646ce0835b1814bcbd3d4b8f4b8f19cfd6b1e5980efe566ff6cb2eff8",
+    "mesa-prime-capture.patch": "292f785a35d7b5d875cf337fa56675e1a4411212bdfd319c1b2cc05b4816b1b3",
+    "mesa-virgl-capture-reuse.patch": "4c5101e5e842e8919cfb7f6621521134ce133423983f88920fada49f7466cbdd"
+  },
+  "base_files": {
+    "kmod/graphics/gpu/virgl_backend.cpp": "f8037bc009aa8c012435ae868f8079169dbcc3154470227705ce1c09c0ddda8a",
+    "kmod/graphics/gpu/virgl_backend.h": "9469a924d80f52a2e9c445ee9b5c89f4b5d06f13410be008c7494ee64eef544f",
+    "kmod/graphics/gpu/virgl_pixel.cpp": "72c22c0d7c6573acfa166b3479dbccaea51b2aed5f39ae65690122c4372c8835",
+    "kmod/graphics/gpu/virgl_pixel.h": "7fade05f25050583460fc0986ef4f7e610a948152207b20cff8e8d671533ef36",
+    "kmod/graphics/gpu/virtio_gpu.cpp": "e905b137ab9b5f647e1f87595094f3b744ec7edca9eb4715d5fd30b3cf93d6ae",
+    "kmod/graphics/gpu/virtio_gpu.h": "52470a8e135b20ea3e85a1f2c70299277a3e2b1556c7a1d47bfe1ad7b7d31843",
+    "tests/virtio_restart_harness.cpp": "55c7cd2d5822b1c05bcbfbeb7c12bcc9f534674ab6c05d4a08e930bfbefff6ee"
+  },
+  "files": {
+    "kmod/graphics/gpu/virgl_backend.cpp": {
+      "base_sha256": "f8037bc009aa8c012435ae868f8079169dbcc3154470227705ce1c09c0ddda8a",
+      "candidate_sha256": "5e0b5c21b87b97c0dc034003fb90866c075ab7daf8b21b09cb1bd59bc2e36fc6"
+    },
+    "kmod/graphics/gpu/virgl_backend.h": {
+      "base_sha256": "9469a924d80f52a2e9c445ee9b5c89f4b5d06f13410be008c7494ee64eef544f",
+      "candidate_sha256": "0e0a691620537c8523d35e2354f5e18c21f8087e622d1167298d36728ac3a8a6"
+    },
+    "kmod/graphics/gpu/virgl_pixel.cpp": {
+      "base_sha256": "72c22c0d7c6573acfa166b3479dbccaea51b2aed5f39ae65690122c4372c8835",
+      "candidate_sha256": "560b7fb95ade3ab32c6742749f5b4bd53ad7de4900b94736b0df824cd6fd5714"
+    },
+    "kmod/graphics/gpu/virgl_pixel.h": {
+      "base_sha256": "7fade05f25050583460fc0986ef4f7e610a948152207b20cff8e8d671533ef36",
+      "candidate_sha256": "5a587333481d41e0d005f430fd56ef64086589fd3073fb05cb33677fad26956f"
+    },
+    "kmod/graphics/gpu/virtio_gpu.cpp": {
+      "base_sha256": "e905b137ab9b5f647e1f87595094f3b744ec7edca9eb4715d5fd30b3cf93d6ae",
+      "candidate_sha256": "42e1308a4813a8b0b5e35b3e2a0198b1dd6264a619e337fbd4569b7057010d6a"
+    },
+    "kmod/graphics/gpu/virtio_gpu.h": {
+      "base_sha256": "52470a8e135b20ea3e85a1f2c70299277a3e2b1556c7a1d47bfe1ad7b7d31843",
+      "candidate_sha256": "3af0ba91ca9703ecf0b37542119bf8ce216745be3e64e4c89c44a847d847e0a7"
+    },
+    "tests/virtio_restart_harness.cpp": {
+      "base_sha256": "55c7cd2d5822b1c05bcbfbeb7c12bcc9f534674ab6c05d4a08e930bfbefff6ee",
+      "candidate_sha256": "9dbd54dc1cd4205c9b8ec18fcb75ac0ee26c5eb23301682436572a19c69f93d8"
+    }
+  },
+  "patch_sha256": "2c7b87b4326878911595811bd8632f89d17f4f825a81d78e9f53c2a8bf6dd3ec",
+  "build_outputs": {
+    "kernel.krl": "cf9fb760402da612ea78c7dfb3460bf42e65fda43b29d6d62e084a679a38b502",
+    "graphics.sys": "fb045367613107795b4b9eb565078b366626a3b949f760d026a62517876734fc",
+    "wayland.elf": "5442c1f67491b8909ea389f075268db87cbcdc63b198d5a792f371d202666b5b",
+    "x11.elf": "77826f33a230e8db4f7c995b7fff2125b95b2a3f72c2e2551db3e46f63648c94"
+  }
+}

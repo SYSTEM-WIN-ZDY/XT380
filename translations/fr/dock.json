@@ -1,0 +1,11 @@
+{
+  "dock.topbar.about": "À propos",
+  "dock.topbar.files": "Fichiers",
+  "dock.topbar.settings": "Paramètres",
+  "dock.topbar.tasks": "Processus",
+  "dock.topbar.terminal": "Terminal",
+  "dock.ui.dock": "Dock",
+  "dock.ui.refresh": "Actualiser",
+  "dock.ui.restart": "Redémarrer",
+  "dock.ui.shut_down": "Éteindre"
+}

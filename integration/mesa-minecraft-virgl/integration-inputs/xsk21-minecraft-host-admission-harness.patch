@@ -1,0 +1,32 @@
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -23,4 +23,6 @@
+ import wayland_frame_trial
+ from minecraft_lifecycle import java_exit_observed
++from minecraft_vsync import wait_for_idle_host
++from qemu_host_guard import require_clear, snapshot
+ window_trace=os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE')=='1'
+ prepared_settings=json.loads((work/'prepared.json').read_text())
+@@ -32,5 +34,21 @@
+ original_require_idle=observer.require_host_idle
+ def require_idle(root):
+-    if window_trace or vsync_trial or packaged:
++    if vsync_trial:
++        shared=Path(owner['input_project'])
++
++        def check():
++            for directory in (worktree, shared, shared/'OpenXJ380', root):
++                if os.path.lexists(directory/'.dontclean'):
++                    raise RuntimeError(f'Build lock present: {directory}')
++            shared_state=snapshot(shared)
++            state=snapshot(root)
++            for name in ('linux_vms','windows_vms','active_peer_test_jobs','build_or_archive_jobs','root_lock_present'):
++                state[name]=state[name] or shared_state[name]
++            for name in ('available_memory_kib','free_swap_kib'):
++                state[name]=min(state[name],shared_state[name])
++            return state
++
++        return wait_for_idle_host(check,require_clear)
++    if window_trace or packaged:
+         original_require_idle(Path(owner['input_project']))
+     return original_require_idle(root)

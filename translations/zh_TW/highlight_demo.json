@@ -1,0 +1,12 @@
+{
+  "highlight_demo.message_0": "重點：請留意這則訊息",
+  "highlight_demo.message_1": "提醒：有一項工作等待處理",
+  "highlight_demo.message_2": "警示：請檢查系統狀態",
+  "highlight_demo.message_3": "警告：需要立即處理",
+  "highlight_demo.message_4": "成功：操作已完成",
+  "highlight_demo.title": "重點欄 / 通知示範",
+  "highlight_demo.instructions": "按 A / B / C / D / E 傳送對應通知，按 Q 結束。",
+  "highlight_demo.ordinary": "一般使用者只能使用 A、B、E。",
+  "highlight_demo.restricted": "C、D 需要 Root / System；Admin 屬於一般使用者。",
+  "highlight_demo.status": "樣式 %c：結果=%d (0=已排入佇列)"
+}

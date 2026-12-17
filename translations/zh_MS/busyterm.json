@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm: 外壳的启动在阶段遭遇失败 ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm: libvterm 初始化遭遇失败",
+  "busyterm.error.error_9ded5bc5": " error=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[外壳已经退出]\n",
+  "busyterm.window.terminal_1f8e3739": "航站楼",
+  "busyterm.error.shell_environment": "busyterm: 外壳环境不能被分配\n",
+  "busyterm.error.exec_bash": "busyterm: exec /usr/bin/bash 遭遇失败, errno=",
+  "busyterm.error.exec_busybox": "busyterm: exec /apps/busybox/busybox sh 遭遇失败, errno=",
+  "busyterm.status.rescue_shell": "\n[Bash 启动失败，已切换至 BusyBox 救援终端]\n"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "xj380-express-probe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "verify": "node verify-deps.js",
+    "prestart": "node lifecycle.js prestart",
+    "start": "node server.js",
+    "poststart": "node lifecycle.js poststart"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

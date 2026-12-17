@@ -1,0 +1,63 @@
+--- a/user/wayland/main.cpp
++++ b/user/wayland/main.cpp
+@@ -186,7 +186,7 @@
+     serial(save_timing_file(client, "frame", header, frame_spans) ? "WAYLAND_FRAME_TIMING_SAVED\n" :
+            "WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
+ #ifdef XJ380_WAYLAND_SYNC_TIMING
+-    FrameHeader sync_header = {{'X', 'J', '3', 'W', 'L', 'S', 'Y', '1'}, sync_timing.count,
++    FrameHeader sync_header = {{'X', 'J', '3', 'W', 'L', 'S', 'Y', '2'}, sync_timing.count,
+                                sync_timing.dropped, client.frame_peer, sizeof(native_wayland::SyncSpan)};
+     serial(save_timing_file(client, "sync", sync_header, sync_timing.spans) ? "WAYLAND_SYNC_TIMING_SAVED\n" :
+            "WAYLAND_SYNC_TIMING_WRITE_FAILED\n");
+@@ -999,15 +999,15 @@
+ #endif
+ 
+ #ifdef XJ380_WAYLAND_SYNC_TIMING
+-void xjwayland::note_display_sync(void *context, uint32_t callback, bool enqueued)
++void xjwayland::note_display_sync(void *context, uint32_t callback, uint32_t serial)
+ {
+     if (frame_saved || context != frame_client) return;
+     auto *client = static_cast<Client *>(context);
+-    if (!enqueued)
++    if (!serial)
+         sync_dispatch = frame_now();
+     else
+         sync_timing.enqueue(sync_dispatch, frame_now(), client->output.end - client->output.begin,
+-                            callback, frame_total);
++                            callback, frame_total, serial);
+ }
+ #endif
+ 
+--- a/user/wayland/sync_timing.h
++++ b/user/wayland/sync_timing.h
+@@ -8,9 +8,9 @@
+ struct SyncSpan
+ {
+     uint64_t dispatch, enqueued, sent, stream_end;
+-    uint32_t callback, frame;
++    uint32_t callback, frame, serial, reserved;
+ };
+-static_assert(sizeof(SyncSpan) == 40, "display sync ledger layout");
++static_assert(sizeof(SyncSpan) == 48, "display sync ledger layout");
+ 
+ struct SyncTiming
+ {
+@@ -19,7 +19,8 @@
+     uint32_t count, dropped, next_unsent;
+     uint64_t sent_bytes;
+ 
+-    void enqueue(uint64_t dispatch, uint64_t enqueued, uint64_t queued_bytes, uint32_t callback, uint32_t frame)
++    void enqueue(uint64_t dispatch, uint64_t enqueued, uint64_t queued_bytes,
++                 uint32_t callback, uint32_t frame, uint32_t serial)
+     {
+         if (count == capacity)
+         {
+@@ -28,7 +29,7 @@
+         }
+         // Track the last byte of done in the output stream. Queue offsets
+         // can move on compaction; an absolute offset survives partial writes.
+-        spans[count++] = {dispatch, enqueued, 0, sent_bytes + queued_bytes, callback, frame};
++        spans[count++] = {dispatch, enqueued, 0, sent_bytes + queued_bytes, callback, frame, serial, 0};
+     }
+ 
+     void wrote(uint64_t bytes, uint64_t (*now)())

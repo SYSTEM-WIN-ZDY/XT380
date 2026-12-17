@@ -1,0 +1,77 @@
+--- a/resources/minecraft-client17/minecraft-client17
++++ b/resources/minecraft-client17/minecraft-client17
+@@ -2,7 +2,19 @@
+ # Run the original client in the selected display session.
+ set -eu
+ client_home=/usr/share/minecraft-client/1.20.4
+-export MINECRAFT_CLIENT_BACKEND="${MINECRAFT_CLIENT_BACKEND:-x11}"
++if [ -z "${MINECRAFT_CLIENT_BACKEND:-}" ]; then
++    # Linux GUI confirms the private Wayland service before exporting its session.
++    if [ -n "${WAYLAND_SOCKET:-}" ] || {
++        [ "${XDG_SESSION_TYPE:-}" = wayland ] &&
++        [ -n "${XDG_RUNTIME_DIR:-}" ] &&
++        [ -n "${WAYLAND_DISPLAY:-}" ];
++    }; then
++        MINECRAFT_CLIENT_BACKEND=wayland
++    else
++        MINECRAFT_CLIENT_BACKEND=x11
++    fi
++fi
++export MINECRAFT_CLIENT_BACKEND
+ case "$MINECRAFT_CLIENT_BACKEND" in
+     x11)
+         if [ -z "${DISPLAY:-}" ] || [ -z "${XAUTHORITY:-}" ]; then
+--- a/tests/test_minecraft_client_launcher.py
++++ b/tests/test_minecraft_client_launcher.py
+@@ -198,7 +198,7 @@
+ 
+ 
+ class MinecraftClientShellTests(unittest.TestCase):
+-    def home_launch(self, work, home, backend=None):
++    def home_launch(self, work, home, backend=None, display_environment=None):
+         client_home = work / 'installed client'
+         client_home.mkdir()
+         (client_home / 'classpath.txt').write_text('/original.jar\n')
+@@ -215,10 +215,14 @@
+         env = {**os.environ, 'DISPLAY': ':101', 'XAUTHORITY': '/private/xauth'}
+         env.pop('MINECRAFT_CLIENT_BACKEND', None)
+         env.pop('EGL_PLATFORM', None)
++        for name in ('WAYLAND_DISPLAY', 'WAYLAND_SOCKET', 'XDG_RUNTIME_DIR', 'XDG_SESSION_TYPE'):
++            env.pop(name, None)
+         if backend is not None:
+             env.update(MINECRAFT_CLIENT_BACKEND=backend, WAYLAND_DISPLAY='wayland-0', XDG_RUNTIME_DIR=str(work))
+-            env.pop('DISPLAY')
+-            env.pop('XAUTHORITY')
++            if backend == 'wayland':
++                env.pop('DISPLAY')
++                env.pop('XAUTHORITY')
++        env.update(display_environment or {})
+         if home is None:
+             env.pop('HOME', None)
+         else:
+@@ -233,6 +237,25 @@
+             self.assertEqual(result.returncode, 0, result.stderr)
+             self.assertIn('--demo', json.loads(result.stdout))
+             self.assertEqual(result.stderr.strip(), 'wayland')
++
++    def test_desktop_session_selects_wayland_and_honors_x11_override(self):
++        cases = [
++            (None, {}, 'wayland'),
++            (None, {'WAYLAND_DISPLAY': ''}, ''),
++            (None, {'XDG_RUNTIME_DIR': ''}, ''),
++            (None, {'XDG_SESSION_TYPE': 'x11'}, ''),
++            ('x11', {}, ''),
++            (None, {'XDG_SESSION_TYPE': '', 'WAYLAND_SOCKET': '3'}, 'wayland'),
++        ]
++        for backend, overrides, expected in cases:
++            with self.subTest(backend=backend, overrides=overrides), tempfile.TemporaryDirectory() as temporary:
++                work = Path(temporary)
++                environment = {'XDG_SESSION_TYPE': 'wayland', 'XDG_RUNTIME_DIR': str(work),
++                               'WAYLAND_DISPLAY': 'wayland-0'}
++                result = self.home_launch(work, str(work), backend=backend,
++                                          display_environment=environment | overrides)
++                self.assertEqual(result.returncode, 0, result.stderr)
++                self.assertEqual(result.stderr.strip(), expected)
+ 
+     def test_native_home_reaches_jvm_as_one_literal_property(self):
+         with tempfile.TemporaryDirectory() as temporary:

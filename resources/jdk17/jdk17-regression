@@ -1,0 +1,44 @@
+#!/usr/bin/bash
+# Compile, package and execute the installed sources inside the running system.
+set -eu
+sources=/apps/java/regression
+work=${1:-/tmp/java17-regression}
+if [ "$#" -gt 0 ]; then shift; fi
+if [ -L "$work" ]; then
+    printf 'Regression output must not be a symlink: %s\n' "$work" >&2
+    exit 1
+fi
+mkdir -p "$work"
+shopt -s nullglob dotglob
+contents=("$work"/*)
+if [ "${#contents[@]}" -ne 0 ]; then
+    printf 'Regression output must be empty: %s\n' "$work" >&2
+    exit 1
+fi
+mkdir "$work/dependency-classes" "$work/app-classes" "$work/data"
+run_step() {
+    local name=$1
+    shift
+    printf 'STEP_START %s\n' "$name"
+    if "$@" > "$work/$name.txt" 2>&1; then
+        printf '0\n' > "$work/$name.status"
+        cat "$work/$name.txt"
+        printf 'STEP_PASS %s\n' "$name"
+    else
+        local status=$?
+        printf '%s\n' "$status" > "$work/$name.status"
+        cat "$work/$name.txt" >&2
+        printf 'STEP_FAIL %s status=%s\n' "$name" "$status" >&2
+        return "$status"
+    fi
+}
+run_step compile-dependency javac17 -encoding UTF-8 -d "$work/dependency-classes" \
+    "$sources/dep/xj380/regression/lib/Calculator.java"
+cp "$sources/dependency.txt" "$work/dependency-classes/dependency.txt"
+run_step jar-dependency jar17 --create --file "$work/dependency.jar" -C "$work/dependency-classes" .
+run_step compile-application javac17 -encoding UTF-8 -cp "$work/dependency.jar" -d "$work/app-classes" \
+    "$sources"/app/xj380/regression/*.java
+printf 'Class-Path: dependency.jar\n' > "$work/manifest.mf"
+run_step jar-application jar17 --create --file "$work/regression.jar" --main-class xj380.regression.RegressionMain \
+    --manifest "$work/manifest.mf" -C "$work/app-classes" .
+run_step run java17 "$@" -jar "$work/regression.jar" "$work/data"

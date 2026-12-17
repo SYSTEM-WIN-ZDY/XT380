@@ -1,0 +1,77 @@
+{
+  "product": "a0411a17b8377dbb664db3725750dcf388655176",
+  "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+  "scope": "Offline qualification of a dedicated full-sheet device-fence timing module; no guest run",
+  "product_patch_sha256": "1d9bb2a35778b6c7a21a816895af756ae76e29704a37a7550e13b1d3f1b3c47a",
+  "harness_patch_sha256": "a6752d33f42d5f38abb381946797ba7d150fbf029ef23ef3e6f08aeea07a1f38",
+  "qualified_runtime_module": {
+    "sha256": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab",
+    "build_id": "46b5b2396fff70653c84c775d296ba139a4fc857",
+    "bytes": 8595816
+  },
+  "replay_control_module": {
+    "sha256": "10d9a3e11993e7682129c8f9c4e86fa2af5bb3726caad6a3b354288e27fd08b1",
+    "build_id": "ae81071d0823dba57fd20510b3e5c6c0cacb0273",
+    "bytes": 8188384
+  },
+  "diagnostic_module": {
+    "sha256": "6e729e719fc161480c6246db634a08e3757cd36bf91fef87b0f07ed6fb85942d",
+    "build_id": "30ea3215debb1117b4c06779b4149ff0be6944b2",
+    "bytes": 8193016
+  },
+  "qualified_kernel_sha256": "d5c0dbdc481e9cd294da0ccb5da4409e88db9af2335623d055ff3147f27550bd",
+  "module_abi": {
+    "control_imports": 214,
+    "diagnostic_imports": 216,
+    "unchanged_exports": 5,
+    "added_existing_kernel_exports": [
+      "g2d_device_frame_timing",
+      "g2d_submit_device_frame_timed"
+    ]
+  },
+  "host_verification": {
+    "queue_fixture": "ASan/UBSan; device observation and consumer intervals separated; an abandoned-frame fence stays out of the next frame; present without downloads",
+    "fixture_consumer_ns": 9000000,
+    "fixture_queue_ns": 3000000,
+    "scanout_analyzer_tests": 10,
+    "driver_kernel_export_table_checked": true,
+    "stale_boot_rejected": true,
+    "prior_sample_sheet_joins": [
+      784,
+      328
+    ],
+    "patch_roundtrip": "pass"
+  },
+  "guest_graphics_log_limit_bytes": 8388608,
+  "staging_preflight": {
+    "method": "Run stage_game.py with read-only donor file access; substitute whole-disk copy, partition writes, fsck and EFI writes",
+    "arms": {
+      "on": {
+        "files": 94,
+        "changed": {},
+        "world_files": 19
+      },
+      "off": {
+        "files": 94,
+        "changed": {
+          "/users/guiapp/.local/share/minecraft/1.20.4/options.txt": "308a777002c344493395a5b322bf7f1b729ccfcafcbbe1638008ae258f9da9c5"
+        },
+        "world_files": 19
+      },
+      "sheet-fences": {
+        "files": 94,
+        "changed": {
+          "/system/mod/graphics.sys": "6e729e719fc161480c6246db634a08e3757cd36bf91fef87b0f07ed6fb85942d"
+        },
+        "world_files": 19
+      }
+    },
+    "checked_existing_efi_binding": true,
+    "launcher_mode": "0755",
+    "created_trial_disk": false
+  },
+  "cleanup": {
+    "allocated_bytes_in_removed_scratch": 397402112,
+    "kept_private_module_and_small_logs_bytes": 8216576
+  }
+}

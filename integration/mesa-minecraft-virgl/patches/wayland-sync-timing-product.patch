@@ -1,0 +1,176 @@
+--- a/tools/gen_ninja.py
++++ b/tools/gen_ninja.py
+@@ -654,14 +654,14 @@
+     # Build explicitly in a private Minecraft replay. Image staging and the
+     # ordinary Wayland/X11 outputs continue to use the uninstrumented core.
+     timing_target = Path("out/wayland-frame-timing.elf")
+-    timing_flags = "$user_cflags -DXJ380_WAYLAND_FRAME_TIMING=1"
++    timing_flags = "$user_cflags -DXJ380_WAYLAND_FRAME_TIMING=1 -DXJ380_WAYLAND_SYNC_TIMING=1"
+     timing_objects = [
+         user_compile(n, Path("out/wayland-frame-timing/server.o"), "OpenXJ380/user/wayland/server.cpp",
+                      timing_flags, common_implicit + [wayland_header]),
+         user_compile(n, Path("out/wayland-frame-timing/main.o"), "user/wayland/main.cpp", timing_flags,
+                      common_implicit + [wayland_header, Path("user/wayland/dmabuf.h"),
+                                         Path("user/wayland/transport.h"), Path("user/wayland/input_timing.h"),
+-                                        Path("user/wayland/dispatch_budget.h")]),
++                                        Path("user/wayland/dispatch_budget.h"), Path("user/wayland/sync_timing.h")]),
+     ]
+     n.build(timing_target, "user_ld", gui_core + [liballoc] + timing_objects,
+             variables={"message": log_desc("LD", timing_target.as_posix())})
+--- a/user/wayland/main.cpp
++++ b/user/wayland/main.cpp
+@@ -15,6 +15,9 @@
+ #ifdef XJ380_WAYLAND_FRAME_TIMING
+ #include <fcntl.h>
+ #endif
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++#include "sync_timing.h"
++#endif
+ #include "../../include/graphics/render_image.h"
+ #include "../../include/graphics/render_capture_abi.h"
+ #include "../../include/graphics/window_gpu_abi.h"
+@@ -114,6 +117,10 @@
+ uint32_t frame_surface;
+ uint32_t frame_total;
+ bool frame_saved;
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++native_wayland::SyncTiming sync_timing;
++uint64_t sync_dispatch;
++#endif
+
+ uint64_t frame_now()
+ {
+@@ -152,30 +159,38 @@
+     return true;
+ }
+
++bool save_timing_file(const Client &client, const char *kind, const FrameHeader &header, const void *spans)
++{
++    char path[128];
++    snprintf(path, sizeof(path), "/users/guiapp/.local/share/minecraft/1.20.4/wayland-%s-%u.bin",
++             kind, client.frame_peer);
++    int fd = int(call(SYS_OPEN, uint64_t(path), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600));
++    if (fd < 0) return false;
++    bool saved = write_frame_data(fd, &header, sizeof(header)) &&
++                 write_frame_data(fd, spans, size_t(header.count) * header.record_bytes);
++    if (call(SYS_CLOSE, fd) < 0 || !saved)
++    {
++        call(SYS_UNLINK, uint64_t(path));
++        return false;
++    }
++    return true;
++}
++
+ void save_frame_spans(const Client &client)
+ {
+     if (frame_saved || &client != frame_client) return;
+     frame_saved = true;
+-    char path[128];
+-    snprintf(path, sizeof(path), "/users/guiapp/.local/share/minecraft/1.20.4/wayland-frame-%u.bin", client.frame_peer);
+-    int fd = int(call(SYS_OPEN, uint64_t(path), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600));
+-    if (fd < 0)
+-    {
+-        serial("WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
+-        return;
+-    }
+     uint32_t count = frame_total > frame_capacity ? frame_capacity : frame_total;
+     FrameHeader header = {{'X', 'J', '3', 'W', 'L', 'F', 'R', '1'}, count,
+                           frame_total - count, client.frame_peer, sizeof(FrameSpan)};
+-    bool saved = write_frame_data(fd, &header, sizeof(header)) &&
+-                 write_frame_data(fd, frame_spans, count * sizeof(FrameSpan));
+-    if (call(SYS_CLOSE, fd) < 0 || !saved)
+-    {
+-        call(SYS_UNLINK, uint64_t(path));
+-        serial("WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
+-        return;
+-    }
+-    serial("WAYLAND_FRAME_TIMING_SAVED\n");
++    serial(save_timing_file(client, "frame", header, frame_spans) ? "WAYLAND_FRAME_TIMING_SAVED\n" :
++           "WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++    FrameHeader sync_header = {{'X', 'J', '3', 'W', 'L', 'S', 'Y', '1'}, sync_timing.count,
++                               sync_timing.dropped, client.frame_peer, sizeof(native_wayland::SyncSpan)};
++    serial(save_timing_file(client, "sync", sync_header, sync_timing.spans) ? "WAYLAND_SYNC_TIMING_SAVED\n" :
++           "WAYLAND_SYNC_TIMING_WRITE_FAILED\n");
++#endif
+ }
+ #endif
+
+@@ -202,6 +217,10 @@
+     uint64_t started = wayland_timing::ticks();
+ #endif
+     int64_t sent = call(46, client->fd, uint64_t(&message), 0x4040); // DONTWAIT | NOSIGNAL.
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++    if (sent > 0 && uint64_t(sent) <= length && !frame_saved && client == frame_client)
++        sync_timing.wrote(uint64_t(sent), frame_now);
++#endif
+ #ifdef XJ380_WAYLAND_INPUT_TIMING
+     uint64_t first = client->timing_sent;
+     if (sent > 0) client->timing_sent += uint64_t(sent);
+@@ -976,6 +995,19 @@
+     uint64_t queued = frame_now();
+     if (!pending_frame.callbacks++) pending_frame.first_callback = queued;
+     pending_frame.last_callback = queued;
++}
++#endif
++
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++void xjwayland::note_display_sync(void *context, uint32_t callback, bool enqueued)
++{
++    if (frame_saved || context != frame_client) return;
++    auto *client = static_cast<Client *>(context);
++    if (!enqueued)
++        sync_dispatch = frame_now();
++    else
++        sync_timing.enqueue(sync_dispatch, frame_now(), client->output.end - client->output.begin,
++                            callback, frame_total);
+ }
+ #endif
+
+--- /dev/null
++++ b/user/wayland/sync_timing.h
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <stdint.h>
++
++namespace native_wayland
++{
++struct SyncSpan
++{
++    uint64_t dispatch, enqueued, sent, stream_end;
++    uint32_t callback, frame;
++};
++static_assert(sizeof(SyncSpan) == 40, "display sync ledger layout");
++
++struct SyncTiming
++{
++    static constexpr uint32_t capacity = 32768;
++    SyncSpan spans[capacity];
++    uint32_t count, dropped, next_unsent;
++    uint64_t sent_bytes;
++
++    void enqueue(uint64_t dispatch, uint64_t enqueued, uint64_t queued_bytes, uint32_t callback, uint32_t frame)
++    {
++        if (count == capacity)
++        {
++            if (dropped != ~uint32_t(0)) ++dropped;
++            return;
++        }
++        // Track the last byte of done in the output stream. Queue offsets
++        // can move on compaction; an absolute offset survives partial writes.
++        spans[count++] = {dispatch, enqueued, 0, sent_bytes + queued_bytes, callback, frame};
++    }
++
++    void wrote(uint64_t bytes, uint64_t (*now)())
++    {
++        sent_bytes += bytes;
++        if (next_unsent == count || spans[next_unsent].stream_end > sent_bytes) return;
++        const uint64_t stamp = now();
++        do
++            spans[next_unsent++].sent = stamp;
++        while (next_unsent < count && spans[next_unsent].stream_end <= sent_bytes);
++    }
++};
++} // namespace native_wayland

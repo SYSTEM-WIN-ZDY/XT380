@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm: failed to start Shell at stage ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm: libvterm initialization failed",
+  "busyterm.error.error_9ded5bc5": " error=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell exited]\n",
+  "busyterm.window.terminal_1f8e3739": "Terminal",
+  "busyterm.error.shell_environment": "busyterm: cannot allocate shell environment\n",
+  "busyterm.error.exec_bash": "busyterm: exec /usr/bin/bash failed, errno=",
+  "busyterm.error.exec_busybox": "busyterm: exec /apps/busybox/busybox sh failed, errno=",
+  "busyterm.status.rescue_shell": "\n[Bash failed to start; using the BusyBox rescue shell]\n"
+}

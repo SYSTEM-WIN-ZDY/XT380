@@ -1,0 +1,5 @@
+{
+  "system_notices.application": "Anwendung",
+  "system_notices.settings_changed": "Systemeinstellungen wurden von %s geändert",
+  "system_notices.screen_capture": "Die Anwendung %s (PID %llu) hat einen Screenshot erstellt"
+}

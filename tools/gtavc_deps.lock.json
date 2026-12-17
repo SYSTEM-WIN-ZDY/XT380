@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "distribution": "Ubuntu 26.04 (resolute), amd64",
+  "sources": {
+    "glfw3": {
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/glfw3/glfw3_3.4-4.dsc",
+      "license": "Zlib AND MIT",
+      "scope": "GLFW and its Wayland protocol support. Debian packaging, examples and tests are excluded."
+    },
+    "openal-soft": {
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/universe/o/openal-soft/openal-soft_1.25.1-2.dsc",
+      "license": "LGPL-2.0-or-later AND BSD-3-Clause AND MIT",
+      "scope": "Shared Linux OpenAL Soft library including the OSS backend. No utilities, examples or Debian packaging scripts."
+    },
+    "mpg123": {
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/main/m/mpg123/mpg123_1.33.3-2.dsc",
+      "license": "LGPL-2.1-only",
+      "scope": "Shared libmpg123 decoder. No player, plugins or auxiliary output libraries."
+    },
+    "libglvnd": {
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd_1.7.0-3.dsc",
+      "license": "MIT",
+      "scope": "Headers and GLVND link inputs for the host build only. Guest GL/GLX dispatch comes from x11_glx_runtime."
+    },
+    "base-files": {
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/main/b/base-files/base-files_14ubuntu6.dsc",
+      "license": "LGPL-2.0-only AND LGPL-2.1-only",
+      "scope": "License texts only. No executables or system configuration."
+    }
+  },
+  "packages": [
+    {
+      "name": "libglfw3",
+      "source": "glfw3",
+      "version": "3.4-4",
+      "archive": "libglfw3_3.4-4_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/g/glfw3/libglfw3_3.4-4_amd64.deb",
+      "sha256": "b79d2aecec784fb769520632d10fcdc250ab7a835f72eda1fee90bc8a385797a"
+    },
+    {
+      "name": "libglfw3-dev",
+      "source": "glfw3",
+      "version": "3.4-4",
+      "archive": "libglfw3-dev_3.4-4_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/g/glfw3/libglfw3-dev_3.4-4_amd64.deb",
+      "sha256": "b5468bbd67d5855e26c84c5d0395c3f903314a980a252f614513eb047dde24ad"
+    },
+    {
+      "name": "libopenal1",
+      "source": "openal-soft",
+      "version": "1:1.25.1-2",
+      "archive": "libopenal1_1.25.1-2_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/o/openal-soft/libopenal1_1.25.1-2_amd64.deb",
+      "sha256": "da5971c70814a4614c04dcf7f46548a0eb409d5a82e1d35a346e9fb89d0df666"
+    },
+    {
+      "name": "libopenal-dev",
+      "source": "openal-soft",
+      "version": "1:1.25.1-2",
+      "archive": "libopenal-dev_1.25.1-2_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/o/openal-soft/libopenal-dev_1.25.1-2_amd64.deb",
+      "sha256": "b5b12581a5fb220444ce9e2e47efd362eb4307b252a04223d11ec6fc6c1a4bf6"
+    },
+    {
+      "name": "libmpg123-0t64",
+      "source": "mpg123",
+      "version": "1.33.3-2",
+      "archive": "libmpg123-0t64_1.33.3-2_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/m/mpg123/libmpg123-0t64_1.33.3-2_amd64.deb",
+      "sha256": "5bb06d8890eecd357da520a21e592a93267bb4b48a4f8946d6d67c366f511bbd"
+    },
+    {
+      "name": "libmpg123-dev",
+      "source": "mpg123",
+      "version": "1.33.3-2",
+      "archive": "libmpg123-dev_1.33.3-2_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/m/mpg123/libmpg123-dev_1.33.3-2_amd64.deb",
+      "sha256": "69e7dfd790c358fdd63a95f45517d2e0d78a0de7d2852b8d36a9d6207cea40a3"
+    },
+    {
+      "name": "libgl-dev",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libgl-dev_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libgl-dev_1.7.0-3_amd64.deb",
+      "sha256": "a8abfeb7fe6bcb9e868458d2347106bbc9ab0fecb54d92a5626f3612a2d2aef8"
+    },
+    {
+      "name": "libgl1",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libgl1_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libgl1_1.7.0-3_amd64.deb",
+      "sha256": "83ec3a454b28e947a6886e9ae8167e129e25d7a2fd741aaffcdca76eddff5955"
+    },
+    {
+      "name": "libopengl-dev",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libopengl-dev_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libopengl-dev_1.7.0-3_amd64.deb",
+      "sha256": "d5787403a681e87024550ef4faa8b0c9242b34ada581ec16e9b74c0eb3baec3c"
+    },
+    {
+      "name": "libopengl0",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libopengl0_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libopengl0_1.7.0-3_amd64.deb",
+      "sha256": "ccdcf477a19c1f51c20aa7569e953dbb5bc9456b57e2d3e325f8fda2650106ca"
+    },
+    {
+      "name": "libglx-dev",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libglx-dev_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libglx-dev_1.7.0-3_amd64.deb",
+      "sha256": "749e75fa0f3ff4a1728f46ce7bffda7e0b9bec01987620e3befa4fb233ea6dff"
+    },
+    {
+      "name": "libglx0",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libglx0_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libglx0_1.7.0-3_amd64.deb",
+      "sha256": "e0b75c32f773201ebca2184d94dfc34f6e09470c7cf6e425d48b270e516fd909"
+    },
+    {
+      "name": "libglvnd0",
+      "source": "libglvnd",
+      "version": "1.7.0-3",
+      "archive": "libglvnd0_1.7.0-3_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/libg/libglvnd/libglvnd0_1.7.0-3_amd64.deb",
+      "sha256": "db2cd8cff67e3e210f5223dfe41f000efd4d3d887ab05bda2e88c4a622f12b36"
+    },
+    {
+      "name": "base-files",
+      "source": "base-files",
+      "version": "14ubuntu6",
+      "archive": "base-files_14ubuntu6_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/b/base-files/base-files_14ubuntu6_amd64.deb",
+      "sha256": "b766d8381fadc5e22249ba34632798dab333f9d896108092ce0f2d220b1b0537"
+    }
+  ],
+  "runtime": {
+    "libglfw.so.3": {
+      "package": "libglfw3",
+      "sha256": "a31afcf6e9e56275a60b411f66c77fb6ee19d3272e35727bbc49c2d5128337ec",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "copyright_sha256": "53dc4f5875793c67dccda2f6c0ef9d667d013a9bc4928ef0628f46ba8c5512a0"
+    },
+    "libopenal.so.1": {
+      "package": "libopenal1",
+      "sha256": "202db5d4539312cf23e1e525ff622eb796ef5e1bf0eebead7bf13df762e3a3c2",
+      "needed": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "copyright_sha256": "de059bb3f2352a277766111a19497ecee39135a5c1db9a2a0d89965ec2b6c44f"
+    },
+    "libmpg123.so.0": {
+      "package": "libmpg123-0t64",
+      "sha256": "97c50f2bc117d0edd3721d7886809a76e92a96c9572b84549d4c34fea4fe11e0",
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "copyright_sha256": "96a8ad2037ec07953ee02ea7f9c56710e403d7d01be33500e9cd05d900998b7a"
+    }
+  },
+  "common_licenses": {
+    "LGPL-2": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24",
+    "LGPL-2.1": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+  }
+}

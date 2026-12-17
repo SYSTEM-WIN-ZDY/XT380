@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Linux application",
+  "linux_gui.choose": "Choose a Linux application",
+  "linux_gui.absolute_path": "Choose an application with an absolute path.",
+  "linux_gui.access_denied": "The requested file access was not granted.",
+  "linux_gui.runtime_failed": "The private display directory is unavailable.",
+  "linux_gui.peer_failed": "The local display service has a different owner.",
+  "linux_gui.display_failed": "The local display service is unavailable.",
+  "linux_gui.environment_failed": "The application environment could not be prepared.",
+  "linux_gui.exec_failed": "The application could not be opened.",
+  "linux_gui.picker_failed": "The application chooser could not open.",
+  "linux_gui.home_failed": "The user home directory could not be opened.",
+  "linux_gui.directory_failed": "The application's working directory could not be opened.",
+  "linux_gui.x11_failed": "The X11 display service could not start.",
+  "linux_gui.desktop_invalid": "The application shortcut is invalid or unsupported."
+}

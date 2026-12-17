@@ -1,0 +1,7 @@
+--- a/src/gallium/drivers/virgl/virgl_winsys.h
++++ b/src/gallium/drivers/virgl/virgl_winsys.h
+@@ -35,3 +35,3 @@
+ #define VIRGL_MAX_TBUF_DWORDS 1024
+-#define VIRGL_MAX_CMDBUF_DWORDS ((64 * 1024) + VIRGL_MAX_TBUF_DWORDS)
++#define VIRGL_MAX_CMDBUF_DWORDS ((128 * 1024) + VIRGL_MAX_TBUF_DWORDS)
+ #define VIRGL_MAX_PLANE_COUNT 3

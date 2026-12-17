@@ -1,0 +1,153 @@
+{
+  "scope": "Paired 854x480 virtual VirGL diagnostic using one world, camera, guest build and host test module.",
+  "changed_guest_files": [
+    "system/mod/graphics.sys"
+  ],
+  "reference_graphics_sha256": "848362d17cb3b962bbf30e0bfb3f5d9f2b88af085652e6c5dbf3485218af2583",
+  "candidate_graphics_sha256": "3b7c9b956e09b22205c3b89992a26d05150c04576d3da104a73dd51637f35fab",
+  "test_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+  "conditions": {
+    "matched_stable_world_samples": true,
+    "normal_gameplay_and_clean_save": true
+  },
+  "observations": {
+    "reference": {
+      "eligible_fixed_view": true,
+      "f3_integer_fps": {
+        "minimum": 0,
+        "median": 4.0,
+        "maximum": 5,
+        "count": 30,
+        "quiet": 29,
+        "chunks": [
+          383
+        ]
+      },
+      "video_frames": [
+        {
+          "surface": 10,
+          "frames": 3013,
+          "gpu": 3013,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "all_native_window_frames_gpu": true,
+      "clean_playback_and_save": true,
+      "gameplay_verified": true,
+      "native_mouse_rotation_degrees": [
+        4.800000000000011,
+        3.6
+      ],
+      "position_start": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "measurement_seconds": 90.000504824,
+      "capture_fences_completed": 327,
+      "capture_fences_per_second": 3.633,
+      "capture_gap_distribution": {
+        "count": 326,
+        "p50_ms": 232.951,
+        "p95_ms": 484.026,
+        "p99_ms": 932.999
+      },
+      "ctx1_window_textures_854x480_created": 327,
+      "ctx1_desktop_textures_1280x768_created": 327,
+      "ctx1_submits_by_size": {
+        "48": 655,
+        "52": 654,
+        "56": 337,
+        "88": 0
+      },
+      "window_source_contexts": [
+        "0x5"
+      ]
+    },
+    "candidate": {
+      "eligible_fixed_view": true,
+      "f3_integer_fps": {
+        "minimum": 4,
+        "median": 5.5,
+        "maximum": 9,
+        "count": 30,
+        "quiet": 30,
+        "chunks": [
+          383
+        ]
+      },
+      "video_frames": [
+        {
+          "surface": 10,
+          "frames": 3831,
+          "gpu": 3831,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "all_native_window_frames_gpu": true,
+      "clean_playback_and_save": true,
+      "gameplay_verified": true,
+      "native_mouse_rotation_degrees": [
+        4.800000000000011,
+        3.6
+      ],
+      "position_start": [
+        -41.00682014655754,
+        67.0,
+        71.30000001192093
+      ],
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "measurement_seconds": 90.000142399,
+      "capture_fences_completed": 503,
+      "capture_fences_per_second": 5.589,
+      "capture_gap_distribution": {
+        "count": 502,
+        "p50_ms": 180.049,
+        "p95_ms": 244.506,
+        "p99_ms": 278.006
+      },
+      "ctx1_window_textures_854x480_created": 0,
+      "ctx1_desktop_textures_1280x768_created": 504,
+      "ctx1_submits_by_size": {
+        "48": 504,
+        "52": 504,
+        "56": 505,
+        "88": 0
+      },
+      "window_source_contexts": [
+        "0x5"
+      ]
+    }
+  },
+  "fps_host_load_note": "Git recovery checks ran during the reference trial. The host guard does not enumerate every Git process or controller under /tmp. The two F3 distributions describe these runs.",
+  "hardware_and_high_fps_acceptance_proven": false
+}

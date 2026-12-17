@@ -1,0 +1,10 @@
+{
+  "name": "xj380-npm-probe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preverify": "node lifecycle.js preverify",
+    "verify": "node verify.js",
+    "postverify": "node lifecycle.js postverify"
+  }
+}

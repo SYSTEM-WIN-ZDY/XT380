@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "implementation": "first-party-native-ext4",
+  "license": "Apache-2.0",
+  "new_external_implementations": [],
+  "new_link_archives": [],
+  "sources": [
+    {
+      "path": "attributes.cpp",
+      "sha256": "2a0a0315aa9d5af0a119c9c40c2a81e751a296d312e34499f157e2f1550f27e0",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "attributes.h",
+      "sha256": "b0f301184b22f3b8badd01b1810880e99c4a7372137e5868483f7c93424ff0da",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "crc32c.h",
+      "sha256": "937e21061100cdb4f4d990d17088d07865a267eca19a1d07bcab89de28282519",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "directory_hash.cpp",
+      "sha256": "7f27cd159c5f37defbb0ab19b17937c34d2ef289fa79a0ca825f3983f7106bc0",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "directory_index.cpp",
+      "sha256": "f1d58052e88396ec0c3cfbe03d84bb689bbc9ae82f876c8a642582e26f01a712",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "directory_index.h",
+      "sha256": "f8e8dcdd2777350fcfbf840832046fbd255e8a5a8fbcfaf271128399723c77a3",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "ext4.cpp",
+      "sha256": "c997e6d25da081db0eb59332b83dd1529bb0f89089c5872d93924bbfbf26b30d",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "format.cpp",
+      "sha256": "fa10651aae1d8915d03b50ced945b5db0c0d0c33f7a00de1356091389ee64303",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "format.h",
+      "sha256": "b02afccabe0c717b467a5a78d13c56bee73d608d34cd73e9b5a4671d54f30109",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "io_cache.h",
+      "sha256": "2da88222fc7e4b507b9b8fd25c7e042ac97ff0022d69f636f59f8cca91645e1a",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "journal.cpp",
+      "sha256": "2f2cfd575d2c4e2f7e4b2d89adbc455bd65a2b5fd23c687d78363fc4116bd6c1",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "journal.h",
+      "sha256": "c2a9ab9907238b5a1217f77e813170ed8f29306c8e5a9efa0f191aba051532eb",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "mapping.cpp",
+      "sha256": "a8187135d73408d37ce78d0b39992d31cea96d84957cd3e8fbc2d7386fa44e5d",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "namespace.cpp",
+      "sha256": "985e155dbc3951d5c56627d35b11833ea78b1e15388ce0b0795d145fcf54d3f8",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "native.cpp",
+      "sha256": "e8adcc3c135f15efc61d9a47d3a40e46fe8f58ade4303a93e9421eea5927de08",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "native.h",
+      "sha256": "3e7a15c5544c0849d2c225092bb234076ec3c38c4bdaf0245fae70b5ae4c3b03",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "orphan.cpp",
+      "sha256": "ebe86064aa7f005167bbf515fcb48ac48265aabd6b859346545ac70cb7bef807",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "performance.h",
+      "sha256": "43ac3a45ff88596e596f2f9723139949626757f8375a639327281bf74f2e7fa1",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "write.cpp",
+      "sha256": "d7fa4670da4c2fa1889db9a51c1ff3df702c9f4638f87342ba221b4614a34e53",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "write.h",
+      "sha256": "1e3a31a37a27146eb7b98da0884040d95f2bad921d14742fd8590bdea3e32071",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "xattr.cpp",
+      "sha256": "630c19da1ff18fd2d260c07f284e083b4f5e5fba3f997010f7043c69c904f139",
+      "spdx": "Apache-2.0"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+--- a/user/wayland/main.cpp
++++ b/user/wayland/main.cpp
+@@ -182,23 +182,43 @@
+     return true;
+ }
+ 
+-int create_keymap()
+-{
+-    if (!keymap_bytes) return -1;
+-    int fd = int(call(SYS_MEMFD_CREATE, uint64_t("XJ380 Wayland keymap"), 3));
+-    bool valid = fd >= 0 && call(SYS_FTRUNCATE, fd, keymap_size) == 0;
+-    for (size_t offset = 0; valid && offset < keymap_size;)
+-    {
+-        int64_t count = call(SYS_WRITE, fd, uint64_t(keymap_bytes + offset), keymap_size - offset);
++int create_size_sealed_file(const char *name, const void *data, size_t size)
++{
++    const auto *bytes = static_cast<const uint8_t *>(data);
++    int fd = int(call(SYS_MEMFD_CREATE, uint64_t(name), 3));
++    bool valid = fd >= 0 && call(SYS_FTRUNCATE, fd, size) == 0;
++    for (size_t offset = 0; valid && offset < size;)
++    {
++        int64_t count = call(SYS_WRITE, fd, uint64_t(bytes + offset), size - offset);
+         if (count == -4) continue;
+         if (count <= 0) { valid = false; break; }
+         offset += size_t(count);
+     }
+-    // The kernel currently implements size seals only. Each connection gets
+-    // its own backing: client writes cannot poison another connection's map.
++    // The kernel implements size seals. Give each recipient a fresh file so
++    // writes through an exported descriptor cannot affect another client.
+     valid = valid && call(SYS_LSEEK, fd, 0, 0) == 0 && call(SYS_FCNTL, fd, 1033, 7) == 0;
+     if (!valid) { if (fd >= 0) close_fd(nullptr, fd); return -1; }
+     return fd;
++}
++
++int create_keymap()
++{
++    return keymap_bytes ? create_size_sealed_file("XJ380 Wayland keymap", keymap_bytes, keymap_size) : -1;
++}
++
++int create_format_table(void *, const void *data, size_t size)
++{
++    return create_size_sealed_file("XJ380 Wayland DMA-BUF formats", data, size);
++}
++
++bool enable_native_dmabuf(Session *session)
++{
++    constexpr char path[] = "/dev/dri/renderD128";
++    if (!xjwayland::enable_render_node(session, path)) return false;
++    struct stat node = {};
++    if (call(SYS_STAT, uint64_t(path), uint64_t(&node)) == 0 && S_ISCHR(node.st_mode) && node.st_rdev)
++        return xjwayland::enable_dmabuf_feedback(session, uint64_t(node.st_rdev), create_format_table);
++    return true;
+ }
+ 
+ void *map(void *, int fd, size_t bytes)
+@@ -891,12 +911,14 @@
+ #endif
+                 client.fd = fd;
+                 client.keymap_fd = create_keymap();
++                const bool dmabuf_ready = native_dmabuf::available();
+                 xjwayland::Backend backend = {&client, emit, map, unmap, close_fd, present, hide, title,
+                                               milliseconds, width, height, emit_fd, seat_ready,
+                                               client.keymap_fd, keymap_size, window_action,
+-                                              native_dmabuf::available() ? &native_dmabuf::backend : nullptr};
++                                              dmabuf_ready ? &native_dmabuf::backend : nullptr};
+                 client.session = xjwayland::create(backend);
+-                if (!enable_native_pointer(client)) retire(client);
++                if (!enable_native_pointer(client) || (dmabuf_ready && !enable_native_dmabuf(client.session)))
++                    retire(client);
+             }
+         }
+         for (auto &client : clients)
+--- a/tests/wayland_dispatch_budget_harness.cpp
++++ b/tests/wayland_dispatch_budget_harness.cpp
+@@ -54,6 +54,7 @@
+ int create_keymap() { return -1; }
+ void retire(Client &client) { client.session = nullptr; }
+ bool enable_native_pointer(Client &) { return true; }
++bool enable_native_dmabuf(xjwayland::Session *) { return true; }
+ bool emit(void *, const void *, size_t) { return true; }
+ bool emit_fd(void *, const void *, size_t, int) { return true; }
+ void *map(void *, int, size_t) { return nullptr; }
+--- a/tests/wayland_dmabuf_cases.inc
++++ b/tests/wayland_dmabuf_cases.inc
+@@ -37,6 +37,91 @@
+ }
+ 
+ const xjwayland::DmabufBackend dma_backend = {import_dmabuf, snapshot_dmabuf, destroy_dmabuf, nullptr, nullptr};
++
++struct FeedbackHost : Host
++{
++    int server_fd = -1, client_fd = -1;
++    bool fail_send = false;
++};
++
++int feedback_table(void *context, const void *table, size_t size)
++{
++    auto &host = *static_cast<FeedbackHost *>(static_cast<Host *>(context));
++    int fd = int(syscall(SYS_memfd_create, "wayland-test-feedback", MFD_CLOEXEC));
++    assert(fd >= 0 && write(fd, table, size) == ssize_t(size));
++    host.server_fd = fd;
++    return fd;
++}
++
++bool feedback_emit_fd(void *context, const void *data, size_t size, int fd)
++{
++    auto &host = *static_cast<FeedbackHost *>(static_cast<Host *>(context));
++    if (host.fail_send) return false;
++    assert(fd == host.server_fd && host.client_fd < 0);
++    host.client_fd = fcntl(fd, F_DUPFD_CLOEXEC, 0);
++    assert(host.client_fd >= 0);
++    return emit(context, data, size);
++}
++
++void dmabuf_feedback_cases()
++{
++    constexpr uint64_t device = (226ULL << 8) | 128;
++    for (unsigned variant = 0; variant < 4; ++variant)
++    {
++        FeedbackHost host;
++        auto setup = backend(host);
++        setup.dmabuf = &dma_backend;
++        setup.emit_fd = feedback_emit_fd;
++        auto *session = xjwayland::create(setup);
++        assert(session && xjwayland::enable_dmabuf_feedback(session, device, feedback_table));
++        assert(request(session, 1, 1, {2}));
++        assert(!xjwayland::enable_dmabuf_feedback(session, device, feedback_table));
++        bind(session, 7, "zwp_linux_dmabuf_v1", 4, 7);
++        bind(session, 7, "zwp_linux_dmabuf_v1", 3, 8);
++        assert(event_opcodes(host, 7).empty());
++        assert(event_count(host, 8, 0) == 4 && event_count(host, 8, 1) == 4);
++        bind(session, 1, "wl_compositor", 4, 3);
++        assert(request(session, 3, 0, {4}));
++        if (variant == 2)
++        {
++            assert(!request(session, 7, 3, {5, 8})); // The second argument must be a surface.
++            assert(host.server_fd < 0);
++        }
++        else
++        {
++            host.fail_send = variant == 3;
++            bool sent = variant == 1 ? request(session, 7, 3, {5, 4}) : request(session, 7, 2, {5});
++            assert(sent == !host.fail_send);
++            assert(host.server_fd >= 0 && host.closes == 1 &&
++                   fcntl(host.server_fd, F_GETFD) == -1 && errno == EBADF);
++            if (sent)
++            {
++                assert((event_opcodes(host, 5) == std::vector<unsigned>{1, 2, 4, 6, 5, 3, 0}));
++                struct Entry { uint32_t fourcc, padding; uint64_t modifier; };
++                Entry entries[4]{};
++                size_t bytes = last_event_word(host, 5, 1, 0);
++                assert(bytes == sizeof(entries) && pread(host.client_fd, entries, bytes, 0) == ssize_t(bytes));
++                const uint32_t formats[] = {0x34325241U, 0x34324241U, 0x34325258U, 0x34324258U};
++                for (unsigned i = 0; i < 4; ++i)
++                    assert(entries[i].fourcc == formats[i] && !entries[i].padding &&
++                           entries[i].modifier == 0x00ffffffffffffffULL);
++                for (unsigned opcode : {2, 4})
++                    assert(last_event_word(host, 5, opcode, 0) == sizeof(device) &&
++                           last_event_word(host, 5, opcode, 1) == uint32_t(device) &&
++                           last_event_word(host, 5, opcode, 2) == uint32_t(device >> 32));
++                assert(last_event_word(host, 5, 6, 0) == 0);
++                assert(last_event_word(host, 5, 5, 0) == 8 &&
++                       last_event_word(host, 5, 5, 1) == 0x00010000U &&
++                       last_event_word(host, 5, 5, 2) == 0x00030002U);
++                assert(!close(host.client_fd));
++                assert(request(session, 4, 0) && request(session, 7, 0) && request(session, 5, 0));
++            }
++            else assert(host.client_fd < 0 && event_opcodes(host, 5).empty());
++        }
++        xjwayland::destroy(session);
++    }
++    puts("Wayland dma-buf v4: device, formats, feedback lifetime, legacy binding and FD cleanup PASS");
++}
+ 
+ struct DmabufLifecycleHost : Host
+ {
+--- a/tests/wayland_server_harness.cpp
++++ b/tests/wayland_server_harness.cpp
+@@ -1252,6 +1252,7 @@
+     assert(argc == 1);
+     x11_association_cases();
+     dmabuf_cases();
++    dmabuf_feedback_cases();
+     drm_discovery_cases();
+     budgeted_feed_cases();
+     request_diagnostic_cases();

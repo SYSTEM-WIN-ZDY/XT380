@@ -1,0 +1,30 @@
+--- a/user/wayland/server.cpp
++++ b/user/wayland/server.cpp
+@@ -739,7 +739,15 @@
+             uint32_t child = reader.word();
+             if (!reader.done() || opcode > 1) return malformed();
+             if (!add(child, opcode ? Registry : Callback)) return false;
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++            if (opcode) return registry(child);
++            note_display_sync(backend.context, child, false);
++            if (!Event(child, 0).word(next_serial()).send(backend)) return false;
++            note_display_sync(backend.context, child, true);
++            return deleted(child);
++#else
+             return opcode ? registry(child) : (Event(child, 0).word(next_serial()).send(backend) && deleted(child));
++#endif
+         }
+         case Registry:
+         {
+--- a/user/wayland/server.h
++++ b/user/wayland/server.h
+@@ -77,6 +77,9 @@
+ // Private diagnostics hook; event accepted by the transport, not sent to the client.
+ void note_frame_callback(void *context, uint32_t surface);
+ #endif
++#ifdef XJ380_WAYLAND_SYNC_TIMING
++void note_display_sync(void *context, uint32_t callback, bool enqueued);
++#endif
+ // Bounded numeric context for the last complete request. This remains available
+ // after rejection so an adapter can identify a protocol failure before close.
+ struct RequestInfo

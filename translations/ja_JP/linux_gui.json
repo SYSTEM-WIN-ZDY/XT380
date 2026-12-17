@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Linux アプリケーション",
+  "linux_gui.choose": "Linux アプリケーションを選択",
+  "linux_gui.absolute_path": "絶対パスで指定されたアプリケーションを選択してください。",
+  "linux_gui.access_denied": "要求したファイルへのアクセスが許可されませんでした。",
+  "linux_gui.runtime_failed": "専用の表示ディレクトリを利用できません。",
+  "linux_gui.peer_failed": "ローカル表示サービスの所有者が異なります。",
+  "linux_gui.display_failed": "ローカル表示サービスを利用できません。",
+  "linux_gui.environment_failed": "アプリケーションの環境を準備できませんでした。",
+  "linux_gui.exec_failed": "アプリケーションを開けませんでした。",
+  "linux_gui.picker_failed": "アプリケーション選択画面を開けませんでした。",
+  "linux_gui.home_failed": "ユーザーのホームディレクトリを開けませんでした。",
+  "linux_gui.directory_failed": "アプリケーションの作業ディレクトリを開けませんでした。",
+  "linux_gui.x11_failed": "X11 表示サービスを開始できませんでした。",
+  "linux_gui.desktop_invalid": "アプリケーションのショートカットが無効か、未対応です。"
+}

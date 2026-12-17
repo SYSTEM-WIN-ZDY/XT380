@@ -1,0 +1,6 @@
+version:3700
+lang:zh_cn
+enableVsync:false
+graphicsMode:0
+renderDistance:6
+simulationDistance:5

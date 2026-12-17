@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "プログラムのパスまたはコマンドを入力",
+  "elfrun.status.enter_the_elf_path_to_run": "実行するプログラムを入力",
+  "elfrun.status.launch_failed_check_the_path": "起動に失敗しました。パスを確認してください。",
+  "elfrun.ui.cancel": "キャンセル",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "プログラムのパスまたはコマンドを入力し、Enter または「OK」を押してください。",
+  "elfrun.ui.ok": "OK",
+  "elfrun.ui.path": "パス：",
+  "elfrun.ui.run": "実行"
+}

@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Offline scheduler-current-task cross-check of the 2026-12-05 traced submit sample",
+  "qualification": {
+    "performance_comparison": false,
+    "source_sample_eligible": true,
+    "measurement_host_activity": false,
+    "meets_current_host_admission": false,
+    "sample_seconds": 60.00009136804147,
+    "f3_median_fps": 21.0,
+    "f3_count": 20,
+    "host_observation_count": 4,
+    "minimum_available_memory_kib": 7090412
+  },
+  "coverage": {
+    "matched_submit_gaps": 2483,
+    "retained_scheduler_decisions_vcpu3": 131072,
+    "decision_ring_issued": 643375,
+    "current_task_transitions_continuous": true,
+    "partitioned_intervals": [
+      "render thread recorded as current",
+      "other guest task recorded as current",
+      "scheduler interrupt"
+    ]
+  },
+  "gap_timing_ms": {
+    "submit_to_submit": {
+      "count": 2483,
+      "median_ms": 5.15948,
+      "p95_nearest_rank_ms": 8.16773,
+      "p99_nearest_rank_ms": 15.07033,
+      "max_ms": 75.96146
+    },
+    "render_thread_current": {
+      "count": 2483,
+      "median_ms": 4.886563,
+      "p95_nearest_rank_ms": 6.735249,
+      "p99_nearest_rank_ms": 8.056199,
+      "max_ms": 70.713762
+    },
+    "other_guest_task_current": {
+      "count": 2483,
+      "median_ms": 0.08694,
+      "p95_nearest_rank_ms": 0.297195,
+      "p99_nearest_rank_ms": 8.698403,
+      "max_ms": 22.321709
+    },
+    "scheduler_interrupt": {
+      "count": 2483,
+      "median_ms": 0.169215,
+      "p95_nearest_rank_ms": 0.389619,
+      "p99_nearest_rank_ms": 0.602632,
+      "max_ms": 4.668659
+    }
+  },
+  "longest_gaps": [
+    {
+      "sample_offset_s": 18.564453888,
+      "frame_time_ms": 75.96146,
+      "render_thread_current_ms": 70.713762,
+      "other_guest_task_current_ms": 0.579039,
+      "scheduler_interrupt_ms": 4.668659,
+      "render_submit_fence": 44397,
+      "next_render_submit_fence": 44411,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": {
+        "covered_ms": 40.389,
+        "running_ms": 40.0,
+        "runnable_wait_ms": 0.0,
+        "dispatches": 0
+      }
+    },
+    {
+      "sample_offset_s": 18.697448888,
+      "frame_time_ms": 37.79763,
+      "render_thread_current_ms": 33.381006,
+      "other_guest_task_current_ms": 0.689447,
+      "scheduler_interrupt_ms": 3.727177,
+      "render_submit_fence": 44421,
+      "next_render_submit_fence": 44422,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 5.369445888,
+      "frame_time_ms": 30.26709,
+      "render_thread_current_ms": 7.484366,
+      "other_guest_task_current_ms": 22.227995,
+      "scheduler_interrupt_ms": 0.554729,
+      "render_submit_fence": 41517,
+      "next_render_submit_fence": 41524,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 40.311691888,
+      "frame_time_ms": 29.13543,
+      "render_thread_current_ms": 5.95678,
+      "other_guest_task_current_ms": 22.321709,
+      "scheduler_interrupt_ms": 0.856941,
+      "render_submit_fence": 49245,
+      "next_render_submit_fence": 49255,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 18.648500888,
+      "frame_time_ms": 28.76632,
+      "render_thread_current_ms": 26.756121,
+      "other_guest_task_current_ms": 0.438979,
+      "scheduler_interrupt_ms": 1.57122,
+      "render_submit_fence": 44411,
+      "next_render_submit_fence": 44421,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 3.658548888,
+      "frame_time_ms": 25.71117,
+      "render_thread_current_ms": 5.633821,
+      "other_guest_task_current_ms": 19.348252,
+      "scheduler_interrupt_ms": 0.729097,
+      "render_submit_fence": 41144,
+      "next_render_submit_fence": 41157,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 32.281596888,
+      "frame_time_ms": 23.20175,
+      "render_thread_current_ms": 5.227078,
+      "other_guest_task_current_ms": 17.236591,
+      "scheduler_interrupt_ms": 0.738081,
+      "render_submit_fence": 47452,
+      "next_render_submit_fence": 47462,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 18.333513888,
+      "frame_time_ms": 23.12983,
+      "render_thread_current_ms": 5.293175,
+      "other_guest_task_current_ms": 17.122143,
+      "scheduler_interrupt_ms": 0.714512,
+      "render_submit_fence": 44357,
+      "next_render_submit_fence": 44373,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 32.250458888,
+      "frame_time_ms": 22.7132,
+      "render_thread_current_ms": 4.775349,
+      "other_guest_task_current_ms": 17.503484,
+      "scheduler_interrupt_ms": 0.434367,
+      "render_submit_fence": 47446,
+      "next_render_submit_fence": 47452,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [
+        {
+          "name": "GenCollectForAllocation",
+          "duration_ms": 10.21514
+        }
+      ],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 6.863606888,
+      "frame_time_ms": 21.43546,
+      "render_thread_current_ms": 6.374808,
+      "other_guest_task_current_ms": 14.433543,
+      "scheduler_interrupt_ms": 0.627109,
+      "render_submit_fence": 41826,
+      "next_render_submit_fence": 41836,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 6.064548888,
+      "frame_time_ms": 20.87742,
+      "render_thread_current_ms": 5.943702,
+      "other_guest_task_current_ms": 14.206887,
+      "scheduler_interrupt_ms": 0.726831,
+      "render_submit_fence": 41650,
+      "next_render_submit_fence": 41666,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [],
+      "host_vcpu_schedstat": null
+    },
+    {
+      "sample_offset_s": 14.299472888,
+      "frame_time_ms": 20.76953,
+      "render_thread_current_ms": 4.60358,
+      "other_guest_task_current_ms": 15.560043,
+      "scheduler_interrupt_ms": 0.605907,
+      "render_submit_fence": 43467,
+      "next_render_submit_fence": 43475,
+      "guest_vcpu": 3,
+      "safepoint_overlap": [
+        {
+          "name": "GenCollectForAllocation",
+          "duration_ms": 8.56036
+        }
+      ],
+      "host_vcpu_schedstat": null
+    }
+  ],
+  "integrity": {
+    "input_sha256": {
+      "virgl-submit.bin": "510a11fa4337bc69928bd2b8367faf0b99165c8c6cc58aa58f1a71dd2e7d0284",
+      "vm-gc.log": "9cab3dd6ceab622b4cbb41837f71d21e758c7e6e89456bb390beacc7b202b097",
+      "measurement.json": "0dd90088212579fead1339d6e7cec4de24a1d0509d4175e7904f756992a13da6",
+      "result.json": "b5b59805f64bee4a72a8cab9336238735c54cbf5a6f57a8012a102873cd5ec6d",
+      "host-vcpu-timeline.jsonl": "b858fbf4d01db361619cde789a325d020a332907fab8276e64800ab605be71ef"
+    },
+    "diagnostic_sha256": "fdeee7fa411cc2b0881893ab03b644199165e20048f65e4dc02a984aafb95273",
+    "source_evidence_sha256": "2dd22a90aa58b6b8dcd57b079cbac55c96bc8fcb00ba7e0a57667c02beba77af",
+    "scheduler_ledger_sha256": "93b5a061bc127656796ff3a0414658efa54e609f2c0043ba1f152ebd93bf00d9",
+    "completion_ledger_sha256": "773967e5f58322195e37f488fcd01fd491c53cdbbf264e571307f19dd48c315c",
+    "recomputed_scheduler_attribution_sha256": "a82cfc4523920891e5c92dfa3eb17a8c678d2de092200928619809fcb093de4a",
+    "completion_alignment_render_tid": 26,
+    "scheduler_decode_sha256": "93b5a061bc127656796ff3a0414658efa54e609f2c0043ba1f152ebd93bf00d9"
+  },
+  "interpretation": "The current-task ledger places most time in the longest gaps on the Minecraft render task's guest CPU, with low-resolution host vCPU accounting corroborating part of the longest interval. It does not measure Java-only CPU time and does not split user rendering from kernel work on that task."
+}

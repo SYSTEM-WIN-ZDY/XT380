@@ -1,0 +1,522 @@
+{
+  "scope": "Matched desktop Minecraft 1.20.4 Demo and Java 17, native Wayland, KVM/VirGL",
+  "window": [
+    854,
+    480
+  ],
+  "render_distance": 12,
+  "stage_before_either_run": true,
+  "changed_guest_file": "system/mod/graphics.sys",
+  "verified_guest_files": 90,
+  "common_boot_binding": {
+    "crc32c": "0xcd259505",
+    "size": 26154456,
+    "binding_sha256": "b2d101bf4be04622a5abe44614146a1ab2001deb7a5bfdec7fea4184e8e85576"
+  },
+  "common_kernel_sha256": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+  "common_wayland_sha256": "fd3ad562828284b7e111c2711ec361da556d4ffdafd28f8c4457e6d8a7e4f7f4",
+  "qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+  "host_packet_probe_sha256": "ae83b1f232b69d6d0e0e60d19df4c40e2b02c343fb05edbecad6482c996bf474",
+  "diagnostic_sources_sha256": {
+    "virgl_capture_packets.c": "a6ce284dbb4962174f8eda15e245f8cb0238fef4790b2138ffc917717fa5c085",
+    "measure_capture_bindings.py": "c11bb2c27738215ad22cc23c051b1e13849bcef212274ecae97ac11d05b110d5"
+  },
+  "patch_sha256": "b6f908d249b0893fefc423b1a2432d2e986224e1eefc08f3d89bf4f83c16709d",
+  "module_abi": {
+    "same_dynamic_imports": 217,
+    "same_dynamic_exports": 5
+  },
+  "host_tests": {
+    "virtio_address_undefined_leak_sanitizers": true,
+    "capture_fd_lifetime": true,
+    "mesa_prime_retirement": true,
+    "render_device_wait": true,
+    "capture_pixels_and_eviction": true,
+    "capture_fixture_adaptation": "Older recovery tree. Omitted joint 2D/display ABI registration and supplied host polling stubs in the disposable fixture.",
+    "ninja_kmods": true,
+    "patch_applies_to_recovered_wayland_virgl_tree": true,
+    "direct_patch_on_xsk21_e29db13f": "Requires the prior PRIME and VirGL capture stack first."
+  },
+  "reference_longest_gap_context": {
+    "capture_gap_ms": 3289.473,
+    "counts": {
+      "virtio_gpu_cmd_ctx_res_detach": 71,
+      "virtio_gpu_fence_ctrl": 372,
+      "virtio_gpu_fence_resp": 371,
+      "virtio_gpu_cmd_ctx_submit": 24,
+      "ata_cmds": 1084,
+      "virtio_gpu_cmd_res_unref": 70,
+      "virtio_gpu_cmd_res_create_3d": 60,
+      "virtio_gpu_cmd_res_back_attach": 60,
+      "virtio_gpu_cmd_ctx_res_attach": 61
+    },
+    "game_submissions": 2,
+    "game_host_submit_to_reply_overlap_ms": 82.89,
+    "all_submit_to_reply_overlap_ms": 111.613,
+    "max_game_submit_to_reply_overlap_ms": 71.03,
+    "ata_commands_by_opcode": {
+      "0x35": 609,
+      "0xea": 407,
+      "0x25": 68
+    },
+    "virgl_resource_creations_by_size": {
+      "80x1x1": 44,
+      "2592x1x1": 1,
+      "864x1x1": 1,
+      "240x1x1": 1,
+      "4928x1x1": 1,
+      "528x1x1": 1,
+      "83216x1x1": 1,
+      "8916x1x1": 1,
+      "1408x1x1": 1,
+      "65520x1x1": 1,
+      "7020x1x1": 1,
+      "2352x1x1": 1,
+      "252x1x1": 1,
+      "2016x1x1": 1,
+      "64x1x1": 2,
+      "96x1x1": 1
+    }
+  },
+  "reference": {
+    "backend": "wayland",
+    "normal_launch": true,
+    "normal_client_exit": true,
+    "normal_guest_shutdown": true,
+    "readonly_fsck": 0,
+    "shortcut_launch": "/users/guiapp/desktop/Minecraft.desktop",
+    "permission_approvals": 1,
+    "host": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "gpu_window_frames": [
+      {
+        "surface": 17,
+        "frames": 9204,
+        "gpu": 9204,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+    "display": "Display: 854x480 (Mesa)",
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "virtual_mouse_counts": [
+      32,
+      24
+    ],
+    "same_player": true,
+    "audio_device": "OSS Default",
+    "hda_dma_losses": 2,
+    "measurement": {
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 12,
+        "median": 16.0,
+        "maximum": 20,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "sample_fps": [
+        16,
+        15,
+        12,
+        12,
+        16,
+        17,
+        15,
+        15,
+        20,
+        16,
+        16,
+        16,
+        16,
+        17,
+        18,
+        18,
+        16,
+        18,
+        17,
+        17
+      ],
+      "captures_per_second": 15.417,
+      "capture_gaps_ms": {
+        "count": 924,
+        "p50_ms": 57.008,
+        "p95_ms": 120.131,
+        "p99_ms": 147.825,
+        "maximum_ms": 3289.473
+      }
+    },
+    "scope_captures": {
+      "ORDINARY_LOGIN": {
+        "file": "ordinary-desktop.png",
+        "window": 6291463,
+        "pixels_sha256": "e10b10c68c27c556be6f21f3a836f97e897ec8e59fb7ae776556da986d22caec"
+      },
+      "ORDINARY_TITLE": {
+        "file": "native-title.png",
+        "window": 6291463,
+        "pixels_sha256": "10d50b464fc401980bce9e65a67a735374f1d7eda4d4c47feaedd0b69469eaaa"
+      },
+      "SETTLED": {
+        "file": "stabilized-world.png",
+        "window": 6291463,
+        "pixels_sha256": "4e2fc4e280285bb685cefc3de6337a80991ab6d8497b1e84d2d0ce0ed25e8293"
+      },
+      "NATIVE_SHUTDOWN": {
+        "file": "native-shutdown-menu.png",
+        "window": 6291463,
+        "pixels_sha256": "6f777ff56e7fe35d1c54f01cb58177c00ec163fc7b93914c89a56a53b8639017"
+      }
+    },
+    "prepared_image_sha256": "6b30375f7aeae56dd281f3e9296378635fa484686f6142e943114947eaba82a2",
+    "stopped_image_sha256": "64480b87d1029e242f5da938a47cdfaeea9226a272ce7b505067b935d15014f1",
+    "stopped_root_sha256": "859da341b5a553d5183d5c43949eb1e9f1586823bec77a3c94ef4d64578b1c10",
+    "guest_log_sha256": "84d839b6a4a552790330f294b01f2bae35fc2c1c7d5fffedef8abcee204b30fc",
+    "capture_binding_trace": {
+      "window_seconds": 60.0,
+      "snapshot_replies_per_second": 15.417,
+      "snapshot_gaps": {
+        "count": 924,
+        "p50_ms": 57.008,
+        "p95_ms": 120.131,
+        "p99_ms": 147.825,
+        "maximum_ms": 3289.473
+      },
+      "longest_copy_gap_ns": [
+        1796431011050786000,
+        1796431014340259000
+      ],
+      "completed_copy_fences": 925,
+      "matched_private_copy_packets": 9698,
+      "copy_request_to_reply_ms": {
+        "count": 925,
+        "p50_ms": 0.788,
+        "p95_ms": 1.734,
+        "p99_ms": 3.055,
+        "maximum_ms": 6.22
+      },
+      "game_context": "0x9",
+      "copies_by_source": {
+        "0x6a": 463,
+        "0x71": 462
+      },
+      "steady_source_attaches": 925,
+      "steady_source_detaches": 925,
+      "run_attaches_to_sampled_sources": 9203,
+      "run_detaches_from_sampled_sources": 9203,
+      "all_sampled_resources_retired": true
+    },
+    "stopped_files_verified": 88,
+    "graphics_sha256": "88396c4bfcc9142c4ba477395ac79f9b2adf65ea2c2a8a1b5a134556e7ef15da",
+    "audio_recording": {
+      "passed": true,
+      "capture_sha256": "3b6e89bbcde61361c9542c0c55e568a7c83b0a09dff61ad04c128b443bf4c517",
+      "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 18857378,
+      "peak": 8350,
+      "minimum_left_correlation": 0.97,
+      "minimum_right_correlation": 0.7,
+      "matches": [
+        {
+          "start_frame": 501296,
+          "start_seconds": 10.443666666666667,
+          "left_correlation": 0.9955504352446419,
+          "right_correlation": 0.7535771661046989,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 6101552,
+          "start_seconds": 127.11566666666667,
+          "left_correlation": 0.9955496824150768,
+          "right_correlation": 0.7535847110372706,
+          "right_match_offset_frames": -3
+        }
+      ]
+    },
+    "ata_phase_counts": {
+      "steady_scene": {
+        "elapsed_seconds": 60.0,
+        "system_disk_commands": 7151,
+        "reads": 438,
+        "writes": 4330,
+        "ata_flush_commands": 2383,
+        "first_to_last_flush_seconds": 59.721,
+        "command_counts": {
+          "0x25": 438,
+          "0x35": 4330,
+          "0xea": 2383
+        }
+      },
+      "save_until_title": {
+        "elapsed_seconds": 87.537,
+        "system_disk_commands": 48996,
+        "reads": 2722,
+        "writes": 27113,
+        "ata_flush_commands": 19161,
+        "first_to_last_flush_seconds": 86.465,
+        "command_counts": {
+          "0x25": 2722,
+          "0x35": 27113,
+          "0xea": 19161
+        }
+      }
+    },
+    "retained_capture_packet_trace_sha256": "0f43152a4717c7d395620074def12f8def1fa168a56a7db63b91eedd6380d70a",
+    "cleanup": {
+      "released_bytes": 4261638144,
+      "images_bytes": 4118331392,
+      "raw_wav_sha256": "3b6e89bbcde61361c9542c0c55e568a7c83b0a09dff61ad04c128b443bf4c517",
+      "compressed_trace_sha256": "2679afbb3ef957f9b8b6411461488bb7a18b600bc96657972a6f060f32c605e9"
+    }
+  },
+  "candidate": {
+    "backend": "wayland",
+    "normal_launch": true,
+    "normal_client_exit": true,
+    "normal_guest_shutdown": true,
+    "readonly_fsck": 0,
+    "shortcut_launch": "/users/guiapp/desktop/Minecraft.desktop",
+    "permission_approvals": 1,
+    "host": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "gpu_window_frames": [
+      {
+        "surface": 17,
+        "frames": 14141,
+        "gpu": 14141,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+    "display": "Display: 854x480 (Mesa)",
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "virtual_mouse_counts": [
+      32,
+      24
+    ],
+    "same_player": true,
+    "audio_device": "OSS Default",
+    "hda_dma_losses": 4,
+    "measurement": {
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 11,
+        "median": 16.0,
+        "maximum": 19,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "sample_fps": [
+        16,
+        19,
+        15,
+        16,
+        16,
+        11,
+        14,
+        14,
+        17,
+        15,
+        14,
+        13,
+        16,
+        18,
+        16,
+        17,
+        17,
+        13,
+        16,
+        18
+      ],
+      "captures_per_second": 15.917,
+      "capture_gaps_ms": {
+        "count": 954,
+        "p50_ms": 59.564,
+        "p95_ms": 120.691,
+        "p99_ms": 150.526,
+        "maximum_ms": 415.082
+      }
+    },
+    "scope_captures": {
+      "ORDINARY_LOGIN": {
+        "file": "ordinary-desktop.png",
+        "window": 6291463,
+        "pixels_sha256": "86ed9c6b34371af6e293c0d91b78f33fec0c39ffb1c23fd7ab499bd4bedab92d"
+      },
+      "ORDINARY_TITLE": {
+        "file": "native-title.png",
+        "window": 6291463,
+        "pixels_sha256": "ad9ced69be99c1013ca70ca801520d481055c06b009bc468e9b2443f6b1004e2"
+      },
+      "SETTLED": {
+        "file": "stabilized-world.png",
+        "window": 6291463,
+        "pixels_sha256": "5e272dfbdf0759998bd73bb57cd0e61b57cd6434cbe7333e3b5ed957ddab7733"
+      },
+      "NATIVE_SHUTDOWN": {
+        "file": "native-shutdown-menu.png",
+        "window": 6291463,
+        "pixels_sha256": "b4849a3fd397b1f426696b2f24a4a216e52cb5ce22d3663102910d1bea01fc41"
+      }
+    },
+    "prepared_image_sha256": "40ed5acfc75721d82d0ddff81d02bebc5be4a218deb8e977d3c61d788d038518",
+    "stopped_image_sha256": "39b1ae0bda5d784a64de817e39467afc38a3de60e8a9e51e8d11ca76d8c73895",
+    "stopped_root_sha256": "b8e66a5dab099774580832fce21144c13cf59f1dee2ff5641b52ff9470a1402e",
+    "guest_log_sha256": "6b29ffa42c95de531f0b32102318178827a30c81eec14051168c72b73a6c463f",
+    "capture_binding_trace": {
+      "window_seconds": 60.0,
+      "snapshot_replies_per_second": 15.917,
+      "snapshot_gaps": {
+        "count": 954,
+        "p50_ms": 59.564,
+        "p95_ms": 120.691,
+        "p99_ms": 150.526,
+        "maximum_ms": 415.082
+      },
+      "longest_copy_gap_ns": [
+        1796431531472038000,
+        1796431531887120000
+      ],
+      "completed_copy_fences": 955,
+      "matched_private_copy_packets": 14590,
+      "copy_request_to_reply_ms": {
+        "count": 955,
+        "p50_ms": 0.73,
+        "p95_ms": 1.558,
+        "p99_ms": 2.001,
+        "maximum_ms": 6.354
+      },
+      "game_context": "0x9",
+      "copies_by_source": {
+        "0x60": 478,
+        "0x73": 477
+      },
+      "steady_source_attaches": 0,
+      "steady_source_detaches": 0,
+      "run_attaches_to_sampled_sources": 2,
+      "run_detaches_from_sampled_sources": 2,
+      "all_sampled_resources_retired": true
+    },
+    "stopped_files_verified": 88,
+    "graphics_sha256": "f77ba633ebcc2cdc6383cdfcba5ba3782cb011eef3f91da2f77ef7fd86d4010f",
+    "audio_recording": {
+      "passed": true,
+      "capture_sha256": "481f8720133e2a9d71f015213e5a5a8f1837f6f09ba5a211ca538564462aaa14",
+      "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 21744799,
+      "peak": 8350,
+      "minimum_left_correlation": 0.97,
+      "minimum_right_correlation": 0.7,
+      "matches": [
+        {
+          "start_frame": 426544,
+          "start_seconds": 8.886333333333333,
+          "left_correlation": 0.9955500810293764,
+          "right_correlation": 0.753577724949098,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 5265968,
+          "start_seconds": 109.70766666666667,
+          "left_correlation": 0.9955505755427055,
+          "right_correlation": 0.7535861254906999,
+          "right_match_offset_frames": -3
+        }
+      ]
+    },
+    "ata_phase_counts": {
+      "steady_scene": {
+        "elapsed_seconds": 60.0,
+        "system_disk_commands": 3636,
+        "reads": 305,
+        "writes": 2118,
+        "ata_flush_commands": 1213,
+        "first_to_last_flush_seconds": 59.994,
+        "command_counts": {
+          "0x25": 305,
+          "0x35": 2118,
+          "0xea": 1213
+        }
+      },
+      "save_until_title": {
+        "elapsed_seconds": 174.615,
+        "system_disk_commands": 53447,
+        "reads": 3222,
+        "writes": 29427,
+        "ata_flush_commands": 20798,
+        "first_to_last_flush_seconds": 172.226,
+        "command_counts": {
+          "0x25": 3222,
+          "0x35": 29427,
+          "0xea": 20798
+        }
+      }
+    },
+    "retained_capture_packet_trace_sha256": "df9449c9e9834afa10a8d743ff30df105bb7b96f17218a9f856855f14ab0f2d1",
+    "cleanup": {
+      "released_bytes": 4274778112,
+      "images_bytes": 4118331392,
+      "raw_wav_sha256": "481f8720133e2a9d71f015213e5a5a8f1837f6f09ba5a211ca538564462aaa14",
+      "compressed_trace_sha256": "3579855c1d2933823e5c96fd114536e5713a8f34033a39589b0d780da618e2b5"
+    }
+  },
+  "build_cleanup": {
+    "released_bytes": 456994816,
+    "removed": "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-virgl-capture-binding.IAzz7lfr/build"
+  },
+  "released_bytes": 8993411072
+}

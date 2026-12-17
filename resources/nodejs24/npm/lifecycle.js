@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const event = process.argv[2];
+assert.equal(process.env.npm_lifecycle_event, event);
+assert.equal(process.env.npm_package_name, 'xj380-npm-probe');
+assert(process.env.XJ380_NPM_RUN_ID);
+if (event === 'postverify') assert(fs.existsSync('npm-result.json'));
+fs.appendFileSync('lifecycle.txt', event + '\n');
+console.log('CASE_PASS ' + event);

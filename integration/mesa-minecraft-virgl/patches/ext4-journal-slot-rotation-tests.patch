@@ -1,0 +1,246 @@
+diff --git a/tests/native_journal_harness.cpp b/tests/native_journal_harness.cpp
+--- a/tests/native_journal_harness.cpp
++++ b/tests/native_journal_harness.cpp
+@@ -49,6 +49,7 @@
+     static constexpr uint32_t block_size = 1024;
+     static constexpr uint32_t first = 128;
+     static constexpr uint32_t length = 64;
++    uint32_t journal_length = length;
+     Bytes live = Bytes(512 * block_size);
+     Bytes durable = live;
+     std::vector<Snapshot> snapshots;
+@@ -157,7 +158,7 @@
+     xjext4::JournalDevice device()
+     {
+         xjext4::JournalDevice result = {this, read, write, flush, map,
+-            high ? (1ULL << 32) + 512 : 512, uint64_t(length) * block_size, block_size, length,
++            high ? (1ULL << 32) + 512 : 512, uint64_t(journal_length) * block_size, block_size, journal_length,
+             {}, nullptr, nullptr, nullptr, 0, 0, nullptr, false};
+         for (unsigned i = 0; i < 16; ++i) result.uuid[i] = uint8_t(31 + i);
+         return result;
+@@ -169,7 +170,7 @@
+         put32(super, kMagic);
+         put32(super + 4, 4);
+         put32(super + 12, block_size);
+-        put32(super + 16, length);
++        put32(super + 16, journal_length);
+         put32(super + 20, 1);
+         put32(super + 24, sequence);
+         put32(super + 40, (wide ? 3 : 1) | (checksum_version == 2 ? 8 : checksum_version == 3 ? 16 : 0));
+@@ -192,32 +193,42 @@
+     return Bytes(MemoryDisk::block_size, uint8_t(byte));
+ }
+
+-static void deferred_clear_test()
+-{
+-    const uint64_t targets[] = {7, 9, 11};
++static void deferred_clear_test(bool rotate)
++{
++    constexpr unsigned maximum = xjext4::Journal::kMaximumUpdates;
++    constexpr unsigned slot_blocks = maximum + 3;
++    const unsigned length = (rotate ? 1 : 0) + 2 * slot_blocks;
++    const unsigned counts[] = {3, maximum, 1};
++    uint64_t targets[maximum];
++    for (unsigned i = 0; i < maximum; ++i) targets[i] = 7 + 2 * i;
+     unsigned states = 0;
++    unsigned reorder_states = 0;
+     for (unsigned version : {0U, 2U, 3U})
+     {
+         for (bool wide : {false, true})
+         {
+             MemoryDisk clean;
++            clean.journal_length = length;
+             clean.initialize(wide, 0xfffffffeU, version);
+             const Bytes initial = clean.live;
+-            std::vector<Bytes> expected = {value(0x11), value(0x22), value(0)};
++            std::vector<Bytes> expected(maximum, value(0));
++            expected[0] = value(0x11);
++            expected[1] = value(0x22);
+             std::vector<std::vector<Bytes>> images;
+             for (unsigned round = 0; round < 3; ++round)
+             {
+-                images.push_back({value(0x40 + round), value(0x60 + round), value(0x80 + round)});
++                images.emplace_back(maximum, value(0x40 + round));
+                 put32(images.back()[0].data(), kMagic);
+             }
+             auto matches = [&](MemoryDisk &disk, const std::vector<Bytes> &values) {
+-                for (unsigned i = 0; i < 3; ++i)
++                for (unsigned i = 0; i < maximum; ++i)
+                     if (std::memcmp(disk.block(targets[i]), values[i].data(), values[i].size())) return false;
+                 return true;
+             };
+             auto check = [&](const Bytes &snapshot, const std::vector<Bytes> &before,
+                              const std::vector<Bytes> &after) {
+                 MemoryDisk disk;
++                disk.journal_length = length;
+                 disk.live = disk.durable = snapshot;
+                 xjext4::Journal recovered{};
+                 assert(recovered.open(disk.device()) == 0);
+@@ -228,11 +239,12 @@
+                 Bytes stable = disk.live;
+                 assert(recovered.recover(replayed) == 0 && !replayed && stable == disk.live);
+                 ++states;
++                return matches(disk, after);
+             };
+             auto commit = [&](xjext4::Journal &journal, unsigned round) {
+-                xjext4::BlockUpdate updates[3];
+-                for (unsigned i = 0; i < 3; ++i) updates[i] = {targets[i], images[round][i].data()};
+-                return journal.commit(updates, 3 - round);
++                xjext4::BlockUpdate updates[maximum];
++                for (unsigned i = 0; i < counts[round]; ++i) updates[i] = {targets[i], images[round][i].data()};
++                return journal.commit(updates, counts[round]);
+             };
+             auto parameters = clean.device();
+             parameters.defer_checkpoint_clear = true;
+@@ -241,25 +253,49 @@
+             for (unsigned round = 0; round < 3; ++round)
+             {
+                 auto before = expected;
+-                for (unsigned i = 0; i < 3 - round; ++i) expected[i] = images[round][i];
++                for (unsigned i = 0; i < counts[round]; ++i) expected[i] = images[round][i];
+                 clean.snapshots.clear();
+                 clean.operation = clean.flush_calls = 0;
+                 assert(commit(journal, round) == 0);
+-                assert(clean.flush_calls == 5 && !journal.has_pending());
++                assert(clean.flush_calls == (rotate ? 3 : 5) && !journal.has_pending());
+                 assert(journal.sequence() == uint32_t(0xffffffffU + round));
+-                assert(be32(clean.block(MemoryDisk::first) + 28) == 1);
++                const unsigned slot = rotate && round == 1 ? 1 + slot_blocks : 1;
++                assert(be32(clean.block(MemoryDisk::first) + 28) == slot);
+                 assert(matches(clean, expected) && clean.live == clean.durable);
++                bool published = false;
+                 for (const auto &snapshot : clean.snapshots)
+                 {
+                     check(snapshot.all_writes, before, expected);
+                     check(snapshot.flushed, before, expected);
++                    if (!rotate) continue;
++                    const unsigned super = MemoryDisk::first * MemoryDisk::block_size;
++                    const unsigned commit_offset = (MemoryDisk::first + slot + counts[round] + 1) *
++                                                   MemoryDisk::block_size;
++                    if (be32(snapshot.flushed.data() + super + 28) == slot ||
++                        be32(snapshot.all_writes.data() + super + 28) != slot ||
++                        be32(snapshot.all_writes.data() + commit_offset) != kMagic) continue;
++                    assert(!published && be32(snapshot.flushed.data() + commit_offset) == 0);
++                    published = true;
++                    // Writes in the publication barrier may persist independently.
++                    // Only the first sector of either block differs after preparation.
++                    for (unsigned mask = 0; mask < 4; ++mask)
++                    {
++                        Bytes cut = snapshot.flushed;
++                        if (mask & 1) std::memcpy(cut.data() + super, snapshot.all_writes.data() + super, 512);
++                        if (mask & 2) std::memcpy(cut.data() + commit_offset,
++                                                  snapshot.all_writes.data() + commit_offset, 512);
++                        assert(check(cut, before, expected) == (mask == 3));
++                        ++reorder_states;
++                    }
+                 }
++                assert(!rotate || published);
+                 const unsigned operations = clean.operation;
+                 for (unsigned cut = 0; cut < operations + 2; ++cut)
+                 {
+                     for (bool persisted : {false, true})
+                     {
+                         MemoryDisk disk;
++                        disk.journal_length = length;
+                         disk.live = disk.durable = initial;
+                         auto io = disk.device();
+                         io.defer_checkpoint_clear = true;
+@@ -282,8 +318,9 @@
+                 if (version)
+                 {
+                     MemoryDisk corrupt;
++                    corrupt.journal_length = length;
+                     corrupt.live = corrupt.durable = clean.durable;
+-                    corrupt.block(MemoryDisk::first + 2)[100] ^= 1;
++                    corrupt.block(MemoryDisk::first + slot + 1)[100] ^= 1;
+                     xjext4::Journal recovery{};
+                     assert(recovery.open(corrupt.device()) == 0);
+                     Bytes unchanged = corrupt.live;
+@@ -298,8 +335,10 @@
+             assert(journal.sync() == 0 && clean.write_calls == writes + 1 && clean.flush_calls == flushes + 2);
+         }
+     }
+-    std::cout << "deferred clear: five commit barriers; consecutive shorter transactions, sequence wrap, "
+-                 "acknowledged homes, sync failures, corruption and " << states << " crash states passed\n";
++    std::cout << (rotate ? "deferred clear: three commit barriers with two slots; " :
++                           "deferred clear: five commit barriers with one slot; ")
++              << "mixed transaction sizes, sequence wrap, acknowledged homes, sync failures, corruption and "
++              << states << " crash states passed (" << reorder_states << " reordered publications)\n";
+ }
+
+ static void assert_atomic_recovery(const Bytes &snapshot, const Bytes &old_a, const Bytes &old_b,
+@@ -987,7 +1026,12 @@
+ {
+     if (argc == 2 && std::string(argv[1]) == "selftest") { self_test(); return 0; }
+     if (argc == 2 && std::string(argv[1]) == "batchtest") { batch_test(); return 0; }
+-    if (argc == 2 && std::string(argv[1]) == "deferredtest") { deferred_clear_test(); return 0; }
++    if (argc == 2 && std::string(argv[1]) == "deferredtest")
++    {
++        deferred_clear_test(false);
++        deferred_clear_test(true);
++        return 0;
++    }
+     assert(argc == 11 || argc == 12);
+     FileDisk disk = {open(argv[2], O_RDWR), uint32_t(std::stoul(argv[3])), std::stoull(argv[4]),
+                      uint32_t(std::stoul(argv[5])), std::string(argv[1]) == "pending" ||
+@@ -1002,7 +1046,7 @@
+         std::stoull(argv[6]), uint64_t(disk.journal_blocks) * disk.block_size,
+         disk.block_size, disk.journal_blocks, {}, nullptr, nullptr, workspace.get(), 16, 0, nullptr, false};
+     std::string mode = argv[1];
+-    parameters.defer_checkpoint_clear = mode == "commit-retained";
++    parameters.defer_checkpoint_clear = mode == "commit-retained" || mode == "pending-rotated";
+     if (mode == "commit-extended" || mode == "pending-extended")
+     {
+         assert(argc == 12);
+@@ -1065,6 +1109,13 @@
+         Bytes first(disk.block_size, 0x77), second(disk.block_size, 0x88);
+         put32(first.data(), kMagic);
+         xjext4::BlockUpdate updates[] = {{std::stoull(argv[8]), first.data()}, {std::stoull(argv[9]), second.data()}};
++        if (mode == "pending-rotated")
++        {
++            Bytes prior(disk.block_size, 0x55);
++            xjext4::BlockUpdate update = {updates[0].block, prior.data()};
++            assert(journal.commit(&update, 1) == 0);
++            disk.stop_home = true;
++        }
+         int result = journal.commit(updates, 2);
+         assert(disk.stop_home ? result == -EIO && journal.failed() : result == 0);
+     }
+diff --git a/tests/test_native_journal.py b/tests/test_native_journal.py
+--- a/tests/test_native_journal.py
++++ b/tests/test_native_journal.py
+@@ -55,8 +55,33 @@
+
+     def test_deferred_clear_preserves_acknowledged_data_and_sync_failure_latches(self):
+         result = command(self.harness, "deferredtest", env=self.environment, timeout=120)
+-        self.assertIn(b"deferred clear: five commit barriers", result.stdout)
++        self.assertIn(b"deferred clear: five commit barriers with one slot", result.stdout)
++        self.assertIn(b"deferred clear: three commit barriers with two slots", result.stdout)
++        self.assertIn(b"72 reordered publications", result.stdout)
+         self.assertIn(b"sync failures, corruption", result.stdout)
++        print(result.stdout.decode().strip())
++
++    def test_linux_and_native_replay_the_second_slot(self):
++        for block in (1024, 2048, 4096):
++            for version in (0, 2, 3):
++                with self.subTest(block=block, checksum=version):
++                    image, options, size = self.make_fixture(block, version)
++                    command(self.harness, "pending-rotated", *options, env=self.environment)
++                    with image.open("rb") as stream:
++                        stream.seek(options[2] * block + 20)
++                        first_slot, _, active_slot = struct.unpack(">III", stream.read(12))
++                        self.assertEqual(active_slot, first_slot + 19)
++                    self.assertEqual(command("debugfs", "-R", "cat /target", image).stdout,
++                                     b"\x55" * block + b"\x22" * block)
++                    native = image.with_name("native.img")
++                    shutil.copyfile(image, native)
++                    command(self.harness, "recover", native, *options[1:], env=self.environment)
++                    command("e2fsck", "-fn", native)
++                    self.assert_payload(native, size)
++                    command("e2fsck", "-fy", image)
++                    command("e2fsck", "-fn", image)
++                    self.assert_payload(image, size)
++                    shutil.rmtree(image.parent)
+
+     def test_linux_and_native_replay_retained_checkpointed_transactions(self):
+         for block in (1024, 2048, 4096):

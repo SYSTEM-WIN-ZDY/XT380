@@ -1,0 +1,1947 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Native Wayland Minecraft 1.20.4 with Java 17, fixed-scene Demo performance replay",
+  "replay_revisions": {
+    "product": "a0411a17b8377dbb664db3725750dcf388655176",
+    "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f"
+  },
+  "separate_packaged_release_evidence": "xsk21-minecraft-packaged-demo-20261205.json",
+  "host": {
+    "graphics": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "display_mode": {
+      "host_ns": 1796562075211412341,
+      "output": "rdp-0",
+      "width": 1920,
+      "height": 1080,
+      "refresh_hz": 59.96,
+      "source": "xrandr --current"
+    }
+  },
+  "scene": {
+    "window_pixels": [
+      854,
+      480
+    ],
+    "visible_chunks": 34,
+    "profile_options": {
+      "renderDistance": "2",
+      "simulationDistance": "5",
+      "graphicsMode": "0",
+      "renderClouds": "\"false\"",
+      "ao": "false",
+      "entityShadows": "false",
+      "particles": "2",
+      "biomeBlendRadius": "0",
+      "entityDistanceScaling": "0.5"
+    },
+    "vsync": false,
+    "fps_limit": 120
+  },
+  "frame_agent_sha256": "184106d416d1a4c3db03a3afe0f7785c4754556cf8fd1f8260c913f766de5ebb",
+  "guest_payloads_verified_per_vm": 95,
+  "graphics_worker_reschedule_build": {
+    "control_kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+    "kernel_sha256": "54df180e1aa0077b9bb2982a8e732f6066aa9a817e7d6724529ae6d85f667119",
+    "graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+    "kernel_global_and_weak_symbols_matched": 3578,
+    "patch_sha256": "d1b1a8f237524793c050d4ce2c0b0578347590fea64eaad92fed03165fe2017b",
+    "tests": [
+      "graphics worker progress and remote wake notification"
+    ]
+  },
+  "private_fence_build": {
+    "control_graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+    "graphics_sha256": "d41a3c5eaf7b3931622fe669b2109e05439aaf392013396dd52531f7e0ba5adb",
+    "kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+    "module_dynamic_symbols_matched": 219,
+    "patch_sha256": "d0c20e62c2b71a436c14a6824affc4296fa51054f34340d30a748e933f725b89",
+    "test": "Private render fence completion, invalid fence, device-loss response, timeout and reset quarantine"
+  },
+  "runs": {
+    "four_vcpu_control": {
+      "run": "out/minecraft-lapic-4000hz-frame-time.vh7xnmsu/debug-overlay-vsync-off-ineligible-1796563182422825385",
+      "kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+      "seconds": 60.000107499996375,
+      "fps": {
+        "median": 90.5,
+        "min": 54,
+        "max": 104
+      },
+      "f3_readings": [
+        79,
+        91,
+        84,
+        82,
+        94,
+        97,
+        90,
+        87,
+        84,
+        93,
+        97,
+        96,
+        82,
+        91,
+        94,
+        104,
+        101,
+        54,
+        70,
+        81
+      ],
+      "quiet_f3_readings": 20,
+      "performance_eligible": false,
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "min_available_memory_kib": 4892344,
+      "lifecycle": {
+        "launch": "ordinary desktop shortcut",
+        "movement_and_jump": true,
+        "forward_mouse_degrees": [
+          4.8,
+          3.6
+        ],
+        "reverse_mouse_degrees": [
+          -4.8,
+          -3.6
+        ],
+        "ui_audio": true,
+        "hda_dma_losses": 1,
+        "saved_position": [
+          -41.00682014655754,
+          68.0,
+          83.69999998807907
+        ],
+        "saved_rotation": [
+          0.0,
+          0.0
+        ],
+        "normal_client_exit": true,
+        "guest_poweroff": true,
+        "qemu_exit": 0,
+        "read_only_ext4_fsck_exit": 0,
+        "window_frames": {
+          "surface": 17,
+          "frames": 29231,
+          "gpu": 29231,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      },
+      "record_sha256": {
+        "identity.json": "2b616f9ae8ba2c44556c733e8691ebb8dd5a161a0fe7bad619f9fb55ef40b339",
+        "inputs.json": "422e9b5fbc51dd9b72c4e47b5b907f9489cb0275c157ded5c9695b274b9180de",
+        "measurement.json": "3843e097ada8ec8190ca4affd92063fab0fb899bae24f7cf602e14feedd91f0f",
+        "result.json": "a5561390e6ba2fa4599a6414b6fb62c2e7ca7b185bd941a141a8e7a6c4c7a099",
+        "vsync-audit.json": "dd508aadb10ed9ad4172d0a71b5bca3a5e71ece084dfb99fd9818d7a8c0d5389",
+        "playability.json": "6596857107236a12e622037f1e99ea7e31c0bb10f615e60f26bd80c288c626b7",
+        "reply-polling-audit.json": "a27004562e093e60ea1376236fac25d4e45877cb42b73ef6bbfdbac446fed7d4",
+        "music-and-ui-sounds.json": "18803da71970df3323962ae697225faebd4e433400c826ab9109085ce43488db",
+        "serial.log": "34a11ae6e0f9d4f4297486919c3555bc45896b5a8253675942a68c939d3a0952",
+        "fsck.log": "e9a7cb554d2b00b98d867fc1184fa4c2fdcef6d1578247110912bebf238e2a35"
+      },
+      "qemu_vcpus": 4,
+      "lapic_calibration": {
+        "timer_hz": 4000,
+        "cpus": [
+          {
+            "lapic_id": 0,
+            "initial": 250022,
+            "measured_ns": 10062690,
+            "uncertainty_ns": 52580
+          },
+          {
+            "lapic_id": 1,
+            "initial": 250009,
+            "measured_ns": 10055700,
+            "uncertainty_ns": 50920
+          },
+          {
+            "lapic_id": 2,
+            "initial": 250011,
+            "measured_ns": 10049435,
+            "uncertainty_ns": 51010
+          },
+          {
+            "lapic_id": 3,
+            "initial": 250010,
+            "measured_ns": 10074635,
+            "uncertainty_ns": 50370
+          }
+        ]
+      },
+      "max_fps_option": 120,
+      "fps_limit": 120,
+      "graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+      "changed_guest_payloads_from_control": [],
+      "frame_time": {
+        "debug_overlay_on": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "86f7cd2612bb47e22af8b1efc945cfb676b12b95c31c9a5f52824ab270ea47c3",
+          "total_frames": 29231,
+          "sampled_intervals": 4905,
+          "guest_sample_bounds_ns": [
+            297993105000,
+            357946463250
+          ],
+          "sample_window_ms": 59953.35825,
+          "sampled_frame_time_ms": 59400.410442,
+          "sample_window_coverage_percent": 99.07770458713212,
+          "median_ms": 10.4587,
+          "p95_ms": 17.299731,
+          "p99_ms": 32.293661,
+          "max_ms": 1791.461857,
+          "over_50_ms": 31,
+          "over_100_ms": 13,
+          "average_fps": 82.575,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 298545345242,
+            "frames_per_full_second": [
+              70,
+              93,
+              94,
+              94,
+              83,
+              94,
+              94,
+              81,
+              79,
+              85,
+              96,
+              83,
+              85,
+              97,
+              93,
+              74,
+              93,
+              87,
+              96,
+              87,
+              86,
+              91,
+              85,
+              93,
+              97,
+              93,
+              100,
+              98,
+              96,
+              93,
+              87,
+              96,
+              98,
+              95,
+              81,
+              104,
+              97,
+              93,
+              98,
+              98,
+              95,
+              84,
+              98,
+              103,
+              93,
+              91,
+              101,
+              46,
+              4,
+              0,
+              42,
+              63,
+              74,
+              71,
+              77,
+              82,
+              65,
+              8,
+              37
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 60
+          }
+        },
+        "debug_overlay_off": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "86f7cd2612bb47e22af8b1efc945cfb676b12b95c31c9a5f52824ab270ea47c3",
+          "total_frames": 29231,
+          "sampled_intervals": 5311,
+          "guest_sample_bounds_ns": [
+            364159902290,
+            424114106160
+          ],
+          "sample_window_ms": 59954.20387,
+          "sampled_frame_time_ms": 59928.878925,
+          "sample_window_coverage_percent": 99.95776887796742,
+          "median_ms": 9.564916,
+          "p95_ms": 16.929823,
+          "p99_ms": 25.780349,
+          "max_ms": 485.532674,
+          "over_50_ms": 33,
+          "over_100_ms": 11,
+          "average_fps": 88.622,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 364172351319,
+            "frames_per_full_second": [
+              32,
+              6,
+              30,
+              95,
+              95,
+              106,
+              89,
+              98,
+              91,
+              86,
+              15,
+              76,
+              100,
+              100,
+              97,
+              92,
+              98,
+              102,
+              89,
+              104,
+              109,
+              97,
+              105,
+              88,
+              109,
+              108,
+              101,
+              100,
+              89,
+              102,
+              90,
+              92,
+              105,
+              99,
+              99,
+              97,
+              98,
+              96,
+              109,
+              106,
+              102,
+              91,
+              109,
+              88,
+              86,
+              91,
+              94,
+              67,
+              83,
+              100,
+              71,
+              67,
+              84,
+              90,
+              89,
+              90,
+              80,
+              88,
+              74
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 96
+          }
+        }
+      },
+      "overlay_off_other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "frame_time_record_sha256": {
+        "debug-overlay-frame-time.json": "1b5748076992c8903e91dff849a995bec7ee6b54dfe2bd0e14f19372e1f726ca",
+        "measurement-debug-overlay-off.json": "31bec7ca71f2812525f421b1222b1f66f89880225c70883df11c2fa4422ae721",
+        "xj380-frame-times.bin": "86f7cd2612bb47e22af8b1efc945cfb676b12b95c31c9a5f52824ab270ea47c3",
+        "controller-events.jsonl": "3efe826281dd828a4b1cdfe3efeeb8ac0cf62c704f607321b84a4fa4cbabd833",
+        "desktop-game-options.txt": "2e63aaaa48b1a9201c589820766adabf80c2185292bd5d7bfc7a07578973905e"
+      }
+    },
+    "graphics_worker_reschedule": {
+      "run": "out/minecraft-graphics-worker-reschedule.3h1t1ov6/debug-overlay-vsync-off-ineligible-1796563849681029398",
+      "kernel_sha256": "54df180e1aa0077b9bb2982a8e732f6066aa9a817e7d6724529ae6d85f667119",
+      "seconds": 60.000099272001535,
+      "fps": {
+        "median": 82.0,
+        "min": 33,
+        "max": 96
+      },
+      "f3_readings": [
+        56,
+        33,
+        77,
+        64,
+        83,
+        87,
+        70,
+        82,
+        96,
+        93,
+        91,
+        82,
+        79,
+        78,
+        80,
+        90,
+        90,
+        79,
+        90,
+        93
+      ],
+      "quiet_f3_readings": 20,
+      "performance_eligible": false,
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "min_available_memory_kib": 4845716,
+      "lifecycle": {
+        "launch": "ordinary desktop shortcut",
+        "movement_and_jump": true,
+        "forward_mouse_degrees": [
+          4.8,
+          3.6
+        ],
+        "reverse_mouse_degrees": [
+          -4.8,
+          -3.6
+        ],
+        "ui_audio": true,
+        "hda_dma_losses": 1,
+        "saved_position": [
+          -41.00682014655754,
+          68.0,
+          83.69999998807907
+        ],
+        "saved_rotation": [
+          0.0,
+          0.0
+        ],
+        "normal_client_exit": true,
+        "guest_poweroff": true,
+        "qemu_exit": 0,
+        "read_only_ext4_fsck_exit": 0,
+        "window_frames": {
+          "surface": 17,
+          "frames": 29977,
+          "gpu": 29977,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      },
+      "record_sha256": {
+        "identity.json": "ddc79ab4dbaee86f7f8b5c0ed268afd3eaee5b7c9e6d9a261eb1388fa74aef57",
+        "inputs.json": "f3e620e498e2b30685aa21f2b60a8a89a8fa4350ba750b9a402c621d9c3bc18b",
+        "measurement.json": "6cb9f761623f40bee3e161f7aa3a4754818c0e898f72a16b315c0934c451c8e1",
+        "result.json": "a78244ab0ad5d9165db40601b844d981570c89163c5f58fb10a792a7b11c2120",
+        "vsync-audit.json": "48952efcf5d835c25b687cc4431789ca569e40908dc1cfaff1a1d70fbd592f04",
+        "playability.json": "96fc26a19f274d13d85ceb67a9af09bf0dc922591aafd9b193038dc42c7a1d5c",
+        "reply-polling-audit.json": "dad6fc32b2d2aa2bffbadbde5776e0e15a5899fa77f58f1662dc0dcdec91a771",
+        "music-and-ui-sounds.json": "9a1b140595c13e91fbbe06e2baeb796655d73c6a45060809d4c7454f91e8b6ac",
+        "serial.log": "827569939ca70fc0712171d76e8ff9f6d0ace26d5f250fcea0ab0ed7da563937",
+        "fsck.log": "82915f3ea4e62d9c1c61411330f4a8ae217f994f7551f4df866c7a86ca02013a"
+      },
+      "qemu_vcpus": 4,
+      "lapic_calibration": {
+        "timer_hz": 4000,
+        "cpus": [
+          {
+            "lapic_id": 0,
+            "initial": 250005,
+            "measured_ns": 10057215,
+            "uncertainty_ns": 51050
+          },
+          {
+            "lapic_id": 1,
+            "initial": 250001,
+            "measured_ns": 10061120,
+            "uncertainty_ns": 49640
+          },
+          {
+            "lapic_id": 3,
+            "initial": 250009,
+            "measured_ns": 10047370,
+            "uncertainty_ns": 51080
+          },
+          {
+            "lapic_id": 2,
+            "initial": 250004,
+            "measured_ns": 10056150,
+            "uncertainty_ns": 51260
+          }
+        ]
+      },
+      "max_fps_option": 120,
+      "fps_limit": 120,
+      "graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+      "changed_guest_payloads_from_control": [
+        "/system/kernel.krl"
+      ],
+      "frame_time": {
+        "debug_overlay_on": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "031ec3e41d9350ec4381e5a84b5a9205ecc57a05ad6b7e05327af636b19d05a4",
+          "total_frames": 29977,
+          "sampled_intervals": 4798,
+          "guest_sample_bounds_ns": [
+            299411720390,
+            359362801330
+          ],
+          "sample_window_ms": 59951.08094,
+          "sampled_frame_time_ms": 59905.983399,
+          "sample_window_coverage_percent": 99.9247757816992,
+          "median_ms": 11.611069,
+          "p95_ms": 18.44386,
+          "p99_ms": 26.762458,
+          "max_ms": 263.843042,
+          "over_50_ms": 9,
+          "over_100_ms": 5,
+          "average_fps": 80.092,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 299440078083,
+            "frames_per_full_second": [
+              61,
+              60,
+              36,
+              72,
+              72,
+              78,
+              66,
+              66,
+              73,
+              69,
+              82,
+              84,
+              61,
+              79,
+              84,
+              83,
+              67,
+              73,
+              77,
+              78,
+              88,
+              88,
+              90,
+              94,
+              82,
+              93,
+              85,
+              82,
+              92,
+              85,
+              85,
+              89,
+              75,
+              84,
+              76,
+              92,
+              89,
+              81,
+              85,
+              92,
+              81,
+              89,
+              84,
+              82,
+              91,
+              83,
+              88,
+              86,
+              91,
+              86,
+              79,
+              78,
+              89,
+              88,
+              84,
+              83,
+              93,
+              83,
+              41
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 20
+          }
+        },
+        "debug_overlay_off": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "031ec3e41d9350ec4381e5a84b5a9205ecc57a05ad6b7e05327af636b19d05a4",
+          "total_frames": 29977,
+          "sampled_intervals": 5337,
+          "guest_sample_bounds_ns": [
+            365617552070,
+            425565242950
+          ],
+          "sample_window_ms": 59947.69088,
+          "sampled_frame_time_ms": 59920.901681,
+          "sample_window_coverage_percent": 99.95531294265592,
+          "median_ms": 10.546038,
+          "p95_ms": 17.013519,
+          "p99_ms": 20.174329,
+          "max_ms": 85.781925,
+          "over_50_ms": 3,
+          "over_100_ms": 0,
+          "average_fps": 89.067,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 365640113511,
+            "frames_per_full_second": [
+              94,
+              103,
+              91,
+              98,
+              100,
+              95,
+              102,
+              90,
+              98,
+              97,
+              101,
+              97,
+              95,
+              99,
+              101,
+              65,
+              86,
+              78,
+              77,
+              89,
+              96,
+              87,
+              89,
+              73,
+              81,
+              80,
+              82,
+              91,
+              90,
+              84,
+              74,
+              89,
+              90,
+              79,
+              79,
+              92,
+              69,
+              84,
+              91,
+              88,
+              84,
+              94,
+              99,
+              84,
+              93,
+              79,
+              76,
+              88,
+              77,
+              98,
+              88,
+              98,
+              86,
+              96,
+              98,
+              100,
+              84,
+              97,
+              94
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 6
+          }
+        }
+      },
+      "overlay_off_other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "frame_time_record_sha256": {
+        "debug-overlay-frame-time.json": "672ae636d00ce255909db176c46579aeb77018c1eb536680ab5838b8bab3a409",
+        "measurement-debug-overlay-off.json": "9f2cfb33aa502f04cf86c5b6357c01ce5cf28e4a1b7c93dfcb81d73a19cce9f6",
+        "xj380-frame-times.bin": "031ec3e41d9350ec4381e5a84b5a9205ecc57a05ad6b7e05327af636b19d05a4",
+        "controller-events.jsonl": "3a2dc06fc916e442d808d1d829c7250eaab6c841997e826a3d80e68cdc94281c",
+        "desktop-game-options.txt": "2e63aaaa48b1a9201c589820766adabf80c2185292bd5d7bfc7a07578973905e"
+      }
+    },
+    "private_fence_used_ring": {
+      "run": "out/minecraft-private-fence-used-ring.djp_e4s8/debug-overlay-vsync-off-ineligible-1796565773075010369",
+      "kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+      "seconds": 60.000109690998215,
+      "fps": {
+        "median": 30.0,
+        "min": 0,
+        "max": 45
+      },
+      "f3_readings": [
+        32,
+        18,
+        42,
+        14,
+        4,
+        23,
+        4,
+        8,
+        0,
+        40,
+        28,
+        2,
+        14,
+        35,
+        35,
+        35,
+        45,
+        44,
+        41,
+        36
+      ],
+      "quiet_f3_readings": 20,
+      "performance_eligible": false,
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "min_available_memory_kib": 5478292,
+      "lifecycle": {
+        "launch": "ordinary desktop shortcut",
+        "movement_and_jump": true,
+        "forward_mouse_degrees": [
+          4.8,
+          3.6
+        ],
+        "reverse_mouse_degrees": [
+          -4.8,
+          -3.6
+        ],
+        "ui_audio": true,
+        "hda_dma_losses": 9,
+        "saved_position": [
+          -41.00682014655754,
+          68.0,
+          83.69999998807907
+        ],
+        "saved_rotation": [
+          0.0,
+          0.0
+        ],
+        "normal_client_exit": true,
+        "guest_poweroff": true,
+        "qemu_exit": 0,
+        "read_only_ext4_fsck_exit": 0,
+        "window_frames": {
+          "surface": 17,
+          "frames": 21809,
+          "gpu": 21809,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      },
+      "record_sha256": {
+        "identity.json": "ba9c069fa9449787793cc7f526dfa97e18af195bd49e9fe8c27aea48844dddc7",
+        "inputs.json": "422e9b5fbc51dd9b72c4e47b5b907f9489cb0275c157ded5c9695b274b9180de",
+        "measurement.json": "46d6320d88e28fcff5fea942644a5a16b6d0fbd854c5e35f1468135e072bcfd3",
+        "result.json": "831150fc12783a10ae6aeb94acb4396d16dbc4481e7b1414332c31ce43c7320e",
+        "vsync-audit.json": "8a12be21587f48d7e0bb408c0a4d969dde0ece3a3c9deb1a255636f1b056107a",
+        "playability.json": "e4ae642104d398ee327f3a086bdb5849b6b2882b929c566268f45a15c828709b",
+        "reply-polling-audit.json": "323ea3508355eed619595193847492530871b21c2dc841a5b8286604ccc56fa2",
+        "music-and-ui-sounds.json": "9348698a87a6489e8087e1ff1b9e12fca3b2dc51f4599172918dea80718a04df",
+        "serial.log": "a0c66c23d404db7855c8ecd9aa1108b855619e782b0a197ef9b09fa4454c0df7",
+        "fsck.log": "9e3cb6cbfc5500971773d5dfda04f1d9d5bd21c71f45f84773dfc6aecc47bf81"
+      },
+      "qemu_vcpus": 4,
+      "lapic_calibration": {
+        "timer_hz": 4000,
+        "cpus": [
+          {
+            "lapic_id": 0,
+            "initial": 250014,
+            "measured_ns": 10070300,
+            "uncertainty_ns": 65680
+          },
+          {
+            "lapic_id": 1,
+            "initial": 250020,
+            "measured_ns": 10334065,
+            "uncertainty_ns": 82150
+          },
+          {
+            "lapic_id": 2,
+            "initial": 250013,
+            "measured_ns": 10090670,
+            "uncertainty_ns": 81260
+          },
+          {
+            "lapic_id": 3,
+            "initial": 250027,
+            "measured_ns": 10094175,
+            "uncertainty_ns": 83270
+          }
+        ]
+      },
+      "max_fps_option": 120,
+      "fps_limit": 120,
+      "graphics_sha256": "d41a3c5eaf7b3931622fe669b2109e05439aaf392013396dd52531f7e0ba5adb",
+      "changed_guest_payloads_from_control": [
+        "/system/mod/graphics.sys"
+      ],
+      "frame_time": {
+        "debug_overlay_on": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "f3f76f46a3c772999de129575e1ddfd7dd45c25721fced94c44380b4f82d3219",
+          "total_frames": 21809,
+          "sampled_intervals": 1405,
+          "guest_sample_bounds_ns": [
+            460214616340,
+            520157390270
+          ],
+          "sample_window_ms": 59942.77393,
+          "sampled_frame_time_ms": 59879.77597,
+          "sample_window_coverage_percent": 99.89489959027661,
+          "median_ms": 26.154682,
+          "p95_ms": 91.073975,
+          "p99_ms": 313.063934,
+          "max_ms": 2361.364457,
+          "over_50_ms": 174,
+          "over_100_ms": 64,
+          "average_fps": 23.464,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 460266993482,
+            "frames_per_full_second": [
+              34,
+              21,
+              26,
+              39,
+              11,
+              2,
+              0,
+              9,
+              32,
+              4,
+              4,
+              10,
+              25,
+              22,
+              16,
+              5,
+              3,
+              6,
+              7,
+              7,
+              6,
+              0,
+              0,
+              17,
+              31,
+              41,
+              32,
+              32,
+              29,
+              29,
+              3,
+              3,
+              1,
+              0,
+              10,
+              25,
+              22,
+              32,
+              30,
+              31,
+              37,
+              28,
+              23,
+              33,
+              43,
+              30,
+              43,
+              47,
+              36,
+              44,
+              41,
+              30,
+              42,
+              38,
+              42,
+              37,
+              35,
+              30,
+              42
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 0
+          }
+        },
+        "debug_overlay_off": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "f3f76f46a3c772999de129575e1ddfd7dd45c25721fced94c44380b4f82d3219",
+          "total_frames": 21809,
+          "sampled_intervals": 2564,
+          "guest_sample_bounds_ns": [
+            526968213320,
+            586954854140
+          ],
+          "sample_window_ms": 59986.64082,
+          "sampled_frame_time_ms": 59931.345737,
+          "sample_window_coverage_percent": 99.9078187255627,
+          "median_ms": 19.9145515,
+          "p95_ms": 43.587745,
+          "p99_ms": 66.661179,
+          "max_ms": 758.685729,
+          "over_50_ms": 71,
+          "over_100_ms": 12,
+          "average_fps": 42.782,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 526994419905,
+            "frames_per_full_second": [
+              36,
+              37,
+              35,
+              29,
+              38,
+              46,
+              51,
+              46,
+              38,
+              43,
+              39,
+              42,
+              46,
+              37,
+              47,
+              36,
+              34,
+              37,
+              50,
+              44,
+              37,
+              39,
+              51,
+              35,
+              42,
+              46,
+              44,
+              42,
+              40,
+              38,
+              9,
+              25,
+              55,
+              61,
+              44,
+              48,
+              37,
+              40,
+              49,
+              51,
+              53,
+              53,
+              48,
+              48,
+              62,
+              57,
+              64,
+              9,
+              4,
+              50,
+              52,
+              47,
+              57,
+              51,
+              37,
+              48,
+              44,
+              37,
+              48
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 7
+          }
+        }
+      },
+      "overlay_off_other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "frame_time_record_sha256": {
+        "debug-overlay-frame-time.json": "f8b7a2a9c0d86352db669f3590fda3a922a5e5345e7af4f7a62dc48fef2ef259",
+        "measurement-debug-overlay-off.json": "adca7babe6d2a7184035afc38f779d4c4cfce76dfb6bf1eea0edaea51d0f44d6",
+        "xj380-frame-times.bin": "f3f76f46a3c772999de129575e1ddfd7dd45c25721fced94c44380b4f82d3219",
+        "controller-events.jsonl": "dc4a2b169447504f1ea2aa05b099e1571d63b84eee4eca1a2078c0ebfbbe126f",
+        "desktop-game-options.txt": "2e63aaaa48b1a9201c589820766adabf80c2185292bd5d7bfc7a07578973905e"
+      }
+    },
+    "java_disable_yield": {
+      "run": "out/minecraft-lapic-java-yield.ekgmdwf_/debug-overlay-vsync-off-ineligible-1796566921024614598",
+      "kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+      "seconds": 60.00011362200166,
+      "fps": {
+        "median": 29.0,
+        "min": 1,
+        "max": 58
+      },
+      "f3_readings": [
+        35,
+        27,
+        38,
+        48,
+        58,
+        55,
+        27,
+        8,
+        33,
+        27,
+        47,
+        43,
+        2,
+        2,
+        29,
+        10,
+        10,
+        1,
+        32,
+        29
+      ],
+      "quiet_f3_readings": 20,
+      "performance_eligible": false,
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "min_available_memory_kib": 5943452,
+      "lifecycle": {
+        "launch": "ordinary desktop shortcut",
+        "movement_and_jump": true,
+        "forward_mouse_degrees": [
+          4.8,
+          3.6
+        ],
+        "reverse_mouse_degrees": [
+          -4.8,
+          -3.6
+        ],
+        "ui_audio": true,
+        "hda_dma_losses": 7,
+        "saved_position": [
+          -41.00682014655754,
+          68.0,
+          79.51094300470943
+        ],
+        "saved_rotation": [
+          0.0,
+          0.0
+        ],
+        "normal_client_exit": true,
+        "guest_poweroff": true,
+        "qemu_exit": 0,
+        "read_only_ext4_fsck_exit": 0,
+        "window_frames": {
+          "surface": 17,
+          "frames": 13246,
+          "gpu": 13246,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      },
+      "record_sha256": {
+        "identity.json": "ad389a0599842c7496a4e8ed428868765049f8eed427dd9ca82bd86d9f90113c",
+        "inputs.json": "422e9b5fbc51dd9b72c4e47b5b907f9489cb0275c157ded5c9695b274b9180de",
+        "measurement.json": "b0e85ea061e7d92a7fb6fbbeaf5e8bd452d9c0074c0af04017be80d564cc94b5",
+        "result.json": "3f1da3c9fbdc73d32ebb31915d86f0b7142eedd94d305bbf4eea2b50e57a2dc4",
+        "vsync-audit.json": "73e1618627cf18d56b82da176e4f4355edbe651ef96965e04a5094600858ee85",
+        "playability.json": "0ed17fdbffe666c8f37ce4022a1e35013f574079de9ff07d4497fad449e03c6e",
+        "reply-polling-audit.json": "72e7ce2e57f6574b884cef536dd48b2447dd7ac611001df6c810bc9481e2c4db",
+        "music-and-ui-sounds.json": "63d62e9e5ddb00031d71f0d8b83f2a9507182861d4281ca0a4f0f8682bb5f740",
+        "serial.log": "f9a241fdffbf33f558b96e479d1388008020859632fa784c7bad4ce9b626fc88",
+        "fsck.log": "85e356c96438c7fa5e2e99e5560061740c9f1c2331046b32b04266212c41ef65"
+      },
+      "qemu_vcpus": 4,
+      "lapic_calibration": {
+        "timer_hz": 4000,
+        "cpus": [
+          {
+            "lapic_id": 0,
+            "initial": 250020,
+            "measured_ns": 10102985,
+            "uncertainty_ns": 77110
+          },
+          {
+            "lapic_id": 1,
+            "initial": 250028,
+            "measured_ns": 10095655,
+            "uncertainty_ns": 99970
+          },
+          {
+            "lapic_id": 2,
+            "initial": 250017,
+            "measured_ns": 10116395,
+            "uncertainty_ns": 80710
+          },
+          {
+            "lapic_id": 3,
+            "initial": 249907,
+            "measured_ns": 10600475,
+            "uncertainty_ns": 92590
+          }
+        ]
+      },
+      "max_fps_option": 120,
+      "fps_limit": 120,
+      "graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+      "changed_guest_payloads_from_control": [
+        "/usr/bin/minecraft-client17"
+      ],
+      "frame_time": {
+        "debug_overlay_on": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "2619508b29dc4219f1f568c1f2330dfc37d0180925f8ef82451311675b95cd35",
+          "total_frames": 13246,
+          "sampled_intervals": 1448,
+          "guest_sample_bounds_ns": [
+            396319451610,
+            456301955910
+          ],
+          "sample_window_ms": 59982.5043,
+          "sampled_frame_time_ms": 59868.662944,
+          "sample_window_coverage_percent": 99.81022140150958,
+          "median_ms": 22.144616499999998,
+          "p95_ms": 86.7543,
+          "p99_ms": 266.583903,
+          "max_ms": 4374.026257,
+          "over_50_ms": 203,
+          "over_100_ms": 55,
+          "average_fps": 24.186,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 396372933943,
+            "frames_per_full_second": [
+              19,
+              31,
+              26,
+              35,
+              37,
+              34,
+              32,
+              45,
+              47,
+              53,
+              61,
+              57,
+              59,
+              40,
+              7,
+              25,
+              28,
+              27,
+              26,
+              9,
+              14,
+              39,
+              35,
+              32,
+              31,
+              32,
+              28,
+              33,
+              32,
+              56,
+              44,
+              39,
+              6,
+              1,
+              1,
+              4,
+              2,
+              0,
+              1,
+              12,
+              28,
+              3,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              6,
+              19,
+              29,
+              37,
+              31,
+              28,
+              29,
+              33,
+              31
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 0
+          }
+        },
+        "debug_overlay_off": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "2619508b29dc4219f1f568c1f2330dfc37d0180925f8ef82451311675b95cd35",
+          "total_frames": 13246,
+          "sampled_intervals": 1127,
+          "guest_sample_bounds_ns": [
+            462935787540,
+            522885449430
+          ],
+          "sample_window_ms": 59949.66189,
+          "sampled_frame_time_ms": 59584.683369,
+          "sample_window_coverage_percent": 99.39121827130624,
+          "median_ms": 26.568429,
+          "p95_ms": 142.553046,
+          "p99_ms": 512.470458,
+          "max_ms": 3206.845257,
+          "over_50_ms": 220,
+          "over_100_ms": 85,
+          "average_fps": 18.914,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 463001964627,
+            "frames_per_full_second": [
+              33,
+              37,
+              37,
+              32,
+              35,
+              26,
+              8,
+              15,
+              33,
+              34,
+              39,
+              37,
+              38,
+              34,
+              38,
+              33,
+              25,
+              8,
+              18,
+              8,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              29,
+              34,
+              30,
+              32,
+              12,
+              11,
+              33,
+              35,
+              34,
+              36,
+              11,
+              2,
+              1,
+              1,
+              9,
+              15,
+              9,
+              2,
+              2,
+              2,
+              20,
+              37,
+              8,
+              2,
+              3,
+              20,
+              35,
+              36,
+              26,
+              21,
+              2,
+              2,
+              3
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 0
+          }
+        }
+      },
+      "overlay_off_other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "frame_time_record_sha256": {
+        "debug-overlay-frame-time.json": "cfe97d210472d46e1c782a6cc01748ef1cb7e4041719af63d1e06817be7b94e1",
+        "measurement-debug-overlay-off.json": "a6a003eaf4d141e0284a18e92e2dc0a47009b7a7a22c28c8d955e0d8b4d3ccc2",
+        "xj380-frame-times.bin": "2619508b29dc4219f1f568c1f2330dfc37d0180925f8ef82451311675b95cd35",
+        "controller-events.jsonl": "3413ccab74da39d26fc5ccc0d2d4321b0bab7ea3398f8b412347490c4ac86abb",
+        "desktop-game-options.txt": "2e63aaaa48b1a9201c589820766adabf80c2185292bd5d7bfc7a07578973905e",
+        "source/native-launcher": "da593861ead9c0c56137d0e4ef44df68c7976d87e1153fb3bd5be658ebe038aa",
+        "desktop-client.log": "2249e1650d54734710edff6de49f7fc462309a9a4f94c0357a85d55ffddef5a0"
+      },
+      "java_flags": [
+        "-XX:+DontYieldALot",
+        "-XX:+PrintCommandLineFlags"
+      ]
+    },
+    "uncapped": {
+      "run": "out/minecraft-lapic-uncapped._df17bv0/debug-overlay-vsync-off-ineligible-1796567738126966497",
+      "kernel_sha256": "91c4173d602fef1769a644a9803538ab49d605e012b390c69c6703ab0771b3a4",
+      "seconds": 60.00017480600218,
+      "fps": {
+        "median": 37.5,
+        "min": 5,
+        "max": 66
+      },
+      "f3_readings": [
+        5,
+        10,
+        7,
+        36,
+        41,
+        40,
+        35,
+        32,
+        7,
+        60,
+        44,
+        64,
+        66,
+        41,
+        39,
+        32,
+        23,
+        66,
+        36,
+        58
+      ],
+      "quiet_f3_readings": 20,
+      "performance_eligible": false,
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "min_available_memory_kib": 5724304,
+      "lifecycle": {
+        "launch": "ordinary desktop shortcut",
+        "movement_and_jump": true,
+        "forward_mouse_degrees": [
+          4.8,
+          3.6
+        ],
+        "reverse_mouse_degrees": [
+          -4.8,
+          -3.6
+        ],
+        "ui_audio": true,
+        "hda_dma_losses": 14,
+        "saved_position": [
+          -41.00682014655754,
+          68.0,
+          83.69999998807907
+        ],
+        "saved_rotation": [
+          0.0,
+          0.0
+        ],
+        "normal_client_exit": true,
+        "guest_poweroff": true,
+        "qemu_exit": 0,
+        "read_only_ext4_fsck_exit": 0,
+        "window_frames": {
+          "surface": 17,
+          "frames": 11922,
+          "gpu": 11922,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      },
+      "record_sha256": {
+        "identity.json": "5eeea1cbd54b4b5904ae4f9f7083a085835b41c408cc98d76b4de5421380b376",
+        "inputs.json": "422e9b5fbc51dd9b72c4e47b5b907f9489cb0275c157ded5c9695b274b9180de",
+        "measurement.json": "cd21cc72be12171f1d48a0e53de10600a00550f2f8cf343ac1f2507a8f14ec18",
+        "result.json": "677397b7d815bca884f17e0f9a7e4b1283b4dc765ac7d69075e9e9322d68b0d4",
+        "vsync-audit.json": "5815353896f79efccc4dc77551b065a34c4dce921febdb88f1ff96525471c75e",
+        "playability.json": "4f9df3fbf4b849d25aa886c4a5bd73eb45daffa6f3c486ad22eb6dc53763a0f3",
+        "reply-polling-audit.json": "03b4691165ad22fb1bbdd1b9c60617e661601209befd3cc5df576a6a19140bc5",
+        "music-and-ui-sounds.json": "7dcc53b8dc2a6e142ea526e72ee214d27ba131ccdf49056b293e689e76a9c020",
+        "serial.log": "6024a067f96e7e09c7f131117f62bfb46e7293164f15ad4521467a7c135b9f49",
+        "fsck.log": "f27f292c264f22a0d769d4c6fea4f8a1171103df59a9b05f7afb2bd239521196"
+      },
+      "qemu_vcpus": 4,
+      "lapic_calibration": {
+        "timer_hz": 4000,
+        "cpus": [
+          {
+            "lapic_id": 0,
+            "initial": 250035,
+            "measured_ns": 10087475,
+            "uncertainty_ns": 76490
+          },
+          {
+            "lapic_id": 1,
+            "initial": 250372,
+            "measured_ns": 10190585,
+            "uncertainty_ns": 129370
+          },
+          {
+            "lapic_id": 3,
+            "initial": 249994,
+            "measured_ns": 10209785,
+            "uncertainty_ns": 101590
+          },
+          {
+            "lapic_id": 2,
+            "initial": 251537,
+            "measured_ns": 10193560,
+            "uncertainty_ns": 216800
+          }
+        ]
+      },
+      "max_fps_option": 260,
+      "fps_limit": null,
+      "graphics_sha256": "23257c2736225f135e9c73f4e5e8cff5927163fb50c3aa1d26a2ec50e86592c1",
+      "changed_guest_payloads_from_control": [
+        "/users/guiapp/.local/share/minecraft/1.20.4/options.txt"
+      ],
+      "frame_time": {
+        "debug_overlay_on": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "555aa4eaa91fe74ebfe8c6f817337a5927895045345da182dc9c6a3c6a725ce0",
+          "total_frames": 11922,
+          "sampled_intervals": 2448,
+          "guest_sample_bounds_ns": [
+            450385265010,
+            510336018670
+          ],
+          "sample_window_ms": 59950.75366,
+          "sampled_frame_time_ms": 59398.627369,
+          "sample_window_coverage_percent": 99.07901379833963,
+          "median_ms": 17.2408635,
+          "p95_ms": 56.286374,
+          "p99_ms": 139.394399,
+          "max_ms": 339.888711,
+          "over_50_ms": 163,
+          "over_100_ms": 51,
+          "average_fps": 41.213,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 450783467771,
+            "frames_per_full_second": [
+              3,
+              16,
+              29,
+              13,
+              9,
+              23,
+              44,
+              32,
+              34,
+              37,
+              42,
+              39,
+              31,
+              40,
+              39,
+              48,
+              36,
+              34,
+              28,
+              33,
+              25,
+              12,
+              7,
+              35,
+              46,
+              65,
+              62,
+              66,
+              39,
+              56,
+              61,
+              65,
+              64,
+              65,
+              65,
+              65,
+              42,
+              41,
+              40,
+              39,
+              42,
+              35,
+              38,
+              33,
+              24,
+              8,
+              28,
+              47,
+              64,
+              67,
+              67,
+              60,
+              37,
+              44,
+              38,
+              63,
+              75,
+              67,
+              39
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 36
+          }
+        },
+        "debug_overlay_off": {
+          "source": "Minecraft 1.20.4 F3 chart frame durations",
+          "performance_eligible": false,
+          "client_pid": 4,
+          "ledger_sha256": "555aa4eaa91fe74ebfe8c6f817337a5927895045345da182dc9c6a3c6a725ce0",
+          "total_frames": 11922,
+          "sampled_intervals": 1603,
+          "guest_sample_bounds_ns": [
+            516941467040,
+            576901514720
+          ],
+          "sample_window_ms": 59960.04768,
+          "sampled_frame_time_ms": 59913.371764,
+          "sample_window_coverage_percent": 99.9221543631034,
+          "median_ms": 17.717861,
+          "p95_ms": 135.023577,
+          "p99_ms": 346.87134,
+          "max_ms": 1325.499619,
+          "over_50_ms": 233,
+          "over_100_ms": 118,
+          "average_fps": 26.755,
+          "sample_mean_at_least_120_fps": false,
+          "target_cadence": {
+            "fps": 120,
+            "first_second_guest_ns": 516968547398,
+            "frames_per_full_second": [
+              37,
+              45,
+              25,
+              58,
+              53,
+              64,
+              64,
+              70,
+              52,
+              43,
+              44,
+              34,
+              2,
+              7,
+              3,
+              2,
+              1,
+              1,
+              3,
+              8,
+              6,
+              18,
+              62,
+              62,
+              28,
+              8,
+              8,
+              38,
+              32,
+              5,
+              2,
+              3,
+              25,
+              6,
+              12,
+              6,
+              10,
+              8,
+              6,
+              3,
+              5,
+              23,
+              34,
+              43,
+              36,
+              32,
+              38,
+              38,
+              39,
+              39,
+              33,
+              9,
+              3,
+              4,
+              18,
+              41,
+              34,
+              34,
+              65
+            ],
+            "full_seconds_meeting_target": 0,
+            "frames_within_budget": 50
+          }
+        }
+      },
+      "overlay_off_other_qemu_processes_at_each_check": [
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ],
+        [
+          {
+            "pid": 62302,
+            "start_ticks": 726863
+          }
+        ]
+      ],
+      "frame_time_record_sha256": {
+        "debug-overlay-frame-time.json": "ec6a93d585f2187b81621285895b974016b5eda19ebbabede0662381009e0e9c",
+        "measurement-debug-overlay-off.json": "5ef449451e5f89561faa81bbac4f94e0d0df923018e5ab6bbbefa30f4e70d1c7",
+        "xj380-frame-times.bin": "555aa4eaa91fe74ebfe8c6f817337a5927895045345da182dc9c6a3c6a725ce0",
+        "controller-events.jsonl": "7c8a52039a18cc3d9f9307de1eae291130bca347fea6baed85fc99cb0c5fcc5d",
+        "desktop-game-options.txt": "1868704cc66a4b3a50b6520f4c8f926f9efd3e3438cb82caf240e4fa23f61d9b"
+      }
+    }
+  },
+  "eight_vcpu_startup": {
+    "run": "out/minecraft-lapic-eight-vcpus.gormfhpw/candidate",
+    "lapic_4000hz_calibrated_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pvclock_cpus": 8,
+    "title_seen_before_timeout": false,
+    "game_frame_sample": null,
+    "launch_log": {
+      "path": "interrupted-application-4.log",
+      "bytes": 27394,
+      "sha256": "7c21b211c596b1b78b3403bad627e2d300bf69a3468198adbdb14a93d338cafe"
+    },
+    "record_sha256": {
+      "controller-events.jsonl": "0ecf6dd47b37fc44222b3c2ea3e33b0e57ea2f1c10d598ae6231f50398aacef4",
+      "interruption.json": "b801eda27864563d707e3383f3a32e89a9a1a593057c792db3caaa892a472a43",
+      "serial.log": "eb622f699707a7e996c343587ab52abb3ef52cb8a05dd24ae2cda44f41819607",
+      "result.json": "c28b7e43639bec7af39d51c63eed2f02518d5d6dfe587b00930fa178f6ac8484"
+    }
+  },
+  "intel_wslg_startup": {
+    "run": "out/minecraft-lapic-intel-wslg.7x6gcxfm/candidate",
+    "lapic_4000hz_calibrated_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pvclock_cpus": 4,
+    "title_seen_before_timeout": false,
+    "game_frame_sample": null,
+    "launch_log": {
+      "path": "interrupted-application-4.log",
+      "bytes": 30055,
+      "sha256": "1b3c06a14445f368ccceaa92eff6170f9643a8fc58e2cb4740d2990aa7c14ab1"
+    },
+    "record_sha256": {
+      "controller-events.jsonl": "a4a1ca174ac288f34a9c3fc97ae10339a891e450e7cf41ed4dd0371aebd9b738",
+      "interruption.json": "7909e4583e9b606c97d539638590eb3df7594c24d068c241576a9ad359dde7c9",
+      "serial.log": "7c4da562b9b80e909f34ad48ec82172d2801dcdd7739b53108d69192f116b936",
+      "result.json": "74474687a7ee6d76088b6d0a04e39979e617dede85f82960666c2daf426bdd1f"
+    },
+    "graphics": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (Intel(R) Graphics)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "Intel"
+    },
+    "openal_device": "OSS Default",
+    "last_frame_sha256": "1c59fafa95fa1510d005ed08a963e6bc1e00d3f08ba339f7e86e07565790046b"
+  },
+  "window_frame_scope": "The GPU window count covers the client lifetime. The frame ledger covers the selected game frame intervals.",
+  "gameplay_120_fps_verified": false,
+  "hd520_hardware_verified": false
+}

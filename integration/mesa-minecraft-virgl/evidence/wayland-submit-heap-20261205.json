@@ -1,0 +1,1064 @@
+{
+  "inputs": {
+    "inputs": {
+      "/mnt/c/xj380/xj380/out/minecraft/qemu-tcg-20261201/prepared.img": "5da8ce44edccf7d4c83a8f818cf7f5027ad271ab76ebf6216890a626cf9a45db",
+      "/mnt/c/xj380/xj380/out/gpu-merge-coordination-20261204/runtime-test/demo-world.tar.zst": "b636d5f8988df3d1f5aa6d583908a2449c3370efa75f6394539710668897981f",
+      "/mnt/c/xj380/xj380/out/minecraft/client-guest-20261124/saved-world14/options.txt": "fbd29e11ee1e15a5644d75f88aa7c39c02d9ddddc59ef0a34f324a652c67ff57"
+    },
+    "world": {
+      "/minecraft-acceptance/game/saves/Demo_World/DIM-1/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/minecraft-acceptance/game/saves/Demo_World/DIM1/data/raids_end.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/minecraft-acceptance/game/saves/Demo_World/advancements/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "d4340e79d0da1e774ba90776a852505c96615900f8c1cdb7cba55f14fa8187c2",
+      "/minecraft-acceptance/game/saves/Demo_World/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/minecraft-acceptance/game/saves/Demo_World/data/random_sequences.dat": "d8e2e8740752b0878f631382ef20f787e59c110eeeb837402989df40886af0c7",
+      "/minecraft-acceptance/game/saves/Demo_World/entities/r.-1.-1.mca": "fca89f74d10f32374ca08ed4e3040a35f666bbbcb8f0c1352e121c952863ca6e",
+      "/minecraft-acceptance/game/saves/Demo_World/entities/r.-1.0.mca": "a439f5b71d433456fcca9257b0fb9208ec5c3b3f9a5324d80c2b42b3b890f4b4",
+      "/minecraft-acceptance/game/saves/Demo_World/entities/r.0.-1.mca": "df80dc1ae0fd1c2fc057f4cb281b2a3b6cd19d61e9b059728aea9ab2401d0127",
+      "/minecraft-acceptance/game/saves/Demo_World/entities/r.0.0.mca": "80a91ba0d81b89008d1d74f598db481c59e70c2b0be42f16559f0e1e06c8a609",
+      "/minecraft-acceptance/game/saves/Demo_World/icon.png": "d46594d5a2a4360387ee965a9d202265ca5af39f7d90689591e137e8c46193c0",
+      "/minecraft-acceptance/game/saves/Demo_World/level.dat": "af2e5f946d4dcdbf0e3f6ada0a2d746c7ee32043fd2c7d7269f0dbe6ccd19108",
+      "/minecraft-acceptance/game/saves/Demo_World/level.dat_old": "d02ef0be6ff9ab527d95015fad3d12be0849596e5c658797155e2ce42ad755af",
+      "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat": "996988f129c8640a2294a3612e8f0a86a22e410d58707d1e2c57a62387da1a17",
+      "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat_old": "bf6b196b00274b79c1439e2ee7d01bfd04bb5fbe6e55399bab2004671ee52f24",
+      "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.-1.mca": "4ee6b2575a96745f36a6025045e7b5a1bfce523a445f0aa2de1968f47afcabf7",
+      "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.0.mca": "e2a2ca6c0e73a4189949763299afa890a5b97cb79f3a65ab1c6728a6aa89b52d",
+      "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.-1.mca": "4a0768cb00795a2a559fdc01347703bc9ae3cd2780c48cfdaa8034749c12a75b",
+      "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.0.mca": "7632f35cfbe5c974a4eed57bad45480d1088ed5806dd30963c55f7934f1615be",
+      "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.-1.mca": "4079a88b2dff9366459f2d92c1b3fbd0139e911f3731ff38152bddf7c7097101",
+      "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.0.mca": "5f59f69580cca3933d0d847308ce1839f7cf496107231aa9552cb92eeb12f7b4",
+      "/minecraft-acceptance/game/saves/Demo_World/region/r.0.-1.mca": "b1b90f0f37ef2a0ba85e920407bc202c80863b4e7cf477c26b7300988434b406",
+      "/minecraft-acceptance/game/saves/Demo_World/region/r.0.0.mca": "3a4a14d1a0cfc41795f711d3429f6da321d259545c6c97d6519d86d6cb582a28",
+      "/minecraft-acceptance/game/saves/Demo_World/stats/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "78505d9af40b6af25275fa61a8bc66ff93505f81d08d63550fc74573beb404d9"
+    }
+  },
+  "fixture_build": "Minecraft 1.20.4, OpenJDK 17.0.21+9, Serial GC, native Wayland/EGL",
+  "single_guest_file_content_difference": "usr/bin/minecraft-client17",
+  "verified_files": {
+    "system/kernel.krl": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+    "system/mod/graphics.sys": "2d54cc8622f868afc3d323c7fceb44249b7c2f2e1ada57481fb30246afb6812d",
+    "apps/system/login/login.elf": "9ddac41a69db69c7340cd1b8a5790b06f333a53af369f39ad666d437834d8405",
+    "usr/bin/minecraft-client17": "f046d62a7fe8459ff01c0b160a70c02fba6b83cf06915b4e22b4e62d6af27ac4",
+    "minecraft-acceptance/libvirgl_submit_timeline.so": "bfde656c06fdb47314c64209b862b38927a76c87eb0c75935ea3523677523c36",
+    "usr/share/minecraft-client/1.20.4/Xj380MinecraftClient.java": "cc77cec5ff8e0baeca085f3f015d90ffc3c6738a4a12008d34d0f0dbd2fa2a9c",
+    "apps/system/x11/x11.elf": "5e4465bbbe7043ec0d34ae1ff826e383a1972fe4a62a5ceb42a309b7c5adb3dd",
+    "apps/system/wayland/wayland.elf": "fd3ad562828284b7e111c2711ec361da556d4ffdafd28f8c4457e6d8a7e4f7f4",
+    "apps/system/linux-gui/linux-gui.elf": "4d327d2f4c7ce95bf73f576faf7d6cece3de6e9787478197875b84d1d677252b",
+    "config/graphics/backend.conf": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5",
+    "minecraft-acceptance/game/options.txt": "fbd29e11ee1e15a5644d75f88aa7c39c02d9ddddc59ef0a34f324a652c67ff57",
+    "usr/lib/libxkbcommon.so.0": "51e8e151fbbbf18b8fc5ba87556ae002388cf71af431524253c99322ad87c655",
+    "usr/lib/libwayland-cursor.so.0": "f1f046abb1eff5da8670d764739032c437aa7cd6aa217afdc8af3ebb55ee5ca0",
+    "system/licenses/minecraft-wayland/libxkbcommon-LICENSE": "967e97b28658f0037bbe164a237bdfb0c3ec790e67f6c29372ea5b09306f61f3",
+    "system/licenses/minecraft-wayland/wayland-COPYING": "6eefcb023622a463168a5c20add95fd24a38c7482622a9254a23b99b7c153061",
+    "usr/share/X11/locale/zh_TW.big5/Compose": "806bad5419a8e6daea8e1e50d9e8d7e7373cbff41608f2d213e06b91ed449a1f",
+    "usr/share/X11/locale/zh_TW.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/zh_TW/Compose": "35e56e33bb1caf9819741f39069cc986e01502294d941e6c10292ed004570088",
+    "usr/share/X11/locale/zh_HK.big5hkscs/Compose": "40e4234500ef02f31f8dcd95caebb40b6b2adb0f59ff2b7ad0b901b2fe45cf4e",
+    "usr/share/X11/locale/zh_HK.big5/Compose": "9043c936195bf61f498f168c9446e6310ee5db91310436b4b4dcc4932ff0bd98",
+    "usr/share/X11/locale/zh_HK.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/zh_CN.gbk/Compose": "0c0bbcaa2747600218f820bf8d74dcbcdba0546f095eee45a6ceda373dc4b2bd",
+    "usr/share/X11/locale/zh_CN.gb18030/Compose": "c75c61c93d9f65b6517f01d7407afb8d5135c68b0912878d1a0978999be1d95a",
+    "usr/share/X11/locale/zh_CN.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/zh_CN/Compose": "44b03d1fe026503f6b2338a8ce42713acb07c831e2e583cb35bfdbeaaaa6a2a1",
+    "usr/share/X11/locale/vi_VN.viscii/Compose": "7f108ea2bea94584dcc12c106c2ce229e666731d38b6438ad859cab8f2173a16",
+    "usr/share/X11/locale/vi_VN.tcvn/Compose": "3d5ba2554b7acb06de0d5a607bcc0b3b29105021baef012c35f5f653116e7b58",
+    "usr/share/X11/locale/tscii-0/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/th_TH.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/th_TH/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/tatar-cyr/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/sr_RS.UTF-8/Compose": "28f12f426f04d708bfcf84b15fe657e0939c82f19848e134aec569a4e6730c17",
+    "usr/share/X11/locale/ru_RU.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/pt_PT.UTF-8/Compose": "7937f12b516deee3699e80bce3fb1f34d5bfde3f596ca3ae1b17765d7d2b2e08",
+    "usr/share/X11/locale/pt_BR.UTF-8/Compose": "df150cfafe06fa49607d463b44b298776334cba2df7cc2615839dc5ddb192993",
+    "usr/share/X11/locale/nokhchi-1/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/mulelao-1/Compose": "ebb7c61e7c7386b0be0289ffd9fcfb609bc52ea85162cfa78752869adb1f16a2",
+    "usr/share/X11/locale/microsoft-cp1256/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/microsoft-cp1255/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/microsoft-cp1251/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/locale.alias": "0a38697633b994e98d9c60d4669b3b22009c60516b91a4c702c00777e8991613",
+    "usr/share/X11/locale/koi8-u/Compose": "64570cfb67e26c2f07bf71fa91452b5e89200a2eae92d748f85223c0d2baeba8",
+    "usr/share/X11/locale/koi8-r/Compose": "dad63662a9174ebd0fd17735741ed48cf08b5e92aa1e5709e7d30ccafd64b1cf",
+    "usr/share/X11/locale/koi8-c/Compose": "fe7bc516195a7078bc63a6c61485a6e1fd839f6f6856697efce295836816937f",
+    "usr/share/X11/locale/ko_KR.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/ko/Compose": "5b01d7b9d4e4d66563785cdefe578e857440f27fbb5523ebc6055f981c0d0b78",
+    "usr/share/X11/locale/km_KH.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/ja_JP.UTF-8/Compose": "2d04ecb0181c56837f5b266d57fce339356d80212bde313c9a656d65cb751d59",
+    "usr/share/X11/locale/ja.SJIS/Compose": "9bd2b9276c34d78c6a5e9ce5ffbdb5838eeded8f979a524fe853647acf4fcd3d",
+    "usr/share/X11/locale/ja.JIS/Compose": "ce3a4bf8b3666b0509ffe53a0e9151b18531e7db8d6cd8d7b64564182c4d4689",
+    "usr/share/X11/locale/ja/Compose": "1881640f93410f9b7c8ac8368326f7206709bece16a76d33b5c2f1232a1483fb",
+    "usr/share/X11/locale/iso8859-9e/Compose": "b9edd9f66ad87347746f5bf9cbeb14c184d4ad758cbcc7f009f2f1f5a7fae5aa",
+    "usr/share/X11/locale/iso8859-9/Compose": "9375264a5b8a080b511fa5d720eb25c021b06f0afbe12574ef99675d95b6f722",
+    "usr/share/X11/locale/iso8859-8/Compose": "d213a33e3951aa96f0f7d8fc6a76426fb833a1a9205597910b3d66d6902df86e",
+    "usr/share/X11/locale/iso8859-7/Compose": "dc1b55370699544394817047ff498bcb78589506d6861737b21edf661d49f803",
+    "usr/share/X11/locale/iso8859-6/Compose": "1881a296792c42f47da59a8030e3a09a27832834182f99c3f349d7e0c2c6c956",
+    "usr/share/X11/locale/iso8859-5/Compose": "6915476f03b77396033e4e5ead6eaf27f2a6ad6b7631954b96e1c3b92bdce5cc",
+    "usr/share/X11/locale/iso8859-4/Compose": "ad66ad0317bc5076ab6b60ec5650989816421e837735acc7fdf0ef4c8cd5fc2e",
+    "usr/share/X11/locale/iso8859-3/Compose": "2844e64f02de5bfbde68e24026898472903f5b04427d0bdd66a777be387e776e",
+    "usr/share/X11/locale/iso8859-2/Compose": "c2740efa5464bb380cd96418cf3b750ba84b52afa1fdaf9108968ae9e989ff2c",
+    "usr/share/X11/locale/iso8859-15/Compose": "fc11f9e7d3cb7545a7f0a4e78874fc00818425f36e413d8ae25d46e1a1ed2d5e",
+    "usr/share/X11/locale/iso8859-14/Compose": "e955a741c57afff0bb1e6b224ae3c767b160ea24d910ad7ad9301cc196889388",
+    "usr/share/X11/locale/iso8859-13/Compose": "3b9f39fa0d4b2295a15ee8c8a0eeed65c2c49e27e3e3c94062e2770affe13a15",
+    "usr/share/X11/locale/iso8859-11/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/iso8859-10/Compose": "0a94af8f380ed056a63fe3c4bbebf70a3f03aae95434770e7c4879f74bcbd988",
+    "usr/share/X11/locale/iso8859-1/Compose": "1af5494aa0b35e94bc3f9f5765f74f6cc59057985b26957b6442ae419284bd72",
+    "usr/share/X11/locale/isiri-3342/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/iscii-dev/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usr/share/X11/locale/ibm-cp1133/Compose": "70bc9147a80c6f90aab84b3d77122c82c92b134885e1096341ee60950a7a0190",
+    "usr/share/X11/locale/georgian-ps/Compose": "76326759d9e6437facbb79af3a2206be69ce735cd000a6c03ad33c3d58496251",
+    "usr/share/X11/locale/georgian-academy/Compose": "c1e69bbfdc84372324bbeaf17ad9d03572a456446a37459e0ef1435d9a654da3",
+    "usr/share/X11/locale/fi_FI.UTF-8/Compose": "55d31f9b815add4ee2c23d0c585baa69d3b5a4609c9ab025e26d8cba29da6906",
+    "usr/share/X11/locale/en_US.UTF-8/Compose": "a3077ce7fdae43776b9a485d8a9689c0bfeb0cd17348a87b7a06818e59554ea1",
+    "usr/share/X11/locale/el_GR.UTF-8/Compose": "cd39eff9261eeb8580d3256b647917a21a7833194ac4d9652753c8f1726ef380",
+    "usr/share/X11/locale/cs_CZ.UTF-8/Compose": "2498c21f61aa88237d149b182c888ebdcdc0877ec158e5d6a9fef234310dde64",
+    "usr/share/X11/locale/compose.dir": "cd5b9ff8a8c153b55cf30dabc1c50f8e8ea9b847d33c22f0efa0197cf7cbcb6b",
+    "usr/share/X11/locale/armscii-8/Compose": "db08a669163eff3d66983674e4a76c73c583f57146b88d0c2c9a39a203380c56",
+    "usr/share/X11/locale/am_ET.UTF-8/Compose": "44b0d7ed76f2fd0856762e0e2194f90ecb1094470310f95817911381c759d2dc",
+    "usr/share/X11/locale/C/Compose": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "system/licenses/minecraft-wayland/libX11-COPYING": "eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395",
+    "EFI/BOOT/BOOTX64.EFI": "4e392df38d9af51a3d7ec5f7945dbab2a03308a93861b0a7597c492f9fbfd3b7"
+  },
+  "candidate_launcher_sha256": "5726317786d12732b16475305f5707014eb07cc488a3ad86fe97c0842b2bd01a",
+  "boot_binding": {
+    "crc32c": "0xcd259505",
+    "size": 26154456,
+    "binding_sha256": "ed6080a3499cba7fcdb22559784f5986107987127ae6e9bacf9acc91c1ce7448"
+  },
+  "diagnostic_source_hashes": {
+    "virgl_submit_timeline.c": "3604a453ec43bd08fa80b2dbcb48b57511c9addb029e0eefeedc7c42cff65b09",
+    "attribute_submit_gaps.py": "328ffc2fabdf062f162268bc6763951257da09027f471b5feaa42ef7c3a46f61"
+  },
+  "run_order": [
+    "reference",
+    "candidate"
+  ],
+  "window_size": [
+    854,
+    480
+  ],
+  "warmup_min_seconds": 90,
+  "measurement_seconds": 60,
+  "same_max_heap_mib": 1024,
+  "clock_alignment": {
+    "guest": "CLOCK_MONOTONIC for EXECBUFFER entry and return",
+    "host": "wall clock VirGL submit reception, fence creation and fence reply",
+    "java": "HotSpot timenanos monotonic safepoint timestamps",
+    "correlation": "unique eight-command byte-length sequences, then byte length and interval ordering",
+    "clock_match_tolerance_ns": 3000000
+  },
+  "diagnostic_scope": "Timing includes the guest interposer and the asynchronous GC and safepoint logs. The verbose GC diagnostics invoke the unavailable Linux times syscall in the guest.",
+  "runs": {
+    "reference": {
+      "measures": {
+        "capture_fps": 12.0,
+        "capture_gaps_ms": {
+          "count": 719,
+          "p50_ms": 80.364,
+          "p95_ms": 139.02,
+          "p99_ms": 187.749
+        },
+        "longest_capture_interval_ms": 507.992,
+        "f3": {
+          "minimum": 7,
+          "median": 12.0,
+          "maximum": 18,
+          "count": 20,
+          "quiet": 19,
+          "chunks": [
+            369,
+            372,
+            375,
+            376
+          ]
+        },
+        "guest_initial_heap_mib": 128,
+        "guest_max_heap_mib": 1024,
+        "scene": {
+          "position": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "rotation": [
+            0.0,
+            0.0
+          ],
+          "render_distance": 12
+        },
+        "host_adapter": {
+          "vendor": "Microsoft Corporation",
+          "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+          "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+          "hardware_renderer": true,
+          "context_backend": "SDL2/x11 OpenGL core",
+          "sdl_video_driver": "x11",
+          "requested_sdl_gl_api": "glx",
+          "requested_adapter": "NVIDIA"
+        },
+        "host_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+      },
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "gpu_window_frames": [
+        {
+          "surface": 17,
+          "frames": 9643,
+          "gpu": 9643,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "same_player": true,
+      "world_saved": true,
+      "position_saved": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "orientation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "guest_pid": 25,
+      "guest_tids": {
+        "26": 13388
+      },
+      "matched_tid": 26,
+      "host_context": "0x6",
+      "initial_clock_anchor_count": 6270,
+      "clock_fits": [
+        {
+          "sample_offset_s": 0.0,
+          "offset_ns": 1796410561581553510,
+          "anchors": 996,
+          "support": 996
+        },
+        {
+          "sample_offset_s": 5.0,
+          "offset_ns": 1796410561581553510,
+          "anchors": 1035,
+          "support": 1035
+        },
+        {
+          "sample_offset_s": 10.0,
+          "offset_ns": 1796410561581553510,
+          "anchors": 998,
+          "support": 998
+        },
+        {
+          "sample_offset_s": 15.0,
+          "offset_ns": 1796410561581574785,
+          "anchors": 969,
+          "support": 969
+        },
+        {
+          "sample_offset_s": 20.0,
+          "offset_ns": 1796410561581575590,
+          "anchors": 915,
+          "support": 915
+        },
+        {
+          "sample_offset_s": 25.0,
+          "offset_ns": 1796410561581573300,
+          "anchors": 956,
+          "support": 956
+        },
+        {
+          "sample_offset_s": 30.0,
+          "offset_ns": 1796410561581573935,
+          "anchors": 948,
+          "support": 948
+        },
+        {
+          "sample_offset_s": 35.0,
+          "offset_ns": 1796410561581562905,
+          "anchors": 953,
+          "support": 953
+        },
+        {
+          "sample_offset_s": 40.0,
+          "offset_ns": 1796410561581562905,
+          "anchors": 1053,
+          "support": 1053
+        },
+        {
+          "sample_offset_s": 45.0,
+          "offset_ns": 1796410561581562905,
+          "anchors": 1096,
+          "support": 1096
+        },
+        {
+          "sample_offset_s": 50.0,
+          "offset_ns": 1796410561581562905,
+          "anchors": 1170,
+          "support": 1170
+        },
+        {
+          "sample_offset_s": 55.0,
+          "offset_ns": 1796410561581567945,
+          "anchors": 1132,
+          "support": 1132
+        }
+      ],
+      "host_execs_in_sample": 2160,
+      "matched_execs_in_sample": 2160,
+      "ioctl_ms": {
+        "count": 2160,
+        "sum_ms": 36070.096,
+        "median_ms": 11.397,
+        "p95_ms": 46.374,
+        "max_ms": 128.444
+      },
+      "host_before_fence_ms": {
+        "count": 2160,
+        "sum_ms": 6155.434,
+        "median_ms": 2.795,
+        "p95_ms": 6.338,
+        "max_ms": 15.759
+      },
+      "host_fence_reply_ms": {
+        "count": 2160,
+        "sum_ms": 19266.99,
+        "median_ms": 1.647,
+        "p95_ms": 37.693,
+        "max_ms": 42.907
+      },
+      "ioctl_outside_host_submit_ms": {
+        "count": 2160,
+        "sum_ms": 10647.672,
+        "median_ms": 3.822,
+        "p95_ms": 12.294,
+        "max_ms": 95.392
+      },
+      "guest_phases": {
+        "accepted_exact_orderings": 2160,
+        "offset_feasible_range_ns": [
+          1796410561581433700,
+          1796410561581664970
+        ],
+        "offset_used_ns": 1796410561581549335,
+        "guest_before_host_receives_submit_ms": {
+          "count": 2160,
+          "sum_ms": 5413.947,
+          "median_ms": 1.69,
+          "p95_ms": 7.032,
+          "max_ms": 93.937
+        },
+        "guest_after_host_sends_reply_ms": {
+          "count": 2160,
+          "sum_ms": 5233.725,
+          "median_ms": 1.487,
+          "p95_ms": 8.386,
+          "max_ms": 30.339
+        }
+      },
+      "safepoint_ms": {
+        "count": 55,
+        "sum_ms": 573.663,
+        "median_ms": 2.331,
+        "p95_ms": 54.569,
+        "max_ms": 59.033
+      },
+      "safepoint_causes": {
+        "Cleanup": 38,
+        "GenCollectForAllocation": 12,
+        "ICBufferFull": 5
+      },
+      "gc_pause_ms": {
+        "count": 12,
+        "sum_ms": 397.95,
+        "median_ms": 36.734,
+        "p95_ms": 54.313,
+        "max_ms": 54.313
+      },
+      "guest_idle_gaps_over_30ms": 188,
+      "guest_idle_gaps_over_250ms": 0,
+      "worst_gap_safepoint_overlap": [
+        {
+          "guest_between_ioctls_ms": 225.007,
+          "host_between_submits_ms": 227.034,
+          "safepoint_overlap_ms": 0.818,
+          "safepoint_overlaps": [
+            {
+              "name": "Cleanup",
+              "ms": 0.818
+            }
+          ],
+          "starts_after_host_reply_ns": 1796410885969361000
+        },
+        {
+          "guest_between_ioctls_ms": 217.195,
+          "host_between_submits_ms": 220.189,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410885708427000
+        },
+        {
+          "guest_between_ioctls_ms": 139.828,
+          "host_between_submits_ms": 140.898,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410882243449000
+        },
+        {
+          "guest_between_ioctls_ms": 123.955,
+          "host_between_submits_ms": 125.815,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410881880947000
+        },
+        {
+          "guest_between_ioctls_ms": 114.715,
+          "host_between_submits_ms": 121.86,
+          "safepoint_overlap_ms": 32.791,
+          "safepoint_overlaps": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 32.791
+            }
+          ],
+          "starts_after_host_reply_ns": 1796410872531388000
+        },
+        {
+          "guest_between_ioctls_ms": 112.671,
+          "host_between_submits_ms": 121.773,
+          "safepoint_overlap_ms": 54.837,
+          "safepoint_overlaps": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 54.837
+            }
+          ],
+          "starts_after_host_reply_ns": 1796410880743434000
+        },
+        {
+          "guest_between_ioctls_ms": 112.645,
+          "host_between_submits_ms": 115.883,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410882656475000
+        },
+        {
+          "guest_between_ioctls_ms": 102.59,
+          "host_between_submits_ms": 112.542,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410909300517000
+        },
+        {
+          "guest_between_ioctls_ms": 101.856,
+          "host_between_submits_ms": 106.148,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410884590410000
+        },
+        {
+          "guest_between_ioctls_ms": 89.528,
+          "host_between_submits_ms": 92.764,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410882479410000
+        },
+        {
+          "guest_between_ioctls_ms": 89.305,
+          "host_between_submits_ms": 90.197,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410883731443000
+        },
+        {
+          "guest_between_ioctls_ms": 88.523,
+          "host_between_submits_ms": 91.178,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796410882847420000
+        }
+      ],
+      "longest_window_intervals": [
+        {
+          "sample_offset_s": 33.235333,
+          "window_capture_interval_ms": 507.992,
+          "guest_submit_ioctls_ms": 69.329,
+          "host_command_to_reply_ms": 51.14,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.818,
+          "safepoints": [
+            {
+              "name": "Cleanup",
+              "ms": 0.818
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 29.771323,
+          "window_capture_interval_ms": 230.019,
+          "guest_submit_ioctls_ms": 85.823,
+          "host_command_to_reply_ms": 49.859,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 29.406345,
+          "window_capture_interval_ms": 222.991,
+          "guest_submit_ioctls_ms": 63.02,
+          "host_command_to_reply_ms": 25.672,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 19.990336,
+          "window_capture_interval_ms": 211.988,
+          "guest_submit_ioctls_ms": 72.976,
+          "host_command_to_reply_ms": 50.063,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 42.145,
+          "safepoints": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 42.145
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 28.271336,
+          "window_capture_interval_ms": 195.02,
+          "guest_submit_ioctls_ms": 64.828,
+          "host_command_to_reply_ms": 30.152,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 50.592,
+          "safepoints": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 50.592
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 30.179769,
+          "window_capture_interval_ms": 190.564,
+          "guest_submit_ioctls_ms": 63.075,
+          "host_command_to_reply_ms": 51.582,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 28.081326,
+          "window_capture_interval_ms": 190.01,
+          "guest_submit_ioctls_ms": 104.486,
+          "host_command_to_reply_ms": 49.617,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 14.072,
+          "safepoints": [
+            {
+              "name": "ICBufferFull",
+              "ms": 6.722
+            },
+            {
+              "name": "ICBufferFull",
+              "ms": 0.775
+            },
+            {
+              "name": "ICBufferFull",
+              "ms": 2.331
+            },
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 4.245
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 8.001851,
+          "window_capture_interval_ms": 187.749,
+          "guest_submit_ioctls_ms": 62.984,
+          "host_command_to_reply_ms": 49.968,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        }
+      ],
+      "input_hashes": {
+        "virtio-resource.trace": "6e650576935c864b310faa6d538232fe071c35c1e69e21f3f41368c3b5a4aa10",
+        "virgl-submit.bin": "b2bdaf548139df8d10a9cf4978f88fe5bba93c0becb6a22285747bef965def22",
+        "vm-gc.log": "a0769bd6f8e33de78f30bcec77a3e2fdbdfba1329ea26c9b226653058a6b6c76",
+        "measurement.json": "127225639b64d8c58f345aee487cac981fcb0ab8c7f041025a63583410e6bc4b",
+        "client.log": "41dc775df1cf5bbb5da575b1f82e230024f98e2a94edf0f661609c0a2c9f3932",
+        "serial.log": "7e4d49eefaa9d057206304141eca72ffbd051c9cc2d329dd1c8d137c242fa1d1",
+        "saved-level.dat": "ffee2fbdd5d2307d18b9a2db9fb619c1facfad5288f6d7ee8cd78904f47979ed",
+        "result.json": "c488ccd5994a2da86716cf6d956b63cd1b3038c0155d942c560d5fcf7678768a",
+        "identity.json": "d4a445d4a6eb2c9ba2eb35240962c3cd976e9ea7c0b640b30eeb31c9466dd81e"
+      },
+      "camera_delta_degrees": [
+        4.800000000000011,
+        3.6
+      ],
+      "trial_disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4924387328,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-4ruzi7z3/reference.img": 2655264768,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-wayland-submit-heap.IHdR0ulJ/extracted/minecraft-extracted-4023hsjd": 2269122560,
+          "/tmp/xj380-minecraft-control-70n21sr2": 0
+        }
+      },
+      "guest_unknown_times_syscalls": 214
+    },
+    "candidate": {
+      "measures": {
+        "capture_fps": 11.35,
+        "capture_gaps_ms": {
+          "count": 680,
+          "p50_ms": 89.002,
+          "p95_ms": 123.004,
+          "p99_ms": 162.907
+        },
+        "longest_capture_interval_ms": 544.438,
+        "f3": {
+          "minimum": 5,
+          "median": 11.0,
+          "maximum": 17,
+          "count": 20,
+          "quiet": 20,
+          "chunks": [
+            383
+          ]
+        },
+        "guest_initial_heap_mib": 1024,
+        "guest_max_heap_mib": 1024,
+        "scene": {
+          "position": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "rotation": [
+            0.0,
+            0.0
+          ],
+          "render_distance": 12
+        },
+        "host_adapter": {
+          "vendor": "Microsoft Corporation",
+          "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+          "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+          "hardware_renderer": true,
+          "context_backend": "SDL2/x11 OpenGL core",
+          "sdl_video_driver": "x11",
+          "requested_sdl_gl_api": "glx",
+          "requested_adapter": "NVIDIA"
+        },
+        "host_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+      },
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "gpu_window_frames": [
+        {
+          "surface": 17,
+          "frames": 9813,
+          "gpu": 9813,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "same_player": true,
+      "world_saved": true,
+      "position_saved": [
+        -40.626730174515195,
+        68.0,
+        83.69999998807907
+      ],
+      "orientation_saved": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "guest_pid": 25,
+      "guest_tids": {
+        "26": 13194
+      },
+      "matched_tid": 26,
+      "host_context": "0x6",
+      "initial_clock_anchor_count": 5708,
+      "clock_fits": [
+        {
+          "sample_offset_s": 0.0,
+          "offset_ns": 1796411126266812925,
+          "anchors": 961,
+          "support": 961
+        },
+        {
+          "sample_offset_s": 5.0,
+          "offset_ns": 1796411126266812925,
+          "anchors": 985,
+          "support": 985
+        },
+        {
+          "sample_offset_s": 10.0,
+          "offset_ns": 1796411126266811375,
+          "anchors": 959,
+          "support": 959
+        },
+        {
+          "sample_offset_s": 15.0,
+          "offset_ns": 1796411126266811375,
+          "anchors": 984,
+          "support": 984
+        },
+        {
+          "sample_offset_s": 20.0,
+          "offset_ns": 1796411126266830265,
+          "anchors": 987,
+          "support": 987
+        },
+        {
+          "sample_offset_s": 25.0,
+          "offset_ns": 1796411126266830265,
+          "anchors": 986,
+          "support": 986
+        },
+        {
+          "sample_offset_s": 30.0,
+          "offset_ns": 1796411126266830265,
+          "anchors": 974,
+          "support": 974
+        },
+        {
+          "sample_offset_s": 35.0,
+          "offset_ns": 1796411126266806155,
+          "anchors": 985,
+          "support": 985
+        },
+        {
+          "sample_offset_s": 40.0,
+          "offset_ns": 1796411126266812945,
+          "anchors": 1006,
+          "support": 1006
+        },
+        {
+          "sample_offset_s": 45.0,
+          "offset_ns": 1796411126266812945,
+          "anchors": 1019,
+          "support": 1019
+        },
+        {
+          "sample_offset_s": 50.0,
+          "offset_ns": 1796411126266812945,
+          "anchors": 1021,
+          "support": 1021
+        },
+        {
+          "sample_offset_s": 55.0,
+          "offset_ns": 1796411126266812945,
+          "anchors": 965,
+          "support": 965
+        }
+      ],
+      "host_execs_in_sample": 2043,
+      "matched_execs_in_sample": 2043,
+      "ioctl_ms": {
+        "count": 2043,
+        "sum_ms": 35582.797,
+        "median_ms": 13.57,
+        "p95_ms": 47.39,
+        "max_ms": 163.563
+      },
+      "host_before_fence_ms": {
+        "count": 2043,
+        "sum_ms": 6769.582,
+        "median_ms": 2.901,
+        "p95_ms": 7.665,
+        "max_ms": 11.792
+      },
+      "host_fence_reply_ms": {
+        "count": 2043,
+        "sum_ms": 18565.955,
+        "median_ms": 2.218,
+        "p95_ms": 38.071,
+        "max_ms": 42.967
+      },
+      "ioctl_outside_host_submit_ms": {
+        "count": 2043,
+        "sum_ms": 10247.26,
+        "median_ms": 3.984,
+        "p95_ms": 12.021,
+        "max_ms": 124.598
+      },
+      "guest_phases": {
+        "accepted_exact_orderings": 2043,
+        "offset_feasible_range_ns": [
+          1796411126266712070,
+          1796411126266913820
+        ],
+        "offset_used_ns": 1796411126266812945,
+        "guest_before_host_receives_submit_ms": {
+          "count": 2043,
+          "sum_ms": 5243.689,
+          "median_ms": 1.846,
+          "p95_ms": 6.886,
+          "max_ms": 40.337
+        },
+        "guest_after_host_sends_reply_ms": {
+          "count": 2043,
+          "sum_ms": 5003.571,
+          "median_ms": 1.485,
+          "p95_ms": 7.562,
+          "max_ms": 120.225
+        }
+      },
+      "safepoint_ms": {
+        "count": 47,
+        "sum_ms": 343.115,
+        "median_ms": 2.312,
+        "p95_ms": 25.898,
+        "max_ms": 41.102
+      },
+      "safepoint_causes": {
+        "GenCollectForAllocation": 11,
+        "Cleanup": 36
+      },
+      "gc_pause_ms": {
+        "count": 11,
+        "sum_ms": 210.62,
+        "median_ms": 17.049,
+        "p95_ms": 34.001,
+        "max_ms": 34.001
+      },
+      "guest_idle_gaps_over_30ms": 187,
+      "guest_idle_gaps_over_250ms": 2,
+      "worst_gap_safepoint_overlap": [
+        {
+          "guest_between_ioctls_ms": 368.459,
+          "host_between_submits_ms": 371.853,
+          "safepoint_overlap_ms": 2.312,
+          "safepoint_overlaps": [
+            {
+              "name": "Cleanup",
+              "ms": 2.312
+            }
+          ],
+          "starts_after_host_reply_ns": 1796411502671029000
+        },
+        {
+          "guest_between_ioctls_ms": 309.146,
+          "host_between_submits_ms": 313.9,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411445726954000
+        },
+        {
+          "guest_between_ioctls_ms": 217.276,
+          "host_between_submits_ms": 219.724,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411446098045000
+        },
+        {
+          "guest_between_ioctls_ms": 116.397,
+          "host_between_submits_ms": 125.556,
+          "safepoint_overlap_ms": 4.204,
+          "safepoint_overlaps": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 4.204
+            }
+          ],
+          "starts_after_host_reply_ns": 1796411444668933000
+        },
+        {
+          "guest_between_ioctls_ms": 115.064,
+          "host_between_submits_ms": 121.697,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411461281076000
+        },
+        {
+          "guest_between_ioctls_ms": 108.462,
+          "host_between_submits_ms": 113.247,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411503084941000
+        },
+        {
+          "guest_between_ioctls_ms": 88.314,
+          "host_between_submits_ms": 103.923,
+          "safepoint_overlap_ms": 41.102,
+          "safepoint_overlaps": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 41.102
+            }
+          ],
+          "starts_after_host_reply_ns": 1796411495107998000
+        },
+        {
+          "guest_between_ioctls_ms": 73.236,
+          "host_between_submits_ms": 74.578,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411446894023000
+        },
+        {
+          "guest_between_ioctls_ms": 70.862,
+          "host_between_submits_ms": 76.567,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411467485011000
+        },
+        {
+          "guest_between_ioctls_ms": 69.743,
+          "host_between_submits_ms": 71.351,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411452549998000
+        },
+        {
+          "guest_between_ioctls_ms": 65.49,
+          "host_between_submits_ms": 67.496,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411464574042000
+        },
+        {
+          "guest_between_ioctls_ms": 64.233,
+          "host_between_submits_ms": 70.358,
+          "safepoint_overlap_ms": 0.0,
+          "safepoint_overlaps": [],
+          "starts_after_host_reply_ns": 1796411492596037000
+        }
+      ],
+      "longest_window_intervals": [
+        {
+          "sample_offset_s": 58.471912,
+          "window_capture_interval_ms": 544.438,
+          "guest_submit_ioctls_ms": 64.312,
+          "host_command_to_reply_ms": 52.013,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 2.312,
+          "safepoints": [
+            {
+              "name": "Cleanup",
+              "ms": 2.312
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 1.471385,
+          "window_capture_interval_ms": 431.993,
+          "guest_submit_ioctls_ms": 60.259,
+          "host_command_to_reply_ms": 51.256,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 1.903378,
+          "window_capture_interval_ms": 304.004,
+          "guest_submit_ioctls_ms": 71.042,
+          "host_command_to_reply_ms": 61.547,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 17.085844,
+          "window_capture_interval_ms": 208.518,
+          "guest_submit_ioctls_ms": 76.966,
+          "host_command_to_reply_ms": 53.508,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        },
+        {
+          "sample_offset_s": 35.015371,
+          "window_capture_interval_ms": 203.983,
+          "guest_submit_ioctls_ms": 186.228,
+          "host_command_to_reply_ms": 50.447,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.141,
+          "safepoints": [
+            {
+              "name": "Cleanup",
+              "ms": 0.141
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 0.414372,
+          "window_capture_interval_ms": 191.996,
+          "guest_submit_ioctls_ms": 65.859,
+          "host_command_to_reply_ms": 49.227,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 20.8,
+          "safepoints": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 20.8
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 50.913463,
+          "window_capture_interval_ms": 162.907,
+          "guest_submit_ioctls_ms": 73.325,
+          "host_command_to_reply_ms": 54.803,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 37.481,
+          "safepoints": [
+            {
+              "name": "GenCollectForAllocation",
+              "ms": 37.481
+            }
+          ]
+        },
+        {
+          "sample_offset_s": 42.718367,
+          "window_capture_interval_ms": 157.009,
+          "guest_submit_ioctls_ms": 124.561,
+          "host_command_to_reply_ms": 50.22,
+          "java_execs_started_in_interval": 3,
+          "safepoint_overlap_ms": 0.0,
+          "safepoints": []
+        }
+      ],
+      "input_hashes": {
+        "virtio-resource.trace": "b4cecfb68d2b87300ecd76fb1ce5c19d767759d0d57bf3b43369f5b343cb988a",
+        "virgl-submit.bin": "c481258e5399a2d48a0d38c856a4ba34a37915d5b81bb223364cb06565660690",
+        "vm-gc.log": "4fc6aa9d267abc4609b71523f8939168f01423d5cfe51225d7a7ff29a29fd08a",
+        "measurement.json": "f77fae2aecae76ee17776341766d7be63f653d4f86ff96feb8716b093b09e64d",
+        "client.log": "b40a05fe6194a76624ae04e21936660e316ff2e170d8d48ff6d328c25c188dd9",
+        "serial.log": "ae09b68c80150b21e95e7dbc55f3b6657db146dbb9eb9da34849f5f254a6eea2",
+        "saved-level.dat": "6b8eb5adcf4bc99922dcbef2f2ab4d6924ec2356189809c668c0c949b5a784df",
+        "result.json": "fff4063c32328ac35291a729bb8931c391848ddf78e2830146df89454c2faf74",
+        "identity.json": "02eee9080d8f11a332c927a69882d053ac713a353ab59412def8dc383a6f338e"
+      },
+      "camera_delta_degrees": [
+        4.800000000000011,
+        3.6
+      ],
+      "trial_disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4924387328,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-4ruzi7z3/candidate.img": 2655264768,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-wayland-submit-heap.IHdR0ulJ/extracted/minecraft-extracted-rr1niugd": 2269122560,
+          "/tmp/xj380-minecraft-control-q4tatjl5": 0
+        }
+      },
+      "guest_unknown_times_syscalls": 162
+    }
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "experiment": "Prefer MSI-X wakeups for the VirtIO GPU control queue while retaining bounded polling",
+  "environment": "Minecraft 1.20.4 Demo / Java 17, render distance 12, KVM/VirGL, 854x480 native X11",
+  "compared_guest_files": [
+    "system/kernel.krl",
+    "system/mod/graphics.sys"
+  ],
+  "comparable_60_second_scene": true,
+  "changes": {
+    "include/graphics/gpu_platform.h": {
+      "baseline_sha256": "ada52f9346774399912a41871e063669ef13c7b9862209a9a2c66cf0a3a24b6c",
+      "candidate_sha256": "949fc9a97b312337f293e962fa16e8a010bca7c1c9969470c2a1c4f641891243"
+    },
+    "kernel/graphics2d/platform.cpp": {
+      "baseline_sha256": "baf80aa8021aca94c26ecd06e6b9b58ab5ecf24080c31129f65d7ce79843c652",
+      "candidate_sha256": "8b2acfcbc4f323315f721c1c1c6b34051594a05d3916fb80c02d53434db6763f"
+    },
+    "kmod/graphics/gpu/split_queue.cpp": {
+      "baseline_sha256": "1df3e34b1e677fa599ebb302df736a70d79c45de091901adc3c88454b8d9a071",
+      "candidate_sha256": "432e6081df03bf0403bb7b31566a1079174c5add418dca43b9a1ea7d3604553d"
+    },
+    "kmod/graphics/gpu/split_queue.h": {
+      "baseline_sha256": "bea0d175923d7314d37d99331115e28e717aa6a29759e6d223f77f9a6cf8d6dd",
+      "candidate_sha256": "b2c1f24dde5783c36da2d663a9579608243a3a5e1c0dd0d881a2d5c8c7cf712e"
+    },
+    "kmod/graphics/gpu/virtio_gpu.cpp": {
+      "baseline_sha256": "adc6140c4836a4c49aac1853b1cd4402df20b70ae1aa02443f719be34dd78ba1",
+      "candidate_sha256": "daa0dae0237df4f667decd22fa108b64e7859c8ec6911251e9648057834bf6af"
+    },
+    "kmod/graphics/gpu/virtio_transport.cpp": {
+      "baseline_sha256": "612e3b3abe102c1c187ba40352773873db635509ce2f36eebacd0fc6f6a1a5a6",
+      "candidate_sha256": "bbc11b3d9d11d27029247be8305bd191956a557887a4bda94f3dfdc052fdaf76"
+    },
+    "kmod/graphics/gpu/virtio_transport.h": {
+      "baseline_sha256": "e46b1ed8e407dbca9330c522f28da94323c94b23505699bddb896459ee721681",
+      "candidate_sha256": "968739fa8a285939b19797005483ab1f270c6b19550cc75201d639d1adac98fb"
+    },
+    "tests/virtio_restart_harness.cpp": {
+      "baseline_sha256": "555eb58a3931ee321747439010fb9d543c294e2198d0335eea4dfa7043d8501b",
+      "candidate_sha256": "069662d4740d6a1a01b3aec97d58f7be3298b9c8311e95bb6496a370c3b97b07"
+    }
+  },
+  "candidate_patch_sha256": "37146fef90db294a0ed0b85baba232ad7de055e01703ec39457c8e4846afc631",
+  "previous_capture_reuse_estimate": {
+    "reference": {
+      "sources": {
+        "0x6c3": 326,
+        "0x35a": 326
+      },
+      "lru_hits": {
+        "1": 0,
+        "2": 650,
+        "3": 650,
+        "4": 650,
+        "8": 650
+      },
+      "median_ms_attach_request_to_copy_fence": 0.5055000000000001,
+      "median_ms_copy_reply_to_detach_request": 0.1355
+    },
+    "candidate": {
+      "sources": {
+        "0x85c": 360,
+        "0x38d": 360
+      },
+      "lru_hits": {
+        "1": 0,
+        "2": 718,
+        "3": 718,
+        "4": 718,
+        "8": 718
+      },
+      "median_ms_attach_request_to_copy_fence": 0.515,
+      "median_ms_copy_reply_to_detach_request": 0.1285
+    }
+  },
+  "arms": {
+    "reference": {
+      "eligible": true,
+      "window_seconds": 60.0,
+      "scene_start_ns": 1796403913150223761,
+      "scene_end_ns": 1796403973150223761,
+      "scene_coordinates": [
+        [
+          -41.007,
+          67.0,
+          71.3
+        ]
+      ],
+      "scene_camera": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "f3": {
+        "minimum": 10,
+        "median": 13.0,
+        "maximum": 14,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "f3_samples": [
+        13,
+        12,
+        12,
+        12,
+        13,
+        12,
+        13,
+        13,
+        13,
+        13,
+        12,
+        14,
+        13,
+        10,
+        12,
+        13,
+        13,
+        13,
+        12,
+        12
+      ],
+      "captures": 763,
+      "captures_per_second": 12.717,
+      "capture_intervals_ms": {
+        "count": 762,
+        "p50_ms": 72.755,
+        "p95_ms": 109.713,
+        "p99_ms": 121.02,
+        "max_ms": 152.976
+      },
+      "fenced_command_seconds": 28.042161,
+      "between_fenced_commands_seconds": 31.927015,
+      "major_response_to_command_transitions_ms": {
+        "0x207/0x6 -> 0x207/0x5": {
+          "count": 680,
+          "total_ms": 6157.352,
+          "median_ms": 8.636,
+          "p95_ms": 13.458,
+          "p99_ms": 17.56,
+          "max_ms": 31.985
+        },
+        "0x207/0x6 -> 0x207/0x6": {
+          "count": 481,
+          "total_ms": 3931.355,
+          "median_ms": 7.531,
+          "p95_ms": 15.568,
+          "p99_ms": 28.157,
+          "max_ms": 52.461
+        },
+        "0x207/0x5 -> 0x202": {
+          "count": 745,
+          "total_ms": 3280.131,
+          "median_ms": 4.139,
+          "p95_ms": 7.673,
+          "p99_ms": 10.798,
+          "max_ms": 26.225
+        },
+        "0x207/0x5 -> 0x207/0x5": {
+          "count": 761,
+          "total_ms": 2601.464,
+          "median_ms": 2.38,
+          "p95_ms": 6.988,
+          "p99_ms": 10.056,
+          "max_ms": 21.768
+        },
+        "0x104 -> 0x207/0x6": {
+          "count": 667,
+          "total_ms": 2505.414,
+          "median_ms": 2.577,
+          "p95_ms": 11.404,
+          "p99_ms": 20.948,
+          "max_ms": 38.602
+        },
+        "0x207/0x1 -> 0x207/0x6": {
+          "count": 742,
+          "total_ms": 1913.215,
+          "median_ms": 1.899,
+          "p95_ms": 6.684,
+          "p99_ms": 7.731,
+          "max_ms": 15.551
+        },
+        "0x103 -> 0x104": {
+          "count": 765,
+          "total_ms": 1764.665,
+          "median_ms": 2.045,
+          "p95_ms": 3.244,
+          "p99_ms": 4.341,
+          "max_ms": 7.529
+        },
+        "0x203 -> 0x205": {
+          "count": 368,
+          "total_ms": 1587.358,
+          "median_ms": 4.08,
+          "p95_ms": 6.369,
+          "p99_ms": 9.355,
+          "max_ms": 11.44
+        }
+      },
+      "irq_close_counters": [],
+      "frames": [
+        {
+          "surface": 10,
+          "frames": 6150,
+          "gpu": 6150,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "movement_and_mouse": {
+        "movement": {
+          "before": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "after": [
+            -41.007,
+            68.0,
+            73.16
+          ],
+          "capture": {
+            "file": "after-movement.png",
+            "window": 6291463,
+            "pixels_sha256": "4fd2e989e1d4ebf3e2b8bbff4e6e78a5dcafc57ba99b2f94cbdd72bfbede6217"
+          }
+        },
+        "camera": {
+          "state": {
+            "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+            "fps_line": "0 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 41%",
+            "chunks_line": "C: 371/15000 (s) D: 12, pC: 095, pU: 11, aB: 00",
+            "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+            "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+            "fps": 0,
+            "coords": [
+              -41.007,
+              68.0,
+              83.7
+            ],
+            "camera": [
+              4.8,
+              3.6
+            ],
+            "chunks_visible": 371,
+            "chunk_capacity": 15000,
+            "render_distance": 12,
+            "pending_compiles": 95,
+            "pending_uploads": 11
+          },
+          "delta": [
+            4.800000000000011,
+            3.6
+          ],
+          "virtual_counts": [
+            32,
+            24
+          ],
+          "forward_signs": true,
+          "capture": {
+            "file": "after-mouse.png",
+            "window": 6291463,
+            "pixels_sha256": "99012f575c7a5a7a22076829acaf542c4460d3b88cd03c186551b76fc8c08754"
+          }
+        }
+      },
+      "saved_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_camera": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "host": {
+        "vendor": "Microsoft Corporation",
+        "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+        "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+        "hardware_renderer": true,
+        "context_backend": "SDL2/x11 OpenGL core",
+        "sdl_video_driver": "x11",
+        "requested_sdl_gl_api": "glx",
+        "requested_adapter": "NVIDIA"
+      },
+      "host_poll_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "prepared_img_sha256": "7f9337546bf77912318fcead3bfa8b2d3479e126434644963a68542d86a65677",
+      "boot_binding": {
+        "crc32c": "0xaba3544f",
+        "size": 26154000,
+        "binding_sha256": "a62d437ba90e78b2262e43f2c7f9a850fef75e72a13b1ce77c283350d16232a3"
+      },
+      "guest_files": {
+        "system/kernel.krl": "c9a36f810a0a2c3bbd5bd51fb3deb328938aec8f92f54ccf0193cb3669543e32",
+        "system/mod/graphics.sys": "988f9b684ad613020a81369906aed2203ce9fdee25fee497414f4326c11d4310",
+        "apps/system/login/login.elf": "68f7cc548980c30b7bca3ce6f42675e25220cc3e0dabc4d7aea87308a787fff3",
+        "apps/system/x11/x11.elf": "9946f03f8d834716f8b17c2d11a90d70ede5ec939bc8425cf90d0d919847b1e9",
+        "apps/system/wayland/wayland.elf": "ba668207380b5351296f6315038c7350edd85eab6bee28290d1dc0b17249be51",
+        "apps/system/linux-gui/linux-gui.elf": "cefc697d5d09310ff35711256d5c005d0b68120471565bd72239003c0f1cefa5",
+        "config/graphics/backend.conf": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5",
+        "minecraft-acceptance/game/options.txt": "fbd29e11ee1e15a5644d75f88aa7c39c02d9ddddc59ef0a34f324a652c67ff57",
+        "EFI/BOOT/BOOTX64.EFI": "4e392df38d9af51a3d7ec5f7945dbab2a03308a93861b0a7597c492f9fbfd3b7"
+      },
+      "disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4531679232,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-kw26gvp8/reference.img": 2266750976,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-capture-source.aIvAxLmZ/extracted/minecraft-extracted-z_8ah5hm": 2264928256,
+          "/tmp/xj380-minecraft-control-taddbfwp": 0
+        }
+      }
+    },
+    "candidate": {
+      "eligible": true,
+      "window_seconds": 60.0,
+      "scene_start_ns": 1796403425913495748,
+      "scene_end_ns": 1796403485913495748,
+      "scene_coordinates": [
+        [
+          -41.007,
+          67.0,
+          71.3
+        ]
+      ],
+      "scene_camera": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "f3": {
+        "minimum": 8,
+        "median": 11.0,
+        "maximum": 13,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "f3_samples": [
+        10,
+        11,
+        11,
+        11,
+        10,
+        11,
+        12,
+        11,
+        11,
+        12,
+        11,
+        10,
+        11,
+        11,
+        11,
+        13,
+        8,
+        11,
+        10,
+        9
+      ],
+      "captures": 655,
+      "captures_per_second": 10.917,
+      "capture_intervals_ms": {
+        "count": 654,
+        "p50_ms": 88.312,
+        "p95_ms": 123.993,
+        "p99_ms": 161.99,
+        "max_ms": 188.294
+      },
+      "fenced_command_seconds": 26.207147,
+      "between_fenced_commands_seconds": 33.770854,
+      "major_response_to_command_transitions_ms": {
+        "0x207/0x6 -> 0x207/0x5": {
+          "count": 498,
+          "total_ms": 5502.564,
+          "median_ms": 10.947,
+          "p95_ms": 18.794,
+          "p99_ms": 25.886,
+          "max_ms": 36.504
+        },
+        "0x104 -> 0x207/0x6": {
+          "count": 460,
+          "total_ms": 3491.018,
+          "median_ms": 8.192,
+          "p95_ms": 14.658,
+          "p99_ms": 24.517,
+          "max_ms": 49.335
+        },
+        "0x207/0x5 -> 0x202": {
+          "count": 600,
+          "total_ms": 3424.613,
+          "median_ms": 5.784,
+          "p95_ms": 8.202,
+          "p99_ms": 9.773,
+          "max_ms": 13.236
+        },
+        "0x207/0x6 -> 0x205": {
+          "count": 450,
+          "total_ms": 3321.391,
+          "median_ms": 5.764,
+          "p95_ms": 17.052,
+          "p99_ms": 53.093,
+          "max_ms": 79.471
+        },
+        "0x207/0x1 -> 0x207/0x6": {
+          "count": 804,
+          "total_ms": 2229.418,
+          "median_ms": 2.101,
+          "p95_ms": 6.325,
+          "p99_ms": 8.212,
+          "max_ms": 20.349
+        },
+        "0x207/0x6 -> 0x207/0x6": {
+          "count": 247,
+          "total_ms": 2042.695,
+          "median_ms": 7.128,
+          "p95_ms": 16.897,
+          "p99_ms": 25.893,
+          "max_ms": 78.185
+        },
+        "0x207/0x6 -> 0x207/0x1": {
+          "count": 500,
+          "total_ms": 1885.284,
+          "median_ms": 1.911,
+          "p95_ms": 11.149,
+          "p99_ms": 16.951,
+          "max_ms": 59.983
+        },
+        "0x207/0x5 -> 0x207/0x5": {
+          "count": 646,
+          "total_ms": 1863.637,
+          "median_ms": 2.01,
+          "p95_ms": 6.725,
+          "p99_ms": 7.414,
+          "max_ms": 10.278
+        }
+      },
+      "irq_close_counters": [
+        {
+          "context": 3,
+          "requests": 9,
+          "notifications": 9,
+          "batch_groups": 0,
+          "batch_requests": 0,
+          "close_status": 0,
+          "irq_enabled": 1,
+          "irq_waits": 4,
+          "irq_progress": 3
+        },
+        {
+          "context": 4,
+          "requests": 1,
+          "notifications": 1,
+          "batch_groups": 0,
+          "batch_requests": 0,
+          "close_status": 0,
+          "irq_enabled": 1,
+          "irq_waits": 1,
+          "irq_progress": 1
+        },
+        {
+          "context": 6,
+          "requests": 104966,
+          "notifications": 93403,
+          "batch_groups": 5768,
+          "batch_requests": 17331,
+          "close_status": 0,
+          "irq_enabled": 1,
+          "irq_waits": 53757,
+          "irq_progress": 29721
+        },
+        {
+          "context": 7,
+          "requests": 104987,
+          "notifications": 93424,
+          "batch_groups": 5768,
+          "batch_requests": 17331,
+          "close_status": 0,
+          "irq_enabled": 1,
+          "irq_waits": 53769,
+          "irq_progress": 29729
+        }
+      ],
+      "frames": [
+        {
+          "surface": 10,
+          "frames": 6240,
+          "gpu": 6240,
+          "cpu": 0,
+          "capture_reads": 0
+        }
+      ],
+      "movement_and_mouse": {
+        "movement": {
+          "before": [
+            -41.007,
+            67.0,
+            71.3
+          ],
+          "after": [
+            -41.007,
+            68.0,
+            73.354
+          ],
+          "capture": {
+            "file": "after-movement.png",
+            "window": 6291463,
+            "pixels_sha256": "82e2f1df878982a2a3bc15b56a5d15dbcc3705560b8cd569c84b340fbbd28504"
+          }
+        },
+        "camera": {
+          "state": {
+            "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+            "fps_line": "5 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 81%",
+            "chunks_line": "C: 341/15000 (s) D: 12, pC: 174, pU: 13, aB: 00",
+            "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+            "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+            "fps": 5,
+            "coords": [
+              -41.007,
+              68.0,
+              83.7
+            ],
+            "camera": [
+              4.8,
+              3.6
+            ],
+            "chunks_visible": 341,
+            "chunk_capacity": 15000,
+            "render_distance": 12,
+            "pending_compiles": 174,
+            "pending_uploads": 13
+          },
+          "delta": [
+            4.800000000000011,
+            3.6
+          ],
+          "virtual_counts": [
+            32,
+            24
+          ],
+          "forward_signs": true,
+          "capture": {
+            "file": "after-mouse.png",
+            "window": 6291463,
+            "pixels_sha256": "91b07cb8e0761ebeb8cbbfac55670de6aab5aede3edc7048bb4beafab40e440b"
+          }
+        }
+      },
+      "saved_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_camera": [
+        4.8000006675720215,
+        3.6000003814697266
+      ],
+      "shutdown": {
+        "client_normal_exit": true,
+        "guest_poweroff": true,
+        "readonly_fsck": 0,
+        "qemu_exit": 0,
+        "forced": false,
+        "runner_error": null
+      },
+      "audio_error": true,
+      "host": {
+        "vendor": "Microsoft Corporation",
+        "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+        "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+        "hardware_renderer": true,
+        "context_backend": "SDL2/x11 OpenGL core",
+        "sdl_video_driver": "x11",
+        "requested_sdl_gl_api": "glx",
+        "requested_adapter": "NVIDIA"
+      },
+      "host_poll_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "prepared_img_sha256": "36cea4d49e54c3633b2926f7ce03612457f007fd66a6fed0bcb60361c9e3a036",
+      "boot_binding": {
+        "crc32c": "0xab94485e",
+        "size": 26162256,
+        "binding_sha256": "fffc4d43468531ee6aa8fdb51987414331054709bd81e0c3940f8e0355cc0018"
+      },
+      "guest_files": {
+        "system/kernel.krl": "7fab965e0e991f5539f45d55687547cc826a2058d702d9183e400fc8e2a36898",
+        "system/mod/graphics.sys": "759cd20796db0465c13d18f29b33745efa103853614bc79f37af1955360fdc04",
+        "apps/system/login/login.elf": "68f7cc548980c30b7bca3ce6f42675e25220cc3e0dabc4d7aea87308a787fff3",
+        "apps/system/x11/x11.elf": "9946f03f8d834716f8b17c2d11a90d70ede5ec939bc8425cf90d0d919847b1e9",
+        "apps/system/wayland/wayland.elf": "ba668207380b5351296f6315038c7350edd85eab6bee28290d1dc0b17249be51",
+        "apps/system/linux-gui/linux-gui.elf": "cefc697d5d09310ff35711256d5c005d0b68120471565bd72239003c0f1cefa5",
+        "config/graphics/backend.conf": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5",
+        "minecraft-acceptance/game/options.txt": "fbd29e11ee1e15a5644d75f88aa7c39c02d9ddddc59ef0a34f324a652c67ff57",
+        "EFI/BOOT/BOOTX64.EFI": "4e392df38d9af51a3d7ec5f7945dbab2a03308a93861b0a7597c492f9fbfd3b7"
+      },
+      "disk_cleanup": {
+        "stopped": true,
+        "released_bytes": 4929187840,
+        "removed": {
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-kw26gvp8/candidate.img": 2664259584,
+          "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-capture-source.aIvAxLmZ/extracted/minecraft-extracted-h3wm8h3p": 2264928256,
+          "/tmp/xj380-minecraft-control-kq9va6e3": 0
+        }
+      }
+    }
+  },
+  "tested_intel_hd_520": false,
+  "disposition": "Keep as a negative performance experiment. The prior synchronous G2D completion candidate with GPU control queue polling remains the baseline.",
+  "polling_baseline_commit": "2967f4bc67cd2f4086c4475949d727ba1b1c7a86",
+  "irq_watchdog_ns": 100000,
+  "host_renderer_poll_ns": 1000000,
+  "verified_input_count": 1649,
+  "irq_close_counters_cover_entire_run": true,
+  "host_fixture": {
+    "test": "test_virtio_reset_and_restart_ownership",
+    "passed": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ],
+    "cases": [
+      "MSI-X unmask rollback",
+      "early completion",
+      "missing or late notification",
+      "finite timeout",
+      "reset quarantine"
+    ]
+  },
+  "per_frame_app_submit_profile": {
+    "reference": {
+      "app_context": "0x6",
+      "app_submission_bands": {
+        "at_least_256_KiB": {
+          "count": 762,
+          "total_ms": 16244.576,
+          "median_ms": 13.499,
+          "p95_ms": 41.073
+        },
+        "below_16_KiB": {
+          "count": 762,
+          "total_ms": 358.061,
+          "median_ms": 0.451,
+          "p95_ms": 0.679
+        },
+        "below_256_KiB": {
+          "count": 762,
+          "total_ms": 6001.788,
+          "median_ms": 7.296,
+          "p95_ms": 11.142
+        }
+      },
+      "app_fence_observation_ms_per_capture_median": 21.358,
+      "capture_p95_sample_count": 39,
+      "capture_p95_elapsed_median_ms": 115.561,
+      "capture_p95_app_fence_overlap_median_ms": 51.277,
+      "capture_p95_other_elapsed_median_ms": 64.67
+    },
+    "candidate": {
+      "app_context": "0x6",
+      "app_submission_bands": {
+        "at_least_256_KiB": {
+          "count": 654,
+          "total_ms": 15536.647,
+          "median_ms": 13.841,
+          "p95_ms": 41.412
+        },
+        "below_16_KiB": {
+          "count": 654,
+          "total_ms": 327.591,
+          "median_ms": 0.446,
+          "p95_ms": 0.854
+        },
+        "below_256_KiB": {
+          "count": 654,
+          "total_ms": 5059.006,
+          "median_ms": 7.126,
+          "p95_ms": 10.675
+        }
+      },
+      "app_fence_observation_ms_per_capture_median": 22.105,
+      "capture_p95_sample_count": 33,
+      "capture_p95_elapsed_median_ms": 140.825,
+      "capture_p95_app_fence_overlap_median_ms": 50.424,
+      "capture_p95_other_elapsed_median_ms": 95.412
+    }
+  },
+  "direct_wayland_preflight": {
+    "scope": "Static protocol inventory and the GLFW binary from the sealed image inputs",
+    "glfw_sha256": "9762f406ad6336156d52e4313ac3cc84b8dfe37be91385fa73f747f3b91b87b8",
+    "glfw_version": "3.4.0 Wayland X11 GLX Null EGL OSMesa monotonic shared",
+    "glfw_compiled_wayland": true,
+    "glfw_compiled_x11": true,
+    "server_global_definition_versions": {
+      "xdg_wm_base": 1,
+      "zwp_linux_dmabuf_v1": 3,
+      "wl_drm": 2,
+      "zwp_relative_pointer_manager_v1": 1,
+      "zwp_pointer_constraints_v1": 1
+    },
+    "direct_glfw_egl_connection_in_xj380_verified": false
+  },
+  "raw_observations": "out/mesa-virtio-irq-20261205",
+  "new_module_exports": [
+    "gpu_reserve_virtio_queue_irq",
+    "gpu_wait_virtio_queue_irq"
+  ]
+}

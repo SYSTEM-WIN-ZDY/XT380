@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "クリア",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "XML を入力し、Enter または「解析」を押してください。[+]/[-] をクリックして折りたたみます。",
+  "xmlviewer.ui.input_cleared": "入力をクリアしました",
+  "xmlviewer.ui.input_is_empty": "入力が空です",
+  "xmlviewer.ui.parse": "解析",
+  "xmlviewer.ui.parse_failed_code": "解析失敗、code=%d",
+  "xmlviewer.ui.parse_ok_lines": "解析成功、行数=%d",
+  "xmlviewer.ui.ready": "準備完了",
+  "xmlviewer.ui.xml_viewer": "XML ビューアー"
+}

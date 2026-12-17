@@ -1,0 +1,8 @@
+{
+    global:
+        dlmain;
+        xj380_gpu_bind_host;
+        extern "C++" { gpu::*; };
+    local:
+        *;
+};

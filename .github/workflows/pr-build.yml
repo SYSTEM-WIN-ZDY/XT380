@@ -1,0 +1,207 @@
+name: PR Build Check
+
+on:
+  pull_request:
+    branches:
+      - "**"
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run regression tests, including the slow ext4 crash matrix
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ninja-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04 ships compiler-rt builtins in the Clang common package.
+          - os: ubuntu-22.04
+            clang_builtins_package: libclang-common-14-dev
+          - os: ubuntu-24.04
+            clang_builtins_package: libclang-rt-18-dev
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            clang \
+            "${{ matrix.clang_builtins_package }}" \
+            lld \
+            nasm \
+            ninja-build \
+            zstd \
+            curl \
+            mtools \
+            dosfstools \
+            gdisk \
+            e2fsprogs \
+            qemu-system-x86 \
+            qemu-utils \
+            xorriso \
+            python3-venv \
+            gcc-mingw-w64-x86-64
+          python3 -m venv .venv
+          . .venv/bin/activate
+          python3 -m pip install --upgrade pip
+          python3 -m pip install kconfiglib
+          rustup target add x86_64-unknown-none
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Test clang builtins discovery
+        if: github.event_name == 'workflow_dispatch' && inputs.run_tests
+        run: python3 -m unittest discover -s tests -p test_browser_builtins.py -v
+
+      - name: Resolve clang builtins path
+        id: builtins
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="$(python3 tools/ninja_build.py browser-builtins)"
+          echo "Using clang builtins: ${path}"
+          echo "path=${path}" >> "${GITHUB_OUTPUT}"
+
+      - name: Generate Ninja graph
+        run: |
+          python3 tools/gen_ninja.py --out build.ninja
+
+      - name: Check native ISO 9660 reader and source inventory
+        run: |
+          python3 -m unittest discover -s tests -p 'test_iso9660*.py' -v
+
+      - name: Check shell ABI and locked runtime regressions
+        run: |
+          python3 OpenXJ380/tools/check_ide_sources.py
+          python3 -m unittest discover -s tests -p test_newfstatat.py -v
+          python3 -m unittest discover -s tests -p test_terminal_runtime.py -v
+          python3 -m unittest discover -s tests -p test_linux_abi.py -v
+          python3 -m unittest discover -s tests -p 'test_wine_*.py' -v
+          python3 -m unittest discover -s tests -p test_executable_launch.py -v
+          python3 -m unittest discover -s tests -p test_keyboard_shortcuts.py -v
+          python3 -m unittest discover -s tests -p test_xhci_keyboard_queue.py -v
+          python3 -m unittest discover -s tests -p test_x11_popup.py -v
+          python3 -m unittest discover -s tests -p test_jdk_runtime.py -v
+          python3 -m unittest discover -s tests -p test_jdk_qemu.py -v
+          python3 -m unittest discover -s tests -p test_busyterm_shell.py -v
+          python3 -m unittest discover -s tests -p test_fd_lifetime.py -v
+          python3 -m unittest discover -s tests -p test_pci_exports.py -v
+          python3 -m unittest discover -s tests -p 'test_ide*.py' -v
+          python3 -m unittest discover -s tests -p test_linux_trace.py -v
+          python3 -m unittest discover -s tests -p test_disk_image.py -v
+          python3 -m unittest discover -s user/browser/tests -p test_static_unwind.py -v
+
+      - name: Verify native ext4 source policy and storage behavior
+        if: github.event_name == 'workflow_dispatch' && inputs.run_tests
+        run: |
+          python3 OpenXJ380/tools/check_ext4_sources.py --root OpenXJ380
+          python3 -m unittest discover -s tests -p test_ext4_source_policy.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4.py -v
+          python3 -m unittest discover -s tests -p test_vfs_readonly.py -v
+          python3 -m unittest discover -s tests -p test_vfs_mount_errors.py -v
+          python3 -m unittest discover -s tests -p test_vfs_legacy_unmount.py -v
+          python3 -m unittest discover -s tests -p test_fat32_image_geometry.py -v
+          python3 -m unittest discover -s tests -p test_boot_memory.py -v
+          python3 -m unittest discover -s tests -p test_installer_boot_proof.py -v
+          python3 -m unittest discover -s tests -p test_block_source.py -v
+          python3 -m unittest discover -s tests -p test_installer_loader.py -v
+          python3 -m unittest discover -s tests -p test_installer_build_profile.py -v
+          python3 -m unittest discover -s tests -p test_installer_entry_gates.py -v
+          python3 -m unittest discover -s tests -p test_installer_session_runtime.py -v
+          python3 -m unittest discover -s tests -p test_installer_source_lifetime.py -v
+          python3 -m unittest discover -s tests -p test_installer_jobs.py -v
+          python3 -m unittest discover -s tests -p test_installer_native_service.py -v
+          python3 -m unittest discover -s tests -p test_installer_native_ui.py -v
+          python3 -m unittest discover -s tests -p test_installer_native_runner.py -v
+          python3 -m unittest discover -s tests -p test_installer_managed_root.py -v
+          python3 -m unittest discover -s tests -p test_kernel_worker.py -v
+          python3 -m unittest discover -s tests -p test_installer_private_root.py -v
+          python3 -m unittest discover -s tests -p test_installer_package.py -v
+          python3 -m unittest discover -s tests -p test_installer_package_consumers.py -v
+          python3 -m unittest discover -s tests -p test_installer_gpt.py -v
+          python3 -m unittest discover -s tests -p test_installer_disk_layout.py -v
+          python3 -m unittest discover -s tests -p test_installer_esp.py -v
+          python3 -m unittest discover -s tests -p test_installer_esp_verify.py -v
+          python3 -m unittest discover -s tests -p test_installer_ext4_verify.py -v
+          python3 -m unittest discover -s tests -p test_installer_factory.py -v
+          python3 -m unittest discover -s tests -p test_ahci_flush.py -v
+          python3 -m unittest discover -s tests -p test_ahci_capacity.py -v
+          python3 -m unittest discover -s tests -p test_hpet_counter.py -v
+          python3 -m unittest discover -s tests -p test_nvme_flush.py -v
+          python3 -m unittest discover -s tests -p test_native_journal.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_write.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_format.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_large_format.py -v
+          python3 -m unittest discover -s tests -p test_ext4_sparse_device.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_large.py -v
+          python3 -m unittest discover -s tests -p test_ext4_format_adapter.py -v
+          python3 -m unittest discover -s tests -p test_installer_ext4_import.py -v
+          python3 -m unittest discover -s tests -p test_ext4_build_adapter.py -v
+          python3 -m unittest discover -s tests -p test_block_access.py -v
+          python3 -m unittest discover -s tests -p test_block_access_glue.py -v
+          python3 -m unittest discover -s tests -p test_fatfs_guard_recovery.py -v
+          python3 -m unittest discover -s tests -p test_ext4_write_bounds.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_mutations.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_namespace.py -v
+          python3 -m unittest discover -s tests -p test_ext4_directory_hash.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_directory_index.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_mapping.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_attributes.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_xattr.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_xattr_census.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_orphan.py -v
+          python3 -m unittest discover -s tests -p test_native_ext4_orphan_delete.py -v
+          python3 -m unittest discover -s tests -p test_ext4_cache_refresh.py -v
+          python3 -m unittest discover -s tests -p test_ext4_guard_recovery.py -v
+          python3 -m unittest discover -s tests -p test_boot_root_binding.py -v
+          python3 -m unittest discover -s tests -p test_bound_root_selection.py -v
+          python3 -m unittest discover -s tests -p test_vfs_root_graft.py -v
+          python3 -m unittest discover -s tests -p test_ext4_root_validation.py -v
+          python3 -m unittest discover -s tests -p test_hybrid_root_binding.py -v
+          python3 -m unittest discover -s tests -p test_provider_staging.py -v
+          python3 -m unittest discover -s tests -p test_fd_lifetime.py -v
+          python3 -m unittest discover -s tests -p test_procfs_lifetime.py -v
+          python3 -m unittest discover -s tests -p test_process_exit_lifetime.py -v
+          python3 -m unittest discover -s tests -p test_scheduler_references.py -v
+          python3 -m unittest discover -s tests -p test_recoverable_mutex.py -v
+          python3 -m unittest discover -s tests -p test_syscall_rename.py -v
+          python3 -m unittest discover -s tests -p test_syscall_xattr.py -v
+          python3 -m unittest discover -s tests -p test_syscall_metadata.py -v
+          python3 -m unittest discover -s tests -p test_ext4_attribute_policy.py -v
+          python3 -m unittest discover -s tests -p test_permission_create_anchors.py -v
+          python3 -m unittest discover -s tests -p test_special_permissions.py -v
+          python3 -m unittest discover -s tests -p test_settings_reads.py -v
+          python3 -m unittest discover -s tests -p test_settings_notice.py -v
+
+      - name: Check bootstrap tools
+        run: |
+          BROWSER_BUILTINS="${{ steps.builtins.outputs.path }}" ./ninja -f build.ninja check.tools
+
+      - name: Build
+        run: |
+          BROWSER_BUILTINS="${{ steps.builtins.outputs.path }}" ./ninja -f build.ninja -j"$(nproc)" all
+
+      - name: Verify production busyterm sessions in QEMU
+        run: |
+          python3 tools/terminal_runtime.py fetch
+          python3 tests/run_busyterm_qemu.py --artifact-dir out/busyterm-regression

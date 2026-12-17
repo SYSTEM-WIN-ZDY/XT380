@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "profile": "minecraft-1.20.4-lwjgl",
+  "architecture": "x86_64",
+  "version": "3.3.2",
+  "minecraft_version": "1.20.4",
+  "metadata": {
+    "archive": "1.20.4.json",
+    "url": "https://piston-meta.mojang.com/v1/packages/417a1afaf3fc8a3c35e573e9d3c76a90a7fc7330/1.20.4.json",
+    "sha1": "417a1afaf3fc8a3c35e573e9d3c76a90a7fc7330",
+    "sha256": "bb3e1e8935d115e6450664613a3a7d9cd1c89f6fcf9c34c84f324e825cd413f6",
+    "size": 35078
+  },
+  "base_glx_lock_sha256": "cfdd20fc11acce55ef5670f4e35dffa3f5057e5907b9f2cfde10c6fe1d892224",
+  "wayland": {
+    "xkbcommon": {
+      "name": "libxkbcommon",
+      "archive": "libxkbcommon-1.13.2_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/libxkbcommon-1.13.2_1.x86_64.xbps",
+      "sha256": "91ec9b225d761308abd6837a024a5c98b659e7703fce95989bb6fd0469f0f320",
+      "source_revision": "libxkbcommon:79ec2a69b515",
+      "license_choice": "MIT"
+    },
+    "libraries": {
+      "libwayland-cursor.so.0": {
+        "package": "wayland",
+        "member": "./usr/lib/libwayland-cursor.so.0.26.0",
+        "sha256": "f1f046abb1eff5da8670d764739032c437aa7cd6aa217afdc8af3ebb55ee5ca0",
+        "needed": ["libwayland-client.so.0", "libc.so.6"]
+      },
+      "libxkbcommon.so.0": {
+        "package": "libxkbcommon",
+        "member": "./usr/lib/libxkbcommon.so.0.13.2",
+        "sha256": "51e8e151fbbbf18b8fc5ba87556ae002388cf71af431524253c99322ad87c655",
+        "needed": ["libc.so.6"]
+      }
+    },
+    "notice": {
+      "package": "libxkbcommon",
+      "member": "./usr/share/licenses/libxkbcommon/LICENSE",
+      "sha256": "967e97b28658f0037bbe164a237bdfb0c3ec790e67f6c29372ea5b09306f61f3"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "org/lwjgl/lwjgl-glfw/3.3.2/lwjgl-glfw-3.3.2.jar",
+      "sha1": "757920418805fb90bfebb3d46b1d9e7669fca2eb",
+      "size": 135828,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-glfw/3.3.2/lwjgl-glfw-3.3.2.jar",
+      "archive": "lwjgl-glfw-3.3.2.jar",
+      "sha256": "29f2fff9dfa7247bde7abc20c3e074d2384dbdd64ffbea172c86a392000f8b48",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.3.2"
+    },
+    {
+      "path": "org/lwjgl/lwjgl-glfw/3.3.2/lwjgl-glfw-3.3.2-natives-linux.jar",
+      "sha1": "0766bb0e8e829598b1c8052fd8173c62af741c52",
+      "size": 115553,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-glfw/3.3.2/lwjgl-glfw-3.3.2-natives-linux.jar",
+      "archive": "lwjgl-glfw-3.3.2-natives-linux.jar",
+      "sha256": "2a65e24cf41e120a66296c05092774d5864fbf8df05d6759085df2ce5c037794",
+      "coordinate": "org.lwjgl:lwjgl-glfw:3.3.2:natives-linux"
+    },
+    {
+      "path": "org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2.jar",
+      "sha1": "ee8e95be0b438602038bc1f02dc5e3d011b1b216",
+      "size": 928871,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2.jar",
+      "archive": "lwjgl-opengl-3.3.2.jar",
+      "sha256": "0ebaaf92d306c946ce9d3db25496b9068b7aab782b15966be2544b6a24838038",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.3.2"
+    },
+    {
+      "path": "org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-linux.jar",
+      "sha1": "b8368430ef0d91a5acbc6fbfa47b20c3ec083aec",
+      "size": 80464,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-linux.jar",
+      "archive": "lwjgl-opengl-3.3.2-natives-linux.jar",
+      "sha256": "8956bca64d2851dc14ec6bfbfc55ce35fdff89270b5f2a3c9f70aea77f6d1e17",
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.3.2:natives-linux"
+    },
+    {
+      "path": "org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2.jar",
+      "sha1": "4421d94af68e35dcaa31737a6fc59136a1e61b94",
+      "size": 786196,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2.jar",
+      "archive": "lwjgl-3.3.2.jar",
+      "sha256": "f8016606e74f3cafd63eae07b1331f903f999c9f40726c838399a144c3809217",
+      "coordinate": "org.lwjgl:lwjgl:3.3.2"
+    },
+    {
+      "path": "org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-linux.jar",
+      "sha1": "767684973f259d97e7dc66a125eb153986f177e7",
+      "size": 114144,
+      "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-linux.jar",
+      "archive": "lwjgl-3.3.2-natives-linux.jar",
+      "sha256": "89f53089a5f8a983db25140a1c94c72fe2a8f56feb6ddb597f55b8329ce5b400",
+      "coordinate": "org.lwjgl:lwjgl:3.3.2:natives-linux"
+    }
+  ],
+  "files": {
+    "usr/share/java/lwjgl/3.3.2/lwjgl-glfw-3.3.2.jar": {
+      "archive": "lwjgl-glfw-3.3.2.jar",
+      "sha256": "29f2fff9dfa7247bde7abc20c3e074d2384dbdd64ffbea172c86a392000f8b48",
+      "size": 135828
+    },
+    "usr/share/java/lwjgl/3.3.2/lwjgl-glfw-3.3.2-natives-linux.jar": {
+      "archive": "lwjgl-glfw-3.3.2-natives-linux.jar",
+      "sha256": "2a65e24cf41e120a66296c05092774d5864fbf8df05d6759085df2ce5c037794",
+      "size": 115553
+    },
+    "usr/lib/lwjgl/3.3.2/libglfw.so": {
+      "archive": "lwjgl-glfw-3.3.2-natives-linux.jar",
+      "member": "linux/x64/org/lwjgl/glfw/libglfw.so",
+      "sha256": "9762f406ad6336156d52e4313ac3cc84b8dfe37be91385fa73f747f3b91b87b8",
+      "size": 411696,
+      "soname": "libglfw.so.3",
+      "needed": [
+        "librt.so.1",
+        "libm.so.6",
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "native_git_commit": "9a87635686c7fcb63ca63149c5b179b85a53a725"
+    },
+    "usr/share/java/lwjgl/3.3.2/lwjgl-opengl-3.3.2.jar": {
+      "archive": "lwjgl-opengl-3.3.2.jar",
+      "sha256": "0ebaaf92d306c946ce9d3db25496b9068b7aab782b15966be2544b6a24838038",
+      "size": 928871
+    },
+    "usr/share/java/lwjgl/3.3.2/lwjgl-opengl-3.3.2-natives-linux.jar": {
+      "archive": "lwjgl-opengl-3.3.2-natives-linux.jar",
+      "sha256": "8956bca64d2851dc14ec6bfbfc55ce35fdff89270b5f2a3c9f70aea77f6d1e17",
+      "size": 80464
+    },
+    "usr/lib/lwjgl/3.3.2/liblwjgl_opengl.so": {
+      "archive": "lwjgl-opengl-3.3.2-natives-linux.jar",
+      "member": "linux/x64/org/lwjgl/opengl/liblwjgl_opengl.so",
+      "sha256": "db299a8336fadb6c9be27a55d3ff17d9c2c2f683b7947f0cb988185db1ca1298",
+      "size": 358280,
+      "soname": null,
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ]
+    },
+    "usr/share/java/lwjgl/3.3.2/lwjgl-3.3.2.jar": {
+      "archive": "lwjgl-3.3.2.jar",
+      "sha256": "f8016606e74f3cafd63eae07b1331f903f999c9f40726c838399a144c3809217",
+      "size": 786196
+    },
+    "usr/share/java/lwjgl/3.3.2/lwjgl-3.3.2-natives-linux.jar": {
+      "archive": "lwjgl-3.3.2-natives-linux.jar",
+      "sha256": "89f53089a5f8a983db25140a1c94c72fe2a8f56feb6ddb597f55b8329ce5b400",
+      "size": 114144
+    },
+    "usr/lib/lwjgl/3.3.2/liblwjgl.so": {
+      "archive": "lwjgl-3.3.2-natives-linux.jar",
+      "member": "linux/x64/org/lwjgl/liblwjgl.so",
+      "sha256": "ab597abb3c21fe51f2f0cc41a2ad9d56f8c8bafb204d12bd0ab90606fb2498ad",
+      "size": 473768,
+      "soname": null,
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "native_git_commit": "4f9767cd5eb87c0e682ec5107b3601bc409d93a9"
+    }
+  },
+  "source_reviews": [
+    {
+      "archive": "lwjgl-3.3.2-source.tar.gz",
+      "url": "https://codeload.github.com/LWJGL/lwjgl3/tar.gz/refs/tags/3.3.2",
+      "sha256": "771d2991d32a07449cc25130989974f9891615af91b509d7a572bce66a32b8cc",
+      "notices": [
+        {
+          "member": "lwjgl3-3.3.2/LICENSE.md",
+          "destination": "lwjgl3-3.3.2/LICENSE.md",
+          "sha256": "4c2f770897d0cfda4d9a65bb4d6d6983dccfd57d4c7eb74ea5ded0762cbc0e75"
+        },
+        {
+          "member": "lwjgl3-3.3.2/modules/lwjgl/core/libffi_license.txt",
+          "destination": "lwjgl3-3.3.2/modules/lwjgl/core/libffi_license.txt",
+          "sha256": "d66f6a020ebb611afe64b93270d447aa32a9345d2d3a43d296493e9806b944f8"
+        },
+        {
+          "member": "lwjgl3-3.3.2/modules/lwjgl/core/liburing_license.txt",
+          "destination": "lwjgl3-3.3.2/modules/lwjgl/core/liburing_license.txt",
+          "sha256": "1ec30e534aecb8eef3439fe3e36b20be20461bb758ca85107602fdaa3e23d274"
+        },
+        {
+          "member": "lwjgl3-3.3.2/modules/lwjgl/opengl/khronos_license.txt",
+          "destination": "lwjgl3-3.3.2/modules/lwjgl/opengl/khronos_license.txt",
+          "sha256": "f3857759226191860119a14e6cc0420df506c10a5c1b6b2ff8abc8f8d31920fb"
+        }
+      ]
+    },
+    {
+      "archive": "glfw-9a87635686c7fcb63ca63149c5b179b85a53a725.tar.gz",
+      "url": "https://codeload.github.com/glfw/glfw/tar.gz/9a87635686c7fcb63ca63149c5b179b85a53a725",
+      "sha256": "e524f25a04bc5adb8ad9fb0e62494694e51d211e713acd53048173efeace6535",
+      "notices": [
+        {
+          "member": "glfw-9a87635686c7fcb63ca63149c5b179b85a53a725/LICENSE.md",
+          "destination": "glfw-9a87635686c7fcb63ca63149c5b179b85a53a725/LICENSE.md",
+          "sha256": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462"
+        }
+      ]
+    }
+  ],
+  "standalone_notices": [],
+  "roots": [
+    "/usr/lib/lwjgl/3.3.2/libglfw.so",
+    "/usr/lib/lwjgl/3.3.2/liblwjgl_opengl.so",
+    "/usr/lib/lwjgl/3.3.2/liblwjgl.so"
+  ],
+  "required_notices": [
+    "upstream/lwjgl3-3.3.2/LICENSE.md",
+    "upstream/lwjgl3-3.3.2/modules/lwjgl/core/libffi_license.txt",
+    "upstream/lwjgl3-3.3.2/modules/lwjgl/core/liburing_license.txt",
+    "upstream/lwjgl3-3.3.2/modules/lwjgl/opengl/khronos_license.txt",
+    "upstream/glfw-9a87635686c7fcb63ca63149c5b179b85a53a725/LICENSE.md"
+  ],
+  "license_choices": {
+    "lwjgl": "BSD-3-Clause",
+    "glfw": "Zlib",
+    "libffi": "MIT",
+    "liburing": "MIT",
+    "khronos_headers": "MIT"
+  }
+}

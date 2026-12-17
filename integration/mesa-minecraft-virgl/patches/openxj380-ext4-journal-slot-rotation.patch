@@ -1,0 +1,158 @@
+diff --git a/driver/fs/ext4/SOURCE.json b/driver/fs/ext4/SOURCE.json
+--- a/driver/fs/ext4/SOURCE.json
++++ b/driver/fs/ext4/SOURCE.json
+@@ -57,12 +57,12 @@
+     },
+     {
+       "path": "journal.cpp",
+-      "sha256": "7ec70125e9fef4a85a5c5617a30049b3d2df6156f7c0c4fabdbfd7ca733a50f3",
++      "sha256": "96f6e02bb67bf65fae85ea72c0fa2573294352aa00ab26208374ba91e2467269",
+       "spdx": "Apache-2.0"
+     },
+     {
+       "path": "journal.h",
+-      "sha256": "a35915adcd9f5ce46053d864a58ba221f1cfe44de77a85749b07e9b4c05fb133",
++      "sha256": "98eaf0a6c3a46f3b4418113558d32abe17e09511eda9bec54efbc8eeaf776463",
+       "spdx": "Apache-2.0"
+     },
+     {
+diff --git a/driver/fs/ext4/journal.cpp b/driver/fs/ext4/journal.cpp
+--- a/driver/fs/ext4/journal.cpp
++++ b/driver/fs/ext4/journal.cpp
+@@ -153,7 +153,7 @@
+     {
+         auto target = [&](unsigned index) -> uint64_t
+         {
+-            return log ? mapping_[advance(first_, index + 1)] : updates[index].block;
++            return log ? mapping_[advance(start_, index + 1)] : updates[index].block;
+         };
+         uint64_t physical = target(first);
+         unsigned run = 1;
+@@ -272,7 +272,7 @@
+ {
+     ready_ = failed_ = false;
+     checkpoint_clear_pending_ = false;
+-    start_ = sequence_ = first_ = maximum_ = 0;
++    start_ = sequence_ = first_ = maximum_ = next_start_ = 0;
+     checksum_version_ = 0;
+     wide_ = false;
+     if (!device.read || !device.write || !device.flush || !device.map ||
+@@ -334,6 +334,10 @@
+     sequence_ = big32(super_ + 0x18);
+     if (!first_ || first_ >= maximum_ || maximum_ - first_ < device_.maximum_updates + 2 ||
+         (start_ && (start_ < first_ || start_ >= maximum_))) return -EUCLEAN;
++    // Each slot must hold a descriptor, all images, a commit and a zero terminator.
++    const uint32_t slot_blocks = device_.maximum_updates + 3;
++    if (device_.defer_checkpoint_clear && maximum_ - first_ >= 2 * slot_blocks)
++        next_start_ = first_;
+     wide_ = (incompatible & 2) != 0;
+     checksum_seed_ = crc32c(0xffffffffU, device_.uuid, 16);
+     ready_ = true;
+@@ -348,7 +352,8 @@
+     // Deferred clearing is valid only after a durable home checkpoint. The
+     // old on-disk anchor still names a complete transaction, so replay after a
+     // crash is idempotent. sync() publishes this cached empty superblock;
+-    // another commit publishes its new sequence before reusing any log blocks.
++    // the next commit either prepares a disjoint slot or publishes its new
++    // sequence before reusing these blocks.
+     int result = defer ? 0 : store(mapping_[0], super_);
+     if (!result && !defer) result = barrier();
+     if (!result)
+@@ -398,24 +403,32 @@
+         if (!device_.validate_transaction(device_.context, transaction)) return failed_ ? -EIO : -EOPNOTSUPP;
+     }
+     uint8_t block[4096];
+-    // Persist the log anchor before any transaction records. The filesystem
+-    // caller must already have persisted its RECOVER bit before calling us.
+-    start_ = first_;
++    // The filesystem caller has already persisted its RECOVER bit.
++    const bool rotate = next_start_ != 0;
++    const uint32_t slot = rotate ? next_start_ : first_;
++    start_ = slot;
++    const uint32_t commit_block = advance(start_, count + 1);
+     put32(super_ + 0x1c, start_);
+     seal_super();
+     checkpoint_clear_pending_ = false;
+-    int result = store(mapping_[0], super_);
+-    if (!result) result = barrier();
+-    // Invalidate the future commit slot before publishing a new descriptor.
+-    // Otherwise a shorter transaction could mistake old data or an old commit
+-    // for this transaction's completion after a crash.
+-    if (!result)
+-    {
+-        zero(block, device_.block_size);
+-        result = store(mapping_[advance(first_, count + 1)], block);
+-    }
+-    if (!result) result = barrier();
++    int result = 0;
++    if (!rotate)
++    {
++        // Reusing a single slot requires making the old anchor obsolete first.
++        result = store(mapping_[0], super_);
++        if (!result) result = barrier();
++        if (result) return result;
++    }
++
++    // Zero the commit block before a descriptor can be replayed. In a disjoint
++    // slot, the old anchor stays valid while we prepare the new one. Its zero
++    // terminator stops replay even when the following slot is already written.
+     zero(block, device_.block_size);
++    result = store(mapping_[commit_block], block);
++    if (!result && rotate) result = store(mapping_[advance(commit_block, 1)], block);
++    if (!result && !rotate) result = barrier();
++    if (result) return result;
++
+     header(block, kDescriptor, sequence_);
+     uint32_t position = 12;
+     uint8_t encoded_sequence[4];
+@@ -463,20 +476,25 @@
+         }
+     }
+     if (checksum_version_) seal_block(block, device_.block_size - 4);
+-    if (!result) result = store(mapping_[first_], block);
++    result = store(mapping_[start_], block);
+     if (!result) result = write_updates(updates, count, true, block);
+     if (!result) result = barrier();
++    // From here the new images and the invalid commit block are both durable.
++    // Publishing the anchor and commit in either persistence order is safe.
++    if (!result && rotate) result = store(mapping_[0], super_);
+     if (!result)
+     {
+         zero(block, device_.block_size);
+         header(block, kCommit, sequence_);
+         if (checksum_version_) seal_block(block, 16);
+-        result = store(mapping_[advance(first_, count + 1)], block);
++        result = store(mapping_[commit_block], block);
+     }
+     if (!result) result = barrier();
+     if (!result) result = write_updates(updates, count, false, block);
+     if (!result) result = barrier();
+     if (!result) result = clear(device_.defer_checkpoint_clear);
++    if (!result && rotate)
++        next_start_ = slot == first_ ? first_ + device_.maximum_updates + 3 : first_;
+     if (!result && device_.performance)
+     {
+         auto &performance = *device_.performance;
+diff --git a/driver/fs/ext4/journal.h b/driver/fs/ext4/journal.h
+--- a/driver/fs/ext4/journal.h
++++ b/driver/fs/ext4/journal.h
+@@ -79,8 +79,9 @@
+     // Zero-initialize the aggregate; sessions also live in calloc-owned storage.
+     Performance *performance;
+     // The home checkpoint is still flushed before commit returns. A guarded
+-    // WriteSession may retain its replayable log until sync or the next commit,
+-    // avoiding a separate journal-superblock clear after every small write.
++    // WriteSession may retain its replayable log until sync or the next commit.
++    // With room for two transactions, the writer prepares the next slot before
++    // switching the log anchor.
+     bool defer_checkpoint_clear;
+ };
+
+@@ -130,6 +131,7 @@
+     uint32_t maximum_;
+     uint32_t start_;
+     uint32_t sequence_;
++    uint32_t next_start_;
+     bool wide_;
+     uint8_t checksum_version_;
+     uint32_t checksum_seed_;

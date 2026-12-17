@@ -1,0 +1,11 @@
+{
+  "dock.topbar.about": "このシステムについて",
+  "dock.topbar.files": "ファイル",
+  "dock.topbar.settings": "設定",
+  "dock.topbar.tasks": "タスク",
+  "dock.topbar.terminal": "端末",
+  "dock.ui.dock": "Dock",
+  "dock.ui.refresh": "更新",
+  "dock.ui.restart": "再起動",
+  "dock.ui.shut_down": "シャットダウン"
+}

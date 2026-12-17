@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "無法開啟資料夾",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "選擇位置後可輸入檔案名稱儲存",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "連按兩下資料夾可進入，按一下檔案可選取",
+  "filedlg.status.enter_a_file_name": "請輸入檔案名稱",
+  "filedlg.status.select_a_file": "請選取檔案",
+  "filedlg.ui.cancel": "取消",
+  "filedlg.ui.dir": "[目錄]",
+  "filedlg.ui.file_name": "檔案名稱:",
+  "filedlg.ui.open": "開啟",
+  "filedlg.ui.save": "儲存",
+  "filedlg.ui.save_file": "儲存檔案",
+  "filedlg.ui.select_file": "選取檔案",
+  "filedlg.ui.selected": "已選取:",
+  "filedlg.ui.up": "上一層"
+}

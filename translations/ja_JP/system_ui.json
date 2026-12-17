@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "ファイル",
+  "system_ui.settings": "設定",
+  "system_ui.terminal": "端末",
+  "system_ui.processes": "プロセス",
+  "system_ui.about": "このシステムについて",
+  "system_ui.reboot": "再起動",
+  "system_ui.shutdown": "シャットダウン",
+  "system_ui.refresh": "更新",
+  "system_ui.restore": "元に戻す",
+  "system_ui.minimize": "最小化",
+  "system_ui.maximize": "最大化",
+  "system_ui.close": "閉じる",
+  "system_ui.switch_window": "ウィンドウを切り替え",
+  "system_ui.untitled_window": "ウィンドウ"
+}

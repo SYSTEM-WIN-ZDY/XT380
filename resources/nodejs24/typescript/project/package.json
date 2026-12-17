@@ -1,0 +1,23 @@
+{
+  "name": "xj380-typescript-task-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --pretty false",
+    "test": "node --test --test-reporter=tap dist/test/*.test.js",
+    "start": "node dist/src/server.js",
+    "neutrino": "neutrino",
+    "neutrino:web": "neutrino web --no-tray",
+    "neutrino:serve": "neutrino background run --no-tray"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "@xingjisoft/neutrino": "0.7.0",
+    "typescript": "5.9.3"
+  }
+}

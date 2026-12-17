@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "檔案",
+  "system_ui.settings": "設定",
+  "system_ui.terminal": "終端機",
+  "system_ui.processes": "行程",
+  "system_ui.about": "關於",
+  "system_ui.reboot": "重新啟動",
+  "system_ui.shutdown": "關機",
+  "system_ui.refresh": "重新整理",
+  "system_ui.restore": "還原",
+  "system_ui.minimize": "最小化",
+  "system_ui.maximize": "最大化",
+  "system_ui.close": "關閉",
+  "system_ui.switch_window": "切換視窗",
+  "system_ui.untitled_window": "視窗"
+}

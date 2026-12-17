@@ -1,0 +1,429 @@
+--- a/kernel/graphics2d/render_device.cpp
++++ b/kernel/graphics2d/render_device.cpp
+@@ -82,7 +82,9 @@
+     uint32_t context, next_handle, capset_mask;
+     Buffer  *buffers;
+     Buffer  *handle_buckets[handle_bucket_count];
++    G2DFence *deferred_submit;
+     uint64_t submissions, command_bytes, transfers, resources;
++    uint64_t deferred_submissions;
+     bool     reported_create_error;
+     uint64_t rejected_ioctl_mask[4];
+ };
+@@ -93,6 +95,7 @@
+     GfxRenderCallback callback;
+     GfxRenderRequest  request;
+     Resource         *retire_after_detach;
++    void             *owned_commands;
+     bool              retirement_quarantined;
+     bool              submission_pending;
+ };
+@@ -191,6 +194,14 @@
+         // when the submitting task resumes to collect its executor fence.
+         finish_submission(*call);
+     }
++    if (call->owned_commands)
++    {
++        // The backend consumed the command copy, including on a terminal
++        // failure. Resource bindings retain their usual retirement rules.
++        free(call->owned_commands);
++        call->owned_commands = nullptr;
++        finish_submission(*call);
++    }
+     return status;
+ }
+ 
+@@ -200,12 +211,43 @@
+     // Rejected, cancelled and unsuccessful submissions retain their busy
+     // state until the queue or the rejected caller releases the request.
+     finish_submission(*call);
++    free(call->owned_commands);
+     free(call);
+ }
+ 
+-int execute(GfxRenderRequest &request, Resource *retire_after_detach = NULL)
++G2DStatus wait_for_render_fence(G2DFence *fence)
++{
++    // A timeout can be the completed device result. Check the fence status
++    // separately from the observer wait so a terminal failure unwinds.
++    G2DStatus status;
++    while ((status = g2d_fence_poll(fence)) == G2D_PENDING)
++        g2d_fence_wait(fence, 1000000000ULL);
++    return status;
++}
++
++int render_completion_error(G2DStatus status)
++{
++    if (status == G2D_OK) return 0;
++    if (status == G2D_NO_MEMORY) return -ENOMEM;
++    if (status == G2D_INVALID || status == G2D_UNSUPPORTED) return -EINVAL;
++    return -EIO;
++}
++
++int drain_deferred_submit(RenderFile *file, bool wait = true)
++{
++    G2DFence *fence = file->deferred_submit;
++    if (!fence) return 0;
++    G2DStatus status = wait ? wait_for_render_fence(fence) : g2d_fence_poll(fence);
++    if (status == G2D_PENDING) return -EBUSY;
++    file->deferred_submit = nullptr;
++    g2d_fence_release(fence);
++    return render_completion_error(status);
++}
++
++int execute(GfxRenderRequest &request, Resource *retire_after_detach = NULL, G2DFence **deferred = nullptr)
+ {
+     if (retire_after_detach && request.operation != GFX_RENDER_DETACH) return -EINVAL;
++    if (deferred && (request.operation != GFX_RENDER_SUBMIT || *deferred)) return -EINVAL;
+     request.abi_version = GFX_RENDER_ABI_VERSION;
+     request.struct_size = sizeof(request);
+     auto *call          = static_cast<Call *>(calloc(1, sizeof(Call)));
+@@ -214,6 +256,7 @@
+     call->callback            = backend_callback;
+     call->request             = request;
+     call->retire_after_detach = retire_after_detach;
++    call->owned_commands      = deferred ? request.data : nullptr;
+     if (request.operation == GFX_RENDER_SUBMIT)
+     {
+         // The handle list is advisory. An opaque VirGL submission can use
+@@ -230,16 +273,20 @@
+     } while (status == G2D_BUSY);
+     if (status != G2D_OK)
+     {
++        // A rejected queue submission leaves the command copy with its caller.
++        call->owned_commands = nullptr;
+         release_call(call);
+         return status == G2D_NO_MEMORY ? -ENOMEM : -ENODEV;
++    }
++    if (deferred)
++    {
++        *deferred = fence;
++        return 0;
+     }
+     // KernelOperationScope keeps the producer schedulable until its copied
+     // request and pinned file unwind, including process termination. Hardware
+     // callbacks have bounded waits and quiesce before retiring backing memory.
+-    // TIMED_OUT can also be the completed device result, not only an expired
+-    // observer wait. Poll completion separately so a timed-out GPU job unwinds.
+-    while ((status = g2d_fence_poll(fence)) == G2D_PENDING)
+-        g2d_fence_wait(fence, 1000000000ULL);
++    status = wait_for_render_fence(fence);
+     request = call->request;
+     // Preserve the previous quarantine behavior, but leave potentially blocking
+     // serial output on the producer after the worker has published completion.
+@@ -247,10 +294,7 @@
+         write_serial_fmt("render PRIME: quarantined resource=%u generation=%llu\n", request.resource,
+                          request.generation);
+     g2d_fence_release(fence);
+-    if (status == G2D_OK) return 0;
+-    if (status == G2D_NO_MEMORY) return -ENOMEM;
+-    if (status == G2D_INVALID || status == G2D_UNSUPPORTED) return -EINVAL;
+-    return -EIO;
++    return render_completion_error(status);
+ }
+ 
+ GfxRenderRequest operation(RenderFile *file, uint32_t kind)
+@@ -340,6 +384,9 @@
+     if (opaque == endpoint_handle) return; // The registered name has boot lifetime.
+     RenderScope scope;
+     auto       *file = static_cast<RenderFile *>(opaque);
++    // VFS retires the final handle after pinned operations have left. Join
++    // the accepted job before detaching any of this file's GPU bindings.
++    drain_deferred_submit(file);
+     while (file->buffers)
+         if (destroy_buffer(file, file->buffers))
+         {
+@@ -350,8 +397,9 @@
+         }
+     auto request = operation(file, GFX_RENDER_CLOSE);
+     execute(request);
+-    write_serial_fmt("render DRM: context=%u submissions=%llu command_bytes=%llu resources=%llu transfers=%llu\n",
+-                     file->context, file->submissions, file->command_bytes, file->resources, file->transfers);
++    write_serial_fmt("render DRM: context=%u submissions=%llu command_bytes=%llu resources=%llu transfers=%llu "
++                     "deferred=%llu\n", file->context, file->submissions, file->command_bytes, file->resources,
++                     file->transfers, file->deferred_submissions);
+     mutex_destroy(&file->lock);
+     free(file);
+ }
+@@ -762,17 +810,27 @@
+            args.handle_count <= 16384;
+ }
+ 
+-int submit(RenderFile *file, const Submit &args, void *commands, const uint32_t *handles)
++int submit(RenderFile *file, const Submit &args, void *&commands, const uint32_t *handles)
+ {
+     for (uint32_t index = 0; index < args.handle_count; ++index)
+         if (!find_buffer(file, handles[index])) return -ENOENT;
+ 
++    int result = drain_deferred_submit(file);
++    if (result) return result;
+     auto request  = operation(file, GFX_RENDER_SUBMIT);
+     request.data  = commands;
+     request.bytes = args.bytes;
+-    int result    = execute(request);
++    // Intermediate submissions without fence FDs may return once admitted.
++    // The next submission joins this one under the file lock, so the worker
++    // keeps the original binding order and there is at most one copied batch.
++    result = execute(request, nullptr, args.flags == 0 ? &file->deferred_submit : nullptr);
+     if (!result)
+     {
++        if (file->deferred_submit)
++        {
++            commands = nullptr;
++            ++file->deferred_submissions;
++        }
+         ++file->submissions;
+         file->command_bytes += args.bytes;
+     }
+@@ -1239,10 +1297,12 @@
+         if (mutex_trylock(&file->lock)) return -EBUSY;
+         Buffer *buffer = find_buffer(file, args.wait.handle);
+         bool    valid  = buffer != NULL;
+-        bool    busy   = valid && (__atomic_load_n(&buffer->object->active, __ATOMIC_ACQUIRE) ||
+-                              __atomic_load_n(&active_submissions, __ATOMIC_ACQUIRE));
++        int    deferred = valid ? drain_deferred_submit(file, false) : 0;
++        bool   busy     = valid && (__atomic_load_n(&buffer->object->active, __ATOMIC_ACQUIRE) ||
++                                   __atomic_load_n(&active_submissions, __ATOMIC_ACQUIRE));
+         mutex_unlock(&file->lock);
+         if (!valid) return -EINVAL;
++        if (deferred) return deferred;
+         if (busy) return -EBUSY;
+         return copy_out(user, &args, bytes) ? 0 : -EFAULT;
+     }
+@@ -1355,6 +1415,8 @@
+             command.stride       = transfer.stride;
+             command.layer_stride = transfer.layer_stride;
+             command.to_host      = number == 0x47;
++            result               = drain_deferred_submit(file);
++            if (result) break;
+             resource_busy(object);
+             result = execute(command);
+             resource_idle(object);
+@@ -1365,6 +1427,8 @@
+             if (args.wait.flags & ~1U) return -EINVAL;
+             Buffer *buffer = find_buffer(file, args.wait.handle);
+             if (!buffer) return -EINVAL;
++            result = drain_deferred_submit(file);
++            if (result) break;
+             Resource *object = buffer->object;
+             while (__atomic_load_n(&object->active, __ATOMIC_ACQUIRE) ||
+                    __atomic_load_n(&active_submissions, __ATOMIC_ACQUIRE))
+--- a/tests/test_mesa_render.py
++++ b/tests/test_mesa_render.py
+@@ -15,7 +15,8 @@
+         declaration = source[source.index("struct Call\n"):source.index("// Device ioctls")]
+         declaration += "\nbool release_detached_resource(Call *call);\n"
+         body = declaration + "\n" + "\n".join(function(source, name) for name in (
+-            "void finish_submission(", "G2DStatus run_call(", "void release_call(", "int execute("))
++            "void finish_submission(", "G2DStatus run_call(", "void release_call(", "G2DStatus wait_for_render_fence(",
++            "int render_completion_error(", "int drain_deferred_submit(", "int execute("))
+         with tempfile.TemporaryDirectory(prefix="xj380-render-wait-") as temporary:
+             work = Path(temporary)
+             (work / "mesa_render_wait.inc").write_text(body)
+--- a/tests/mesa_render_wait_harness.cpp
++++ b/tests/mesa_render_wait_harness.cpp
+@@ -23,6 +23,8 @@
+ uint32_t  active_submissions, other_submissions, active_after_dispatch;
+ unsigned  notifications, notifications_after_dispatch;
+ bool      cancelled_submission;
++bool      check_copied_commands;
++constexpr uint32_t command_word = 0xa5a55a5aU;
+ 
+ void poll_notify_readiness()
+ {
+@@ -36,6 +38,8 @@
+            request->struct_size == sizeof(*request));
+     if (request->operation == GFX_RENDER_SUBMIT)
+         assert(active_submissions == other_submissions + 1 && !notifications);
++    if (check_copied_commands)
++        assert(request->data && *static_cast<const uint32_t *>(request->data) == command_word);
+     ++callbacks;
+     request->bytes = 0x1234;
+     return callback_result;
+@@ -91,6 +95,7 @@
+ }
+ 
+ struct Resource;
++struct RenderFile { G2DFence *deferred_submit; };
+ void write_serial_fmt(const char *, ...)
+ {
+     assert(false); // These ordinary requests never retire a resource.
+@@ -146,6 +151,51 @@
+     assert(!callbacks && !waits && !polls && !releases && !active_submissions && notifications == 1);
+ }
+ 
++static void check_deferred_completion()
++{
++    const G2DStatus outcomes[] = {G2D_OK, G2D_TIMED_OUT, G2D_CANCELLED};
++    for (G2DStatus outcome : outcomes)
++    {
++        callbacks = waits = polls = releases = sleeps = notifications = busy_attempts = 0;
++        active_submissions = other_submissions = 0;
++        callback_result = outcome;
++        cancelled_submission = outcome == G2D_CANCELLED;
++        rejected_result = G2D_OK;
++        check_copied_commands = true;
++        RenderFile file{};
++        auto *copy = static_cast<uint32_t *>(malloc(sizeof(uint32_t)));
++        assert(copy);
++        *copy = command_word;
++        GfxRenderRequest request{};
++        request.operation = GFX_RENDER_SUBMIT;
++        request.data = copy;
++        request.bytes = sizeof(*copy);
++        assert(execute(request, nullptr, &file.deferred_submit) == 0);
++        assert(file.deferred_submit && active_submissions == 1 && !callbacks && !waits && !releases);
++        assert(drain_deferred_submit(&file, false) == -EBUSY && file.deferred_submit && !waits);
++        assert(execute(request, nullptr, &file.deferred_submit) == -EINVAL);
++        assert(drain_deferred_submit(&file) == (outcome == G2D_OK ? 0 : -EIO));
++        assert(!file.deferred_submit && releases == 1 && active_submissions == 0 && notifications == 1);
++        assert(callbacks == (cancelled_submission ? 0U : 1U));
++        assert(drain_deferred_submit(&file) == 0);
++    }
++
++    check_copied_commands = false;
++    cancelled_submission = false;
++    rejected_result = G2D_NO_MEMORY;
++    RenderFile file{};
++    auto *copy = static_cast<uint32_t *>(malloc(sizeof(uint32_t)));
++    assert(copy);
++    *copy = command_word;
++    GfxRenderRequest request{};
++    request.operation = GFX_RENDER_SUBMIT;
++    request.data = copy;
++    request.bytes = sizeof(*copy);
++    assert(execute(request, nullptr, &file.deferred_submit) == -ENOMEM && !file.deferred_submit);
++    assert(*copy == command_word && !active_submissions);
++    free(copy);
++}
++
+ int main()
+ {
+     const struct
+@@ -179,5 +229,6 @@
+         assert(!callbacks && !waits && !polls && !releases);
+     }
+     check_submission_completion();
+-    std::puts("Mesa render wait: observer timeouts, early GPU readiness, cancellation and queue rejection passed");
+-}
++    check_deferred_completion();
++    std::puts("Mesa render wait: completion, bounded deferral, errors and command ownership passed");
++}
+--- a/tests/test_mesa_retirement.py
++++ b/tests/test_mesa_retirement.py
+@@ -17,7 +17,8 @@
+         names = ['void free_resource(']
+         if 'bool release_detached_resource(' in source:
+             names.append('bool release_detached_resource(')
+-        names += ['void finish_submission(', 'G2DStatus run_call(', 'void release_call(', 'int execute(',
++        names += ['void finish_submission(', 'G2DStatus run_call(', 'void release_call(',
++                  'G2DStatus wait_for_render_fence(', 'int render_completion_error(', 'int execute(',
+                   'GfxRenderRequest operation(', 'void link_buffer(', 'void unlink_buffer(', 'void retain_resource(',
+                   'void release_resource(', 'int destroy_buffer(']
+         with tempfile.TemporaryDirectory(prefix='xj380-render-retirement-') as temporary:
+--- a/tests/test_mesa_sync_file.py
++++ b/tests/test_mesa_sync_file.py
+@@ -19,6 +19,7 @@
+             work = Path(temporary)
+             (work / 'render-types.inc').write_text(declarations)
+             (work / 'render-ioctl.inc').write_text('\n\n'.join(function(source, name) for name in (
++                'G2DStatus wait_for_render_fence(', 'int render_completion_error(', 'int drain_deferred_submit(',
+                 'GfxRenderRequest operation(', 'Buffer *find_buffer(', 'bool valid_submit(', 'int submit(',
+                 'bool gfx_render_is_file(', 'int gfx_render_ioctl(')))
+             binary = work / 'sync-file'
+--- a/tests/mesa_sync_file_harness.cpp
++++ b/tests/mesa_sync_file_harness.cpp
+@@ -4,6 +4,7 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
++#include <graphics/accel2d_external.h>
+ #include <cstring>
+ #include <fcntl.h>
+ #include <map>
+@@ -189,6 +190,7 @@
+ int capture_image_file(RenderFile *, GfxRenderCapture &, uint64_t) { return -EOPNOTSUPP; }
+ int unsupported_ioctl(RenderFile *, uint32_t) { return -ENOTTY; }
+ int query_image(RenderFile *, GfxRenderImage &) { return -EOPNOTSUPP; }
++int query_prime_image(RenderFile *, GfxRenderPrimeImage &) { return -EOPNOTSUPP; }
+ int export_prime(RenderFile *, Prime &, FdOperation &) { return -EOPNOTSUPP; }
+ int import_prime(RenderFile *, Prime &, Resource *, bool &) { return -EOPNOTSUPP; }
+ int create_buffer(RenderFile *, Create &) { return -EOPNOTSUPP; }
+@@ -196,12 +198,41 @@
+ bool gfx_prime_is_file(vfs_node_t) { return false; }
+ void resource_busy(Resource *) {}
+ void resource_idle(Resource *) {}
+-int execute(GfxRenderRequest &request)
++struct G2DFence
++{
++    G2DStatus result;
++    void *commands;
++};
++
++G2DStatus deferred_completion_result = G2D_OK;
++unsigned deferred_waits;
++
++extern "C" G2DStatus g2d_fence_poll(const G2DFence *fence) { return fence->result; }
++
++extern "C" G2DStatus g2d_fence_wait(G2DFence *fence, uint64_t)
++{
++    ++deferred_waits;
++    return fence->result = deferred_completion_result;
++}
++
++extern "C" void g2d_fence_release(G2DFence *fence)
++{
++    assert(fence->result != G2D_PENDING);
++    free(fence->commands);
++    delete fence;
++}
++
++int execute(GfxRenderRequest &request, Resource * = nullptr, G2DFence **deferred = nullptr)
+ {
+     assert(request.operation == GFX_RENDER_SUBMIT && request.data && request.bytes == sizeof(uint32_t));
+     inside_execute = true;
+     ++submissions;
+     inside_execute = false;
++    if (deferred && !execute_result)
++    {
++        assert(!*deferred);
++        *deferred = new G2DFence{G2D_PENDING, request.data};
++    }
+     return execute_result;
+ }
+ #include "render-ioctl.inc"
+@@ -324,6 +355,24 @@
+     close_fd(replacement_number);
+     close_fd(merged);
+     assert(descriptors.empty() && live_nodes.empty() && !active_submissions);
++
++    submit_args.flags = 0;
++    submit_args.fence_fd = -1;
++    assert(!run() && context.deferred_submit && context.deferred_submissions == 1);
++    assert(!deferred_waits && submit_args.fence_fd == -1 && descriptors.empty());
++    before = submissions;
++    deferred_completion_result = G2D_DEVICE_LOST;
++    submit_args.flags = 2;
++    assert(run() == -EIO && submissions == before && !context.deferred_submit);
++    assert(deferred_waits == 1 && submit_args.fence_fd == -1 && descriptors.empty());
++    deferred_completion_result = G2D_OK;
++    submit_args.flags = 0;
++    assert(!run() && context.deferred_submit);
++    submit_args.flags = 2;
++    assert(!run() && !context.deferred_submit && deferred_waits == 2);
++    close_fd(submit_args.fence_fd);
++    assert(descriptors.empty() && live_nodes.empty());
++
+     // Version is advertised only on the render node; sync files reject it.
+     Version version{};
+     assert(!gfx_render_ioctl(&render, 0xc0406400U, &version) && version.minor == 1);
+--- a/tests/mesa_prime_harness.cpp
++++ b/tests/mesa_prime_harness.cpp
+@@ -4,6 +4,7 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
++#include <graphics/accel2d_external.h>
+ #include <graphics/render_device.h>
+ #include <graphics/render_image.h>
+ #include <map>

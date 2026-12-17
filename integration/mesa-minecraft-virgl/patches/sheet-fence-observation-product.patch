@@ -1,0 +1,171 @@
+--- a/graphics/sheet.cpp
++++ b/graphics/sheet.cpp
+@@ -1270,0 +1271,2 @@
++    uint64_t worker_sleep_ns;
++    uint32_t worker_sleeps;
+@@ -1331 +1333,2 @@
+-                                         uint64_t wall_ns, uint64_t completed_ns)
++                                         uint64_t wall_ns, uint64_t completed_ns,
++                                         const gpu::ManagedCompositorDeviceTiming &device_timing)
+@@ -1362,0 +1366,11 @@
++    if (device_timing.accepted)
++    {
++        const auto &elapsed = device_timing.elapsed;
++        graphics_diagnostics_printf(
++            "SHEET_DEVICE_FRAME seq=%llu accepted=%u sampled=%u queue_ns=%llu prepare_ns=%llu "
++            "device_observed_ns=%llu publish_ns=%llu consumer_ns=%llu worker_sleeps=%u worker_sleep_ns=%llu\n",
++            (unsigned long long)sequence, device_timing.accepted, device_timing.sampled,
++            (unsigned long long)elapsed.queue_ns, (unsigned long long)elapsed.prepare_ns,
++            (unsigned long long)elapsed.device_observed_ns, (unsigned long long)elapsed.publish_ns,
++            (unsigned long long)elapsed.consumer_ns, sample.worker_sleeps, (unsigned long long)sample.worker_sleep_ns);
++    }
+@@ -1375,0 +1390,8 @@
++}
++
++void sheet_record_full_frame_sleep(uint64_t started_ns, uint64_t ended_ns)
++{
++    if (!sheet_full_scene_pending() || ended_ns < started_ns) return;
++    auto &sample = g_sheet_frame.diagnostics;
++    sample.worker_sleep_ns += ended_ns - started_ns;
++    ++sample.worker_sleeps;
+@@ -2261,0 +2284 @@
++    const auto device_timing = g_managed_compositor.end_device_timing();
+@@ -2278 +2301 @@
+-    sheet_frame_emit_diagnostics(sample, ++sequence, wall_ns, completed_ns);
++    sheet_frame_emit_diagnostics(sample, ++sequence, wall_ns, completed_ns, device_timing);
+@@ -2349,0 +2373 @@
++        g_managed_compositor.begin_device_timing(sheet_full_scene_pending() ? frame_started_ns : 0);
+--- a/include/graphics/managed_compositor.h
++++ b/include/graphics/managed_compositor.h
+@@ -3 +3 @@
+-#include <graphics/accel2d_queue.h>
++#include <graphics/accel2d_device_frame.h>
+@@ -11,0 +12,6 @@
++};
++
++struct ManagedCompositorDeviceTiming
++{
++    G2DDeviceFrameTiming elapsed;
++    uint32_t accepted, sampled;
+@@ -66,0 +73,12 @@
++    // Only the sheet owner arms this for a single full frame. A retained
++    // completion from an abandoned frame keeps its original tag.
++    void begin_device_timing(uint64_t frame_started_ns)
++    {
++        timing_frame_ = frame_started_ns;
++        device_timing_ = {};
++    }
++    ManagedCompositorDeviceTiming end_device_timing()
++    {
++        timing_frame_ = 0;
++        return device_timing_;
++    }
+@@ -95,0 +114,2 @@
++    ManagedCompositorDeviceTiming device_timing_{};
++    uint64_t                  timing_frame_{}, pending_timing_frame_{};
+--- a/include/graphics/sheet.h
++++ b/include/graphics/sheet.h
+@@ -151,0 +152,2 @@
++// Diagnostic only. Sample from the same worker before and after its timed sleep.
++void      sheet_record_full_frame_sleep(uint64_t started_ns, uint64_t ended_ns);
+--- a/kmod/graphics/gpu/diagnostic_log.cpp
++++ b/kmod/graphics/gpu/diagnostic_log.cpp
+@@ -19 +19,3 @@
+-constexpr size_t kRecordBytes = 1024, kRecords = 256, kFileLimit = 4 * 1024 * 1024;
++// This private probe adds a record for each full sheet frame. Keep enough
++// room for the settled Minecraft window after the desktop and world warmup.
++constexpr size_t kRecordBytes = 1024, kRecords = 256, kFileLimit = 8 * 1024 * 1024;
+--- a/kmod/graphics/gpu/managed_compositor.cpp
++++ b/kmod/graphics/gpu/managed_compositor.cpp
+@@ -77,0 +78,15 @@
++    if (pending_timing_frame_ && pending_timing_frame_ == timing_frame_)
++    {
++        G2DDeviceFrameTiming timing{};
++        if (g2d_device_frame_timing(pending_, &timing) == G2D_OK)
++        {
++            auto &elapsed = device_timing_.elapsed;
++            elapsed.queue_ns           += timing.queue_ns;
++            elapsed.prepare_ns         += timing.prepare_ns;
++            elapsed.device_observed_ns += timing.device_observed_ns;
++            elapsed.publish_ns         += timing.publish_ns;
++            elapsed.consumer_ns        += timing.consumer_ns;
++            ++device_timing_.sampled;
++        }
++    }
++    pending_timing_frame_ = 0;
+@@ -266,2 +281,7 @@
+-        status = device_only_ ? g2d_submit_device_frame(commands_ + first, end - first, nullptr, 0, &pending_)
+-                              : g2d_submit_frame(commands_ + first, end - first, nullptr, 0, &pending_);
++        const uint64_t timing_frame = device_only_ ? timing_frame_ : 0;
++        if (timing_frame)
++            status = g2d_submit_device_frame_timed(commands_ + first, end - first, nullptr, 0, &pending_);
++        else if (device_only_)
++            status = g2d_submit_device_frame(commands_ + first, end - first, nullptr, 0, &pending_);
++        else
++            status = g2d_submit_frame(commands_ + first, end - first, nullptr, 0, &pending_);
+@@ -281,0 +302,2 @@
++            pending_timing_frame_ = timing_frame;
++            if (timing_frame) ++device_timing_.accepted;
+--- a/kmod/graphics/graphics.cpp
++++ b/kmod/graphics/graphics.cpp
+@@ -518,0 +519,6 @@
++    else if (full_desktop_scene_pending)
++    {
++        const uint64_t before_sleep = nanoTime();
++        scheduler_sleep_ns(1000000ULL);
++        sheet_record_full_frame_sleep(before_sleep, nanoTime());
++    }
+--- a/tests/gpu_device_frame_harness.cpp
++++ b/tests/gpu_device_frame_harness.cpp
+@@ -852,0 +853,49 @@
++void compositor_fence_observation_stays_with_its_sheet_frame()
++{
++    FakeDevice device;
++    device.polls_until_ready = 3;
++    install_display(device);
++    gpu::ManagedCompositor compositor;
++    const G2DColor color{17, 43, 89, 255};
++    G2DSurface *output = nullptr;
++    const auto submit = [&] {
++        assert(compositor.begin_gpu_async(32, 24, G2D_RGBA8888, &color) == G2D_OK);
++        assert(compositor.finish_gpu(&output) == G2D_PENDING && !output);
++    };
++    const auto drain = [] {
++        for (unsigned i = 0; i < 16; ++i)
++        {
++            if (g2d_service() == G2D_OK) return;
++            clock_ns += 1000000;
++        }
++        assert(false);
++    };
++
++    compositor.begin_device_timing(clock_ns.load());
++    submit();
++    compositor.discard();
++    const auto abandoned = compositor.end_device_timing();
++    assert(abandoned.accepted == 1 && abandoned.sampled == 0);
++
++    // Leave the accepted old batch pending until after the new sheet starts.
++    // Its terminal fence may be retired by begin_gpu_async for the next sheet.
++    clock_ns += 1000000;
++    compositor.begin_device_timing(clock_ns.load());
++    drain();
++    clock_ns += 4000000;
++    submit();
++    clock_ns += 3000000;
++    drain();
++    clock_ns += 8000000;
++    assert(compositor.finish_gpu(&output) == G2D_OK && output);
++    const auto measured = compositor.end_device_timing();
++    assert(measured.accepted == 1 && measured.sampled == 1);
++    assert(measured.elapsed.queue_ns == 3000000 && measured.elapsed.consumer_ns == 9000000);
++    assert(measured.elapsed.device_observed_ns >= 1000000);
++    assert(g2d_present_surface(output) == G2D_OK && !device.downloads);
++    g2d_surface_release(output);
++    assert(compositor.close() == G2D_OK);
++    device.remove();
++    assert(live_allocations == 0);
++    puts("Sheet device timing: separate device observation and consumer delay, reject abandoned-frame fence PASS");
++}
+@@ -872,0 +922 @@
++    compositor_fence_observation_stays_with_its_sheet_frame();

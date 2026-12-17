@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "scope": "Native-caption window regression and frame-rate retest for packaged Minecraft 1.20.4 Java 17 Demo",
+  "source": {
+    "main": "222553827bbefd6a6d30d394c2e8e3048588752b",
+    "openxj380": "565f2f2277f40c319322595cd96399b64d1a2260",
+    "gpu": "9dd4d0ba7fd7df57c9561ca32e5b5efb7d999dd7",
+    "playable_image_sha256": "95c100d76977786cbae12d69b747715cfd2ab9e4ec163295902d674f61fa1d22",
+    "test_image_sha256": "c65dc9eadee8e81a16e006c76bc995ec9246998fee1545ef89a4af0712e677e9"
+  },
+  "scene": {
+    "client_pixels": [
+      640,
+      480
+    ],
+    "render_distance_chunks": 2,
+    "visible_chunks": 30,
+    "vsync": false,
+    "fps_limit": 260,
+    "qemu_vcpus": 6,
+    "guest_memory_mib": 6144
+  },
+  "window_acceptance": {
+    "passed": true,
+    "checks": [
+      "file-manager launch",
+      "native caption drag",
+      "maximize and restore",
+      "minimize and Dock restore",
+      "movement and jump",
+      "bidirectional mouse X/Y",
+      "player save readback",
+      "normal Java exit",
+      "guest shutdown",
+      "read-only ext4 check"
+    ],
+    "window_frames_gpu": 35472,
+    "window_frames_cpu": 0,
+    "capture_reads": 0
+  },
+  "low_load_reference": {
+    "evidence": "xsk21-minecraft-120fps-20261209.json",
+    "average_fps": 171.41653882749108,
+    "full_seconds_meeting_target": 59,
+    "gpu_utilization_min_median_max_percent": [
+      13,
+      13,
+      14
+    ],
+    "scope_note": "This reference predates native-caption window changes and does not establish the decorated-window frame rate."
+  },
+  "windowed_performance_runs": [
+    {
+      "run": "out/minecraft-playable-windowed.u9jgr5rs/retry-3t1pu26_/packaged",
+      "window_lifecycle_passed": true,
+      "performance_sample": {
+        "eligible_frame_ledger": true,
+        "average_fps": 42.29051798077493,
+        "full_seconds_meeting_120fps": 0,
+        "full_seconds_sampled": 59,
+        "median_frame_ms": 14.082746,
+        "p95_frame_ms": 63.921792,
+        "p99_frame_ms": 109.436561,
+        "maximum_frame_ms": 866.607812,
+        "sample_coverage_percent": 99.91079991924636
+      },
+      "host_gpu_samples_percent": [
+        96,
+        99,
+        99,
+        99,
+        98,
+        25,
+        97,
+        98,
+        99,
+        99,
+        99,
+        99,
+        99,
+        97,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        98
+      ],
+      "host_gpu_min_median_max_percent": [
+        25,
+        99,
+        99
+      ],
+      "script_clean_gpu_label": false,
+      "comparison_eligible_for_low_load_120fps_acceptance": false
+    },
+    {
+      "run": "out/minecraft-playable-windowed.u9jgr5rs/retry-x6gbqoom/packaged",
+      "window_lifecycle_passed": true,
+      "performance_sample": {
+        "eligible_frame_ledger": true,
+        "average_fps": 108.56793196314106,
+        "full_seconds_meeting_120fps": 28,
+        "full_seconds_sampled": 59,
+        "median_frame_ms": 8.352862,
+        "p95_frame_ms": 15.811662,
+        "p99_frame_ms": 22.853931,
+        "maximum_frame_ms": 1693.900554,
+        "sample_coverage_percent": 99.9749339545611
+      },
+      "host_gpu_samples_percent": [
+        38,
+        41,
+        41,
+        48,
+        71,
+        41,
+        41,
+        72,
+        39,
+        40,
+        45,
+        28,
+        38,
+        69,
+        39,
+        39,
+        39,
+        40,
+        44,
+        39,
+        40,
+        39,
+        40
+      ],
+      "host_gpu_min_median_max_percent": [
+        28,
+        40,
+        72
+      ],
+      "script_clean_gpu_label": true,
+      "comparison_eligible_for_low_load_120fps_acceptance": false
+    }
+  ],
+  "conclusion": {
+    "decorated_window_120fps_verified": false,
+    "reason": "Neither windowed sample achieved 120 FPS. The second sample averaged 108.57 FPS and had 28 of 59 full seconds at or above 120 FPS.",
+    "host_load_review": "The second sample GPU utilization had a 40% median and 72% maximum, materially above the 13%-14% low-load reference. The helper emitted clean_gpu=true using its broader threshold. This sample is retained as valid frame-time data but is not treated as a low-load 120 FPS acceptance run.",
+    "long_frame_review": "The second sample contains 673 ms and 1694 ms adjacent frame intervals near seconds 29-31. The capture shows these gaps occurred while the host GPU telemetry was 28%. No guest scheduler ledger was collected for this run, so their cause is undetermined."
+  },
+  "source_record_sha256": {
+    "out/minecraft-playable-windowed.u9jgr5rs/retry-3t1pu26_/packaged": {
+      "window-result.json": "be441fc37e630936fafee054bd9d3e822fc525cdd56f8ceb3157565f865d39bf",
+      "packaged-game-frames.json": "7a958ce916041b77d544ee9ae3a795d6e5fb50bcb55ffe258b961aab732231bf",
+      "measurement-debug-overlay-off.json": "496381db72f326e5a5bcf1060beec0479b6b8d92c721295c823b6dcbe1d28507",
+      "gpu-sample.json": "ec7f9e49c4e7e2c186068c8ff0758bcff2256a339bcecadddf5d69359fe3c2f8",
+      "playability.json": "0f8a8d3d2c1172aef4d76787bd4ab1826bbdcb9eaf7f1bb334a3ddd86b2b7a62"
+    },
+    "out/minecraft-playable-windowed.u9jgr5rs/retry-x6gbqoom/packaged": {
+      "window-result.json": "95f984070fb765d5b40cb7692ab5cb72abf29406ac498a6115b494b83c507f22",
+      "packaged-game-frames.json": "6887e6d230e5e1ead7ab284caba47ce03be66988ce4b905b67b752a238a68baa",
+      "measurement-debug-overlay-off.json": "0a06f85922578bde3ddca4a378bda830bc3b01638cfa13560d25efb83ca4b05b",
+      "gpu-sample.json": "2a352443056b9e5069e78ab96879ff00f31bca39c82d7b5987b070f1d0caf345",
+      "playability.json": "d3eb3fb58e803062b35aafdfebdead4d7b914932e9f227c8d15f8caad3c3bd7e"
+    }
+  }
+}

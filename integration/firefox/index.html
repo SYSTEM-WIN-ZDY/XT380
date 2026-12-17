@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firefox · XJ380 桌面</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#f5f7fc;color:#182849;font:17px/1.65 sans-serif}
+  main {margin:auto;max-width:1080px;padding:clamp(24px,6vw,72px)}
+  header {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6deef;padding-bottom:18px}
+  strong {font:700 21px sans-serif;letter-spacing:.04em}
+  small {font-size:14px;color:#415472}
+  section {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:48px 0;flex-wrap:wrap}
+  h1 {font-size:clamp(30px,4vw,48px);line-height:1.2;margin:0 0 24px;letter-spacing:-.04em}
+  p {margin:8px 0}
+  output {display:block;margin-top:20px;color:#1e5082}
+  canvas {width:min(320px,100%);border-radius:20px;background:#d6deef}
+  button {border:0;border-radius:8px;background:#284ec6;color:white;font:inherit;padding:8px 20px;cursor:pointer}
+  button:hover {background:#173696}
+</style>
+<main>
+  <header><strong>XJ380</strong><small>Firefox ESR · 本地测试页</small></header>
+  <section>
+    <div>
+      <h1>你好，Firefox</h1>
+      <p>这个页面从本机磁盘加载，无需联网。</p>
+      <output id="status" aria-live="polite">等待 JavaScript 和 Canvas</output>
+    </div>
+    <canvas width="640" height="416" aria-label="蓝天与山峦"></canvas>
+  </section>
+  <button type="button">切换风景</button>
+</main>
+<script>
+  const ctx = document.querySelector('canvas').getContext('2d');
+  let night = false;
+  function draw() {
+    ctx.fillStyle = night ? '#142356' : '#305be4';
+    ctx.fillRect(0, 0, 640, 416);
+    ctx.fillStyle = night ? '#fffbe5' : '#ffda77';
+    ctx.beginPath();
+    ctx.arc(482, 112, 56, 0, 2 * Math.PI);
+    ctx.fill();
+    for (const [x, y, color] of [[212, 134, '#8fc5fa'], [498, 210, night ? '#4253a3' : '#12af88']]) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x - 370, 416);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + 370, 416);
+      ctx.fill();
+    }
+    document.querySelector('output').textContent = 'JavaScript 和 Canvas 已运行';
+  }
+  document.querySelector('button').onclick = () => { night = !night; draw(); };
+  draw();
+</script>
+</html>

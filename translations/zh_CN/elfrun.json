@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "请输入程序路径或命令",
+  "elfrun.status.enter_the_elf_path_to_run": "请输入要运行的程序",
+  "elfrun.status.launch_failed_check_the_path": "启动失败，请检查路径是否正确",
+  "elfrun.ui.cancel": "取消",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "输入程序路径或命令，按 Enter 或“确定”运行。",
+  "elfrun.ui.ok": "确定",
+  "elfrun.ui.path": "路径:",
+  "elfrun.ui.run": "运行"
+}

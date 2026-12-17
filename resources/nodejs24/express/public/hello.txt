@@ -1,0 +1,2 @@
+Express on XJ380.
+UTF-8: 中文

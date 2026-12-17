@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "清空",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "输入 XML 后按 Enter 或解析。点击 [+]/[-] 行可折叠。",
+  "xmlviewer.ui.input_cleared": "输入已清空",
+  "xmlviewer.ui.input_is_empty": "输入为空",
+  "xmlviewer.ui.parse": "解析",
+  "xmlviewer.ui.parse_failed_code": "解析失败，代码=%d",
+  "xmlviewer.ui.parse_ok_lines": "解析成功，行数=%d",
+  "xmlviewer.ui.ready": "就绪",
+  "xmlviewer.ui.xml_viewer": "XML 浏览器"
+}

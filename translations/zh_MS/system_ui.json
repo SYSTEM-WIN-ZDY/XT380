@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "归档",
+  "system_ui.settings": "安置",
+  "system_ui.terminal": "航站楼",
+  "system_ui.processes": "处理们",
+  "system_ui.about": "大概",
+  "system_ui.reboot": "重新启动",
+  "system_ui.shutdown": "关闭",
+  "system_ui.refresh": "重新新鲜",
+  "system_ui.restore": "重新储存",
+  "system_ui.minimize": "变成最小",
+  "system_ui.maximize": "变成最大",
+  "system_ui.close": "关闭",
+  "system_ui.switch_window": "窗户的开关",
+  "system_ui.untitled_window": "窗户"
+}

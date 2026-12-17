@@ -1,0 +1,2 @@
+# Preserve the exact patch bytes needed to reproduce the measured source tree.
+outer-reference-from-recovery.patch -text !eol

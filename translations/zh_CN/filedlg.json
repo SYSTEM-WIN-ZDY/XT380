@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "无法打开目录",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "选择位置后可输入文件名保存",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "双击目录进入，单击文件选择",
+  "filedlg.status.enter_a_file_name": "请输入文件名",
+  "filedlg.status.select_a_file": "请选择文件",
+  "filedlg.ui.cancel": "取消",
+  "filedlg.ui.dir": "[目录]",
+  "filedlg.ui.file_name": "文件名:",
+  "filedlg.ui.open": "打开",
+  "filedlg.ui.save": "保存",
+  "filedlg.ui.save_file": "保存文件",
+  "filedlg.ui.select_file": "选择文件",
+  "filedlg.ui.selected": "已选:",
+  "filedlg.ui.up": "上一级"
+}

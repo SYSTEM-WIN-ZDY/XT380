@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "Fichiers",
+  "system_ui.settings": "Paramètres",
+  "system_ui.terminal": "Terminal",
+  "system_ui.processes": "Processus",
+  "system_ui.about": "À propos",
+  "system_ui.reboot": "Redémarrer",
+  "system_ui.shutdown": "Éteindre",
+  "system_ui.refresh": "Actualiser",
+  "system_ui.restore": "Restaurer",
+  "system_ui.minimize": "Réduire",
+  "system_ui.maximize": "Agrandir",
+  "system_ui.close": "Fermer",
+  "system_ui.switch_window": "Changer de fenêtre",
+  "system_ui.untitled_window": "Fenêtre"
+}

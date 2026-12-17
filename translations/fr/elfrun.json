@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "Saisissez un chemin de programme ou une commande",
+  "elfrun.status.enter_the_elf_path_to_run": "Saisissez le programme à exécuter",
+  "elfrun.status.launch_failed_check_the_path": "Échec du lancement. Vérifiez le chemin.",
+  "elfrun.ui.cancel": "Annuler",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "Saisissez un chemin de programme ou une commande, puis appuyez sur Entrée ou OK.",
+  "elfrun.ui.ok": "OK",
+  "elfrun.ui.path": "Chemin :",
+  "elfrun.ui.run": "Exécuter"
+}

@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm: Shell konnte nicht gestartet werden, Stufe ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm: Initialisierung von libvterm fehlgeschlagen",
+  "busyterm.error.error_9ded5bc5": " error=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell beendet]\n",
+  "busyterm.window.terminal_1f8e3739": "Terminal",
+  "busyterm.error.shell_environment": "busyterm: Shell-Umgebung kann nicht angelegt werden\n",
+  "busyterm.error.exec_bash": "busyterm: exec /usr/bin/bash fehlgeschlagen, errno=",
+  "busyterm.error.exec_busybox": "busyterm: exec /apps/busybox/busybox sh fehlgeschlagen, errno=",
+  "busyterm.status.rescue_shell": "\n[Bash konnte nicht starten; die BusyBox-Rettungsshell wird verwendet]\n"
+}

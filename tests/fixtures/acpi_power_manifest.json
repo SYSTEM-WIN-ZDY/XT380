@@ -1,0 +1,13 @@
+{
+  "compiler": "Intel ACPICA iasl 20200925",
+  "fixtures": {
+    "dsdt": {
+      "source_sha256": "c847afebe9a8ae0de4f99d59588ccd2488eae96c82c329c1335aeb266ea9673e",
+      "aml_sha256": "2eac3f9f6a8b9daec2d64f136a958ddb9805d1359dadfdaaa12992ff9f41ad6c"
+    },
+    "ssdt": {
+      "source_sha256": "3326c24eb8c69f3090b42e8d98b2ecdc90fc24ba574e359fa0edd2bdd452feff",
+      "aml_sha256": "e9ee99f6d757a8b204eb2dcff747bb6f9753d52afaa7d3684dccc51e564897c4"
+    }
+  }
+}

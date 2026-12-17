@@ -1,0 +1,15 @@
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -531,6 +531,10 @@
+         assert crop(frame[2],275,3,454,21)==crop(expected,275,3,454,21),'Native menu bar differs'
+         self.click_at(255,12)
+-        view,_=self.wait_image('visible native shutdown menu',
+-            lambda shot:crop(shot[2],244,30,337,91)==crop(expected,244,30,337,91),20)
++        if self.arm=='packaged':
++            from packaged_demo import power_menu_matches
++            matches=lambda shot:power_menu_matches(shot,(width,height,expected))
++        else:
++            matches=lambda shot:crop(shot[2],244,30,337,91)==crop(expected,244,30,337,91)
++        view,_=self.wait_image('visible native shutdown menu',matches,20)
+         self.stage('NATIVE_SHUTDOWN',capture=self.save('native-shutdown-menu',view))
+         self.click_at(264,61)

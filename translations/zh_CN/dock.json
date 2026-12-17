@@ -1,0 +1,11 @@
+{
+  "dock.topbar.about": "关于",
+  "dock.topbar.files": "文件",
+  "dock.topbar.settings": "设置",
+  "dock.topbar.tasks": "进程",
+  "dock.topbar.terminal": "终端",
+  "dock.ui.dock": "程序坞",
+  "dock.ui.refresh": "刷新",
+  "dock.ui.restart": "重启",
+  "dock.ui.shut_down": "关机"
+}

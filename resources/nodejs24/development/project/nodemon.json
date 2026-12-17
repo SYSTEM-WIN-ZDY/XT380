@@ -1,0 +1,18 @@
+{
+  "watch": [
+    "src"
+  ],
+  "ext": "js,json",
+  "delay": 300,
+  "signal": "SIGTERM",
+  "verbose": true,
+  "colours": false,
+  "legacyWatch": false,
+  "watchOptions": {
+    "usePolling": false
+  },
+  "env": {
+    "CHOKIDAR_USEPOLLING": "false"
+  },
+  "noUpdateNotifier": true
+}

@@ -1,0 +1,30 @@
+--- a/user/wayland/server.cpp
++++ b/user/wayland/server.cpp
+@@ -715,8 +715,14 @@
+         for (unsigned index = 0; index < state->callback_count; ++index)
+         {
+             uint32_t callback = state->callbacks[index];
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++            if (!Event(callback, 0).word(backend.milliseconds(backend.context)).send(backend)) return false;
++            note_frame_callback(backend.context, id);
++            if (!deleted(callback)) return false;
++#else
+             if (!Event(callback, 0).word(backend.milliseconds(backend.context)).send(backend) || !deleted(callback))
+                 return false;
++#endif
+         }
+         state->callback_count = 0;
+         return update_constraints();
+--- a/user/wayland/server.h
++++ b/user/wayland/server.h
+@@ -73,6 +73,10 @@
+ };
+
+ struct Session;
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++// Private diagnostics hook; event accepted by the transport, not sent to the client.
++void note_frame_callback(void *context, uint32_t surface);
++#endif
+ // Bounded numeric context for the last complete request. This remains available
+ // after rejection so an adapter can identify a protocol failure before close.
+ struct RequestInfo

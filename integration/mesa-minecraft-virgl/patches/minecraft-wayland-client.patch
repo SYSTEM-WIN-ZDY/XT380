@@ -1,0 +1,359 @@
+--- a/resources/minecraft-client17/minecraft-client17
++++ b/resources/minecraft-client17/minecraft-client17
+@@ -1,11 +1,17 @@
+ #!/usr/bin/bash
+-# Run the original client in the already established private X11 session.
++# Run the original client in the selected display session.
+ set -eu
+ client_home=/usr/share/minecraft-client/1.20.4
+-if [ -z "${DISPLAY:-}" ] || [ -z "${XAUTHORITY:-}" ]; then
+-    printf 'Minecraft needs the XJ380 Linux GUI X11/GLX session. Open its desktop shortcut.\n' >&2
+-    exit 1
+-fi
++export MINECRAFT_CLIENT_BACKEND="${MINECRAFT_CLIENT_BACKEND:-x11}"
++case "$MINECRAFT_CLIENT_BACKEND" in
++    x11)
++        if [ -z "${DISPLAY:-}" ] || [ -z "${XAUTHORITY:-}" ]; then
++            printf 'Minecraft needs the XJ380 Linux GUI X11/GLX session. Open its desktop shortcut.\n' >&2
++            exit 1
++        fi ;;
++    wayland) export EGL_PLATFORM=wayland ;;
++    *) printf 'Minecraft launcher: MINECRAFT_CLIENT_BACKEND must be x11 or wayland.\n' >&2; exit 2 ;;
++esac
+ # Use the native session's home even when the Linux passwd database is absent.
+ case ${HOME:-} in
+     /*) ;;
+--- a/resources/minecraft-client17/Xj380MinecraftClient.java
++++ b/resources/minecraft-client17/Xj380MinecraftClient.java
+@@ -71,6 +71,13 @@
+ 
+     private static void run(String[] args) throws Throwable
+     {
++        String platform = System.getenv().getOrDefault("MINECRAFT_CLIENT_BACKEND", "x11");
++        String platformHint = switch (platform)
++        {
++            case "x11" -> "GLFW_PLATFORM_X11";
++            case "wayland" -> "GLFW_PLATFORM_WAYLAND";
++            default -> throw new IllegalArgumentException("MINECRAFT_CLIENT_BACKEND must be x11 or wayland");
++        };
+         boolean demo = false, plan = false;
+         Path home = Path.of(System.getProperty("user.home"));
+         Path directory = home.resolve(".local/share/minecraft/" + VERSION);
+@@ -111,7 +118,7 @@
+         if (plan)
+         {
+             // Do not print the profile name, UUID, session path or bearer token.
+-            System.out.println("MINECRAFT_CLIENT17_PLAN version=" + VERSION + " platform=x11 demo=" + demo +
++            System.out.println("MINECRAFT_CLIENT17_PLAN version=" + VERSION + " platform=" + platform + " demo=" + demo +
+                                " width=" + width + " height=" + height + " quick_play=" + (world != null));
+             return;
+         }
+@@ -126,7 +133,7 @@
+             System.setProperty(key, natives.toString());
+         Class<?> glfw = Class.forName("org.lwjgl.glfw.GLFW");
+         glfw.getMethod("glfwInitHint", int.class, int.class).invoke(null,
+-                glfw.getField("GLFW_PLATFORM").getInt(null), glfw.getField("GLFW_PLATFORM_X11").getInt(null));
++                glfw.getField("GLFW_PLATFORM").getInt(null), glfw.getField(platformHint).getInt(null));
+         List<String> game = new ArrayList<>();
+         add(game, "--version", VERSION);
+         add(game, "--versionType", "release");
+@@ -152,7 +159,7 @@
+             if (profile.containsKey("clientId")) add(game, "--clientId", credential(profile, "clientId"));
+         }
+         if (world != null) add(game, "--quickPlaySingleplayer", world);
+-        System.out.println("MINECRAFT_CLIENT17_START version=" + VERSION + " platform=x11 demo=" + demo +
++        System.out.println("MINECRAFT_CLIENT17_START version=" + VERSION + " platform=" + platform + " demo=" + demo +
+                            " pid=" + ProcessHandle.current().pid());
+         try
+         {
+--- a/tests/minecraft_client_coordinator.cpp
++++ b/tests/minecraft_client_coordinator.cpp
+@@ -46,6 +46,7 @@
+             }
+             line[used] = 0;
+             if (strstr(line, "MINECRAFT_") || strstr(line, "JEMALLOC_") || strstr(line, "DLOPEN_") ||
++                strstr(line, "GLFW") || strstr(line, "libEGL") ||
+                 strstr(line, "/INFO]") ||
+                 strstr(line, "/WARN]") || strstr(line, "/ERROR]") || strstr(line, "Exception") ||
+                 strstr(line, "Error:") || strstr(line, "Fatal"))
+@@ -60,6 +61,47 @@
+     close(fd);
+ }
+ 
++#ifdef XJ380_MINECRAFT_CLIENT_WAYLAND
++static bool wayland_display(linuxgui::Runtime &runtime)
++{
++    int render = -1;
++    for (unsigned attempt = 0; attempt < 500; ++attempt)
++    {
++        render = open("/dev/dri/renderD128", O_RDWR);
++        if (render >= 0) break;
++        xapi_Sleep(20);
++    }
++    if (render < 0)
++    {
++        xapi_OutputSerial((char *)"MINECRAFT_QEMU_WAYLAND_RENDER_NODE_UNAVAILABLE\n");
++        return false;
++    }
++    close(render);
++    if (runtime.prepare() < 0) return false;
++
++    char service[] = "/apps/system/wayland/wayland.elf";
++    char *arguments[] = {service, runtime.socket_path, nullptr};
++    const int server = int(xapi_SpawnInherited(service, arguments));
++    long available = -1;
++    for (unsigned attempt = 0; server > 0 && attempt < 500; ++attempt)
++    {
++        available = runtime.probe();
++        if (!available || available == -13) break;
++        int status = 0;
++        if (waitpid(server, &status, WNOHANG) == server) break;
++        xapi_Sleep(20);
++    }
++    char message[128];
++    snprintf(message, sizeof(message), "MINECRAFT_QEMU_WAYLAND server=%d ready=%ld\n", server, available);
++    xapi_OutputSerial(message);
++    return !available && setenv("XDG_RUNTIME_DIR", runtime.directory, 1) == 0 &&
++           setenv("WAYLAND_DISPLAY", "wayland-0", 1) == 0 && setenv("XDG_SESSION_TYPE", "wayland", 1) == 0 &&
++           unsetenv("WAYLAND_SOCKET") == 0 && unsetenv("DISPLAY") == 0 && unsetenv("XAUTHORITY") == 0 &&
++           setenv("MINECRAFT_CLIENT_BACKEND", "wayland", 1) == 0 && setenv("GALLIUM_DRIVER", "virgl", 1) == 0 &&
++           setenv("MESA_LOADER_DRIVER_OVERRIDE", "virtio_gpu", 1) == 0 &&
++           setenv("LIBGL_DRIVERS_PATH", "/usr/lib/dri", 1) == 0;
++}
++#else
+ static void copy_report(const char *source, const char *destination)
+ {
+     int input = open(source, O_RDONLY);
+@@ -80,11 +122,16 @@
+     close(input);
+     if (output >= 0) close(output);
+ }
++#endif
+ 
+ extern "C" int main(int, char **, char **)
+ {
+     xapi_OutputSerial((char *)"MINECRAFT_QEMU_START scope=dedicated-demo-client\n");
+     linuxgui::Runtime runtime(uint32_t(linuxgui::call(102)));
++    char message[256];
++#ifdef XJ380_MINECRAFT_CLIENT_WAYLAND
++    const bool display_ready = wayland_display(runtime);
++#else
+     char service[] = "/apps/system/x11/x11.elf";
+     char *server_arguments[] = {service, nullptr};
+     int server = int(xapi_SpawnInherited(service, server_arguments));
+@@ -98,19 +145,24 @@
+         if (waitpid(server, &status, WNOHANG) == server) { server = -1; break; }
+         xapi_Sleep(20);
+     }
+-    char message[256];
+     snprintf(message, sizeof(message), "MINECRAFT_QEMU_DISPLAY server=%d ready=%ld flags=%u\n",
+              server, available, ready.flags);
+     xapi_OutputSerial(message);
+-    bool started = false, exited = false, timed_out = false;
+-    int status = -1;
+-    if (!available && (ready.flags & linuxgui::x11_ready_virgl) && linuxgui::x11_render_environment(ready))
++    const bool display_ready = !available && (ready.flags & linuxgui::x11_ready_virgl) &&
++                               linuxgui::x11_render_environment(ready);
++    if (display_ready)
+     {
+         char display[24], authority[160];
+         snprintf(display, sizeof(display), ":%u", ready.display);
+         snprintf(authority, sizeof(authority), "%s/xauth-%u", runtime.directory, ready.pid);
+         setenv("DISPLAY", display, 1);
+         setenv("XAUTHORITY", authority, 1);
++    }
++#endif
++    bool started = false, exited = false, timed_out = false;
++    int status = -1;
++    if (display_ready)
++    {
+         setenv("HOME", "/minecraft-acceptance", 1);
+         setenv("MINECRAFT_CLIENT_INITIAL_HEAP", "128m", 1);
+         char heap[24];
+@@ -161,9 +213,11 @@
+         }
+         forward_log();
+     }
++#ifndef XJ380_MINECRAFT_CLIENT_WAYLAND
+     char server_log[160];
+     snprintf(server_log, sizeof(server_log), "%s/xwayland-%u.log", runtime.directory, ready.pid);
+     copy_report(server_log, "/minecraft-acceptance/xwayland.log");
++#endif
+     snprintf(message, sizeof(message), "MINECRAFT_QEMU_RESULT started=%u exited=%u status=%d timeout=%u\n",
+              started ? 1U : 0U, exited ? 1U : 0U, status, timed_out ? 1U : 0U);
+     xapi_OutputSerial(message);
+--- a/tests/run_minecraft_client_qemu.py
++++ b/tests/run_minecraft_client_qemu.py
+@@ -235,6 +235,7 @@
+                        '-I', str(ROOT / 'user/xapi/include'), '-I', str(ROOT / 'include'),
+                        '-DXJ380_MINECRAFT_CLIENT_TIMEOUT_SECONDS=' + str(args.client_timeout),
+                        '-DXJ380_MINECRAFT_CLIENT_HEAP_MIB=' + str(args.client_heap_mib),
++                       *(['-DXJ380_MINECRAFT_CLIENT_WAYLAND'] if args.client_backend == 'wayland' else []),
+                        *(['-DXJ380_MINECRAFT_LOADER_DIAGNOSTICS'] if args.loader_diagnostics else []),
+                        *(['-DXJ380_MINECRAFT_NATIVE_DIAGNOSTICS']
+                          if args.native_diagnostics or args.native_loader_trace or drm_trace else []),
+@@ -282,6 +283,7 @@
+     write_json(work / 'prepared.json', {'project': str(ROOT), 'root': str(root), 'image': str(disk),
+                'image_sha256': sha256(disk), 'image_bytes': disk.stat().st_size,
+                'client_timeout_seconds': args.client_timeout, 'client_heap_mib': args.client_heap_mib,
++               'client_backend': args.client_backend,
+                'drm_ioctl_trace': drm_trace,
+                'scope': 'dedicated-demo-client', 'demo': True})
+ 
+@@ -300,13 +302,20 @@
+ def observations(serial, log, captures, code, forced, fsck, error, jvm_log=''):
+     result = re.search(r'MINECRAFT_QEMU_RESULT started=(\d+) exited=(\d+) status=(-?\d+) timeout=(\d+)', serial)
+     display = re.search(r'MINECRAFT_QEMU_DISPLAY server=(-?\d+) ready=(-?\d+) flags=(\d+)', serial)
++    wayland = re.search(r'MINECRAFT_QEMU_WAYLAND server=(\d+) ready=(-?\d+)', serial)
++    direct = bool(wayland and re.search(r'MINECRAFT_CLIENT17_START[^\n]+ platform=wayland\b', serial))
++    wayland_gpu = (direct and int(wayland[1]) > 0 and int(wayland[2]) == 0 and
++                   re.search(r'WAYLAND_GPU_FRAME surface=\d+ size=854x480 cpu_snapshot=0\b', serial) and
++                   re.search(r'render DRM: context=\d+ submissions=[1-9]\d*', serial))
++    x11_gpu = display and int(display[1]) > 0 and int(display[2]) == 0 and int(display[3]) & 1
+     normal = bool(result and tuple(map(int, result.groups())) == (1, 1, 0, 0))
+     missing = re.search(r'A required function is missing: ([A-Za-z0-9_]+)', jvm_log)
+     refusal = boot_refusal(serial)
+     failure_stage = 'bound-root-boot' if refusal else 'native-symbol-lookup' if missing else None
+     return {'scope': 'dedicated-demo-client', 'demo': True,
+             'client_started': 'MINECRAFT_CLIENT17_START' in serial, 'client_normal_exit': normal,
+-            'display_virgl': bool(display and int(display[1]) > 0 and int(display[2]) == 0 and int(display[3]) & 1),
++            'display_backend': 'wayland' if direct else 'x11' if display else None,
++            'display_virgl': bool(wayland_gpu if direct else x11_gpu),
+             'backend_reported': 'Backend library: LWJGL version' in log,
+             'texture_atlas_reported': 'textures/atlas/' in log,
+             'crash_reported': any(s in log for s in ('Crash report saved', '---- Minecraft Crash Report ----')),
+@@ -794,6 +803,8 @@
+     parser.add_argument('--native-loader-trace', action='store_true', help='trace real game dlopen/dlsym without replacing their results')
+     parser.add_argument('--drm-ioctl-trace', action='store_true',
+                         help='prepare: aggregate client DRM ioctl wall time in a separate diagnostic log')
++    parser.add_argument('--client-backend', choices=('x11', 'wayland'), default='x11',
++                        help='prepare: Minecraft guest display backend (default: x11)')
+     parser.add_argument('--client-timeout', type=int, choices=range(30, 3601), default=600, metavar='SECONDS',
+                         help='prepare: bounded guest client lifetime, including any diagnostics (default: 600)')
+     parser.add_argument('--client-heap-mib', type=int, choices=range(512, 8193), default=1024, metavar='MiB',
+--- a/tests/test_minecraft_client_launcher.py
++++ b/tests/test_minecraft_client_launcher.py
+@@ -28,15 +28,18 @@
+         glfw.parent.mkdir(parents=True)
+         glfw.write_text('package org.lwjgl.glfw; public class GLFW {\n'
+                         ' public static final int GLFW_PLATFORM=0x50003, GLFW_PLATFORM_X11=0x60004;\n'
+-                        ' public static boolean selected=false;\n'
++                        ' public static final int GLFW_PLATFORM_WAYLAND=0x60003;\n'
++                        ' public static int selected;\n'
+                         ' public static void glfwInitHint(int hint,int value) {\n'
+-                        '  if(hint!=GLFW_PLATFORM || value!=GLFW_PLATFORM_X11) throw new AssertionError();\n'
+-                        '  selected=true; } }\n')
++                        '  if(hint!=GLFW_PLATFORM || (value!=GLFW_PLATFORM_X11 && value!=GLFW_PLATFORM_WAYLAND))\n'
++                        '   throw new AssertionError();\n'
++                        '  selected=value; } }\n')
+         game = cls.work / 'net/minecraft/client/main/Main.java'
+         game.parent.mkdir(parents=True)
+         game.write_text('package net.minecraft.client.main; public class Main {\n'
+                         ' public static void main(String[] args) {\n'
+-                        '  if(!org.lwjgl.glfw.GLFW.selected) throw new AssertionError("platform");\n'
++                        '  if(org.lwjgl.glfw.GLFW.selected==0) throw new AssertionError("platform");\n'
++                        '  System.out.println("FIXTURE_GLFW_PLATFORM="+org.lwjgl.glfw.GLFW.selected);\n'
+                         '  for(String arg:args) System.out.println("FIXTURE_ARG="+\n'
+                         '   java.util.Base64.getEncoder().encodeToString(arg.getBytes(java.nio.charset.StandardCharsets.UTF_8)));\n'
+                         '  System.out.println("FIXTURE_NATIVE="+System.getProperty("jna.tmpdir")); } }\n')
+@@ -47,10 +50,13 @@
+     def tearDownClass(cls):
+         cls.temporary.cleanup()
+ 
+-    def launch(self, home, *arguments):
++    def launch(self, home, *arguments, backend=None):
+         env = dict(os.environ)
+         for key in ['JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', 'CLASSPATH', 'LD_PRELOAD', 'LD_LIBRARY_PATH']:
+             env.pop(key, None)
++        env.pop('MINECRAFT_CLIENT_BACKEND', None)
++        if backend is not None:
++            env['MINECRAFT_CLIENT_BACKEND'] = backend
+         return subprocess.run([str(self.java), '-Duser.home=' + str(home), '-cp', str(self.classes),
+                                str(SOURCE), *arguments], capture_output=True, text=True, env=env, timeout=30)
+ 
+@@ -94,6 +100,7 @@
+             result = self.launch(home, '--session-file', str(profile), '--game-directory', str(directory),
+                                  '--quick-play-singleplayer', 'World with spaces $HOME', '--width', '960', '--height', '540')
+             args = self.arguments(result)
++            self.assertIn('FIXTURE_GLFW_PLATFORM=' + str(0x60004), result.stdout)
+             values = dict(zip(args[::2], args[1::2]))
+             self.assertEqual(values['--username'], 'VerifiedPlayer')
+             self.assertEqual(values['--uuid'], '12345678123412341234123456789abc')
+@@ -115,6 +122,13 @@
+             self.assertNotIn('--xuid', args)
+             self.assertEqual(args[args.index('--accessToken') + 1], '')
+             self.assertFalse((home / '.config').exists())
++
++    def test_wayland_hint_reaches_original_demo_entry(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            result = self.launch(Path(temporary), '--demo', backend='wayland')
++            self.assertIn('--demo', self.arguments(result))
++            self.assertIn('platform=wayland', result.stdout)
++            self.assertIn('FIXTURE_GLFW_PLATFORM=' + str(0x60003), result.stdout)
+ 
+     def test_shell_uses_native_home_for_default_game_and_session_paths(self):
+         for demo in [True, False]:
+@@ -184,12 +198,13 @@
+ 
+ 
+ class MinecraftClientShellTests(unittest.TestCase):
+-    def home_launch(self, work, home):
++    def home_launch(self, work, home, backend=None):
+         client_home = work / 'installed client'
+         client_home.mkdir()
+         (client_home / 'classpath.txt').write_text('/original.jar\n')
+         fake = work / 'java capture'
+-        fake.write_text('#!/usr/bin/python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
++        fake.write_text('#!/usr/bin/python3\nimport json,os,sys\nprint(json.dumps(sys.argv[1:]))\n'
++                        'print(os.getenv("EGL_PLATFORM", ""), file=sys.stderr)\n')
+         fake.chmod(0o755)
+         source = (ROOT / 'resources/minecraft-client17/minecraft-client17').read_text()
+         source = source.replace('client_home=/usr/share/minecraft-client/1.20.4',
+@@ -198,12 +213,26 @@
+         launcher = work / 'minecraft-client17'
+         launcher.write_text(source)
+         env = {**os.environ, 'DISPLAY': ':101', 'XAUTHORITY': '/private/xauth'}
++        env.pop('MINECRAFT_CLIENT_BACKEND', None)
++        env.pop('EGL_PLATFORM', None)
++        if backend is not None:
++            env.update(MINECRAFT_CLIENT_BACKEND=backend, WAYLAND_DISPLAY='wayland-0', XDG_RUNTIME_DIR=str(work))
++            env.pop('DISPLAY')
++            env.pop('XAUTHORITY')
+         if home is None:
+             env.pop('HOME', None)
+         else:
+             env['HOME'] = home
+         return subprocess.run(['/usr/bin/bash', str(launcher), '--demo'], env=env,
+                               capture_output=True, text=True, timeout=10)
++
++    def test_wayland_shell_launches_with_the_native_egl_platform(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            work = Path(temporary)
++            result = self.home_launch(work, str(work), backend='wayland')
++            self.assertEqual(result.returncode, 0, result.stderr)
++            self.assertIn('--demo', json.loads(result.stdout))
++            self.assertEqual(result.stderr.strip(), 'wayland')
+ 
+     def test_native_home_reaches_jvm_as_one_literal_property(self):
+         with tempfile.TemporaryDirectory() as temporary:
+--- a/tests/test_minecraft_client_qemu.py
++++ b/tests/test_minecraft_client_qemu.py
+@@ -372,6 +372,18 @@
+             result = runner.observations('MINECRAFT_QEMU_DISPLAY ' + display, '', [], 0, False, 0, None)
+             self.assertFalse(result['display_virgl'])
+ 
++    def test_direct_wayland_requires_native_gpu_window_and_render_submission(self):
++        started = ('MINECRAFT_QEMU_WAYLAND server=5 ready=0\n'
++                   'MINECRAFT_CLIENT17_START version=1.20.4 platform=wayland demo=true\n')
++        frame = 'WAYLAND_GPU_FRAME surface=7 size=854x480 cpu_snapshot=0\n'
++        commands = 'render DRM: context=4 submissions=12 command_bytes=100 resources=2 transfers=0\n'
++        for evidence in (frame, commands, frame.replace('cpu_snapshot=0', 'cpu_snapshot=1') + commands):
++            result = runner.observations(started + evidence, '', [], 0, False, 0, None)
++            self.assertEqual(result['display_backend'], 'wayland')
++            self.assertFalse(result['display_virgl'])
++        result = runner.observations(started + frame + commands, '', [], 0, False, 0, None)
++        self.assertTrue(result['display_virgl'])
++
+     def inputs(self, directory):
+         root, inputs = Path(directory) / 'root', Path(directory) / 'inputs'
+         root.mkdir(); inputs.mkdir()

@@ -1,0 +1,7 @@
+{
+  "ccompat_demo.title": "XJ380 C 相容層示範\n",
+  "ccompat_demo.description": "此應用程式以 C 撰寫，並直接呼叫 xapi_*。",
+  "ccompat_demo.ticks": "目前 tick：%llu\n",
+  "ccompat_demo.user": "目前使用者：%s\n",
+  "ccompat_demo.exit": "按任意鍵結束..."
+}

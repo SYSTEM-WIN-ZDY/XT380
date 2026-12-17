@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm：启动 Shell 失败，阶段 ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm：libvterm 初始化失败",
+  "busyterm.error.error_9ded5bc5": " 错误码=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell 已退出]\n",
+  "busyterm.window.terminal_1f8e3739": "终端",
+  "busyterm.error.shell_environment": "busyterm: cannot allocate shell environment\n",
+  "busyterm.error.exec_bash": "busyterm: exec /usr/bin/bash failed, errno=",
+  "busyterm.error.exec_busybox": "busyterm: exec /apps/busybox/busybox sh failed, errno=",
+  "busyterm.status.rescue_shell": "\n[Bash 启动失败，已切换至 BusyBox 救援终端]\n"
+}

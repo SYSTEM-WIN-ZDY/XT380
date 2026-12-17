@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "線性：1200 毫秒內由 0 到 300",
+  "animation_demo.ease_out": "三次方緩出：相同距離與時間",
+  "animation_demo.instructions": "按一下即可重播。按 M 移動視窗。",
+  "animation_demo.title": "XAPI 動畫示範"
+}

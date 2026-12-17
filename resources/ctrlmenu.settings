@@ -1,0 +1,139 @@
+# XJ380 控制中心页面配置（UTF-8，字段用 | 分隔）
+# page|页面标识|侧栏标题
+# h1/h2/h3|标题；text|正文；value|左侧文字|右侧值
+# button|文字|值|按钮文字|action
+# input|文字|值|按钮文字|action
+# switch|文字|说明|状态值|action
+# dropdown|文字|@设置键|数值=文字;数值=文字|action（language 或 number）
+# divider；space|像素；dynamic|default_apps 或 network_status
+# 以 @ 开头的值先由 ctrlmenu 的动态值注册表解析；设置项未命中时从 /users/<用户名>/settings.json 读取同名键。
+# 可显示文字支持 tr:稳定标识，并兼容 中文^English 双语格式。
+
+page|system|tr:ctrlmenu.config_system.system
+h1|tr:ctrlmenu.config_system.system
+text|tr:ctrlmenu.config_system.view_basic_information_about_xj380_hardware_and_the_current_displ
+h2|tr:ctrlmenu.config_system.system_information
+value|tr:ctrlmenu.config_system.product|tr:ctrlmenu.config_system.xj380_operating_system
+value|tr:ctrlmenu.config_system.release_version|@os_version
+value|tr:ctrlmenu.config_system.system_version|@system_version
+value|tr:ctrlmenu.config_system.kernel_version|@kernel_version
+h2|tr:ctrlmenu.config_system.device_specifications
+value|tr:ctrlmenu.config_system.processor|@cpu
+value|tr:ctrlmenu.config_system.cpu_cores|@cpu_count
+value|tr:ctrlmenu.config_system.uptime|@uptime
+value|tr:ctrlmenu.config_system.memory|@memory
+value|tr:ctrlmenu.config_system.system_type|tr:ctrlmenu.config_system.x64_operating_system_based_on_x86_64_processors
+h3|tr:ctrlmenu.config_system.display
+value|tr:ctrlmenu.config_system.current_resolution|@resolution
+switch|tr:ctrlmenu.config_system.show_hardware_usage|tr:ctrlmenu.config_system.show_cpu_memory_and_network_status_in_the_desktop_top_bar|@show_hardware_usage|toggle_hardware_usage
+switch|tr:ctrlmenu.config_system.show_memory_in_mb|tr:ctrlmenu.config_system.shows_gb_when_disabled|@memory_mb|toggle_memory_unit
+
+page|network|tr:ctrlmenu.config_network.network
+h1|tr:ctrlmenu.config_network.network
+h2|tr:ctrlmenu.wifi.title
+dynamic|wifi
+h2|tr:ctrlmenu.wifi.wired_settings
+text|tr:ctrlmenu.config_network.view_the_connection_status_currently_exported_by_networkmanager
+h2|tr:ctrlmenu.config_network.runtime_status
+value|tr:ctrlmenu.config_network.status_file|/run/NetworkManager/status
+value|tr:ctrlmenu.config_network.current_ip|@network_address
+value|tr:ctrlmenu.config_network.gateway|@network_gateway
+value|tr:ctrlmenu.config_network.dns|@network_dns
+button|tr:ctrlmenu.config_network.network_mode|tr:ctrlmenu.config_network.automatic_dhcp|tr:ctrlmenu.config_network.use|network_dhcp
+input|tr:ctrlmenu.config_network.static_ip|@network_address|tr:ctrlmenu.config_network.edit|network_address_input
+input|tr:ctrlmenu.config_network.netmask|@network_netmask|tr:ctrlmenu.config_network.edit|network_netmask_input
+input|tr:ctrlmenu.config_network.gateway|@network_gateway|tr:ctrlmenu.config_network.edit|network_gateway_input
+input|tr:ctrlmenu.config_network.dns|@network_dns|tr:ctrlmenu.config_network.edit|network_dns_input
+button|tr:ctrlmenu.config_network.apply_static_configuration||tr:ctrlmenu.config_network.apply|network_static_apply
+button|tr:ctrlmenu.config_network.reconnect|tr:ctrlmenu.config_network.restart_dhcp|tr:ctrlmenu.config_network.run|network_reconnect
+dynamic|network_status
+
+page|appearance|tr:ctrlmenu.config_appearance.appearance
+h1|tr:ctrlmenu.config_appearance.appearance
+text|tr:ctrlmenu.config_appearance.adjust_how_the_desktop_and_control_center_are_displayed
+h2|tr:ctrlmenu.config_appearance.theme
+switch|tr:ctrlmenu.config_appearance.dark_mode|tr:ctrlmenu.config_appearance.saves_this_preference_appearance_is_unchanged_for_now|@dark_mode|toggle_dark_mode
+h2|tr:ctrlmenu.config_appearance.bar_opacity
+input|tr:ctrlmenu.config_appearance.taskbar_alpha|@taskbar_alpha|tr:ctrlmenu.config_appearance.apply|apply_dock_alpha
+input|tr:ctrlmenu.config_appearance.shortcut_bar_alpha|@shortcut_bar_alpha|tr:ctrlmenu.config_appearance.apply|apply_dock_alpha
+text|tr:ctrlmenu.config_appearance.dock_alpha_range
+h2|tr:ctrlmenu.config_appearance.desktop_background
+h3|tr:ctrlmenu.config_appearance.wallpaper_file
+input|tr:ctrlmenu.config_appearance.file_path|@background|tr:ctrlmenu.config_appearance.change|edit_background
+text|tr:ctrlmenu.config_appearance.enter_an_absolute_path_to_a_readable_image_the_desktop_will_use_i
+h2|tr:ctrlmenu.config_appearance.control_center_and_login_background
+h3|tr:ctrlmenu.config_appearance.background_file
+input|tr:ctrlmenu.config_appearance.file_path|@ctrlmenu_background|tr:ctrlmenu.config_appearance.change|edit_ctrlmenu_background
+button|tr:ctrlmenu.config_appearance.wallpaper_1||tr:ctrlmenu.config_appearance.use|ctrl_wallpaper_1
+button|tr:ctrlmenu.config_appearance.wallpaper_2||tr:ctrlmenu.config_appearance.use|ctrl_wallpaper_2
+button|tr:ctrlmenu.config_appearance.restore_default||tr:ctrlmenu.config_appearance.restore|ctrl_wallpaper_default
+text|tr:ctrlmenu.config_appearance.enter_an_absolute_path_to_a_readable_image_the_control_center_and
+
+page|apps|tr:ctrlmenu.config_apps.apps
+h1|tr:ctrlmenu.config_apps.apps
+text|tr:ctrlmenu.config_apps.choose_default_programs_for_file_extensions
+h2|tr:ctrlmenu.config_apps.default_apps
+dynamic|default_apps
+
+page|time|tr:ctrlmenu.config_time.time_region
+h1|tr:ctrlmenu.config_time.time_region
+text|tr:ctrlmenu.config_time.view_the_current_time_and_adjust_the_local_time_zone_offset
+h2|tr:ctrlmenu.config_time.current_time
+value|tr:ctrlmenu.config_time.local_time|@current_time
+h3|tr:ctrlmenu.config_time.time_zone_offset
+button|tr:ctrlmenu.config_time.move_one_hour_east|@timezone|tr:ctrlmenu.config_time.1_hour|timezone_plus
+button|tr:ctrlmenu.config_time.move_one_hour_west|@timezone|tr:ctrlmenu.config_time.1_hour_2|timezone_minus
+button|tr:ctrlmenu.config_time.move_30_minutes_east|@timezone|tr:ctrlmenu.config_time.30_minutes|timezone_plus30
+button|tr:ctrlmenu.config_time.move_30_minutes_west|@timezone|tr:ctrlmenu.config_time.30_minutes_2|timezone_minus30
+
+page|device|tr:ctrlmenu.config_device.devices
+h1|tr:ctrlmenu.config_device.devices
+text|tr:ctrlmenu.config_device.manage_input_devices_and_other_hardware_related_options
+h2|tr:ctrlmenu.config_device.mouse
+h3|tr:ctrlmenu.config_device.scroll_wheel
+switch|tr:ctrlmenu.config_device.reverse_scrolling|tr:ctrlmenu.config_device.reverse_mouse_wheel_direction_in_all_apps_and_windows|@wheel_reverse|toggle_wheel_reverse
+input|tr:ctrlmenu.config_device.pointer_speed|@mouse_pointer_speed|tr:ctrlmenu.config_device.apply|apply_mouse_pointer_speed
+input|tr:ctrlmenu.config_device.double_click_interval_ms|@mouse_double_click|tr:ctrlmenu.config_device.apply|apply_mouse_double_click
+text|tr:ctrlmenu.config_device.default_500_ms_range_100_2000_ms_larger_values_allow_more_time_be
+divider
+h2|tr:ctrlmenu.config_device.keyboard
+button|tr:ctrlmenu.config_device.layout|@keyboard_layout|tr:ctrlmenu.config_device.switch|toggle_keyboard_layout
+input|tr:ctrlmenu.config_device.repeat_rate_hz|@keyboard_repeat_rate|tr:ctrlmenu.config_device.apply|apply_keyboard_repeat_rate
+input|tr:ctrlmenu.config_device.repeat_delay_ms|@keyboard_repeat_delay|tr:ctrlmenu.config_device.apply|apply_keyboard_repeat_delay
+input|tr:ctrlmenu.config_device.long_press_time_ms|@keyboard_long_press|tr:ctrlmenu.config_device.apply|apply_keyboard_long_press
+text|tr:ctrlmenu.config_device.us_key_mapping_is_used_by_default_layout_and_input_values_are_sav
+
+page|language|tr:ctrlmenu.config_language.language
+h1|tr:ctrlmenu.config_language.language
+text|tr:ctrlmenu.config_language.choose_the_system_display_language_and_active_input_method
+h2|tr:ctrlmenu.config_language.display_language
+dropdown|tr:settings.language|@language|0=简体中文;1=English (United States);2=微软式中文;3=繁體中文（中國台灣）;4=日本語;5=Français;6=Deutsch|language
+divider
+h2|tr:ctrlmenu.config_language.input_methods
+value|tr:ctrlmenu.config_language.active_input_method|@ime_active
+button|tr:ctrlmenu.config_language.select_installed_input_method|@ime_active|tr:ctrlmenu.config_language.next|ime_next
+button|tr:ctrlmenu.config_language.direct_input||tr:ctrlmenu.config_language.enable|ime_direct
+text|tr:ctrlmenu.config_language.manage_input_preferences_in_each_input_method_s_own_settings_app
+
+page|console|控制台^Console
+h1|控制台^Console
+h2|Linux 环境变量同步^Linux environment synchronization
+input|检查间隔（秒）^Check interval (seconds)|@linux_env_sync_interval_seconds|应用^Apply|apply_linux_env_interval
+text|默认 120 秒（2 分钟），范围 1–86400 秒。保存后自动生效。^Default: 120 seconds (2 minutes). Range: 1–86400 seconds. Changes take effect automatically.
+text|账户变量覆盖系统变量；Linux 自定义变量优先。^Account variables override system variables; Linux custom variables take priority.
+
+page|user|tr:ctrlmenu.config_user.user
+h1|tr:ctrlmenu.config_user.user
+h2|tr:ctrlmenu.config_user.current_account
+value|tr:ctrlmenu.config_user.username|@account_name
+value|tr:ctrlmenu.config_user.account_type|@account_role
+h2|tr:ctrlmenu.config_user.account_permissions
+value|tr:ctrlmenu.config_user.read_files|@account_r
+value|tr:ctrlmenu.config_user.write_files|@account_w
+value|tr:ctrlmenu.config_user.change_settings|@account_cs
+value|tr:ctrlmenu.config_user.visit_other_directories|@account_nv
+value|tr:ctrlmenu.config_user.visit_system_directories|@account_sv
+value|tr:ctrlmenu.config_user.read_system_files|@account_sr
+value|tr:ctrlmenu.config_user.write_system_files|@account_sw
+h2|tr:ctrlmenu.config_user.account_security
+button|tr:ctrlmenu.config_user.sign_in_password||tr:ctrlmenu.config_user.change_password|change_password

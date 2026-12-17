@@ -1,0 +1,27 @@
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -40,3 +40,3 @@
+ if frame_elf:
+-    assert not vsync_arm and os.environ.get("XJ380_MINECRAFT_SCANOUT_TRACE") == "1"
++    assert vsync_arm and os.environ.get("XJ380_MINECRAFT_SCANOUT_TRACE") == "1"
+     frames.validate_payloads(frame_elf, frame_lib)
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -28,3 +28,2 @@
+ frame_timing=prepared_settings.get('wayland_frame_timing',False)
+-assert not (vsync_trial and window_trace)
+-assert not frame_timing or window_trace
++assert frame_timing == (vsync_trial and window_trace)
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -294,6 +294,8 @@
+
+     def measure(self):
+         report = self.measure_once(minimum_warmup=90)
+-        if ('guest_vsync' in self.prepared or report is None or not report['host_contended'] or
+-                not report['complete_scene_samples']):
++        if 'guest_vsync' in self.prepared:
++            from minecraft_vsync import retry_same_scene
++            return retry_same_scene(self, report, lambda: snapshot(project))
++        if report is None or not report['host_contended'] or not report['complete_scene_samples']:
+             return report

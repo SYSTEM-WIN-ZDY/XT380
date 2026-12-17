@@ -1,0 +1,41 @@
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -23,3 +23,4 @@
+ from qemu_host_guard import snapshot
+ from qemu_trace_window import trace_window
++from minecraft_lifecycle import java_exit_observed
+
+@@ -69,14 +70,3 @@
+     return state
+
+-def java_exit_observed(serial):
+-    parts=serial.split('execve process name :java')
+-    if len(parts)!=2:
+-        return False
+-    launch=parts[1]
+-    if 'task: Process java exit with code 0.' in launch:
+-        return True
+-    return ('sys_exit: Thread Client Shutdown exit with code 0.' in launch and
+-            'WAYLAND_WINDOW_FRAMES ' in launch and
+-            bool(re.search(r'task: Process (?:Client Shutdown|Logging-Cleaner|VM Periodic Tas|pool-1-thread-1|DestroyJavaVM) '
+-                           r'exit with code 0\.',launch)))
+
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -21,3 +21,4 @@
+ import qemu_trace_window
+ import wayland_frame_trial
++from minecraft_lifecycle import java_exit_observed
+ window_trace=os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE')=='1'
+@@ -102,10 +103,5 @@
+-    exits=re.findall(r'(?m)^task: Process java exit with code (-?\d+)\.',serial)
+     metadata=work/'desktop-extracted.json'
+     log_name=json.loads(metadata.read_text()).get('launch_log') if metadata.is_file() else None
+-    final_thread=bool(re.search(r'task: Process (?:Client Shutdown|Logging-Cleaner|VM Periodic Tas|pool-1-thread-1|DestroyJavaVM) '
+-                                r'exit with code 0\.', serial) and
+-                      'sys_exit: Thread Client Shutdown exit with code 0.' in serial and
+-                      'WAYLAND_WINDOW_FRAMES ' in serial and serial.count('execve process name :java')==1)
+     retired=bool(java and log_name and log_name.endswith(f'/application-{java[2]}.log') and
+-                 (exits==['0'] or (not exits and final_thread)) and '[Render thread/INFO]: Stopping!' in log)
++                 java_exit_observed(serial) and '[Render thread/INFO]: Stopping!' in log)
+     gpu=bool(backend=='wayland' and 'WAYLAND_NATIVE_READY ' in serial and

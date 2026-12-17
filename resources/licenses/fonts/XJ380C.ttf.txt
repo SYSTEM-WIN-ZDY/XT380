@@ -1,0 +1,29 @@
+Font resource: XJ380C.ttf
+SHA-256: 4e12bb3f85c634c21e12e21b4e9eb5be230522a8b135afc6ac28a9ea85914193
+
+Copyright:
+Copyright 2022 The Maple Mono Project Authors (https://github.com/subframe7536/maple-font)
+
+Family:
+Maple Mono NF CN Light
+
+Style:
+Regular
+
+Unique ID:
+Version 7.900;SUBF;MapleMono-NF-CN-Light;2024;FL830;NF3.4.0;+calt;
+
+Version:
+Version 7.900
+
+Designer:
+subframe7536
+
+Vendor URL:
+https://github.com/subframe7536
+
+Embedded license:
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org
+
+License URL:
+https://openfontlicense.org

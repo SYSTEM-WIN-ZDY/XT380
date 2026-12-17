@@ -1,0 +1,25 @@
+{
+  "compiler": "5.9.3",
+  "dist": {
+    "src/app.d.ts": "520c9226768d506dc8889bcd1cc3efcb6baf2fdfeaf80b74dae27117564bb887",
+    "src/app.js": "c2a962ac40b4f3ce9cfec895b8f9dc8a01a9af24382d5b77b36e3a374a43e51a",
+    "src/app.js.map": "1a6068e51051aa78109bac2b3b31ff2ad34839821f5009b04ed23c562271ace0",
+    "src/repository.d.ts": "1583ed76da56bd9c1cb1d8454b6f8366061593c9367874e89cd948430dc86de8",
+    "src/repository.js": "b3f26a9402f8d87d8c78d6938a5f75425c6bb363818a19560cf93d58c277c544",
+    "src/repository.js.map": "92f92c055734fde1aeb7072935808184a8712881ca825dcaf9fc14083ac61308",
+    "src/server.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "src/server.js": "66f311e6ec15b18a3132c9ca5bfea9807904cc7b7760b8560f41bb3e1bb9ec89",
+    "src/server.js.map": "a1ac36b2407b5d7a9247d4b580191d26fe0416e10a6aedca87bf55cffb1e2041",
+    "test/http.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "test/http.test.js": "7760bac7f1e258dbe2ba5ce77279386ca353e1441fb6803ad2401c5a9731da76",
+    "test/http.test.js.map": "c2a790173558240b491f95102f0aed79298e1fac35f9c9e3f484a920652f8bc8",
+    "test/repository.test.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "test/repository.test.js": "1ad41dbec9e5191431e0a867397ad9fc5c697fef591b1a8113c31a94426c883c",
+    "test/repository.test.js.map": "320042777bec24e446481afe4644e64b37e18ab4f57e18fa035823758664689c"
+  },
+  "neutrino_assets": {
+    "/": "f17ae2176d8baceb1fed4e43570ef3bb2d1785008493c44329461a6060a4efd7",
+    "/app.js": "96a68a43565b08f440144b109734aa5afcd972ad976f0d7229c402a7d539834b",
+    "/style.css": "0367b49521a3873f0a767451e040c99616861c03da0b8028d285fcbffa399d66"
+  }
+}

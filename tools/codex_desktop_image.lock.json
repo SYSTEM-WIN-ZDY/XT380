@@ -1,0 +1,7 @@
+{
+  "package": "chatgpt",
+  "version": "26.1201.41126",
+  "architecture": "amd64",
+  "source": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb",
+  "sha256": "d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6"
+}

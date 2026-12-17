@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "3.10.1",
+  "archive": "apache-maven-3.10.1-bin.tar.gz",
+  "url": "https://dlcdn.apache.org/maven/maven-3/3.10.1/binaries/apache-maven-3.10.1-bin.tar.gz",
+  "sha256": "810b8348f0a40f9116c202093fae007ebeabf67699bf34d81ee7e272289e085a",
+  "sha512": "8af2fcc48ee6b8f8fc0b21054226e14404b88500df6483cdeb3ae603408f6de27b1397ac591a9fb0d98fee64f4f624fee1383efd25b8998786cda1598fb9ea39",
+  "home": "usr/share/maven/apache-maven-3.10.1"
+}

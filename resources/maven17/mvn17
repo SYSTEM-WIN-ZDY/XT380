@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# Explicit XJ380 profile for Maven and the separate JVMs it starts.
+export JAVA_HOME=/usr/lib/jvm/jdk-17
+export LC_ALL=C.UTF-8
+profile_library=$JAVA_HOME/xj380/libxj380jdk17.so
+export LD_PRELOAD=$profile_library${LD_PRELOAD:+:$LD_PRELOAD}
+profile_options='-Xshare:off -Xms16m -Xmx128m -XX:+UseSerialGC -XX:-UsePerfData -XX:-UseCompressedOops -XX:-UseCompressedClassPointers -XX:-UseContainerSupport -Djava.awt.headless=true -Djava.security.egd=file:/dev/urandom'
+export JDK_JAVA_OPTIONS="$profile_options${JDK_JAVA_OPTIONS:+ $JDK_JAVA_OPTIONS}"
+exec /usr/bin/bash /usr/share/maven/apache-maven-3.10.1/bin/mvn "$@"

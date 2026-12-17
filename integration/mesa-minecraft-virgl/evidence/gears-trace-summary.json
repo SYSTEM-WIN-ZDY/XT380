@@ -1,0 +1,42 @@
+{
+  "scope": "Temporary producer attachment in compositor ctx 1, full copy, observed host fence reply, then source detach. Compositor allocations counted by the full matching texture shape.",
+  "complete_copies_by_shape": [
+    {
+      "format": "0x43",
+      "size": [
+        300,
+        300,
+        1
+      ],
+      "capture_fence_and_detach": 92,
+      "distinct_ctx1_textures_of_shape": 20,
+      "ctx1_textures_unref_of_shape": 20
+    },
+    {
+      "format": "0x43",
+      "size": [
+        1280,
+        657,
+        1
+      ],
+      "capture_fence_and_detach": 49,
+      "distinct_ctx1_textures_of_shape": 7,
+      "ctx1_textures_unref_of_shape": 7
+    }
+  ],
+  "compositor_draw_and_view_submissions": {
+    "0x1": {
+      "48": 229,
+      "52": 252,
+      "56": 182,
+      "88": 141
+    },
+    "0x2": {
+      "48": 0,
+      "52": 4,
+      "56": 0,
+      "88": 0
+    }
+  },
+  "open_user_contexts": []
+}

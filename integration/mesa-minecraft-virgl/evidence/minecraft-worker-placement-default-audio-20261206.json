@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Offline verification of Minecraft UI button sounds captured during the unqualified 6 GiB default-placement trial",
+  "run": "out/xsk21-minecraft.UF87lYKN/candidate",
+  "passed": true,
+  "capture_sha256": "1fe33ec1b0908c4d30791a9fb6e5e1fdc7c790182800c929ecda97509d955324",
+  "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+  "rate": 48000,
+  "channels": 2,
+  "frames": 29302831,
+  "peak": 8350,
+  "matches": [
+    {
+      "start_frame": 2252336,
+      "start_seconds": 46.92366666666667,
+      "left_correlation": 0.995551017469678,
+      "right_correlation": 0.7535811815052726,
+      "right_match_offset_frames": -3
+    },
+    {
+      "start_frame": 8365616,
+      "start_seconds": 174.28366666666668,
+      "left_correlation": 0.995550099155149,
+      "right_correlation": 0.7536076928220917,
+      "right_match_offset_frames": -3
+    }
+  ],
+  "serial_hda_dma_loss_records": 2,
+  "interpretation": "Two locked Minecraft button sounds matched the stereo HDA capture. The serial log also records two HDA DMA loss events during the longer session."
+}

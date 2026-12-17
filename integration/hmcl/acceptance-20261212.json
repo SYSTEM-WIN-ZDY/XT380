@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "scope": "local-compatibility-acceptance",
+  "base": {
+    "xj380": "5f05c3d3344e3bc8c09a3b47235e59f1de894924",
+    "OpenXJ380": "98a13147c7cf429aeec26fd251358a034e468fa8",
+    "gpu": "399dd1b4850be6ea3bfc485cdbdc1b46e58cd465"
+  },
+  "profile": "integration/hmcl",
+  "image": {
+    "sha256": "386b60c1e50607a9ebc93bcd357f990644a697acead2d2370492c52e4fa0e1f2",
+    "size_mib": 3400,
+    "filesystem": "ext4",
+    "minecraft_files_verified": 3845,
+    "repeat_build_files_matched": 85
+  },
+  "host": {
+    "qemu": "10.2.1",
+    "module_sha256": "a9b7fc8bff9ef9c409f093d7634f7ed93f832a5587fd0e3fe4538d20ff53ce85",
+    "host_graphics": "WSLg D3D12 / NVIDIA GeForce RTX 5060 Laptop GPU",
+    "acceleration": "KVM",
+    "gpu": "virtio-vga-gl",
+    "cpus": 4,
+    "memory_mib": 4608,
+    "nic": "none",
+    "audio": "ich9-intel-hda / hda-output,use-timer=off / wav"
+  },
+  "desktop": {
+    "entry": "/apps/hmcl.desktop",
+    "action": "file manager double click",
+    "launcher": "HMCL 3.17.3 / JavaFX 21.0.8 software / Xwayland",
+    "game": "Minecraft Java 1.20.4 / Java 17.0.21 / Wayland / VirGL / Mesa 26.2.7",
+    "window": [
+      854,
+      480
+    ],
+    "render_distance": 6,
+    "simulation_distance": 5,
+    "vsync": false,
+    "account": "HMCL offline mode, interactively added",
+    "world": "xjworld",
+    "mode": "survival"
+  },
+  "initial_run": {
+    "saved_dimensions": "all",
+    "save_seconds": 124,
+    "spawn": [
+      25.5,
+      64,
+      -23.5
+    ],
+    "saved_position": [
+      25.12070221740437,
+      64,
+      -22.30000001192093
+    ],
+    "saved_rotation": [
+      -6,
+      -3.299999952316284
+    ],
+    "jumps": 1,
+    "player_nbt_sha256": "4b1e0428219e274d52f6e853d86ed5ef274b787fced3a92abb6c7fd0bc2d013f",
+    "game_frames": {
+      "total": 7004,
+      "gpu": 7004,
+      "cpu": 0,
+      "capture_reads": 0
+    },
+    "audio": {
+      "stereo_click_matches": 2,
+      "hda_loss_events": 29,
+      "continuous_playback": false,
+      "click_check_passed": true
+    },
+    "launcher_reopened": true,
+    "qemu_exit": 0,
+    "read_only_e2fsck": 0
+  },
+  "limitations": [
+    "Network services unavailable in the intentionally offline VM.",
+    "Narrator unavailable (Flite).",
+    "Intermittent HDA dropouts and frame stalls. No sustained frame-rate claim.",
+    "JavaFX reported software rendering. The game had a separate VirGL context."
+  ],
+  "cold_boot": {
+    "account_restored": true,
+    "identity_matches": true,
+    "world": "xjworld",
+    "login_position": [
+      25.12070221740437,
+      64,
+      -22.30000001192093
+    ],
+    "saved_position": [
+      25.12070221740437,
+      64,
+      -22.30000001192093
+    ],
+    "saved_dimensions": "all",
+    "save_seconds": 219,
+    "player_nbt_sha256": "79e0c441ecf72070c93951ede53236220ef0db21603eae6cae41f56c91c30cf9",
+    "game_frames": {
+      "total": 5840,
+      "gpu": 5840,
+      "cpu": 0,
+      "capture_reads": 0
+    },
+    "audio": {
+      "stereo_click_matches": 1,
+      "hda_loss_events": 6,
+      "click_check_passed": false,
+      "continuous_playback": false
+    },
+    "launcher_reopened": true,
+    "qemu_exit": 0,
+    "read_only_e2fsck": 0
+  },
+  "host_tests": {
+    "hmcl_image": 7,
+    "minecraft_client_launcher": 13,
+    "minecraft_client_runtime": 13,
+    "wayland_decoration": 1,
+    "failed": 0
+  },
+  "verification": [
+    "Booted a writable copy of the clean image twice with the virtual NIC disabled.",
+    "Compared the first player NBT position to the second integrated server login and checked the player identity across saves.",
+    "Counted frames on the 854x480 Wayland game surface over the complete window lifetime, including menus.",
+    "Checked each powered-off root partition copy with e2fsck -fn.",
+    "Timed saves from 'Saving worlds' to 'All dimensions are saved' using guest log timestamps.",
+    "Audio check requires two distinct stereo matches to the vanilla UI click (asset ec4f4d122ab7c5d44e48419de0e3de1b0922514d, correlation thresholds 0.97 left and 0.70 right). Only one matched on the cold boot."
+  ]
+}

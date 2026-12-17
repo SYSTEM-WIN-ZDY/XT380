@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "Impossible d’ouvrir le dossier",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "Choisissez un emplacement, puis saisissez un nom de fichier à enregistrer",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "Double-cliquez sur un dossier pour l’ouvrir ou cliquez sur un fichier pour le sélectionner",
+  "filedlg.status.enter_a_file_name": "Saisissez un nom de fichier",
+  "filedlg.status.select_a_file": "Sélectionnez un fichier",
+  "filedlg.ui.cancel": "Annuler",
+  "filedlg.ui.dir": "[DOSSIER]",
+  "filedlg.ui.file_name": "Nom du fichier :",
+  "filedlg.ui.open": "Ouvrir",
+  "filedlg.ui.save": "Enregistrer",
+  "filedlg.ui.save_file": "Enregistrer le fichier",
+  "filedlg.ui.select_file": "Sélectionner un fichier",
+  "filedlg.ui.selected": "Sélectionné :",
+  "filedlg.ui.up": "Dossier parent"
+}

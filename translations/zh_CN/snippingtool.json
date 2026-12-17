@@ -1,0 +1,7 @@
+{
+  "snippingtool.text.could_not_write_to_the_desktop_folder": "无法写入桌面目录。",
+  "snippingtool.text.drag_to_select_enter_save_full_screen_esc_cancel": "拖选区域 | Enter：保存全屏 | Esc：取消",
+  "snippingtool.text.screenshot_failed": "截图保存失败",
+  "snippingtool.text.screenshot_saved": "截图已保存",
+  "snippingtool.text.snipping_tool": "截图工具"
+}

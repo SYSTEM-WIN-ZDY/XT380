@@ -1,0 +1,82 @@
+{
+  "runtime_revisions": {
+    "product": "a0411a17",
+    "provider": "cab714db"
+  },
+  "phase": "offline qualification",
+  "live_vsync_pair_run": false,
+  "live_wayland_ledger_run": false,
+  "launcher_sha256": "cb2562ed9c73aaea8f3b51927d63ba8590fd656cf8a7a20aaa54222512f37c1a",
+  "options_on_sha256": "1f240dc34db9cd371a3dd247c9120b9f6adcc487b536dc30172f260894f95cdb",
+  "stage_validation": {
+    "method": "actual stage_game.py with read-only donor file access; whole-disk writes, unpack/pack, fsck and mtools writes substituted",
+    "arms": {
+      "on": {
+        "files": 94,
+        "different_from_baseline": {}
+      },
+      "off": {
+        "files": 94,
+        "different_from_baseline": {
+          "/users/guiapp/.local/share/minecraft/1.20.4/options.txt": "308a777002c344493395a5b322bf7f1b729ccfcafcbbe1638008ae258f9da9c5"
+        }
+      },
+      "wayland_frames": {
+        "files": 95,
+        "different_from_baseline": {
+          "/apps/system/wayland/wayland.elf": "da0f4ae03647a40273c0abe464ad030225ce713e25c7ebb108967a319e70faec",
+          "/usr/share/minecraft-client/1.20.4/xj380-virgl-timing.so": "255489b885017e9eabce9f81e7350f4900e555c5a9b9ee22e48b9e98d1330b6b",
+          "/usr/bin/minecraft-client17": "45a00894032581bda50bb7a1d9b6a44356321fce88ab5b41569de928d04e66b4"
+        }
+      }
+    },
+    "world_files": 19,
+    "efi_binding": {
+      "crc32c": "0x4a96c7a3",
+      "size": 25685312,
+      "binding_sha256": "ed196fbb0358cf0d0323c685e61604acbffab4f38b9dcdb0700cec640f837ce0"
+    }
+  },
+  "standalone_ext4_fixture": {
+    "launcher_mode": "0755",
+    "retained_bytes_match": true,
+    "fresh_trace_check": true,
+    "trace_extraction": true,
+    "readonly_fsck_exit": 0
+  },
+  "protocol_regression": {
+    "asan": true,
+    "ubsan": true,
+    "lsan": false,
+    "passed": true
+  },
+  "payloads": {
+    "wayland-frame-timing.elf": {
+      "sha256": "da0f4ae03647a40273c0abe464ad030225ce713e25c7ebb108967a319e70faec",
+      "bytes": 1574672
+    },
+    "libvirgl_submit_timeline.so": {
+      "sha256": "255489b885017e9eabce9f81e7350f4900e555c5a9b9ee22e48b9e98d1330b6b",
+      "bytes": 16512
+    },
+    "wire.log": {
+      "sha256": "bcb407a8f93d333dd596ec65c640b8e8e2af845dae2c5402bad3ee4d25e2d5c2",
+      "bytes": 1871
+    }
+  },
+  "stripped_normal_objects": {
+    "wayland/main.o": "26362f929ec24936f3c1b865565c67fd4dce70706c9ee05ec09ad40cb3240cf1",
+    "wayland/server.o": "33a98457da52570f4a05432a28f925df56ca0de45b56bd6d8c218977435499a4",
+    "x11/main.o": "35d6c2754213897c61d8bec1d53993ee236ed5c49da559089ed1ae32c7f6fbce"
+  },
+  "roundtrip": "pass",
+  "host_admission": {
+    "passed": false,
+    "recorded_ns": 1796460259344666838,
+    "linux_vms": 2,
+    "windows_vms": 0,
+    "available_memory_kib": 4665916,
+    "minimum_available_memory_kib": 7340032,
+    "created_trial_disk": false
+  }
+}

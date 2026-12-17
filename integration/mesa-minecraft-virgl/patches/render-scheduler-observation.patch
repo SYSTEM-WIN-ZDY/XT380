@@ -1,0 +1,341 @@
+--- a/OpenXJ380/kernel/task/scheduler.cpp
++++ b/OpenXJ380/kernel/task/scheduler.cpp
+@@ -9,6 +9,9 @@
+ #include "proto.hpp"
+ #include "smp/smp.h"
+ #include "task/pcb.h"
++#include "render_scheduler_trace.h"
++
++#define XJ380_RENDER_SCHEDULER_TRACE 1
+ 
+ extern lock_queue   *pcb_group_queue;
+ extern XSK_SMP_INFO *xsi;
+@@ -78,6 +81,121 @@
+     return NULL;
+ }
+ 
++#if XJ380_RENDER_SCHEDULER_TRACE
++namespace
++{
++constexpr unsigned trace_cpus = 4;
++constexpr unsigned decision_capacity = 131072;
++constexpr unsigned wake_capacity = 32768;
++constexpr uint32_t max_recorded_uint = ~uint32_t(0);
++
++enum TraceOutcome : uint32_t { no_scheduler, gate_closed, slice_retained, selected };
++
++struct SchedulerDecision
++{
++    uint64_t entered, exited, average_vruntime, chosen_vruntime, chosen_deadline;
++    uint32_t previous_tid, chosen_tid, next_tid, vector, outcome, queue_size, disabled_depth, reserved;
++};
++
++struct SchedulerWake
++{
++    uint64_t reschedule_begin, reschedule_end, vruntime, deadline;
++    uint32_t tid, previous_tid, target_cpu, source_cpu, group_status, reserved;
++};
++
++struct SchedulerLedger
++{
++    uint64_t magic;
++    uint32_t cpus, decision_slots, decision_bytes, wake_slots, wake_bytes, woke, reserved[2];
++    uint64_t decisions_written[trace_cpus];
++    SchedulerDecision decisions[trace_cpus][decision_capacity];
++    SchedulerWake wakes[wake_capacity];
++};
++
++static_assert(sizeof(SchedulerDecision) == 72, "Scheduler decision record format");
++static_assert(sizeof(SchedulerWake) == 56, "Scheduler wake record format");
++static_assert(__builtin_offsetof(SchedulerLedger, decisions) == 72, "Scheduler ledger header format");
++
++SchedulerDecision *active_decision[trace_cpus];
++
++uint64_t scheduler_trace_tick()
++{
++    uint32_t low, high;
++    asm volatile("lfence; rdtsc; lfence" : "=a"(low), "=d"(high) :: "memory");
++    return (uint64_t(high) << 32) | low;
++}
++
++unsigned scheduler_trace_cpu(PROCESSOR_INFO *cpu)
++{
++    SchedulerReferences *references = cpu ? references_for_cpu(cpu) : nullptr;
++    return references ? unsigned(references - scheduler_references) : trace_cpus;
++}
++
++uint32_t trace_tid(tcb_t task)
++{
++    return task ? uint32_t(task->tid) : 0;
++}
++}
++
++extern "C" {
++alignas(64) SchedulerLedger xj380_render_scheduler_ledger;
++}
++
++namespace
++{
++class SchedulerDecisionProbe
++{
++  public:
++    SchedulerDecisionProbe(PROCESSOR_INFO *cpu, uint32_t vector) : cpu_(cpu), index_(scheduler_trace_cpu(cpu))
++    {
++        if (index_ >= trace_cpus) return;
++        auto &ledger = xj380_render_scheduler_ledger;
++        if (index_ == 0 && !ledger.magic)
++        {
++            ledger.cpus = trace_cpus;
++            ledger.decision_slots = decision_capacity;
++            ledger.decision_bytes = sizeof(SchedulerDecision);
++            ledger.wake_slots = wake_capacity;
++            ledger.wake_bytes = sizeof(SchedulerWake);
++            ledger.magic = 0x3144484353524a58ULL; // XJRSCHD1
++        }
++        decision_.entered = scheduler_trace_tick();
++        decision_.vector = vector;
++        decision_.previous_tid = trace_tid(cpu_->current_task);
++        previous_ = active_decision[index_];
++        active_decision[index_] = &decision_;
++    }
++
++    ~SchedulerDecisionProbe()
++    {
++        if (index_ >= trace_cpus) return;
++        // The IRQ frame owns the CPU, so a single writer commits its ring.
++        decision_.next_tid = trace_tid(cpu_->current_task);
++        decision_.exited = scheduler_trace_tick();
++        auto &ledger = xj380_render_scheduler_ledger;
++        const uint64_t sequence = ledger.decisions_written[index_];
++        ledger.decisions[index_][sequence % decision_capacity] = decision_;
++        __atomic_store_n(&ledger.decisions_written[index_], sequence + 1, __ATOMIC_RELEASE);
++        active_decision[index_] = previous_;
++    }
++
++  private:
++    PROCESSOR_INFO *cpu_;
++    unsigned index_;
++    SchedulerDecision *previous_{};
++    SchedulerDecision decision_{};
++};
++
++void observe_scheduler_gate(PROCESSOR_INFO *cpu, bool allowed, uint64_t depth)
++{
++    const unsigned index = scheduler_trace_cpu(cpu);
++    if (index >= trace_cpus || !active_decision[index]) return;
++    active_decision[index]->outcome = allowed ? slice_retained : gate_closed;
++    active_decision[index]->disabled_depth = uint32_t(depth > max_recorded_uint ? max_recorded_uint : depth);
++}
++}
++#endif
++
+ static SchedulerRuntimeAccounting *runtime_for_cpu(PROCESSOR_INFO *cpu)
+ {
+     if (cpu == NULL) return NULL;
+@@ -223,6 +341,9 @@
+ 
+ extern "C" registers_t *scheduler_irq_handle_fpu(registers_t *reg, fpu_context_t *entry_fpu)
+ {
++#if XJ380_RENDER_SCHEDULER_TRACE
++    SchedulerDecisionProbe probe(get_current_cpu(), uint32_t(reg->vector));
++#endif
+     if (reg->vector == 0) return timer_handle_fpu(reg, entry_fpu);
+     if (reg->vector == SCHEDULER_RESCHEDULE_VECTOR || apic_handle_device_irq(reg->vector - 1))
+         return schedule_frame_fpu(reg, entry_fpu, true);
+@@ -627,6 +748,22 @@
+     if (best == NULL) best = fallback;
+ 
+     tcb_t result = best != NULL ? best : (is_current_task_runnable(current) ? current : idle);
++#if XJ380_RENDER_SCHEDULER_TRACE
++    const unsigned index = unsigned(references - scheduler_references);
++    if (index < trace_cpus && active_decision[index])
++    {
++        auto &sample = *active_decision[index];
++        sample.outcome = selected;
++        sample.queue_size = uint32_t(queue->size);
++        sample.average_vruntime = avg_vruntime;
++        sample.chosen_tid = trace_tid(result);
++        if (result != nullptr)
++        {
++            sample.chosen_vruntime = result->eevdf_vruntime;
++            sample.chosen_deadline = result->eevdf_deadline;
++        }
++    }
++#endif
+     references->selected = result;
+     spin_unlock(&queue->lock);
+     return result;
+@@ -665,6 +802,9 @@
+     const bool boot_ready = __atomic_load_n(&scheduler_boot_ready, __ATOMIC_ACQUIRE);
+     const uint64_t disable_depth =
+         cpu != NULL ? __atomic_load_n(&cpu->scheduler_disable_depth, __ATOMIC_ACQUIRE) : 0;
++#if XJ380_RENDER_SCHEDULER_TRACE
++    observe_scheduler_gate(cpu, boot_ready && disable_depth == 0, disable_depth);
++#endif
+     if (!boot_ready || cpu == NULL || disable_depth != 0) {
+         if (!boot_ready)
+         {
+@@ -978,8 +1118,13 @@
+     return minimum == ~0ULL ? 0 : minimum;
+ }
+ 
+-int scheduler_wake_task_cpu(tcb_t task)
+-{
++struct RenderWakePlacement;
++
++static int wake_task_cpu(tcb_t task, RenderWakePlacement *placement = nullptr)
++{
++#if !XJ380_RENDER_SCHEDULER_TRACE
++    (void)placement;
++#endif
+     if (task == NULL) return -1;
+     // A waiter can hold its queue lock after reading an unset notification,
+     // but before publishing WAIT. Even a currently runnable target requires
+@@ -1001,12 +1146,24 @@
+         // A concurrent kill must remain terminal even during preparation.
+         TaskStatus waiting = WAIT;
+         if (__atomic_compare_exchange_n(&task->status, &waiting, START, false, __ATOMIC_RELEASE, __ATOMIC_RELAXED))
++        {
+             wake_cpu = static_cast<int>(task->cpu_id);
++#if XJ380_RENDER_SCHEDULER_TRACE
++            if (placement)
++                *placement = {task->eevdf_vruntime, task->eevdf_deadline, trace_tid(task), trace_tid(cpu->current_task),
++                              task->parent_group ? uint32_t(task->parent_group->status) : max_recorded_uint};
++#endif
++        }
+     }
+     spin_unlock(&queue->lock);
+     return wake_cpu;
+ }
+ 
++int scheduler_wake_task_cpu(tcb_t task)
++{
++    return wake_task_cpu(task);
++}
++
+ void scheduler_wake_task(tcb_t task)
+ {
+     scheduler_wake_task_cpu(task);
+@@ -1017,6 +1174,24 @@
+ {
+     PROCESSOR_INFO *target = get_cpu(cpu_index);
+     if (target && target != get_current_cpu()) lapic_send_reschedule(target->lapic_id);
++}
++
++int scheduler_wake_render_task(tcb_t task, RenderWakePlacement &placement)
++{
++    return wake_task_cpu(task, &placement);
++}
++
++void scheduler_request_render_reschedule(unsigned target, const RenderWakePlacement &placement)
++{
++    const unsigned source = scheduler_trace_cpu(get_current_cpu());
++    const uint64_t start = scheduler_trace_tick();
++    scheduler_request_reschedule(target);
++    const uint64_t end = scheduler_trace_tick();
++    auto &ledger = xj380_render_scheduler_ledger;
++    const uint32_t slot = __atomic_fetch_add(&ledger.woke, 1U, __ATOMIC_RELAXED);
++    if (slot < wake_capacity)
++        ledger.wakes[slot] = {start, end, placement.vruntime, placement.deadline, placement.tid, placement.previous_tid,
++                              target, source, placement.group_status, 0};
+ }
+ 
+ void debug_sched_queue(lock_queue *q)
+--- a/OpenXJ380/kernel/task/futex.cpp
++++ b/OpenXJ380/kernel/task/futex.cpp
+@@ -8,6 +8,9 @@
+ #include <mm/lazyalloc.h>
+ #include <errno.h>
+ #include <proto.hpp>
++#if !__STDC_HOSTED__
++#include "render_scheduler_trace.h"
++#endif
+ 
+ namespace
+ {
+@@ -227,6 +230,9 @@
+     Key key = {NULL, (uint64_t)word, true};
+     Bucket &bucket = bucket_for(key);
+     int wake_cpu = -1;
++#if !__STDC_HOSTED__
++    RenderWakePlacement placement{};
++#endif
+     spin_lock(&bucket.lock);
+     for (Waiter *waiter = bucket.head; waiter; waiter = waiter->next)
+     {
+@@ -235,7 +241,14 @@
+         {
+             __atomic_store_n(&waiter->notified, 1U, __ATOMIC_RELEASE);
+             if (reschedule && wake_cpu < 0)
+-                wake_cpu = scheduler_wake_task_cpu(waiter->task);
++            {
++#if !__STDC_HOSTED__
++                if (waiter->observation)
++                    wake_cpu = scheduler_wake_render_task(waiter->task, placement);
++                else
++#endif
++                    wake_cpu = scheduler_wake_task_cpu(waiter->task);
++            }
+             else
+                 scheduler_wake_task(waiter->task);
+             if (auto *observation = waiter->observation)
+@@ -248,7 +261,15 @@
+     }
+     spin_unlock(&bucket.lock);
+     // The receiver may withdraw its waiter as soon as the IPI runs.
+-    if (wake_cpu >= 0) scheduler_request_reschedule(static_cast<unsigned>(wake_cpu));
++    if (wake_cpu >= 0)
++    {
++#if !__STDC_HOSTED__
++        if (placement.tid)
++            scheduler_request_render_reschedule(static_cast<unsigned>(wake_cpu), placement);
++        else
++#endif
++            scheduler_request_reschedule(static_cast<unsigned>(wake_cpu));
++    }
+ }
+ 
+ void futex_notify_kernel(uint32_t *word)
+--- /dev/null
++++ b/OpenXJ380/kernel/task/render_scheduler_trace.h
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++struct RenderWakePlacement
++{
++    uint64_t vruntime, deadline;
++    uint32_t tid, previous_tid, group_status;
++};
++
++int scheduler_wake_render_task(tcb_t task, RenderWakePlacement &placement);
++void scheduler_request_render_reschedule(unsigned target, const RenderWakePlacement &placement);
+--- a/tests/test_scheduler_sleep_wake.py
++++ b/tests/test_scheduler_sleep_wake.py
+@@ -44,13 +44,12 @@
+         event = source[start:end]
+         event = once(event, "        current->wakeup_time = deadline;",
+                      "        test_hook(EventConditionChecked, current);\n        current->wakeup_time = deadline;")
+-        start = source.index("int scheduler_wake_task_cpu(")
++        start = source.index("struct RenderWakePlacement;")
+         end = source.index("EXPORT_SYMBOL(scheduler_wake_task);", start)
+         wake = source[start:end]
+         wake = once(wake, "    spin_lock(&queue->lock);",
+                     "    test_hook(WakeObservedWait, task);\n    spin_lock(&queue->lock);")
+-        base = source[source.index("static uint64_t wakeup_base_vruntime_locked("):
+-                      source.index("int scheduler_wake_task_cpu(")]
++        base = source[source.index("static uint64_t wakeup_base_vruntime_locked("):start]
+         with tempfile.TemporaryDirectory(prefix="xj380-scheduler-sleep-wake-") as temporary:
+             work = Path(temporary)
+             (work / "scheduler_production.inc").write_text(runnable + helpers + sleep + event + base + wake)
+--- a/tests/test_scheduler_wake.py
++++ b/tests/test_scheduler_wake.py
+@@ -11,7 +11,7 @@
+ class SchedulerWakeTests(unittest.TestCase):
+     def test_terminal_races_and_publication_order(self):
+         source = (ROOT / "OpenXJ380/kernel/task/scheduler.cpp").read_text()
+-        start = source.index("int scheduler_wake_task_cpu(tcb_t task)")
++        start = source.index("struct RenderWakePlacement;")
+         end = source.index("EXPORT_SYMBOL(scheduler_wake_task);", start)
+         production = source[start:end]
+         harness = r'''

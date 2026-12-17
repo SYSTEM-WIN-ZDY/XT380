@@ -1,0 +1,315 @@
+--- /dev/null
++++ b/include/graphics/retained_image.h
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <graphics/accel2d.h>
++
++struct GfxRetainedImage;
++
++extern "C" {
++
++// Retain a completed surface and charge its backing storage until the final
++// window/snapshot reference retires. The producer must no longer write it.
++G2DStatus gfx_retained_image_from_surface(G2DSurface *surface, GfxRetainedImage **image);
++// A retain or accessor is safe under a metadata lock. Release may destroy the
++// surface and must run in ordinary task context outside spin locks.
++void gfx_retained_image_retain(GfxRetainedImage *image);
++void gfx_retained_image_release(GfxRetainedImage *image);
++G2DSurface *gfx_retained_image_surface(const GfxRetainedImage *image);
++// Call only for a privately owned, retired image after removing it from every
++// publication lookup. A true result lets that owner write the surface again.
++bool gfx_retained_image_can_recycle(const GfxRetainedImage *image);
++
++}
+--- a/kernel/graphics2d/exports.cpp
++++ b/kernel/graphics2d/exports.cpp
+@@ -6,6 +6,38 @@
+ #include <graphics/accel2d_driver3.h>
+ #include <graphics/accel2d_image.h>
+ #include <graphics/render_capture.h>
++#include <graphics/retained_image.h>
++
++// Older graphics modules import these names. Keep their opaque handles on
++// the same reference and quota path as new capture clients.
++G2DStatus gfx_retained_image_from_surface(G2DSurface *surface, GfxRetainedImage **image)
++{
++    if (!image) return G2D_INVALID;
++    GfxCapturedImage *captured = nullptr;
++    const auto status = gfx_captured_image_from_surface(surface, &captured);
++    *image = reinterpret_cast<GfxRetainedImage *>(captured);
++    return status;
++}
++
++void gfx_retained_image_retain(GfxRetainedImage *image)
++{
++    gfx_captured_image_retain(reinterpret_cast<GfxCapturedImage *>(image));
++}
++
++void gfx_retained_image_release(GfxRetainedImage *image)
++{
++    gfx_captured_image_release(reinterpret_cast<GfxCapturedImage *>(image));
++}
++
++G2DSurface *gfx_retained_image_surface(const GfxRetainedImage *image)
++{
++    return gfx_captured_image_surface(reinterpret_cast<const GfxCapturedImage *>(image));
++}
++
++bool gfx_retained_image_can_recycle(const GfxRetainedImage *image)
++{
++    return gfx_captured_image_can_recycle(reinterpret_cast<const GfxCapturedImage *>(image));
++}
+ 
+ EXPORT_SYMBOL(g2d_surface_wrap);
+ EXPORT_SYMBOL(g2d_view_init_packed);
+@@ -61,3 +93,8 @@
+ EXPORT_SYMBOL(gfx_captured_image_surface);
+ EXPORT_SYMBOL(gfx_captured_image_from_surface);
+ EXPORT_SYMBOL(gfx_captured_image_can_recycle);
++EXPORT_SYMBOL(gfx_retained_image_from_surface);
++EXPORT_SYMBOL(gfx_retained_image_retain);
++EXPORT_SYMBOL(gfx_retained_image_release);
++EXPORT_SYMBOL(gfx_retained_image_surface);
++EXPORT_SYMBOL(gfx_retained_image_can_recycle);
+--- a/tests/gpu_capture_fd_harness.cpp
++++ b/tests/gpu_capture_fd_harness.cpp
+@@ -13,6 +13,7 @@
+ #include <graphics/render_capture_abi.h>
+ #include <graphics/render_device.h>
+ #include <graphics/render_image.h>
++#include <graphics/retained_image.h>
+ 
+ using mutex_t = int;
+ struct TestNode
+@@ -100,6 +101,7 @@
+ }
+ 
+ void g2d_surface_retain(G2DSurface *surface) { if (surface) ++surface->references; }
++bool g2d_surface_can_recycle(const G2DSurface *surface) { return surface && surface->references == 1; }
+ G2DStatus g2d_surface_describe(const G2DSurface *surface, G2DSurfaceDesc *desc)
+ {
+     if (!surface || !desc) return G2D_INVALID;
+@@ -255,6 +257,27 @@
+     gfx_captured_image_release(wrapped);
+     assert(!live_surfaces && !capture_count && !capture_bytes);
+ 
++    // Legacy handles and new captures share one ownership implementation and quota.
++    native = new G2DSurface{{8, 4, 32, G2D_RGBA8888, G2D_ALPHA_STRAIGHT}, 1};
++    ++live_surfaces;
++    auto *legacy = reinterpret_cast<GfxRetainedImage *>(1);
++    assert(gfx_retained_image_from_surface(nullptr, &legacy) == G2D_INVALID && !legacy);
++    assert(gfx_retained_image_from_surface(native, nullptr) == G2D_INVALID);
++    capture_count = maximum_capture_count - 1;
++    assert(gfx_retained_image_from_surface(native, &legacy) == G2D_OK);
++    assert(gfx_retained_image_surface(legacy) == native && native->references == 2);
++    assert(gfx_captured_image_from_surface(native, &wrapped) == G2D_NO_MEMORY && !wrapped);
++    assert(capture_count == maximum_capture_count && capture_bytes == 128);
++    assert(!gfx_retained_image_can_recycle(legacy));
++    g2d_surface_release(native);
++    assert(gfx_retained_image_can_recycle(legacy));
++    gfx_retained_image_retain(legacy);
++    assert(!gfx_retained_image_can_recycle(legacy));
++    gfx_retained_image_release(legacy);
++    gfx_retained_image_release(legacy);
++    assert(!live_surfaces && capture_count == maximum_capture_count - 1 && !capture_bytes);
++    capture_count = 0;
++
+     Resource object{};
+     object.generation = 7;
+     object.resource = 91;
+--- a/tests/test_gpu_capture_fd.py
++++ b/tests/test_gpu_capture_fd.py
+@@ -13,17 +13,23 @@
+ class GpuCaptureFdTests(unittest.TestCase):
+     def test_capture_fd_ownership_and_failed_publication(self):
+         source = (ROOT / "kernel/graphics2d/render_device.cpp").read_text()
++        exports = (ROOT / "kernel/graphics2d/exports.cpp").read_text()
+         declarations = source[source.index("struct GfxCapturedImage\n"):source.index("namespace {")]
+         declarations += source[source.index("struct Resource\n"):source.index("struct Call\n")]
+         names = ("bool reserve_captured_image(", "static int describe_image(", "bool gfx_prime_is_file(",
+                  "int gfx_captured_image_acquire(", "int gfx_captured_image_acquire_fd(",
+                  "G2DStatus gfx_captured_image_from_surface(", "void gfx_captured_image_retain(",
+                  "void gfx_captured_image_release(", "G2DSurface *gfx_captured_image_surface(",
++                 "bool gfx_captured_image_can_recycle(",
+                  "G2DStatus gfx_prime_capture(", "static int capture_image_file(")
++        legacy = ("G2DStatus gfx_retained_image_from_surface(", "void gfx_retained_image_retain(",
++                  "void gfx_retained_image_release(", "G2DSurface *gfx_retained_image_surface(",
++                  "bool gfx_retained_image_can_recycle(")
+         with tempfile.TemporaryDirectory(prefix="xj380-gpu-capture-fd-") as temporary:
+             work = Path(temporary)
+             (work / "capture-fd-production.inc").write_text(declarations + "\n" +
+-                "\n\n".join(function(source, name) for name in names))
++                "\n\n".join([function(source, name) for name in names] +
++                            [function(exports, name) for name in legacy]))
+             binary = work / "capture-fd"
+             subprocess.run([
+                 os.environ.get("CXX", "clang++"), "-std=c++17", "-O1", "-g", "-pthread",
+--- a/tests/test_paint_controls.py
++++ b/tests/test_paint_controls.py
+@@ -28,7 +28,7 @@
+                          "graphics/accel2d.h", "graphics/accel2d_damage.h",
+                          "graphics/accel2d_device_frame.h", "graphics/accel2d_display.h",
+                          "graphics/accel2d_driver.h",
+-                         "graphics/accel2d_driver3.h", "graphics/accel2d_queue.h",
++                         "graphics/accel2d_driver3.h", "graphics/accel2d_queue.h", "graphics/rect_partition.h",
+                          "graphics/window/paint.h", "graphics/window/paint_controls.h",
+                          "graphics/components/button.h", "graphics/components/scroll_bar.h",
+                          "graphics/components/dropdown.h",
+@@ -60,6 +60,9 @@
+ extern "C" inline G2DStatus g2d_surface_describe(const G2DSurface *, G2DSurfaceDesc *)
+ { assert(false); return G2D_INVALID; }
+ extern "C" inline void g2d_surface_release(G2DSurface *surface) { assert(!surface); }
++extern "C" inline G2DStatus g2d_composite(G2DSurfaceView *, int32_t, int32_t, const G2DSurfaceView *,
++                                          const G2DRect *, uint32_t)
++{ assert(false); return G2D_UNSUPPORTED; }
+ ''')
+             # Widget ownership tests use the CPU path; the queue-backed paint
+             # fixture exercises actual GPU batches and device failure recovery.
+@@ -92,8 +95,15 @@
+                                      const G2DRect &, const G2DRect & = {})
+ { assert(false); return false; }
+ inline bool paint_batch_can_replace_initial(const G2DSurfaceDesc &, const G2DRect &) { return false; }
+-inline G2DStatus paint_batch_complete_replacement(const G2DOperation &, G2DSurface **, G2DFenceInfo *, G2DRect *)
+-{ assert(false); return G2D_UNSUPPORTED; }
++inline G2DStatus paint_batch_complete_replacement(const G2DOperation &, const uint8_t *, G2DSurface **,
++                                                  G2DFenceInfo *, G2DRect *)
++{ assert(false); return G2D_UNSUPPORTED; }
++inline G2DStatus paint_batch_capture_checkpoint(PaintBatch *, const G2DSurfaceView &, const G2DRect &,
++                                                G2DSurface **, G2DRect *)
++{ assert(false); return G2D_UNSUPPORTED; }
++inline bool paint_batch_restore_checkpoint(PaintBatch **, const G2DSurfaceView &, G2DSurface *, const G2DRect &,
++                                            const G2DRect &, int32_t, int32_t)
++{ assert(false); return false; }
+ inline G2DStatus paint_batch_complete_device(PaintBatch *, const G2DSurfaceView &, G2DSurface **out,
+                                              const G2DRect *, const PaintBufferReuse *, G2DRect * = nullptr)
+ { assert(!spin_depth); *out = nullptr; return G2D_UNSUPPORTED; }
+@@ -134,7 +144,7 @@
+ struct SHEET { void *buffer; uint32_t width, height; int bx, by; uint64_t buffer_generation; SHEET *next; };
+ using MsgPrcor = void (*)(uint64_t,uint64_t,uint64_t);
+ struct WINDOWLS {
+-    WINDOWLS *next; uint64_t ime_user_handle; tcb_t w_task; SHEET *w_sheet;
++    WINDOWLS *next; uint64_t ime_user_handle, lifetime_id; tcb_t w_task; SHEET *w_sheet;
+     uint32_t width, height, type; MsgPrcor WinMPf;
+     bool client_decorated, is_fullscreen, automatic_paint_attempted;
+ };
+@@ -151,7 +161,15 @@
+ extern unsigned spin_depth;
+ tcb_t get_current_task();
+ void window_lifetime_lock();
++inline void window_lifetime_lock(uint64_t) { window_lifetime_lock(); }
+ void window_lifetime_unlock();
++inline bool window_lifetime_pause(uint64_t *) { assert(false); return false; }
++inline bool window_contains(XWM_INFO *manager, WINDOWLS *window)
++{
++    for (auto *entry = manager->start; entry; entry = entry->next)
++        if (entry == window) return true;
++    return false;
++}
+ void lock_sheet_manager();
+ void unlock_sheet_manager();
+ void sheet_manager_note_mutation();
+--- a/tests/test_gpu.py
++++ b/tests/test_gpu.py
+@@ -142,7 +142,7 @@
+                   ("surface.cpp", "cpu.cpp", "driver.cpp", "execution.cpp")),
+                 "-Wl,--wrap=g2d_register_driver3", "-o", str(binary),
+             ], check=True)
+-            subprocess.run([binary], check=True, timeout=90,
++            subprocess.run([binary], check=True, timeout=120,
+                            env={**os.environ, "ASAN_OPTIONS": "detect_leaks=1", "UBSAN_OPTIONS": "halt_on_error=1"})
+ 
+     def test_managed_desktop_snapshots_and_batching(self):
+@@ -215,7 +215,7 @@
+                 "-Wl,--wrap=g2d_register_driver3", "-Wl,--wrap=g2d_register_display", "-o", str(binary),
+             ], check=True)
+             # The full register and EU model executes in software under sanitizers.
+-            subprocess.run([binary], check=True, timeout=90,
++            subprocess.run([binary], check=True, timeout=120,
+                            env={**os.environ, "ASAN_OPTIONS": "detect_leaks=1", "UBSAN_OPTIONS": "halt_on_error=1"})
+ 
+     def test_intel_ggtt_page_tables_and_quarantine(self):
+--- a/kmod/graphics/gpu/virtio_transport.cpp
++++ b/kmod/graphics/gpu/virtio_transport.cpp
+@@ -316,13 +316,12 @@
+             G2DStatus    status;
+             for (;;)
+             {
+-                status = control.collect(tokens[i], item.response, item.response_bytes, &received);
++                status = collect(0, tokens[i], item.response, item.response_bytes, &received);
+                 if (status != G2D_PENDING) break;
+                 if (gpu_now_ns() - started >= G2D_DEVICE_TIMEOUT_NS) return G2D_TIMED_OUT;
+                 gpu_sleep_ns(100000ULL);
+             }
+-            if (status != G2D_OK || received != item.response_bytes)
+-                return status == G2D_OK ? G2D_DEVICE_LOST : status;
++            if (status != G2D_OK || received != item.response_bytes) return G2D_DEVICE_LOST;
+         }
+         first += group;
+     }
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -31,7 +31,8 @@
+     std::vector<uint16_t> groups{};
+     uint16_t corrupt_reply{};
+     uint16_t error_reply{};
+-    bool     short_reply{};
++    bool short_reply{};
++    uint8_t status_after_reply{};
+     bool reply_after_wait{};
+     unsigned set_reply_after_probes{}, set_probes{};
+ 
+@@ -56,6 +57,7 @@
+         assert(pending <= queue.size() / 2);
+         groups.push_back(pending);
+         for (uint16_t i = 0; i < pending; ++i) reply_one(ring, available);
++        if (status_after_reply) common[20] = common[20] | status_after_reply;
+     }
+ 
+     void reply_one(uint8_t *ring, const uint16_t *available)
+@@ -647,6 +649,44 @@
+     invalid_device.reset_behavior(0);
+     assert(invalid_device.gpu.stop() == G2D_OK && live.empty());
+     resetting = false;
++
++    Device grouped_device;
++    auto &grouped_transport = grouped_device.gpu.transport_;
++    grouped_transport.notify_ = grouped_device.registers.data() + 224;
++    assert(grouped_transport.queues_[0].initialize(4) == G2D_OK);
++    TransferModel grouped_model{grouped_transport.queues_[0]};
++    active_transfer = &grouped_model;
++    assert(grouped_transport.exchange_batchv(batch, 3) == G2D_OK);
++    assert(grouped_model.groups == (std::vector<uint16_t>{2, 1}));
++    assert(grouped_transport.stats().notifications == 2);
++    for (unsigned index = 0; index < 3; ++index)
++        assert(replies[index].type == 0x1100 && replies[index].fence == index + 1);
++    active_transfer = nullptr;
++    grouped_device.reset_behavior(0);
++    assert(grouped_device.gpu.stop() == G2D_OK && live.empty());
++    resetting = false;
++
++    for (uint8_t device_status : {0x40, 0x80})
++    {
++        Device failed_device;
++        auto &failed_transport = failed_device.gpu.transport_;
++        failed_transport.notify_ = failed_device.registers.data() + 224;
++        assert(failed_transport.queues_[0].initialize(8) == G2D_OK);
++        TransferModel failed_model{failed_transport.queues_[0]};
++        // A complete used ring cannot prove success when the device requests reset.
++        failed_model.status_after_reply = device_status;
++        active_transfer = &failed_model;
++        assert(failed_transport.exchange_batchv(batch, 3) == G2D_DEVICE_LOST);
++        assert(failed_model.completed == 3 && failed_transport.queues_[0].outstanding_ == 3);
++        assert(live.size() == 4);
++        active_transfer = nullptr;
++
++        failed_device.reset_behavior(~0U);
++        assert(failed_device.gpu.stop() == G2D_TIMED_OUT && live.size() == 4);
++        failed_device.reset_behavior(0);
++        assert(failed_device.gpu.stop() == G2D_OK && live.empty());
++        resetting = false;
++    }
+ }
+ 
+ void render_create_keeps_resource_for_failed_attach_cleanup()

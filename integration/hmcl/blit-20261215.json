@@ -1,0 +1,696 @@
+{
+  "date": "2026-12-15",
+  "base": "8f172173",
+  "OpenXJ380": "46b26252",
+  "gpu": "51ab3fc5",
+  "setup": "KVM 6 vCPUs, 6144 MiB, no host affinity, 4000 Hz guest LAPIC. QEMU 10.2.1 SDL / WSLg X11 GLX with --fast-virgl. All QA runs use the same silent audio backend and independent copies of the same local save. The delivery disk retains automatic audio selection.",
+  "scene": "XJ380 file manager -> hmcl.desktop -> HMCL 3.17.3 offline -> Java 17 Minecraft 1.20.4. 854x480 window, Fast, view distance 2, simulation distance 5, GUI Auto, VSync off, unlimited. Terrain directLimit=96. Start at 39.5,63,8.5 facing south. Hide the serial overlay and toggle F3 off before measurement.",
+  "measurement": [
+    "Begin about 24 seconds after mouse capture. Center 15 s idle, 60 s turning, then 60 s moving with turns inside 16/61/61 s QMP guest_clock brackets. Movement averages pool only the latter two. Input every 135 ms as in window-cadence-20261215.json. Positions may drift.",
+    "Validate periodic frame blocks with hmcl_frame_time.py and use its rolling minimum over complete seconds, including stalls. Align guest boundaries with CLOCK_MONOTONIC via linear interpolation of QMP midpoints, then use SDL_GL_SwapWindow returns inside each window. Gap percentiles use consecutive returns in the window. Compare swap count with the validated SDL_TIMING_V1 ledger. SDL counts include desktop updates, not necessarily unique game images or monitor refreshes.",
+    "After the main series, resume for an independent short turn probe. Sample guest system_cpu_total_ticks and system_cpu_busy_ticks, pvclock fallback and QMP blockstats every 135 ms. Ticks include software yields and are not hardware interrupt counts. Probe and main series are separate. Main capture XWM diagnostics cover the first mouse lock through the next lock, including setup and pauses."
+  ],
+  "delivery": {
+    "image": "XJ380-HMCL-Blit-D2.img",
+    "initial_sha256": "f045e090b77aacb5f405ec8dd9471066fe5c02ee2f210361e7e2e1729a5ff052",
+    "parent": "XJ380-HMCL-Pacing-D2.img",
+    "save_files_checked": 22,
+    "options_sha256": "42b1d023704da2b2bb2df043370dc876cb065fcb5944da5f77efc7f63e9a8fc4",
+    "kernel_sha256": "563ee624bc1ac2f7a4155ab619f8aa42a08c3557118daba3556d3cc6f2fbaf15",
+    "graphics_sha256": "839defcb456d6c06a0f294941c3cb7e9b018482b08d721f8e5f7c44f722b2c3b",
+    "verified": [
+      "e2fsck -fn on the isolated root partition",
+      "sgdisk -v",
+      "file hashes in the saves subtree and options.txt",
+      "boot menu binding, FAT and ext4 kernel, graphics module",
+      "1280x768 login screen for user 1 via QEMU snapshot (no login credentials entered)"
+    ],
+    "parent_initial_sha256": "c1b37f22bcfb5c0f51ad490730d3076209ce271899cbb4a49faa3f620869187a"
+  },
+  "checks": {
+    "graphics": 16,
+    "graphics_log_and_launcher": 33,
+    "frame_analysis": 21
+  },
+  "host_replay": {
+    "record_bytes": 71749,
+    "vfs_writes_excluding_header": [18, 3],
+    "rotated_bytes": 65543,
+    "rotation_writes": [17, 3],
+    "scope": "Host VFS fixture running both file workers. Identical bytes and zero dropped records. Excludes file truncation and per-boot header. These are write calls, not guest disk flush counts."
+  },
+  "conditions": [
+    "All measurements use independent copies of the same QA disk. Both versions use the same kernel as Pacing-D2. Compare game and window metrics separately. Shader compilation, CPU contention, GPU load and subsequent movement through the world can vary. No controlled estimate of the FPS gain.",
+    "The copy-only trial stayed in the world selector for about 4 minutes before a successful click on Play. Its NVIDIA load fell during the first turn. A separate snapshot boot of the delivery image ended before loading the world. This QA session ended using QMP after the pause screen.",
+    "Clock validation for per-frame durations requires 95% coverage and time agreement within 1%. If this fails the duration statistics are null. Completion counts use every monotone, CRC-checked timestamp in the full fixed window. Gap lengths include the window edges. full_gap_ms includes time outside the sample if a stall overlaps an edge.",
+    "Storage counters bracket 16 or 61 seconds plus a screenshot, including all guest writes. No system flush or save barrier bypass. Blit additionally samples aggregate drive counters once per second during motion. Device timings can overlap.",
+    "Each 10-second row gives offset in seconds, game FPS, SDL returns per second, median whole NVIDIA GPU utilization in percent, median used device memory in MiB and SDL gaps over 100 ms entirely within that row. Row boundaries can split gaps.",
+    "Diagnostic spans use only lines between INPUT_TIME records inside the window. The 4 MiB file limit can truncate them. Sheet timing favors slow frames. Delta is the fence number difference between adjacent 854x480 single-region outputs, including unrelated commands.",
+    "Blit drive_observations rows show approximate offset in seconds from the first drive sample, elapsed seconds, flushes/s, accumulated flush milliseconds, KiB written and SDL returns per second. The graphics log reaches its existing size limit during the first turn. The counters include the diagnostic agents and any game I/O.",
+    "Blit slow_swaps entries give the gap start in seconds from the centered measurement, the gap in milliseconds, the final SDL call duration in milliseconds and game completions in that gap. Boundaries are interpolated. SDL returns alone cannot identify the exact layer that delayed presentation.",
+    "The extra CPU diagnostic is separate from the frame-rate tests. It sampled all six guest instruction pointers, aggregate drive stats and window count every 135 ms for about one minute after resuming. Symbols are approximate nearest matches. The different route and QMP interruptions prevent a direct performance comparison.",
+    "The first copy-only route stall lasted about 11.54 seconds across the end boundary. No GC pause was recorded there. Two JVM safepoints covered 92.125 ms. Independent periodic frame writes continued. This does not identify the underlying stall."
+  ],
+  "runs": {
+    "copy_only": {
+      "work": "lag-opaque-onsytng_",
+      "frames": 14023,
+      "crc_blocks": 609,
+      "sha256": "b4cabd31070a9e3a99d83220810f5225bb6b66e67b8e842f6247ad53438b0fd2",
+      "tail": 0,
+      "windows": {
+        "idle": {
+          "seconds": 15,
+          "completed": 55,
+          "fps": 3.667,
+          "rolling_min_fps": 0,
+          "min_fps": 0,
+          "median_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "over_50_ms": null,
+          "over_100_ms": null,
+          "fps_by_second": [0, 0, 0, 1, 0, 0, 1, 16, 32, 1, 0, 0, 1, 0, 3],
+          "swaps": 56,
+          "swaps_s": 3.733,
+          "swap_min_rolling": 0,
+          "swap_p95_ms": 1087.956,
+          "swap_p99_ms": 1135.749,
+          "swap_max_ms": 1135.749,
+          "swap_over_50": 30,
+          "swap_over_100": 20,
+          "swap_over_100_no_game": 10,
+          "swap_over_50_multiple": 6,
+          "cpu_equivalent": 5.128,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 0.587,
+          "swap_duration_median_ms": 2.829,
+          "swap_duration_max_ms": 53.265,
+          "swap_total_ms": 439.378,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 88.5,
+          "nvidia_device_utilization_max": 97
+        },
+        "route": {
+          "seconds": 60,
+          "completed": 4757,
+          "fps": 79.283,
+          "rolling_min_fps": 0,
+          "min_fps": 0,
+          "median_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "over_50_ms": null,
+          "over_100_ms": null,
+          "fps_by_second": [79, 101, 113, 73, 71, 78, 68, 109, 117, 120, 96, 97, 82, 116, 106, 121, 111, 107, 122, 108, 130, 115, 108, 105, 99, 125, 128, 116, 105, 106, 126, 130, 93, 113, 112, 107, 108, 121, 61, 86, 103, 104, 131, 19, 19, 24, 8, 43, 37, 32, 34, 13, 0, 1, 0, 0, 0, 0, 0, 0],
+          "swaps": 2993,
+          "swaps_s": 49.883,
+          "swap_min_rolling": 0,
+          "swap_p95_ms": 36.952,
+          "swap_p99_ms": 74.339,
+          "swap_max_ms": 1091.747,
+          "swap_over_50": 84,
+          "swap_over_100": 19,
+          "swap_over_100_no_game": 8,
+          "swap_over_50_multiple": 37,
+          "cpu_equivalent": 2.582,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 1.602,
+          "swap_duration_median_ms": 2.134,
+          "swap_duration_max_ms": 11.863,
+          "swap_total_ms": 7537.864,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 12.0,
+          "nvidia_device_utilization_max": 42
+        },
+        "turn": {
+          "seconds": 60,
+          "completed": 3288,
+          "fps": 54.8,
+          "rolling_min_fps": 0,
+          "min_fps": 0,
+          "median_ms": 11.352,
+          "p95_ms": 42.81,
+          "p99_ms": 81.746,
+          "max_ms": 1996.288,
+          "over_50_ms": 133,
+          "over_100_ms": 18,
+          "fps_by_second": [13, 0, 1, 1, 7, 20, 23, 22, 16, 26, 24, 25, 28, 4, 1, 1, 1, 32, 44, 65, 61, 61, 46, 27, 27, 48, 57, 53, 64, 55, 37, 67, 72, 67, 85, 57, 43, 83, 108, 100, 83, 71, 85, 103, 94, 84, 78, 66, 90, 86, 70, 103, 69, 74, 84, 80, 97, 85, 107, 107],
+          "swaps": 2500,
+          "swaps_s": 41.667,
+          "swap_min_rolling": 0,
+          "swap_p95_ms": 58.249,
+          "swap_p99_ms": 101.098,
+          "swap_max_ms": 1049.539,
+          "swap_over_50": 151,
+          "swap_over_100": 25,
+          "swap_over_100_no_game": 7,
+          "swap_over_50_multiple": 47,
+          "cpu_equivalent": 2.588,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 0.551,
+          "swap_duration_median_ms": 2.395,
+          "swap_duration_max_ms": 61.967,
+          "swap_total_ms": 7241.505,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 12,
+          "nvidia_device_utilization_max": 98
+        }
+      },
+      "swap_count": 11832,
+      "kernel": "563ee624bc1ac2f7a4155ab619f8aa42a08c3557118daba3556d3cc6f2fbaf15",
+      "timing_records": 977554,
+      "probe": {
+        "sampler_seconds": 16.058,
+        "samples": 120,
+        "total_ticks": 2718213,
+        "busy_ticks": 2340698,
+        "total_ticks_s": 169279,
+        "busy_ticks_s": 145769,
+        "flush_count": 604,
+        "flush_ms": 1664.15,
+        "writes_bytes": 5050368,
+        "pvclock_fallback": false
+      },
+      "main_capture_xwm_waits": 2,
+      "main_capture_xwm_holds_ms": [
+        121
+      ],
+      "graphics_sha256": "7f68d1cec514973944a07d8e53a5830e1d65e6cfd195298e071fd2aa807a34f2",
+      "settings_check": {
+        "stateFail": 0,
+        "directLimit": 96,
+        "directFrames": 8960,
+        "largestList": 75
+      },
+      "movement": {
+        "first": {
+          "seconds": 120,
+          "mean_fps": 67.04,
+          "rolling_min_fps": 0,
+          "game_over_100": null,
+          "game_max_ms": null,
+          "swap_rate": 45.77,
+          "swap_min_rolling": 0,
+          "swap_over_50": 235,
+          "swap_over_100": 44,
+          "swap_max_ms": 1091.747,
+          "swap_over_50_multiple": 84
+        }
+      },
+      "storage": {
+        "idle": {
+          "duration_s": 16.436,
+          "writes": 658,
+          "bytes_written": 4227072,
+          "bytes_read": 430080,
+          "flushes": 513,
+          "flushes_s": 31.21,
+          "flush_ms": 854.64,
+          "write_ms": 88.93
+        },
+        "turn": {
+          "duration_s": 61.407,
+          "writes": 3197,
+          "bytes_written": 21782528,
+          "bytes_read": 2248704,
+          "flushes": 2371,
+          "flushes_s": 38.61,
+          "flush_ms": 6266.29,
+          "write_ms": 488.47
+        },
+        "route": {
+          "duration_s": 61.501,
+          "writes": 2131,
+          "bytes_written": 13828096,
+          "bytes_read": 2214400,
+          "flushes": 1691,
+          "flushes_s": 27.5,
+          "flush_ms": 5488.83,
+          "write_ms": 358.11
+        }
+      },
+      "log_limit_reached": true,
+      "slices_10s": {
+        "turn": [
+          [0, 12.9, 12.8, 90, 7675, 13],
+          [10, 22.5, 19.5, 88, 7673, 11],
+          [20, 49.9, 43.6, 12, 1061, 1],
+          [30, 71.9, 54.0, 12, 1314, 0],
+          [40, 84.0, 59.6, 11.0, 1389.0, 0],
+          [50, 87.6, 60.5, 11, 1328, 0]
+        ],
+        "route": [
+          [0, 92.9, 61.8, 11, 1328, 2],
+          [10, 106.6, 64.6, 11.5, 1353.0, 1],
+          [20, 113.7, 66.8, 13, 1353, 0],
+          [30, 105.7, 63.2, 13.0, 1353.0, 1],
+          [40, 52.0, 37.7, 21, 1375, 6],
+          [50, 4.8, 5.2, 1, 1375, 9]
+        ]
+      },
+      "graphics_log": {
+        "turn": {
+          "input_anchors": 20,
+          "span_s": 19.03,
+          "bytes": 280915,
+          "lines": 901,
+          "retained_samples": 257,
+          "copy_pairs": 231,
+          "failures": 0,
+          "drops": 0,
+          "med_p95_max": {
+            "delta": [7, 10, 16],
+            "draw_us": [1149, 5347, 55134],
+            "set_us": [494, 731, 2061],
+            "flush_us": [4234, 12918, 64554],
+            "wall_us": [16380, 75578, 126996],
+            "queue_us": [5930, 53768, 84810],
+            "compose_us": [6599, 18939, 69615],
+            "request_to_frame_done_us": [24356, 103470, 163082],
+            "yield_non_cpu": [26, 257, 367],
+            "queue_max_us": [2746, 21932, 21932],
+            "window_gate_max_us": [6, 2932, 2932],
+            "scene_pass_max_us": [14803, 66673, 66673]
+          }
+        },
+        "route": {
+          "input_anchors": 0
+        }
+      },
+      "frame_gaps": {
+        "idle": {
+          "longest_clipped_gap_ms": 3879.11,
+          "offset_s": 9.004,
+          "full_gap_ms": 3879.114,
+          "safepoint_ms_during_full_gap": 5.862
+        },
+        "turn": {
+          "longest_clipped_gap_ms": 1996.4,
+          "offset_s": 0.678,
+          "full_gap_ms": 1996.403,
+          "safepoint_ms_during_full_gap": 18.196
+        },
+        "route": {
+          "longest_clipped_gap_ms": 6921.27,
+          "offset_s": 53.079,
+          "full_gap_ms": 11540.606,
+          "safepoint_ms_during_full_gap": 92.125
+        }
+      },
+      "audio_losses_during_capture": 3,
+      "timing_sha256": "78b9e77ce0eb3cae421238d5a98cd94328ab38de4bf860788c6b785ac576c5b9"
+    },
+    "blit": {
+      "work": "lag-blit-fpafm003",
+      "frames": 41811,
+      "crc_blocks": 387,
+      "sha256": "2d8d7dbb8d67427fcc384bd6cc826f8f4cbd07d6c4f9be7a7bbab55389334d73",
+      "tail": 0,
+      "windows": {
+        "idle": {
+          "seconds": 15,
+          "completed": 1818,
+          "fps": 121.2,
+          "rolling_min_fps": 87,
+          "min_fps": 88,
+          "median_ms": 7.513,
+          "p95_ms": 15.18,
+          "p99_ms": 22.232,
+          "max_ms": 84.463,
+          "over_50_ms": 3,
+          "over_100_ms": 0,
+          "fps_by_second": [101, 120, 88, 138, 108, 119, 136, 121, 155, 107, 118, 136, 113, 128, 130],
+          "swaps": 904,
+          "swaps_s": 60.267,
+          "swap_min_rolling": 39,
+          "swap_p95_ms": 24.137,
+          "swap_p99_ms": 43.806,
+          "swap_max_ms": 199.477,
+          "swap_over_50": 7,
+          "swap_over_100": 2,
+          "swap_over_100_no_game": 0,
+          "swap_over_50_multiple": 7,
+          "cpu_equivalent": 1.639,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 0.338,
+          "swap_duration_median_ms": 1.931,
+          "swap_duration_max_ms": 6.237,
+          "swap_total_ms": 1957.811,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 11.0,
+          "nvidia_device_utilization_max": 34
+        },
+        "route": {
+          "seconds": 60,
+          "completed": 7277,
+          "fps": 121.283,
+          "rolling_min_fps": 75,
+          "min_fps": 79,
+          "median_ms": 7.47,
+          "p95_ms": 14.716,
+          "p99_ms": 23.576,
+          "max_ms": 98.265,
+          "over_50_ms": 5,
+          "over_100_ms": 0,
+          "fps_by_second": [127, 101, 113, 100, 103, 110, 107, 127, 134, 117, 136, 96, 111, 139, 124, 113, 133, 132, 112, 130, 146, 124, 146, 140, 141, 140, 123, 135, 123, 131, 134, 126, 109, 142, 122, 134, 123, 100, 141, 140, 124, 139, 129, 137, 145, 108, 87, 97, 113, 121, 116, 99, 117, 107, 115, 102, 79, 103, 126, 128],
+          "swaps": 3659,
+          "swaps_s": 60.983,
+          "swap_min_rolling": 44,
+          "swap_p95_ms": 24.845,
+          "swap_p99_ms": 44.528,
+          "swap_max_ms": 98.501,
+          "swap_over_50": 24,
+          "swap_over_100": 0,
+          "swap_over_100_no_game": 0,
+          "swap_over_50_multiple": 22,
+          "cpu_equivalent": 1.632,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 2.03,
+          "swap_duration_median_ms": 1.931,
+          "swap_duration_max_ms": 5.978,
+          "swap_total_ms": 7883.953,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 11.0,
+          "nvidia_device_utilization_max": 40
+        },
+        "turn": {
+          "seconds": 60,
+          "completed": 7178,
+          "fps": 119.633,
+          "rolling_min_fps": 83,
+          "min_fps": 85,
+          "median_ms": 7.667,
+          "p95_ms": 14.913,
+          "p99_ms": 21.66,
+          "max_ms": 108.958,
+          "over_50_ms": 7,
+          "over_100_ms": 1,
+          "fps_by_second": [130, 98, 116, 111, 116, 128, 105, 101, 105, 119, 134, 124, 120, 109, 117, 106, 113, 120, 142, 105, 119, 137, 139, 122, 144, 127, 137, 123, 85, 115, 122, 122, 133, 118, 101, 134, 118, 128, 117, 121, 110, 117, 118, 98, 125, 108, 143, 124, 120, 109, 112, 128, 102, 124, 125, 132, 128, 131, 125, 118],
+          "swaps": 3690,
+          "swaps_s": 61.5,
+          "swap_min_rolling": 43,
+          "swap_p95_ms": 24.503,
+          "swap_p99_ms": 44.395,
+          "swap_max_ms": 181.076,
+          "swap_over_50": 27,
+          "swap_over_100": 7,
+          "swap_over_100_no_game": 0,
+          "swap_over_50_multiple": 27,
+          "cpu_equivalent": 1.667,
+          "swap_kib_max": 0,
+          "qmp_uncertainty_max_ms": 0.422,
+          "swap_duration_median_ms": 1.926,
+          "swap_duration_max_ms": 5.944,
+          "swap_total_ms": 7899.113,
+          "swap_gt100_mostly_in_call": 0,
+          "nvidia_device_utilization_median": 10,
+          "nvidia_device_utilization_max": 36
+        }
+      },
+      "swap_count": 22595,
+      "kernel": "563ee624bc1ac2f7a4155ab619f8aa42a08c3557118daba3556d3cc6f2fbaf15",
+      "timing_records": 795204,
+      "probe": {
+        "sampler_seconds": 16.065,
+        "samples": 120,
+        "total_ticks": 1399812,
+        "busy_ticks": 859343,
+        "total_ticks_s": 87134,
+        "busy_ticks_s": 53491,
+        "flush_count": 544,
+        "flush_ms": 2378.79,
+        "writes_bytes": 4608000,
+        "pvclock_fallback": false
+      },
+      "main_capture_xwm_waits": 0,
+      "main_capture_xwm_holds_ms": [],
+      "graphics_sha256": "839defcb456d6c06a0f294941c3cb7e9b018482b08d721f8e5f7c44f722b2c3b",
+      "settings_check": {
+        "stateFail": 0,
+        "directLimit": 96,
+        "directFrames": 27648,
+        "largestList": 75
+      },
+      "movement": {
+        "first": {
+          "seconds": 120,
+          "mean_fps": 120.46,
+          "rolling_min_fps": 75,
+          "game_over_100": 1,
+          "game_max_ms": 108.958,
+          "swap_rate": 61.24,
+          "swap_min_rolling": 43,
+          "swap_over_50": 51,
+          "swap_over_100": 7,
+          "swap_max_ms": 181.076,
+          "swap_over_50_multiple": 49
+        }
+      },
+      "storage": {
+        "idle": {
+          "duration_s": 16.318,
+          "writes": 1702,
+          "bytes_written": 13189120,
+          "bytes_read": 760832,
+          "flushes": 1095,
+          "flushes_s": 67.1,
+          "flush_ms": 4151.55,
+          "write_ms": 260.66
+        },
+        "turn": {
+          "duration_s": 61.331,
+          "writes": 4180,
+          "bytes_written": 31473664,
+          "bytes_read": 2406912,
+          "flushes": 2818,
+          "flushes_s": 45.95,
+          "flush_ms": 8484.83,
+          "write_ms": 673.89
+        },
+        "route": {
+          "duration_s": 61.337,
+          "writes": 2454,
+          "bytes_written": 16089088,
+          "bytes_read": 2249216,
+          "flushes": 1923,
+          "flushes_s": 31.35,
+          "flush_ms": 5753.55,
+          "write_ms": 356.08
+        }
+      },
+      "log_limit_reached": true,
+      "slices_10s": {
+        "turn": [
+          [0, 112.9, 63.4, 10.0, 1519.0, 0],
+          [10, 119.0, 61.4, 11, 1519, 1],
+          [20, 124.8, 60.1, 11.0, 1519.0, 1],
+          [30, 121.4, 61.3, 10, 1519, 3],
+          [40, 117.2, 63.5, 10, 1519, 0],
+          [50, 122.5, 59.3, 11.0, 1519.0, 2]
+        ],
+        "route": [
+          [0, 113.9, 60.8, 11, 1519, 0],
+          [10, 122.6, 59.7, 11.5, 1519.0, 0],
+          [20, 134.9, 62.2, 11, 1519, 0],
+          [30, 127.1, 64.4, 11.0, 1519.0, 0],
+          [40, 120.0, 62.9, 10, 1519, 0],
+          [50, 109.2, 55.9, 10, 1519, 0]
+        ]
+      },
+      "graphics_log": {
+        "turn": {
+          "input_anchors": 29,
+          "span_s": 28.01,
+          "bytes": 1281704,
+          "lines": 3937,
+          "retained_samples": 1672,
+          "copy_pairs": 1648,
+          "failures": 0,
+          "drops": 0,
+          "med_p95_max": {
+            "delta": [9.0, 11, 42],
+            "draw_us": [776.0, 1513, 15696],
+            "set_us": [302.0, 446, 7766],
+            "flush_us": [2653.5, 4055, 31221],
+            "wall_us": [13505.5, 23613, 109794],
+            "queue_us": [10068.5, 22408, 103138],
+            "compose_us": [1451.0, 5471, 36836],
+            "request_to_frame_done_us": [24246.5, 42649, 120389],
+            "yield_non_cpu": [39.0, 69, 112],
+            "queue_max_us": [1884.0, 14107, 22465],
+            "window_gate_max_us": [0.0, 703, 4895],
+            "scene_pass_max_us": [6335.5, 15541, 32266]
+          }
+        },
+        "route": {
+          "input_anchors": 0
+        }
+      },
+      "frame_gaps": {
+        "idle": {
+          "longest_clipped_gap_ms": 84.46,
+          "offset_s": 9.366,
+          "full_gap_ms": 84.464,
+          "safepoint_ms_during_full_gap": 0.0
+        },
+        "turn": {
+          "longest_clipped_gap_ms": 108.96,
+          "offset_s": 53.649,
+          "full_gap_ms": 108.958,
+          "safepoint_ms_during_full_gap": 0.0
+        },
+        "route": {
+          "longest_clipped_gap_ms": 98.18,
+          "offset_s": 14.974,
+          "full_gap_ms": 98.183,
+          "safepoint_ms_during_full_gap": 0.0
+        }
+      },
+      "audio_losses_during_capture": 0,
+      "timing_sha256": "d64fe21d3087a06c9a139c06c4ec9cec716dea0229002540ac9f5a5ae38bc189",
+      "drive_observations": {
+        "turn": [
+          [0, 10.13, 69.4, 1967.3, 8316, 63.9],
+          [10, 9.99, 66.6, 1629.9, 8188, 62.26],
+          [20, 9.99, 67.7, 2131.8, 7756, 58.86],
+          [30, 9.99, 24.2, 600.7, 2048, 61.56],
+          [40, 9.99, 24.6, 759.4, 2044, 63.56],
+          [50, 9.99, 26.2, 1327.4, 2132, 58.86]
+        ],
+        "route": [
+          [0, 10.13, 34.6, 980.2, 2836, 60.94],
+          [10, 9.99, 31.9, 765.8, 2632, 59.06],
+          [20, 9.99, 28.1, 671.5, 2252, 62.46],
+          [30, 9.99, 30.3, 988.1, 2524, 64.76],
+          [40, 9.99, 30.0, 1030.8, 2460, 62.66],
+          [50, 9.99, 32.6, 1153.7, 2692, 56.16]
+        ]
+      },
+      "slow_swaps": {
+        "turn": [
+          [19.77, 156.91, 2.87, 19],
+          [27.434, 110.41, 2.82, 18],
+          [33.202, 123.15, 2.81, 24],
+          [37.047, 105.16, 2.31, 22],
+          [39.336, 144.36, 1.89, 22],
+          [53.671, 181.08, 1.98, 26],
+          [58.31, 100.66, 2.03, 28]
+        ],
+        "route": []
+      },
+      "extra_cpu_probe": {
+        "duration_s": 60.614,
+        "max_query_ms": 8.828,
+        "swap_rate": 53.717,
+        "io_bytes": 16748544,
+        "flushes": 2011,
+        "flush_ms": 5270.58,
+        "overall": {
+          "samples": 450,
+          "top": [
+            [
+              "apu_entry",
+              1511
+            ],
+            [
+              "KernelMain",
+              287
+            ],
+            [
+              "guest-user",
+              256
+            ],
+            [
+              "inb",
+              129
+            ],
+            [
+              "ahci_send_command",
+              64
+            ],
+            [
+              "hda_audio_interrupt",
+              55
+            ],
+            [
+              "gpu::VirtioTransport::exchange",
+              47
+            ],
+            [
+              "save_registers",
+              40
+            ],
+            [
+              "memcpy",
+              30
+            ],
+            [
+              "inw",
+              29
+            ],
+            [
+              "queue_average_vruntime",
+              24
+            ],
+            [
+              "gpu::VirtioTransport::submit",
+              16
+            ]
+          ]
+        },
+        "no_swap_since_prior": {
+          "samples": 3,
+          "top": [
+            [
+              "guest-user",
+              5
+            ],
+            [
+              "apu_entry",
+              5
+            ],
+            [
+              "queue_average_vruntime",
+              2
+            ],
+            [
+              "reap_quiesced_thread_tids",
+              1
+            ],
+            [
+              "hda_audio_interrupt",
+              1
+            ],
+            [
+              "send_eoi",
+              1
+            ],
+            [
+              "memcpy",
+              1
+            ],
+            [
+              "KernelMain",
+              1
+            ],
+            [
+              "syscall_handler",
+              1
+            ]
+          ]
+        }
+      },
+      "save_to_menu_s": 72,
+      "exit": "Returned to title, quit Minecraft to HMCL, closed launcher and shut down from the guest desktop.",
+      "window_all_phases": {
+        "frames": 41811,
+        "gpu": 41811,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    }
+  }
+}

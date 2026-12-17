@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "フォルダーを開けません",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "保存先を選び、ファイル名を入力してください",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "フォルダーをダブルクリックして開き、ファイルをクリックして選択します",
+  "filedlg.status.enter_a_file_name": "ファイル名を入力してください",
+  "filedlg.status.select_a_file": "ファイルを選択してください",
+  "filedlg.ui.cancel": "キャンセル",
+  "filedlg.ui.dir": "[DIR]",
+  "filedlg.ui.file_name": "ファイル名：",
+  "filedlg.ui.open": "開く",
+  "filedlg.ui.save": "保存",
+  "filedlg.ui.save_file": "ファイルを保存",
+  "filedlg.ui.select_file": "ファイルを選択",
+  "filedlg.ui.selected": "選択中：",
+  "filedlg.ui.up": "上へ"
+}

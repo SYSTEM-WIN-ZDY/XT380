@@ -1,0 +1,44 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+if [ "$#" -ne 3 ]; then
+    printf 'Usage: jdk17-maven-regression OUTPUT TOKEN SETTINGS\n' >&2
+    exit 2
+fi
+work=$1
+token=$2
+settings=$3
+if [ -e "$work" ] || [ -L "$work" ]; then
+    printf 'Maven acceptance output must not already exist: %s\n' "$work" >&2
+    exit 1
+fi
+mkdir -p "$work"
+cp -r /apps/java/ledger-service "$work/project"
+mkdir "$work/repository"
+step() {
+    local name=$1
+    shift
+    printf 'STEP_START %s\n' "$name"
+    if "$@" > "$work/$name.txt" 2> "$work/$name.stderr"; then
+        printf '0\n' > "$work/$name.status"
+        cat "$work/$name.txt"
+        printf 'STEP_PASS %s\n' "$name"
+    else
+        local status=$?
+        printf '%s\n' "$status" > "$work/$name.status"
+        cat "$work/$name.txt" "$work/$name.stderr" >&2
+        printf 'STEP_FAIL %s status=%s\n' "$name" "$status" >&2
+        return "$status"
+    fi
+}
+step version mvn17 --version
+maven=(mvn17 --errors --batch-mode --no-transfer-progress --strict-checksums -Dstyle.color=never
+       -s "$settings" -Dmaven.repo.local="$work/repository" -f "$work/project/pom.xml")
+step online "${maven[@]}" clean verify
+cp "$work/project/target/ledger-service-1.0.0.jar" "$work/first-build.jar"
+cp -r "$work/project/target/surefire-reports" "$work/online-test-reports"
+step offline "${maven[@]}" --offline clean verify
+step dependencies "${maven[@]}" --offline org.apache.maven.plugins:maven-dependency-plugin:3.11.0:tree
+step lifecycle java17 -XX:ErrorFile="$work/hs_err_pid%p.log" \
+    -cp "$work/project/target/ledger-service-1.0.0.jar" xj380.ledger.ServiceLifecycle \
+    "$work" "$token" "$work/project/target/ledger-service-1.0.0.jar" 3

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "product": "Visual Studio Code",
+  "version": "1.147.0",
+  "commit": "8a14f0cc1b08d531eb83255ea3764ae22aa932b5",
+  "archive": "code-stable-x64-1794902874.tar.gz",
+  "sha256": "6fd8b14600f2a8ddb8b4833d8bf288f3dc4c34b2878d2c6c3fec7e16c81023bc",
+  "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/8a14f0cc1b08d531eb83255ea3764ae22aa932b5/code-stable-x64-1794902874.tar.gz",
+  "metadata_url": "https://update.code.visualstudio.com/api/update/linux-x64/stable/latest",
+  "metadata_checked": "2026-11-19",
+  "archive_root": "VSCode-linux-x64",
+  "license_url": "https://code.visualstudio.com/license",
+  "source_url": "https://github.com/microsoft/vscode/tree/8a14f0cc1b08d531eb83255ea3764ae22aa932b5",
+  "usage": "local-compatibility-acceptance",
+  "release_image_inclusion": false
+}

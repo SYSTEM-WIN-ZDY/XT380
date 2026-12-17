@@ -1,0 +1,315 @@
+{
+  "keymap_sha256": "e3499d4580e7ce0807e2b6116fde5e49a6f0a637e93ca97099034a20089bb2e9",
+  "generator": {
+    "library": "libxkbcommon",
+    "version": "1.13.2",
+    "rules": "evdev",
+    "model": "pc105",
+    "layout": "us",
+    "variant": "",
+    "options": ""
+  },
+  "packages": [
+    {
+      "name": "libxkbcommon",
+      "archive": "libxkbcommon-1.13.2_1.x86_64.xbps",
+      "sha256": "91ec9b225d761308abd6837a024a5c98b659e7703fce95989bb6fd0469f0f320",
+      "source_revision": "libxkbcommon:79ec2a69b515",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux DSOs only; no utilities, daemons, static objects or native OS linkage"
+    },
+    {
+      "name": "xkeyboard-config",
+      "archive": "xkeyboard-config-2.49_1.x86_64.xbps",
+      "sha256": "3b3848da06e9c814f66a929bf2068737aa9d623562d04a37bb04d4c53b28492a",
+      "source_revision": "xkeyboard-config:1154da5c51d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT AND LicenseRef-Programmer-Dvorak",
+      "scope": "Only 53 reviewed data files needed for evdev/pc105/us acceptance; unchanged embedded notices and COPYING retained. No xkbcomp or other executables; GPL-labelled layouts are excluded."
+    }
+  ],
+  "data_files": {
+    "usr/share/xkeyboard-config-2/compat/README": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/README",
+      "sha256": "ab88a02b01ce646a5a3965a05f1876b70b97b24e4d6409973126a0baa59126a5"
+    },
+    "usr/share/xkeyboard-config-2/compat/accessx": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/accessx",
+      "sha256": "e7f0630dbf09f3bb3adf3bb8e8d2464afbd6e616fe0075dbef29b7e82bd2a50d"
+    },
+    "usr/share/xkeyboard-config-2/compat/basic": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/basic",
+      "sha256": "381cdef43f910f7f4ddb476b2ff258afe3af6881051f9c71efa5554108c30b4a"
+    },
+    "usr/share/xkeyboard-config-2/compat/caps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/caps",
+      "sha256": "26f9917f6d36d13d23b5d303e8554e3e4d57ec02576ff47b0d34bc1fed90e5c4"
+    },
+    "usr/share/xkeyboard-config-2/compat/complete": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/complete",
+      "sha256": "11d1fd1f5364ef778eb0edc36b4f1955ca165c1900703f163c1406aa8ae767cd"
+    },
+    "usr/share/xkeyboard-config-2/compat/grab": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/grab",
+      "sha256": "dd2cb97f79b171685828595ce7460c606450faf6b75739e4a947d013e70a000b"
+    },
+    "usr/share/xkeyboard-config-2/compat/grp_led": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/grp_led",
+      "sha256": "dae5c94cf49d642191f3bc5bc7c16d9f964c48a2f1e36d6d224c636658dd1bfb"
+    },
+    "usr/share/xkeyboard-config-2/compat/iso9995": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/iso9995",
+      "sha256": "bfb9feee868fde37f9f5f4ba43924f2b70f621ebe058e1d4c7cef6f7aa4278ca"
+    },
+    "usr/share/xkeyboard-config-2/compat/japan": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/japan",
+      "sha256": "6a3c404ed599ee6d1ac25dcec0f7c924a7ee715e45555f9a851d52cf3d86716b"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledcaps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledcaps",
+      "sha256": "7d3882ccecb24b1621975fde25fc7e90e5c1c00197cf67820622458f35bb34ae"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledcompose": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledcompose",
+      "sha256": "09cae37cfd89ec390045d51bca7c53c865416e881fa209dcd412fb2249d0d9ae"
+    },
+    "usr/share/xkeyboard-config-2/compat/lednum": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/lednum",
+      "sha256": "811b0afbcfe43d891cc53de9d275ba8787363f99c7f601ce2d3e316e58481f78"
+    },
+    "usr/share/xkeyboard-config-2/compat/ledscroll": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/ledscroll",
+      "sha256": "736397f179253795f116607fa5588a4bc88dc620f87af4c38bbd9bdc20a17db5"
+    },
+    "usr/share/xkeyboard-config-2/compat/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/level5",
+      "sha256": "e07406a8982fa3fc94c9bbedbd6a3e3a0159d3e7426960e3b60d7f5bcb8bba1a"
+    },
+    "usr/share/xkeyboard-config-2/compat/misc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/misc",
+      "sha256": "bfb8a70e078229978475805cd60807bec259a39571b39072a9488d73a5cce35b"
+    },
+    "usr/share/xkeyboard-config-2/compat/mod_led": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/mod_led",
+      "sha256": "3f5e55d28d7cc4f7f92397a40bb601a761ae725d8c541c60f82ca794ac4d9a7f"
+    },
+    "usr/share/xkeyboard-config-2/compat/mousekeys": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/mousekeys",
+      "sha256": "b4de6898f10617c8172f9a35aae362def187793e1d995f5bb646e0c220b31255"
+    },
+    "usr/share/xkeyboard-config-2/compat/olpc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/olpc",
+      "sha256": "e5f6842436020fdac82ea8b48e0bcb0cd936944635a2b69240a96fe5b77cdf98"
+    },
+    "usr/share/xkeyboard-config-2/compat/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/pc",
+      "sha256": "6e1fc869ac431eaa287475c434be6bb1d9eaba79f9592e1949aea60e5605dc96"
+    },
+    "usr/share/xkeyboard-config-2/compat/pc98": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/pc98",
+      "sha256": "5a38d69bc01936edcb19ac2013af10258c020d45bb3391abd0bea59edb88c9c5"
+    },
+    "usr/share/xkeyboard-config-2/compat/xfree86": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/xfree86",
+      "sha256": "ade96d0e9fa4427c48e50ec708407bbd94c1bf4560fd05581391647e5f9ee9bb"
+    },
+    "usr/share/xkeyboard-config-2/compat/xtest": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/compat/xtest",
+      "sha256": "978f3f50180025e7de1bbd3b6cd93fab05e1dfa28d48bcf30b8d10eaddb0363d"
+    },
+    "usr/share/xkeyboard-config-2/keycodes/aliases": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/keycodes/aliases",
+      "sha256": "85f774170fc1526e8a909a1e2952423dae3891b721abc293a27dc450818dcc6d"
+    },
+    "usr/share/xkeyboard-config-2/keycodes/evdev": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/keycodes/evdev",
+      "sha256": "5f48b3c4c5f6d7db41699bc1e7c714743508ee22fe2948640d3660b2c438d4f9"
+    },
+    "usr/share/xkeyboard-config-2/rules/base": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/rules/base",
+      "sha256": "7d51acf50114a22261fd9c31b4d4b6c8fdbc8944da3b178fe21eaf7029ace277"
+    },
+    "usr/share/xkeyboard-config-2/rules/evdev": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/rules/evdev",
+      "sha256": "13f9a7b1c2cdcebb18a375b3a60dd9af7c1c39a0817b9386dfa8d7a8fb980a4e"
+    },
+    "usr/share/xkeyboard-config-2/symbols/altwin": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/altwin",
+      "sha256": "741ec9be2364e684b7a5a2c0d5b9200225c471137970ffec611b4c30a1ad7505"
+    },
+    "usr/share/xkeyboard-config-2/symbols/capslock": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/capslock",
+      "sha256": "77094a9df149092ddc1d749eb30cce9584186871ed99195602bbdf1a4f02a85d"
+    },
+    "usr/share/xkeyboard-config-2/symbols/compose": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/compose",
+      "sha256": "10947142db6939e7adf1004b5cde6b190d577706ff4b7c0f0ca0a0ddb57262d9"
+    },
+    "usr/share/xkeyboard-config-2/symbols/ctrl": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/ctrl",
+      "sha256": "3a423613fe1aa35b5c3e53e00bed25e8e13127b4ddef7569f68f1ca43f6a91bb"
+    },
+    "usr/share/xkeyboard-config-2/symbols/group": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/group",
+      "sha256": "d962772859c00eb77223056cf3ec22e12c11b31ae8204760ca94e1c31f220000"
+    },
+    "usr/share/xkeyboard-config-2/symbols/inet": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/inet",
+      "sha256": "40bc8d95f9a7a134c6d427a4d6274b8157633ae4b85f89cb088b1b600c9b3c89"
+    },
+    "usr/share/xkeyboard-config-2/symbols/keypad": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/keypad",
+      "sha256": "c4044b7ae212b78f9bfa31dbe0deb2d25123d8e8f40b7f241f2b5508cfcf482f"
+    },
+    "usr/share/xkeyboard-config-2/symbols/latin": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/latin",
+      "sha256": "442253255e7aade71aab3caf325041cd2242d248ce856252e7eb364fef30b91b"
+    },
+    "usr/share/xkeyboard-config-2/symbols/level3": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/level3",
+      "sha256": "cdeddada22f8593f89cb8693d728dc02a24abef92d62cf0ce61c4f947b6d47d0"
+    },
+    "usr/share/xkeyboard-config-2/symbols/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/level5",
+      "sha256": "8009418071d2bc55d0f5d38522fc9552a910af4e930945b261a7cdfc2ea7e750"
+    },
+    "usr/share/xkeyboard-config-2/symbols/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/pc",
+      "sha256": "e2e1c1501d8eedf2ba41ca153e244edf29ff8d7d83f9fa1a20d07d4729421794"
+    },
+    "usr/share/xkeyboard-config-2/symbols/shift": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/shift",
+      "sha256": "f78597c70f29261bf49c2254e36e9d11718cc0c3665fb47bf0218d9761ed1605"
+    },
+    "usr/share/xkeyboard-config-2/symbols/srvr_ctrl": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/srvr_ctrl",
+      "sha256": "652d16838143dbeb218aff2997cc603f9e9731e1e55e2300dee910d167e25d85"
+    },
+    "usr/share/xkeyboard-config-2/symbols/terminate": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/terminate",
+      "sha256": "0bf67addb6f096da3de29be0c8fd2ca7546e9164a4d0e874202d95c34d745598"
+    },
+    "usr/share/xkeyboard-config-2/symbols/us": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/symbols/us",
+      "sha256": "d70b84ee6b8bc7aa796690d5e93d6a7382d919ddca03f3b05338efc3a4aa2739"
+    },
+    "usr/share/xkeyboard-config-2/types/README": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/README",
+      "sha256": "025721133e20380f998c5c6dce07aea624baad997855cba6e389ca3c26fe05b1"
+    },
+    "usr/share/xkeyboard-config-2/types/basic": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/basic",
+      "sha256": "4c18eb87250a3ba92b9d9881a4f07316bcda47d186c5f4e9c76e6d4fcbfbf948"
+    },
+    "usr/share/xkeyboard-config-2/types/cancel": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/cancel",
+      "sha256": "047acba53c463dc55d40d664210b5ffee85ba061aeb06949c56473ca012c2a68"
+    },
+    "usr/share/xkeyboard-config-2/types/caps": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/caps",
+      "sha256": "5ac5228e8b373eeea8095f5877fb18ca1f878629d86798036e5fb97f272beaea"
+    },
+    "usr/share/xkeyboard-config-2/types/complete": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/complete",
+      "sha256": "038d66c8861dbc797b7d2226bc9135698e62adf3d6d9f99f1be60b768f591aee"
+    },
+    "usr/share/xkeyboard-config-2/types/default": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/default",
+      "sha256": "205a4131e04cf5ecb1c4d831c61594c56db731ef46d0eb5844b1c744666b3677"
+    },
+    "usr/share/xkeyboard-config-2/types/extra": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/extra",
+      "sha256": "870b7336a91b4c10a15e9dec5a1485581e2ea9f4853bed1a99b2fcf2fc0133e1"
+    },
+    "usr/share/xkeyboard-config-2/types/iso9995": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/iso9995",
+      "sha256": "37dc0a4905d8eae972fb8e4eb87a2f5b3050a86aa2fcbe217630647163aea975"
+    },
+    "usr/share/xkeyboard-config-2/types/level5": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/level5",
+      "sha256": "61850daaae74dd5603c7820a5c99c86f68e312a6d1f1d3cff271b421b6993861"
+    },
+    "usr/share/xkeyboard-config-2/types/mousekeys": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/mousekeys",
+      "sha256": "8cd68606f38aa725915ea7a0de775f322a27b5b79bcd871569ac72b31b93585f"
+    },
+    "usr/share/xkeyboard-config-2/types/numpad": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/numpad",
+      "sha256": "9d92a9c8f13860f8e4fed8407679d22267b983773d7c96b6d682f024fbe0dc1e"
+    },
+    "usr/share/xkeyboard-config-2/types/pc": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/xkeyboard-config-2/types/pc",
+      "sha256": "882301e397455e6e6bf63c744ee65bfeb16d5054649a4263a75f4c0faca5ca69"
+    }
+  },
+  "package_notices": {
+    "xkeyboard-config/COPYING": {
+      "package": "xkeyboard-config",
+      "member": "./usr/share/licenses/xkeyboard-config/COPYING",
+      "sha256": "fc03f6535d16b3fe9beece45b84214a37e6ca4b6550c03cadaed7e1b951fb294"
+    }
+  },
+  "standalone_notices": [
+    {
+      "archive": "programmer-dvorak-license.html",
+      "url": "https://www.kaufmann.no/roland/dvorak/license.html",
+      "sha256": "b0587286bbf03a225681988fae2aa47f94fa3f1a783b41c6b9733977903244ba",
+      "destination": "xkeyboard-config/programmer-dvorak-license.html",
+      "scope": "Preserves the separate five-condition permissive license referenced by symbols/us. This unchanged data file is not relabelled Apache-2.0."
+    }
+  ]
+}

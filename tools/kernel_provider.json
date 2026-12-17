@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "provider_base": "OpenXJ380",
+  "provider_roots": [
+    "kernel",
+    "driver",
+    "lib"
+  ],
+  "product_roots": [
+    "graphics",
+    "font"
+  ],
+  "provider_excludes": [
+    "kernel/main.cpp",
+    "kernel/syscall/syscall.cpp",
+    "kernel/syscall/xapi/xfile.cpp",
+    "kernel/syscall/xapi/xtui.cpp",
+    "kernel/xapi_stubs.cpp",
+    "user"
+  ],
+  "local_overrides": [
+    "special/main.cpp",
+    "special/syscall.cpp",
+    "special/module_abi.cpp",
+    "special/boot_image.cpp",
+    "special/xfile.cpp",
+    "special/xtui.cpp",
+    "special/xinstaller.cpp",
+    "special/serial_overlay.cpp",
+    "kernel/serial_log.cpp",
+    "kernel/highlight_notice.cpp",
+    "kernel/clipboard.cpp",
+    "kernel/screen_capture_notice.cpp",
+    "kernel/settings_change_notice.cpp",
+    "kernel/graphics2d/surface.cpp",
+    "kernel/graphics2d/cpu.cpp",
+    "kernel/graphics2d/driver.cpp",
+    "kernel/graphics2d/execution.cpp",
+    "kernel/graphics2d/platform.cpp",
+    "kernel/graphics2d/exports.cpp",
+    "kernel/graphics2d/retained_image.cpp",
+    "kernel/graphics2d/render_device.cpp",
+    "kernel/graphics2d/render_discovery.cpp",
+    "kernel/audio/audio.cpp",
+    "kernel/wsod/wsod.cpp"
+  ],
+  "product_sources": [
+    "driver/fbdev.cpp",
+    "driver/ps2/keyboard.cpp",
+    "driver/ps2/mouse.cpp",
+    "driver/ps2/vmmouse.cpp",
+    "kernel/syscall/xapi/xgui.cpp",
+    "kmod/graphics/graphics.cpp",
+    "kmod/graphics/diagnostic_log.cpp",
+    "kmod/graphics/gpu_runtime.cpp",
+    "kmod/graphics/managed_compositor.cpp"
+  ]
+}

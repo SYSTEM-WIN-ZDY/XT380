@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "Programmpfad oder Befehl eingeben",
+  "elfrun.status.enter_the_elf_path_to_run": "Auszuführendes Programm eingeben",
+  "elfrun.status.launch_failed_check_the_path": "Start fehlgeschlagen. Prüfen Sie den Pfad.",
+  "elfrun.ui.cancel": "Abbrechen",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "Geben Sie einen Programmpfad oder Befehl ein und drücken Sie Enter oder OK.",
+  "elfrun.ui.ok": "OK",
+  "elfrun.ui.path": "Pfad:",
+  "elfrun.ui.run": "Ausführen"
+}

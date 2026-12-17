@@ -1,0 +1,46 @@
+#!/usr/bin/bash
+# Build the installed Java service project inside XJ380, then check real peers.
+set -eu
+if [ "$#" -ne 8 ]; then
+    printf 'Usage: jdk17-service-regression OUTPUT TOKEN HOST HTTP_PORT HTTPS_PORT DNS_PORT TCP_PORT CA_PEM\n' >&2
+    exit 2
+fi
+work=$1
+token=$2
+shift
+if [ -L "$work" ]; then
+    printf 'Service output must not be a symlink: %s\n' "$work" >&2
+    exit 1
+fi
+mkdir -p "$work"
+shopt -s nullglob dotglob
+contents=("$work"/*)
+if [ "${#contents[@]}" -ne 0 ]; then
+    printf 'Service output must be empty: %s\n' "$work" >&2
+    exit 1
+fi
+mkdir "$work/classes" "$work/data"
+step() {
+    local name=$1
+    shift
+    printf 'STEP_START %s\n' "$name"
+    if "$@" > "$work/$name.txt" 2>&1; then
+        printf '0\n' > "$work/$name.status"
+        cat "$work/$name.txt"
+        printf 'STEP_PASS %s\n' "$name"
+    else
+        local status=$?
+        printf '%s\n' "$status" > "$work/$name.status"
+        cat "$work/$name.txt" >&2
+        printf 'STEP_FAIL %s status=%s\n' "$name" "$status" >&2
+        return "$status"
+    fi
+}
+step compile javac17 -encoding UTF-8 -d "$work/classes" /apps/java/service/xj380/service/*.java
+step jar jar17 --create --file "$work/service.jar" --main-class xj380.service.EchoServer -C "$work/classes" .
+step run java17 -XX:ErrorFile="$work/hs_err_pid%p.log" -cp "$work/service.jar" \
+    xj380.service.ServiceRegression "$work/data" "$@"
+step jit java17 -XX:ErrorFile="$work/hs_err_pid%p.log" -Xcomp -Xbatch -XX:+UnlockDiagnosticVMOptions \
+    -XX:+LogCompilation -XX:LogFile="$work/jit.xml" -XX:CompileCommand=quiet \
+    '-XX:CompileCommand=compileonly,xj380.service.*::*' -cp "$work/service.jar" \
+    xj380.service.ServiceRegression --jit-selftest "$token"

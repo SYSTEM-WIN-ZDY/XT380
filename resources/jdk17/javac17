@@ -1,0 +1,11 @@
+#!/usr/bin/bash
+# Pass JVM options through the stock javac launcher with its -J interface.
+export JAVA_HOME=/usr/lib/jvm/jdk-17
+export LC_ALL=C.UTF-8
+profile_library=$JAVA_HOME/xj380/libxj380jdk17.so
+export LD_PRELOAD=$profile_library${LD_PRELOAD:+:$LD_PRELOAD}
+exec "$JAVA_HOME/bin/javac" \
+    -J-Xshare:off -J-Xms16m -J-Xmx128m \
+    -J-XX:+UseSerialGC -J-XX:-UsePerfData \
+    -J-XX:-UseCompressedOops -J-XX:-UseCompressedClassPointers \
+    -J-XX:-UseContainerSupport -J-Djava.awt.headless=true "$@"

@@ -1,0 +1,519 @@
+{
+  "status": "PASS",
+  "program": "gears",
+  "cpus": 4,
+  "accel": "kvm",
+  "gpu_device": "virtio-vga-gl",
+  "display_gl": "core",
+  "renderer_path": "virgl",
+  "lifecycle": true,
+  "host_rendering": "hardware",
+  "gpu_acceleration_acceptance": true,
+  "host_gl": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11"
+  },
+  "host_gl_environment": {
+    "GALLIUM_DRIVER": "d3d12",
+    "LIBGL_ALWAYS_SOFTWARE": "0",
+    "MESA_LOADER_DRIVER_OVERRIDE": "d3d12"
+  },
+  "image_before_boot_sha256": "8fda9a60613f5fa5ed2a8fe83dfba5ebc907ac1fd3d8be0ff338c9e5a037ba42",
+  "screenshots": [
+    {
+      "file": "visible-01.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "4ac0c4017e5203da8bf2e1822088bec1bff261d81c75b6fb76df141dc3c0a112",
+      "window_rgb_sha256": "7696836cec76ee704a961c7df46cc22c6fbc1fabe00523a1774f9fc38e4fa44f",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 1,
+      "color_pixels": [
+        0,
+        0,
+        78624
+      ],
+      "observed_seconds": 35.411,
+      "native_2d_pixels": 190000
+    },
+    {
+      "file": "visible-02.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "32f3c1c6fc3f917b4d433794caea87c87a0ce5b5f58f58b3d96461bfe3d67317",
+      "window_rgb_sha256": "f1a2e94fef16fd9c540dfa32c66112f5883f8f4e0123cc6df31f688688b50b91",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 1,
+      "color_pixels": [
+        16322,
+        4388,
+        3636
+      ],
+      "observed_seconds": 36.368,
+      "native_2d_pixels": 0
+    },
+    {
+      "file": "visible-03.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "35365d55a5b878bc65e813edd77243f4bbffb2022ab88380b25718519d019c2d",
+      "window_rgb_sha256": "b8b3ba8805528df84ffbed81f0cfe3bd093af2260f8d8bc90ef157950eb88573",
+      "window_rectangle": [
+        0,
+        0,
+        1280,
+        657
+      ],
+      "phase": 1,
+      "color_pixels": [
+        214962,
+        75838,
+        36588
+      ],
+      "observed_seconds": 37.436,
+      "native_2d_pixels": 0
+    },
+    {
+      "file": "visible-04.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "ad00294cf1e178a767a7dea3a7e03bfe21216d3cc78c86adb9ab24f0e32b0783",
+      "window_rgb_sha256": "9e49164c496f3e4a0cb108c65ff993386d68ad32724d232d53c6599e9ccf3449",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 1,
+      "color_pixels": [
+        16616,
+        4522,
+        10436
+      ],
+      "observed_seconds": 38.424,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-05.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "14146e162ddfe7ee82f216b51ce23c91d21309296bbd55bd04424e4cbcb587b8",
+      "window_rgb_sha256": "3951458306b0ffc3e9ad39cce71ab737349c3903d7e88ad5eff63bc8b9ea9673",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 2,
+      "color_pixels": [
+        0,
+        0,
+        78624
+      ],
+      "observed_seconds": 71.989,
+      "native_2d_pixels": 190000
+    },
+    {
+      "file": "visible-06.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "e8c8cad2764486310a5241b42c5ba8343f511a404a955f53287ae819c814ac0b",
+      "window_rgb_sha256": "adfc163201df25e7b2cf5b93741fd404a464d45762f246830a9a38466a08047c",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 2,
+      "color_pixels": [
+        13759,
+        4218,
+        26540
+      ],
+      "observed_seconds": 72.993,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-07.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "281cfa250f1fc13ea942d616c7aaffd5dd7b56f6b510b079976155ba786fde3f",
+      "window_rgb_sha256": "9399f687de1ab4564d866b26acdb12d5abd6e7a1e9e0dc64bf39314cfb575d29",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 2,
+      "color_pixels": [
+        13705,
+        4342,
+        26566
+      ],
+      "observed_seconds": 74.066,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-08.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "397cd9137c8e65499015c5c56ea82687bb71f2f038449da3c631004301d1cc82",
+      "window_rgb_sha256": "cc68b16d45fe22062f6d545d32979f8738b90e1a998a3d1a263cc9b9273b8cbe",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 2,
+      "color_pixels": [
+        0,
+        0,
+        78624
+      ],
+      "observed_seconds": 75.21,
+      "native_2d_pixels": 190000
+    },
+    {
+      "file": "visible-09.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "0952868af99f912f9a34a41d6d0a9e614d8a839d93f436e74da2ba44c6b8509e",
+      "window_rgb_sha256": "fe8a19d84e22ebca2b18277c673d8fe52dbd5d5d2d11da8a4509218601a7f307",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 3,
+      "color_pixels": [
+        9561,
+        2037,
+        40634
+      ],
+      "observed_seconds": 89.277,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-10.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "873b40f15f59a3ca6c1c944b540017d47f8c0f07cc9496b73c74e68b79391591",
+      "window_rgb_sha256": "4af249133b536fd3d471b704e8f305a398fbc9e03d89694c1315ed51cb077460",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 3,
+      "color_pixels": [
+        9567,
+        2046,
+        40631
+      ],
+      "observed_seconds": 90.235,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-11.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "78c87ab33e852ff3dc8a31cbb646b3aecfb1bfc5c5e4be1df099926a397f2ae6",
+      "window_rgb_sha256": "e985784652392bc0cf7c457acf443b2dc006ed1be401926b0ca87e1867ca6465",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 3,
+      "color_pixels": [
+        9564,
+        1965,
+        40626
+      ],
+      "observed_seconds": 91.21,
+      "native_2d_pixels": 100000
+    },
+    {
+      "file": "visible-12.png",
+      "width": 1280,
+      "height": 768,
+      "rgb_sha256": "e7edf0bf811fecb630d39472e44eaad9fa2862647eeeb5c3b31577480a006354",
+      "window_rgb_sha256": "2e49f0a37e73e75b48ca0526005cafd42806b8637de58859485a4da580d5ef4a",
+      "window_rectangle": [
+        32,
+        32,
+        300,
+        300
+      ],
+      "phase": 4,
+      "color_pixels": [
+        0,
+        0,
+        0
+      ],
+      "observed_seconds": 95.324,
+      "native_2d_pixels": 190000
+    }
+  ],
+  "display_window_id": 6291463,
+  "qemu_exit_status": 0,
+  "image_after_boot_sha256": "2d8934981628046ecf1d0406394b563aecd833607c41e87af6f55f8b6f182ef1",
+  "extract_exit_status": 0,
+  "fsck_exit_status": 0,
+  "rendered_frames": [
+    [
+      "1",
+      "300",
+      "300",
+      "7b6b9a8ad7dac7cb",
+      "16812",
+      "4293",
+      "3626"
+    ],
+    [
+      "48",
+      "1280",
+      "657",
+      "50044e645fea6438",
+      "228257",
+      "81147",
+      "37735"
+    ],
+    [
+      "96",
+      "300",
+      "300",
+      "411ede387f226aac",
+      "16754",
+      "4511",
+      "3641"
+    ],
+    [
+      "1",
+      "300",
+      "300",
+      "7b6b9a8ad7dac7cb",
+      "16812",
+      "4293",
+      "3626"
+    ],
+    [
+      "12",
+      "300",
+      "300",
+      "44f58ef5b3678bd8",
+      "16737",
+      "4259",
+      "3636"
+    ],
+    [
+      "24",
+      "300",
+      "300",
+      "9b1afeb85de04d07",
+      "16817",
+      "4191",
+      "3625"
+    ]
+  ],
+  "application_exited_zero": true,
+  "mesa_identity_reported": true,
+  "animation_verified": true,
+  "render_boundary_verified": true,
+  "prime_sharing_verified": true,
+  "dmabuf_snapshot_verified": true,
+  "gpu_window": {
+    "windows": [
+      {
+        "surface": 3,
+        "frames": 96,
+        "gpu": 96,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      {
+        "surface": 3,
+        "frames": 21,
+        "gpu": 21,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      {
+        "surface": 3,
+        "frames": 24,
+        "gpu": 24,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "composed_present_observed": true,
+    "verified": true
+  },
+  "zero_copy": false,
+  "gpu_composition_verified": true,
+  "lifecycle_phases": [
+    [
+      "1",
+      "0",
+      "1"
+    ],
+    [
+      "2",
+      "9",
+      "1"
+    ],
+    [
+      "3",
+      "0",
+      "1"
+    ]
+  ],
+  "unretired_render_contexts": [],
+  "lifecycle_verified": true,
+  "render_contexts": [
+    [
+      "3",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "4",
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    [
+      "5",
+      "0",
+      "0",
+      "0",
+      "3"
+    ],
+    [
+      "6",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "7",
+      "0",
+      "0",
+      "2",
+      "2"
+    ],
+    [
+      "8",
+      "1",
+      "112",
+      "1",
+      "1"
+    ],
+    [
+      "9",
+      "0",
+      "0",
+      "2",
+      "2"
+    ],
+    [
+      "10",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "11",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "12",
+      "104",
+      "701104",
+      "28",
+      "0"
+    ],
+    [
+      "13",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "14",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "16",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "15",
+      "24",
+      "165592",
+      "6",
+      "0"
+    ],
+    [
+      "17",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "18",
+      "32",
+      "213928",
+      "7",
+      "0"
+    ],
+    [
+      "19",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "hardware_commands_verified": true,
+  "visible_application": true,
+  "visible_gears": true
+}

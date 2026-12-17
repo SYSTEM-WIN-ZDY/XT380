@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "scope": "Minecraft 1.20.4 + Java 17 native Wayland fixed-scene frame pacing trial",
+  "measurement": {
+    "run": "out/minecraft-fixed-640-cap200-fence250.retest/debug-overlay-vsync-off-verified",
+    "eligible": true,
+    "source": "Minecraft 1.20.4 F3 chart frame durations",
+    "f3_overlay_visible": false,
+    "duration_seconds": 59.9499366,
+    "scene": {
+      "window_pixels": [
+        640,
+        480
+      ],
+      "graphics": "Fast",
+      "render_distance_chunks": 2,
+      "visible_chunks": 30,
+      "vsync": false,
+      "max_fps": 200,
+      "position": [
+        -41.007,
+        67.0,
+        71.3
+      ],
+      "camera_degrees": [
+        0.0,
+        0.0
+      ],
+      "pending_chunk_compiles": 0,
+      "pending_chunk_uploads": 0
+    },
+    "fps": {
+      "average_from_frame_durations": 152.06348813816433,
+      "median_per_full_second": 153,
+      "full_seconds_meeting_at_least_120_fps": 59,
+      "full_seconds": 59,
+      "minimum_per_full_second": 145,
+      "maximum_per_full_second": 161,
+      "frames_per_full_second": [
+        145,
+        148,
+        150,
+        155,
+        153,
+        146,
+        149,
+        153,
+        157,
+        153,
+        149,
+        153,
+        151,
+        154,
+        147,
+        151,
+        145,
+        147,
+        155,
+        146,
+        157,
+        158,
+        154,
+        149,
+        152,
+        153,
+        148,
+        156,
+        154,
+        155,
+        147,
+        161,
+        157,
+        156,
+        152,
+        153,
+        157,
+        152,
+        153,
+        154,
+        149,
+        156,
+        157,
+        155,
+        155,
+        148,
+        155,
+        149,
+        150,
+        150,
+        150,
+        153,
+        151,
+        153,
+        149,
+        150,
+        153,
+        148,
+        151
+      ],
+      "frame_time_ms": {
+        "median": 6.081653,
+        "p95": 9.507592,
+        "p99": 11.439878,
+        "maximum": 20.450453,
+        "intervals": 9113,
+        "window_coverage_percent": 99.96493499210807
+      }
+    },
+    "host": {
+      "acceleration": "KVM",
+      "guest_memory_mib": 6144,
+      "guest_vcpus": 4,
+      "renderer": {
+        "vendor": "Microsoft Corporation",
+        "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+        "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+        "hardware_renderer": true,
+        "context_backend": "SDL2/x11 OpenGL core",
+        "sdl_video_driver": "x11",
+        "requested_sdl_gl_api": "glx",
+        "requested_adapter": "NVIDIA"
+      },
+      "virgl_host_fence_poll_period_us": 250,
+      "virgl_host_module_sha256": "078b3dbbbb0c49943b1e5ab90f96065bdb54d3fe115b5cdf4f38d9ca233f2c89",
+      "other_vms_at_measurement_checks": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "build_jobs_at_measurement_checks": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_available_memory_kib": 6971632
+    },
+    "lifecycle": {
+      "desktop_client_started": true,
+      "movement_coordinates_before_after": [
+        [
+          -41.007,
+          67.0,
+          71.3
+        ],
+        [
+          -41.007,
+          68.42,
+          73.558
+        ]
+      ],
+      "combined_forward_and_jump_input": true,
+      "mouse_forward_degrees": [
+        4.800000000000011,
+        3.6
+      ],
+      "mouse_reverse_degrees": [
+        -4.800000000000011,
+        -3.6
+      ],
+      "ui_audio_passed": true,
+      "ui_audio_matches": 2,
+      "saved_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "java_normal_exit": true,
+      "guest_poweroff": true,
+      "qemu_exit": 0,
+      "read_only_ext4_check_exit": 0,
+      "window_frames_entire_client_lifetime": {
+        "surface": 17,
+        "frames": 45059,
+        "gpu": 45059,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    },
+    "record_sha256": {
+      "prepared.json": "3de5b6bc803d61a319d3928afa5e2de6cb87f859732a633a9f4a4309e287cd1d",
+      "identity.json": "fc30dab0763d648bf528188698a4dd14176910d3951e6a1493cee34537135e84",
+      "inputs.json": "422e9b5fbc51dd9b72c4e47b5b907f9489cb0275c157ded5c9695b274b9180de",
+      "command.json": "9ab89cb241d0403c78f226f2c57a1e5bd897d0abe2183be38c8e8f3eeb3ae284",
+      "host-admission.json": "03d8b9eeb49d1aaf499b471858c2e0165a1b765f26c50e27f677b783b0b9e0a4",
+      "host-gl.json": "25633fe9e10e01dea6c91672ef0a917a2c628bfc8d98c88d97de12473c5fd24f",
+      "live-verified.json": "31615723b7e9efa8df60477adcf52b34f73b3da4eb943fcf1ce4c873153e8aac",
+      "measurement.json": "91ee57c217fbe74ab2bdf8e89e38bfa1f0493d0893bfe7504db050f9b07658eb",
+      "measurement-debug-overlay-off.json": "cbea2daa60371e5fcaaa95f41ed53cc1725c6e33ca09fd9dce48ea938f1dd30d",
+      "vsync-audit.json": "0939c5c97370c74a8829f3a0d74b7704a92befa69daf0bdb286814691c1f54f9",
+      "debug-overlay-frame-time.json": "985bdbf5d5145237e95edc903992a14e41f46400980f121660c79832ccbda01b",
+      "playability.json": "6e994e363d71b6c9171b900eeee97535baf08784ddc14b030f9a80466af9dd84",
+      "music-and-ui-sounds.json": "c24a9a092f157e5a31cfe87d6bf94f900ed9c28e19d9cc7d20e5f7010c3b2a2f",
+      "reply-polling-audit.json": "fd21497594f605b0bc8d0a92af8ef3cac6dcecc2258494c89d94da2e00703372",
+      "result.json": "9c5fd4677b47f7dc384ded99fb762351a69745b7cd6a6ebd93a93164b44ce6a2",
+      "desktop-game-options.txt": "807649264f9c85431b157270612b27500bb36bcb0f78d9a28d5fe7fd3f321587",
+      "saved-level.dat": "99e5b8efba1f280e45f8984aa9a72347cc504b1baf0ebae8233e629c899882f7",
+      "serial.log": "73cff95eab28938c6aa7dfedb9d5169f3cdae6142ad86b06c0447a779b2aec67",
+      "fsck.log": "f14af8e99614bd7fbcd41443de55890123d937b38adc6e30296c7482d7acc8e4",
+      "xj380-frame-times.bin": "9810bd21c5a8db5f52375b42c944bd16ab87742f97996a3ec66f67ec3aca3841",
+      "controller-events.jsonl": "f3420c1f204696f2bf4c1721a114d577bf62d81361328172cc1f357318915f9a",
+      "guest-graphics-current.log": "371d8da7d813d332f69818fa93b4456d6181f32815c77613254aefe77abfdb22"
+    },
+    "frame_ledger_sha256": "9810bd21c5a8db5f52375b42c944bd16ab87742f97996a3ec66f67ec3aca3841",
+    "frame_measurement_reproduction": "PYTHONDONTWRITEBYTECODE=1 python3 integration/mesa-minecraft-virgl/diagnostics/minecraft_frame_time.py out/minecraft-fixed-640-cap200-fence250.retest/debug-overlay-vsync-off-verified --measurement out/minecraft-fixed-640-cap200-fence250.retest/debug-overlay-vsync-off-verified/measurement-debug-overlay-off.json --target-fps 120",
+    "trial_image_acceptance_flags": {
+      "ordinary_desktop_acceptance": true,
+      "full_client_acceptance": false,
+      "gameplay_acceptance": false
+    }
+  },
+  "profile_defaults_change": {
+    "launcher_source": "resources/minecraft-client17/Xj380MinecraftClient.java",
+    "launcher_source_sha256_after_change": "05ab1304415619527f024e9a64108d0480f9c0846b4fdbe19b809425d3a4b143",
+    "launcher_test_source": "tests/test_minecraft_client_launcher.py",
+    "launcher_test_source_sha256_after_change": "43b84a41f7ff6b6fb2b01b2ee63cfbf16e924c5fae9c429992fcc0f6da015f05",
+    "behavior": "A fresh game directory receives the measured low-cost options and 640x480 initial window. Existing options.txt and explicit width or height arguments are preserved.",
+    "included_in_measured_trial_launcher_payload": false,
+    "java_launcher_tests": "Skipped on this host because Java and javac are unavailable. Five non-Java tests in the test file passed."
+  },
+  "limitations": {
+    "intel_hd_520_measured": false,
+    "measured_host_gpu": "NVIDIA GeForce RTX 5060 Laptop GPU through WSLg D3D12",
+    "physical_120_hz_display_verified": false,
+    "displayed_unique_refresh_rate_equals_game_fps": false,
+    "note": "This verifies Minecraft frame production in the recorded KVM/VirGL scene. It does not establish 120 FPS on Intel HD 520 hardware or a 120 Hz physical display."
+  }
+}

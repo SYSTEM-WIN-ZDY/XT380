@@ -1,0 +1,32 @@
+Font resource: XJ380F.ttf
+SHA-256: 4c2d26d8b76df7654354c94e27e465fa3bd852f6ab64336f2b848700845b9fbc
+
+Copyright:
+Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+Family:
+Source Han Sans CN Normal
+
+Style:
+Regular
+
+Unique ID:
+1.004;ADBO;SourceHanSansCN-Normal;ADOBE
+
+Version:
+Version 1.004;PS 1.004;hotconv 1.0.82;makeotf.lib2.5.63406
+
+Manufacturer:
+Adobe Systems Incorporated
+
+Designer:
+Ryoko NISHIZUKA (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG (bopomofo); Sandoll Communication, Soo-young JANG & Joo-yeon KANG (hangul elements, letters & syllables)
+
+Vendor URL:
+http://www.adobe.com/type/
+
+Embedded license:
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+License URL:
+http://scripts.sil.org/OFL

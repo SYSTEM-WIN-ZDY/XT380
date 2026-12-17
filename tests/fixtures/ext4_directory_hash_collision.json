@@ -1,0 +1,18 @@
+{
+  "spdx_license": "Apache-2.0",
+  "provenance": "Original candidate names; equal numeric major hashes independently verified using separately invoked debugfs 1.47.0 dx_hash.",
+  "version": 1,
+  "seed_uuid": "00112233-4455-6677-8899-aabbccddeeff",
+  "entries": [
+    {
+      "name": "c00050466-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "major": "22d77bd8",
+      "minor": "0a0259eb"
+    },
+    {
+      "name": "c00067370-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "major": "22d77bd8",
+      "minor": "875ba94c"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+--- a/user/wayland/main.cpp
++++ b/user/wayland/main.cpp
+@@ -1,6 +1,7 @@
+ // XJ380 product adapter for the Apache-2.0 OpenXJ380 Wayland protocol core.
+ #include <xapi.h>
+ #include <xguiapi.h>
++#include <poll.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -841,6 +842,22 @@
+     for (auto &client : clients)
+         if (client.session && !flush(client))
+         { serial("WAYLAND_CLIENT_OUTPUT_FAILED\n"); retire(client); }
++}
++
++constexpr int native_wait_ms = 4;
++
++int wait_native_activity(int listener)
++{
++    pollfd descriptors[client_limit + 1] = {{listener, POLLIN, 0}};
++    nfds_t count = 1;
++    for (const auto &client : clients)
++    {
++        if (!client.session) continue;
++        short events = POLLIN;
++        if (client.output.begin != client.output.end) events |= POLLOUT;
++        descriptors[count++] = {client.fd, events, 0};
++    }
++    return poll(descriptors, count, native_wait_ms);
+ }
+ } // namespace
+ 
+@@ -949,6 +966,9 @@
+         bool buffered = false;
+         for (const auto &client : clients)
+             if (client.session && client.pending == xjwayland::FeedResult::Buffered) buffered = true;
+-        if (dispatch_budget.should_sleep(buffered)) xapi_Sleep(4);
+-    }
+-}
++        // Native callbacks have no descriptor. The bounded socket wait
++        // still lets the next round service them when the wire is idle.
++        int activity = buffered ? 1 : wait_native_activity(listener);
++        if (dispatch_budget.should_sleep(activity > 0) && activity != 0) xapi_Sleep(native_wait_ms);
++    }
++}
+--- a/tests/test_wayland_dispatch_budget.py
++++ b/tests/test_wayland_dispatch_budget.py
+@@ -24,8 +24,10 @@
+                 prefix = source[:source.index(marker)].rsplit('\n', 2)
+                 declaration = next((line for line in prefix if 'DispatchBudget dispatch_budget' in line), '')
+                 (work / (name + '_loop.inc')).write_text(declaration + '\n' + loop + '\n')
+-            wait_ms = next(line for line in x11.splitlines() if line.startswith('constexpr int x11_wait_ms = '))
+-            (work / 'x11_wait.inc').write_text(wait_ms + '\n' + function(x11, 'int wait_x11_activity(') + '\n')
++            for name, source in [('native', native), ('x11', x11)]:
++                wait_ms = next(line for line in source.splitlines() if line.startswith(f'constexpr int {name}_wait_ms = '))
++                (work / (name + '_wait.inc')).write_text(
++                    wait_ms + '\n' + function(source, f'int wait_{name}_activity(') + '\n')
+             startup = next(line for line in x11_config.splitlines()
+                            if line.startswith('constexpr unsigned x11_server_startup_timeout_ms = '))
+             (work / 'x11_config.inc').write_text(startup + '\n')
+@@ -35,7 +37,8 @@
+                             '-fsanitize=address,undefined', '-fno-omit-frame-pointer', '-I', str(work),
+                             str(ROOT / 'tests/wayland_dispatch_budget_harness.cpp'), '-o', str(binary)], check=True)
+             results = []
+-            for service in ('native', 'x11', 'x11-ready', 'x11-bootstrap', 'x11-poll-error', 'x11-poll-masks'):
++            for service in ('native', 'native-ready', 'native-poll-error', 'native-poll-masks',
++                            'x11', 'x11-ready', 'x11-bootstrap', 'x11-poll-error', 'x11-poll-masks'):
+                 run = subprocess.run([str(binary), service], text=True, capture_output=True,
+                                      timeout=15, env={**os.environ,
+                                          'ASAN_OPTIONS': os.environ.get('ASAN_OPTIONS', 'detect_leaks=0:halt_on_error=1'),
+--- a/tests/wayland_dispatch_budget_harness.cpp
++++ b/tests/wayland_dispatch_budget_harness.cpp
+@@ -30,6 +30,7 @@
+ unsigned remaining, requests, native_checks, input_gaps, sleep_calls, slept_ms;
+ unsigned control_checks, flush_calls, rounds_since_sleep, max_rounds;
+ unsigned poll_calls, poll_timeouts;
++nfds_t last_watch_count;
+ unsigned readiness_bytes, readiness_sends;
+ bool configure_waiting, configure_sent;
+ pollfd last_watch[3];
+@@ -164,10 +165,13 @@
+ int fixture_poll(pollfd *fds, nfds_t count, int timeout_ms)
+ {
+     if (use_host_poll) return ::poll(fds, count, timeout_ms);
+-    assert(count == 3 && timeout_ms == 4);
++    assert(timeout_ms == 4 && count >= 1 && count <= 3);
++    if (x11_mode) assert(count == 3);
++    else if (!clients[0].session && !clients[1].session) throw Stop{};
+     if (startup_case) assert(readiness_bytes == sizeof(linuxgui::X11Ready));
+-    memcpy(last_watch, fds, sizeof(last_watch));
+-    for (const auto &entry : last_watch) assert(entry.revents == 0);
++    last_watch_count = count;
++    memcpy(last_watch, fds, count * sizeof(*fds));
++    for (nfds_t index = 0; index < count; ++index) assert(last_watch[index].revents == 0);
+     ++poll_calls;
+     if (poll_error) return -1;
+     if (socket_requests && remaining) return 1;
+@@ -178,6 +182,7 @@
+ 
+ #define poll fixture_poll
+ #include "x11_wait.inc"
++#include "native_wait.inc"
+ #undef poll
+ 
+ void xapi_Sleep(uint64_t ms)
+@@ -238,20 +243,35 @@
+     puts("x11-poll-masks pending_output_only=PASS unannounced_listener_excluded=PASS");
+ }
+ 
++void native_poll_masks()
++{
++    clients[1].fd = 7;
++    assert(wait_native_activity(listener) == 0);
++    assert(last_watch_count == 2 && last_watch[0].fd == listener && last_watch[0].events == POLLIN);
++    assert(last_watch[1].fd == clients[0].fd && last_watch[1].events == POLLIN);
++    clients[0].output.end = 1;
++    clients[1].session = clients[0].session;
++    assert(wait_native_activity(listener) == 0 && last_watch_count == 3);
++    assert(last_watch[1].events == (POLLIN | POLLOUT) && last_watch[2].fd == 7 && last_watch[2].events == POLLIN);
++    puts("native-poll-masks listener_input=PASS inactive_client_excluded=PASS pending_output_only=PASS");
++}
++
+ void poll_sockets()
+ {
+     use_host_poll = true;
+     int wayland_pair[2], wm_pair[2];
+     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, wayland_pair) == 0);
+     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, wm_pair) == 0);
+-    Client wayland{}, wm{};
++    Client &wayland = clients[0], &wm = clients[1];
++    wm.session = wayland.session;
+     wayland.fd = wayland_pair[0];
+     wm.fd = wm_pair[0];
+-    assert(wait_x11_activity(wayland, wm, -1) == 0);
++    auto wait_activity = [&]() { return x11_mode ? wait_x11_activity(wayland, wm, -1) : wait_native_activity(-1); };
++    assert(wait_activity() == 0);
+     for (int *pair : {wayland_pair, wm_pair})
+     {
+         assert(write(pair[1], "x", 1) == 1);
+-        assert(wait_x11_activity(wayland, wm, -1) == 1);
++        assert(wait_activity() == 1);
+         char byte = 0;
+         assert(read(pair[0], &byte, 1) == 1 && byte == 'x');
+     }
+@@ -266,30 +286,37 @@
+     do { transferred = write(wm_pair[0], buffer, sizeof(buffer)); }
+     while (transferred > 0 || (transferred < 0 && errno == EINTR));
+     assert(transferred < 0 && (errno == EAGAIN || errno == EWOULDBLOCK));
+-    assert(wait_x11_activity(wayland, wm, -1) == 0);
++    assert(wait_activity() == 0);
+     do { transferred = read(wm_pair[1], buffer, sizeof(buffer)); }
+     while (transferred > 0 || (transferred < 0 && errno == EINTR));
+     assert(transferred < 0 && (errno == EAGAIN || errno == EWOULDBLOCK));
+-    assert(wait_x11_activity(wayland, wm, -1) == 1);
++    assert(wait_activity() == 1);
+     for (int *pair : {wayland_pair, wm_pair})
+     {
+         close(pair[0]);
+         close(pair[1]);
+     }
+-    puts("x11-poll-sockets idle=PASS wayland_rx=PASS xwm_rx=PASS write_backpressure_released=PASS");
++    puts("poll-sockets idle=PASS readable=PASS write_backpressure_released=PASS");
+ }
+ 
+ int main(int argc, char **argv)
+ {
+     assert(argc == 2);
+     reset();
+-    x11_mode = std::strcmp(argv[1], "native") != 0;
+-    poll_error = !std::strcmp(argv[1], "x11-poll-error");
++    x11_mode = !std::strncmp(argv[1], "x11", 3);
++    poll_error = std::strstr(argv[1], "-poll-error") != nullptr;
+     startup_case = !std::strcmp(argv[1], "x11-bootstrap");
+-    socket_requests = startup_case || poll_error || !std::strcmp(argv[1], "x11-ready");
++    socket_requests = startup_case || poll_error || std::strstr(argv[1], "-ready") != nullptr;
+     if (!std::strcmp(argv[1], "x11-poll-masks"))
+     {
+         poll_masks();
++        poll_sockets();
++        return 0;
++    }
++    if (!std::strcmp(argv[1], "native-poll-masks"))
++    {
++        native_poll_masks();
++        clients[0].output = {};
+         poll_sockets();
+         return 0;
+     }
+@@ -310,14 +337,12 @@
+                poll_calls == requests - 4 && sleep_calls >= 4 && poll_timeouts == 1);
+     else if (poll_error)
+         assert(poll_calls == requests && sleep_calls == requests && !poll_timeouts);
+-    else if (x11_mode)
++    else
+     {
+         // Ready socket traffic and buffered traffic both share the fair yield
+         // budget. An idle timeout already waited, so it cannot double sleep.
+         assert(sleep_calls == 3 && poll_timeouts == 1);
+         assert(poll_calls == (socket_requests ? requests : 1));
+     }
+-    else
+-        assert(sleep_calls >= 4 && sleep_calls <= 5 && !poll_calls);
+     assert(max_rounds <= 16);
+ }

@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "线的：0 -> 300 在 1200 ms 中",
+  "animation_demo.ease_out": "缓和出立方：相同的距离和次数",
+  "animation_demo.instructions": "点击以重新播放。按 M 以搬动窗户。",
+  "animation_demo.title": "XAPI 动画的示威"
+}

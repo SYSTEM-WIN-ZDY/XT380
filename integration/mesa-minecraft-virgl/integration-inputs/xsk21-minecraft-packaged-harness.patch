@@ -1,0 +1,110 @@
+diff --git a/control_ab.py b/control_ab.py
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -87,7 +87,7 @@
+
+ class Trial:
+     def __init__(self,arm):
+-        assert arm in ('reference','candidate')
++        assert arm in ('reference','candidate','packaged')
+         self.arm=arm
+         self.work=case/arm
+         self.vmid=json.loads((self.work/'live-verified.json').read_text())
+@@ -481,7 +481,7 @@
+         self.stage('SHORTCUT_DOUBLE_CLICK',path='/users/guiapp/desktop/Minecraft.desktop',x=1175,y=177)
+
+     def wait_title_and_approve(self):
+-        deadline=time.monotonic()+(420 if self.prepared.get('graphics_window_damage') else 250)
++        deadline=time.monotonic()+(420 if self.arm=='packaged' or self.prepared.get('graphics_window_damage') else 250)
+         approvals=0
+         unique_prompts=set()
+         while self.alive() and time.monotonic()<deadline:
+@@ -542,9 +542,7 @@
+         self.stage('QUIT_SENT')
+         self.native_shutdown()
+
+-    def run(self):
+-        self.identify_qemu_cpu_threads()
+-        self.open_desktop_shortcut()
++    def enter_world(self):
+         self.stage('WAITING_FOR_TITLE')
+         frame,label,approvals=self.wait_title_and_approve()
+         self.origin=(label['x']-346,label['y']-229)
+@@ -553,12 +551,25 @@
+         self.stage('ORDINARY_TITLE',approval_count=approvals,capture=self.save('native-title',frame))
+         self.click('play',label)
+         self.stage('WAITING_FOR_WORLD')
+-        world_timeout=420 if self.prepared.get('graphics_window_damage') or 'guest_vsync' in self.prepared else 240
++        world_timeout=510 if self.arm=='packaged' else (
++            420 if self.prepared.get('graphics_window_damage') or 'guest_vsync' in self.prepared else 240)
+         frame,label=self.wait_image('Continue Playing demo prompt',lambda f:self.label(f,'continue'),world_timeout)
+         self.save('world-prompt',frame)
+         self.click('continue',label)
+         time.sleep(6)
+         self.input('sendkey f3 100')
++
++    def run(self):
++        if self.arm=='packaged':
++            from packaged_demo import from_file_manager, play_fresh_world
++            assert self.prepared['scope']=='fresh-packaged-demo'
++            from_file_manager(self)
++            self.enter_world()
++            play_fresh_world(self)
++            return
++        self.identify_qemu_cpu_threads()
++        self.open_desktop_shortcut()
++        self.enter_world()
+         report=self.measure()
+         if report is not None:
+             if os.environ.get('XJ380_GUEST_CPU_PROFILE') == '1':
+diff --git a/observe_ab.py b/observe_ab.py
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -12,7 +12,7 @@
+ source=Path(owner['frozen_wayland'])
+ worktree=Path(owner['project'])
+ arm=sys.argv[1]
+-assert arm in ('reference','candidate')
++assert arm in ('reference','candidate','packaged')
+ work=case/arm
+ assert not os.path.lexists(worktree/'.dontclean')
+ sys.path[:0]=[str(source/'tests'),str(source)]
+@@ -24,12 +24,14 @@
+ window_trace=os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE')=='1'
+ prepared_settings=json.loads((work/'prepared.json').read_text())
+ vsync_trial='guest_vsync' in prepared_settings
++packaged=arm=='packaged'
+ frame_timing=prepared_settings.get('wayland_frame_timing',False)
+ assert not (vsync_trial and window_trace)
+ assert not frame_timing or window_trace
++assert not packaged or (prepared_settings['scope']=='fresh-packaged-demo' and not vsync_trial and not window_trace)
+ original_require_idle=observer.require_host_idle
+ def require_idle(root):
+-    if window_trace or vsync_trial:
++    if window_trace or vsync_trial or packaged:
+         original_require_idle(Path(owner['input_project']))
+     return original_require_idle(root)
+ observer.require_host_idle=require_idle
+@@ -110,9 +112,10 @@
+     gpu=bool(backend=='wayland' and 'WAYLAND_NATIVE_READY ' in serial and
+              re.search(r'WAYLAND_GPU_FRAME surface=\d+ size=854x480 cpu_snapshot=0',serial) and
+              re.search(r'render DRM: context=\d+ submissions=[1-9]\d*',serial))
+-    result.update(scope='ordinary-desktop-demo-client',client_started=bool(java),client_normal_exit=retired,
++    result.update(scope='fresh-packaged-demo' if packaged else 'ordinary-desktop-demo-client',
++                  client_started=bool(java),client_normal_exit=retired,
+                   display_backend=backend,display_virgl=gpu,
+-                  ordinary_desktop_acceptance=bool(retired and gpu and not forced and fsck==0 and
++                  ordinary_desktop_acceptance=bool(not packaged and retired and gpu and not forced and fsck==0 and
+                   {'ORDINARY_LOGIN','SHORTCUT_DOUBLE_CLICK','ORDINARY_TITLE','NATIVE_SHUTDOWN'}<=phases))
+     return result
+ observer.observations=desktop_observations
+@@ -121,6 +124,8 @@
+     virgl_resource_trace=False,capture_interval=90,extraction_directory=case/'extracted')
+ prepared=json.loads((work/'prepared.json').read_text())
+ assert Path(prepared['image']).parent==case and case.parent==worktree/'out'
+-if prepared.get('graphics_window_damage') or vsync_trial:
++if prepared.get('graphics_window_damage') or vsync_trial or packaged:
+     args.timeout=2100
++if packaged:
++    args.capture_interval=0  # Controller captures verified UI landmarks for this pass.
+ sys.exit(observer.observe_owned_guest(work,Path(prepared['image']),{'status':'STARTING'},args))

@@ -1,0 +1,16 @@
+{
+  "system_ui.files": "文件",
+  "system_ui.settings": "设置",
+  "system_ui.terminal": "终端",
+  "system_ui.processes": "进程",
+  "system_ui.about": "关于",
+  "system_ui.reboot": "重启",
+  "system_ui.shutdown": "关机",
+  "system_ui.refresh": "刷新",
+  "system_ui.restore": "还原",
+  "system_ui.minimize": "最小化",
+  "system_ui.maximize": "最大化",
+  "system_ui.close": "关闭",
+  "system_ui.switch_window": "切换窗口",
+  "system_ui.untitled_window": "窗口"
+}

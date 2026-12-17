@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm: Shell の起動に失敗、ステージ ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm: libvterm の初期化に失敗",
+  "busyterm.error.error_9ded5bc5": " error=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell が終了しました]\n",
+  "busyterm.window.terminal_1f8e3739": "端末",
+  "busyterm.error.shell_environment": "busyterm: シェル環境を確保できません\n",
+  "busyterm.error.exec_bash": "busyterm: exec /usr/bin/bash に失敗、errno=",
+  "busyterm.error.exec_busybox": "busyterm: exec /apps/busybox/busybox sh に失敗、errno=",
+  "busyterm.status.rescue_shell": "\n[Bash を起動できないため、BusyBox の復旧シェルを使用します]\n"
+}

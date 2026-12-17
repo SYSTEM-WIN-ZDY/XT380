@@ -1,0 +1,7 @@
+{
+  "ccompat_demo.title": "XJ380 C 互換レイヤーのデモ\n",
+  "ccompat_demo.description": "このアプリは C で記述され、xapi_* を直接呼び出します。",
+  "ccompat_demo.ticks": "現在の tick：%llu\n",
+  "ccompat_demo.user": "現在のユーザー：%s\n",
+  "ccompat_demo.exit": "何かキーを押すと終了します..."
+}

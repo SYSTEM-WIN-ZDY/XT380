@@ -1,0 +1,10 @@
+{
+  "elfrun.status.enter_an_elf_path": "請輸入程式路徑或命令",
+  "elfrun.status.enter_the_elf_path_to_run": "請輸入要執行的程式",
+  "elfrun.status.launch_failed_check_the_path": "啟動失敗，請檢查路徑是否正確",
+  "elfrun.ui.cancel": "取消",
+  "elfrun.ui.enter_an_elf_path_then_press_enter_or_ok": "輸入程式路徑或命令，然後按 Enter 或「確定」。",
+  "elfrun.ui.ok": "確定",
+  "elfrun.ui.path": "路徑:",
+  "elfrun.ui.run": "執行"
+}

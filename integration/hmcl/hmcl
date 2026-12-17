@@ -1,0 +1,52 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+umask 077
+case ${HOME:-} in
+    /*) ;;
+    *) printf 'HMCL requires a user home directory.\n' >&2; exit 1 ;;
+esac
+: "${DISPLAY:?Open HMCL from the XJ380 desktop with Xwayland available}"
+: "${WAYLAND_DISPLAY:?The game needs a Wayland session}"
+busybox=/apps/busybox/busybox
+launcher=/usr/share/hmcl
+client=/usr/share/minecraft-client/1.20.4
+workspace="$HOME/.local/share/xj380-hmcl"
+instance=.minecraft/versions/1.20.4
+"$busybox" mkdir -p "$workspace/$instance/.hmcl/config"
+cd "$workspace"
+
+# Link only the installed game data. A second launch may race the first.
+link_input() {
+    if [[ ! -e "$2" && ! -L "$2" ]]; then
+        "$busybox" ln -s "$1" "$2" || [[ -e "$2" ]]
+    fi
+    [[ -r "$2" ]] || { printf 'Missing HMCL input: %s\n' "$2" >&2; exit 1; }
+}
+link_input "$client/assets" .minecraft/assets
+link_input "$client/libraries" .minecraft/libraries
+link_input "$client/client.jar" "$instance/1.20.4.jar"
+link_input "$client/version.json" "$instance/1.20.4.json"
+
+# Publish a complete seed once. Leave subsequent edits, including graphics options, to the user.
+seed_file() {
+    local temporary="$2.$$.tmp"
+    if [[ -e "$2" || -L "$2" ]]; then return; fi
+    "$busybox" cp "$launcher/$1" "$temporary"
+    "$busybox" ln "$temporary" "$2" || [[ -f "$2" ]]
+    "$busybox" rm -f "$temporary"
+}
+seed_file instance-game-settings.json "$instance/.hmcl/config/instance-game-settings.json"
+seed_file options.txt .minecraft/options.txt
+
+export GDK_BACKEND=x11
+export HMCL_USER_HOME="$workspace/user"
+export HMCL_LOCAL_HOME="$workspace/.hmcl"
+# java17 uses C.UTF-8 for file names. Supply the Chinese desktop locale
+# separately so HMCL can localize its UI and detect the session region.
+exec /usr/bin/java17 -Xmx512m -Djava.awt.headless=false "-Duser.home=$HOME" \
+    -Duser.language=zh -Duser.country=CN "-Duser.timezone=${TZ:-Asia/Shanghai}" \
+    -Djava.security.egd=file:/dev/urandom -Djava.net.preferIPv4Stack=true \
+    -Djava.library.path="$launcher/lib" \
+    --module-path "$launcher/modules" --add-modules javafx.controls \
+    -jar "$launcher/HMCL.jar"

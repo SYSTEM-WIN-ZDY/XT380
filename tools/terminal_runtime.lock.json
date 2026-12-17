@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "repository": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current",
+  "library_search": [
+    "/lib/x86_64-linux-gnu",
+    "/usr/lib/x86_64-linux-gnu",
+    "/lib",
+    "/usr/lib"
+  ],
+  "packages": [
+    {
+      "name": "glibc",
+      "binary_package": "libc6",
+      "version": "2.43-2ubuntu2.8",
+      "format": "deb",
+      "library_directory": "usr/lib/x86_64-linux-gnu",
+      "archive": "libc6_2.43-2ubuntu2.8_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.8_amd64.deb",
+      "sha256": "1e4e2e2194a5fb6261d733097117a9df7437211d14bbe05c573c1047ce2b549e",
+      "source_revision": "glibc:2.43-2ubuntu2.8",
+      "source_url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.8.dsc",
+      "license": "LGPL-2.1-or-later AND BSD-3-Clause; see package copyright"
+    },
+    {
+      "name": "glibc-locale",
+      "binary_package": "libc-bin",
+      "version": "2.43-2ubuntu2.8",
+      "format": "deb",
+      "archive": "libc-bin_2.43-2ubuntu2.8_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/libc-bin_2.43-2ubuntu2.8_amd64.deb",
+      "sha256": "f890c70313734279294846091b35cfe51d02a462795e86b7768b22535bb2defb",
+      "source_revision": "glibc:2.43-2ubuntu2.8",
+      "source_url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.8.dsc",
+      "license": "LGPL-2.1-or-later; C.UTF-8 data only; see package copyright"
+    },
+    {
+      "name": "glibc-gconv",
+      "binary_package": "libc-gconv-modules-extra",
+      "version": "2.43-2ubuntu2.8",
+      "format": "deb",
+      "archive": "libc-gconv-modules-extra_2.43-2ubuntu2.8_amd64.deb",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/libc-gconv-modules-extra_2.43-2ubuntu2.8_amd64.deb",
+      "sha256": "bc4cc8e34b91444100fe7b5e184efbe41bb2fb1cff8bcbcb3f401b8f8a773a61",
+      "source_revision": "glibc:2.43-2ubuntu2.8",
+      "source_url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.8.dsc",
+      "license": "LGPL-2.1-or-later AND BSD-3-Clause; see package copyright"
+    },
+    {
+      "name": "bash",
+      "version": "5.3_2",
+      "archive": "bash-5.3_2.x86_64.xbps",
+      "sha256": "183daa83e5d31b93796d3dcd56722ef6f28edd2bcc87b474f2c587e185500458",
+      "source_revision": "bash:7a00a4ef168",
+      "license": "GPL-3.0-or-later"
+    }
+  ]
+}

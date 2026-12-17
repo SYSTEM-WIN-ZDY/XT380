@@ -1,0 +1,248 @@
+--- a/tools/gen_ninja.py
++++ b/tools/gen_ninja.py
+@@ -650,6 +650,22 @@
+     n.build(wayland_target, "user_ld", gui_core + [liballoc] + wayland_objects,
+             variables={"message": log_desc("LD", wayland_target.as_posix())})
+     targets.append(wayland_target)
++
++    # Build explicitly in a private Minecraft replay. Image staging and the
++    # ordinary Wayland/X11 outputs continue to use the uninstrumented core.
++    timing_target = Path("out/wayland-frame-timing.elf")
++    timing_flags = "$user_cflags -DXJ380_WAYLAND_FRAME_TIMING=1"
++    timing_objects = [
++        user_compile(n, Path("out/wayland-frame-timing/server.o"), "OpenXJ380/user/wayland/server.cpp",
++                     timing_flags, common_implicit + [wayland_header]),
++        user_compile(n, Path("out/wayland-frame-timing/main.o"), "user/wayland/main.cpp", timing_flags,
++                     common_implicit + [wayland_header, Path("user/wayland/dmabuf.h"),
++                                        Path("user/wayland/transport.h"), Path("user/wayland/input_timing.h"),
++                                        Path("user/wayland/dispatch_budget.h")]),
++    ]
++    n.build(timing_target, "user_ld", gui_core + [liballoc] + timing_objects,
++            variables={"message": log_desc("LD", timing_target.as_posix())})
++
+     x11_header = Path("OpenXJ380/user/x11/xwm.h")
+     x11_objects = [Path("out/x11/xwm.o"), Path("out/x11/main.o")]
+     user_compile(n, x11_objects[0], "OpenXJ380/user/x11/xwm.cpp", "$user_cflags", common_implicit + [x11_header])
+--- a/user/wayland/main.cpp
++++ b/user/wayland/main.cpp
+@@ -12,6 +12,9 @@
+ #include "transport.h"
+ #include "input_timing.h"
+ #include "dispatch_budget.h"
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++#include <fcntl.h>
++#endif
+ #include "../../include/graphics/render_image.h"
+ #include "../../include/graphics/render_capture_abi.h"
+ #include "../../include/graphics/window_gpu_abi.h"
+@@ -45,6 +48,9 @@
+ #ifdef XJ380_WAYLAND_INPUT_TIMING
+     uint32_t timing_id;
+     uint64_t timing_enqueued, timing_sent;
++#endif
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++    uint32_t frame_peer;
+ #endif
+ };
+ struct NativeWindow
+@@ -86,6 +92,92 @@
+ void close_fd(void *, int fd) { call(SYS_CLOSE, fd); }
+
+ #include "dmabuf.h"
++
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++// The private Minecraft fixture selects the first fresh GPU frame at its
++// sealed game size. One event loop owns the pending span and bounded ledger.
++struct FrameSpan
++{
++    uint64_t capture_start, capture_end, publish_start, publish_end, first_callback, last_callback;
++    uint32_t surface, width, height, callbacks;
++};
++struct FrameHeader
++{
++    char magic[8];
++    uint32_t count, dropped, peer, record_bytes;
++};
++static_assert(sizeof(FrameSpan) == 64 && sizeof(FrameHeader) == 24, "frame ledger layout");
++constexpr uint32_t game_width = 854, game_height = 480, frame_capacity = 32768;
++FrameSpan pending_frame, frame_spans[frame_capacity];
++void *pending_capture;
++Client *frame_client;
++uint32_t frame_surface;
++uint32_t frame_total;
++bool frame_saved;
++
++uint64_t frame_now()
++{
++    struct { int64_t seconds, nanoseconds; } time = {};
++    if (call(SYS_CLOCK_GETTIME, 1, uint64_t(&time)) < 0) return 0;
++    return uint64_t(time.seconds) * 1000000000ULL + uint64_t(time.nanoseconds);
++}
++
++void *timed_capture(void *context, void *image)
++{
++    auto *client = static_cast<Client *>(context);
++    if (frame_saved || !client->frame_peer || (frame_client && client != frame_client))
++        return native_dmabuf::capture(context, image);
++    uint64_t start = frame_now();
++    void *capture = native_dmabuf::capture(context, image);
++    if (capture)
++    {
++        pending_frame.capture_start = start;
++        pending_frame.capture_end = frame_now();
++        pending_capture = capture;
++    }
++    return capture;
++}
++
++bool write_frame_data(int fd, const void *data, size_t bytes)
++{
++    auto *next = static_cast<const uint8_t *>(data);
++    while (bytes)
++    {
++        int64_t written = call(SYS_WRITE, fd, uint64_t(next), bytes);
++        if (written == -EINTR) continue;
++        if (written <= 0 || uint64_t(written) > bytes) return false;
++        next += written;
++        bytes -= size_t(written);
++    }
++    return true;
++}
++
++void save_frame_spans(const Client &client)
++{
++    if (frame_saved || &client != frame_client) return;
++    frame_saved = true;
++    char path[128];
++    snprintf(path, sizeof(path), "/users/guiapp/.local/share/minecraft/1.20.4/wayland-frame-%u.bin", client.frame_peer);
++    int fd = int(call(SYS_OPEN, uint64_t(path), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600));
++    if (fd < 0)
++    {
++        serial("WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
++        return;
++    }
++    uint32_t count = frame_total > frame_capacity ? frame_capacity : frame_total;
++    FrameHeader header = {{'X', 'J', '3', 'W', 'L', 'F', 'R', '1'}, count,
++                          frame_total - count, client.frame_peer, sizeof(FrameSpan)};
++    bool saved = write_frame_data(fd, &header, sizeof(header)) &&
++                 write_frame_data(fd, frame_spans, count * sizeof(FrameSpan));
++    if (call(SYS_CLOSE, fd) < 0 || !saved)
++    {
++        call(SYS_UNLINK, uint64_t(path));
++        serial("WAYLAND_FRAME_TIMING_WRITE_FAILED\n");
++        return;
++    }
++    serial("WAYLAND_FRAME_TIMING_SAVED\n");
++}
++#endif
+
+ int duplicate_output(void *, int fd)
+ {
+@@ -493,6 +585,12 @@
+         auto *capture = static_cast<native_dmabuf::Capture *>(frame.capture);
+         XWindowGpuImage request{XWINDOW_GPU_VERSION, 0, window->handle, capture->fd, 0,
+                                uint32_t(frame.content_width), uint32_t(frame.content_height), frame.x, frame.y};
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++        const bool record_frame = (!frame_surface || frame_surface == surface) &&
++                                  pending_capture == frame.capture && frame.content_width == game_width &&
++                                  frame.content_height == game_height && width == game_width && height == game_height;
++        if (record_frame) pending_frame.publish_start = frame_now();
++#endif
+         publication_result = call(XAPI_WINDOW_GPU_IMAGE, XWINDOW_GPU_PUBLISH_CLIPPED, uint64_t(&request));
+         // Older kernels reject the additive operation. Keep their exact-size
+         // publication path without weakening source validation or using live
+@@ -502,6 +600,15 @@
+             publication_result = call(XAPI_WINDOW_GPU_IMAGE, XWINDOW_GPU_PUBLISH, uint64_t(&request));
+         if (!publication_result)
+         {
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++            if (record_frame)
++            {
++                pending_frame.publish_end = frame_now();
++                pending_frame.surface = surface;
++                pending_frame.width = uint32_t(width);
++                pending_frame.height = uint32_t(height);
++            }
++#endif
+             ++window->gpu_frames;
+             if (++window->frame_count <= 2)
+             {
+@@ -579,10 +686,17 @@
+     client.output.reset(transport(&client));
+     if (client.keymap_fd >= 0) close_fd(nullptr, client.keymap_fd);
+     client.keymap_fd = -1;
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++    save_frame_spans(client);
++#endif
+ }
+
+ bool dispatch_requests(Client &client, const void *bytes, size_t length, const int *fds, size_t count)
+ {
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++    pending_frame = {};
++    pending_capture = nullptr;
++#endif
+ #ifdef XJ380_WAYLAND_INPUT_TIMING
+     wayland_timing::note(wayland_timing::ReceiveBegin, client.timing_id, uint32_t(length), uint32_t(count));
+ #endif
+@@ -590,6 +704,15 @@
+     // received batch of commits must not defer input for all of its paints.
+     client.pending = xjwayland::feed_budgeted(client.session, bytes, length, fds, count, 1);
+     bool accepted = client.pending != xjwayland::FeedResult::Failed;
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++    if (accepted && pending_frame.surface)
++    {
++        frame_client = &client;
++        frame_surface = pending_frame.surface;
++        if (frame_total < frame_capacity) frame_spans[frame_total] = pending_frame;
++        if (frame_total != ~uint32_t(0)) ++frame_total;
++    }
++#endif
+ #ifdef XJ380_WAYLAND_INPUT_TIMING
+     wayland_timing::note(wayland_timing::ReceiveDone, client.timing_id, uint32_t(length), accepted);
+ #endif
+@@ -844,8 +967,24 @@
+ }
+ } // namespace
+
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++void xjwayland::note_frame_callback(void *context, uint32_t surface)
++{
++    if (!pending_frame.surface || surface != pending_frame.surface ||
++        (frame_client && context != frame_client))
++        return;
++    uint64_t queued = frame_now();
++    if (!pending_frame.callbacks++) pending_frame.first_callback = queued;
++    pending_frame.last_callback = queued;
++}
++#endif
++
+ extern "C" int main(int argc, char **argv, char **)
+ {
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++    xjwayland::DmabufBackend timed_dmabuf = native_dmabuf::backend;
++    timed_dmabuf.capture = timed_capture;
++#endif
+     for (auto &client : clients) client.fd = client.keymap_fd = -1;
+     if (!load_keymap()) serial("WAYLAND_NATIVE_SEAT_UNAVAILABLE keymap\n");
+     char directory[96], path[108];
+@@ -894,6 +1033,9 @@
+                 client.timing_id = ++next_timing_client;
+                 client.timing_enqueued = client.timing_sent = 0;
+ #endif
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++                client.frame_peer = credentials.pid > 0 ? uint32_t(credentials.pid) : 0U;
++#endif
+                 client.fd = fd;
+                 client.keymap_fd = create_keymap();
+                 const bool dmabuf_ready = native_dmabuf::available();
+@@ -901,6 +1043,9 @@
+                                               milliseconds, width, height, emit_fd, seat_ready,
+                                               client.keymap_fd, keymap_size, window_action,
+                                               dmabuf_ready ? &native_dmabuf::backend : nullptr};
++#ifdef XJ380_WAYLAND_FRAME_TIMING
++                if (dmabuf_ready) backend.dmabuf = &timed_dmabuf;
++#endif
+                 client.session = xjwayland::create(backend);
+                 if (!enable_native_pointer(client) || (dmabuf_ready && !enable_native_dmabuf(client.session)))
+                     retire(client);

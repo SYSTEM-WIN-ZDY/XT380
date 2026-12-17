@@ -1,0 +1,582 @@
+{
+  "date": "2026-12-15",
+  "base": "fd94d248",
+  "profile": "Minecraft 1.20.4, HMCL 3.17.3 offline, Java 17, 854x480, D12, simulation 5, fast graphics, VSync off, KVM, 6 vCPU, 6144 MiB, --fast-virgl, WSLg D3D12 RTX 5060 Laptop",
+  "agent_sha256": {
+    "baseline_and_profile": "5702be9b542b1e0fd9aaa734c379845ae46f5382e8d154621e088837dbc2e6ed",
+    "streaming": "7c9f32161ecb97ef94140bb417b73b64723b24a748c01a9db0a451d7388d43c7"
+  },
+  "diagnosis": "Render-thread stack samples during stalls showed glBufferData within the section upload loop. The 6 ms budget stops between tasks. A single task, a GC pause or contention can still stall a frame.",
+  "host_load_observation": {
+    "scope": "Separate experimental agent in a single VM. Four F3 samples walking before and after another 3D workload paused. Warmup and background work also varied. These are not results for either shipped image.",
+    "busy_f3": [
+      12,
+      11,
+      10,
+      16
+    ],
+    "quieter_f3": [
+      29,
+      33,
+      22,
+      27
+    ]
+  },
+  "sampling": [
+    "One pass per variant, no repeated-trial estimate. Test copies of the same save with a controlled beach start at (39.5,63,8.5), facing south. The delivery image has no frame probe, position override or QA account.",
+    "Frames are completed Minecraft chart frames, not host display refreshes. Windows are centered using hmcl_frame_time.py and QMP guest clocks. max_interval_ms uses adjacent frame completions fully inside each window.",
+    "entry approximates the first 12 s of play starting 22 s before the idle clock bracket. Input capture was not itself clock-bracketed. Loading time before input capture is excluded.",
+    "idle and rest are stationary. walk and f3walk alternate W and S every 3 s. route and normal hold W or S respectively and jump every 2 s. The baseline includes an additional unreported walk before route. Actual paths diverge.",
+    "F3 was hidden in baseline idle, walk and rest. All f3walk samples have F3 visible. The profile run adds Java stack and GC instrumentation. Its performance is diagnostic only.",
+    "moving is a separate 60 s streaming-only test with F3, W/S every 3 s and a horizontal mouse sweep on the beach and in shallow water. F3 screenshots every 5 s start 2 s into the 61 s input bracket. GPU utilization is sampled host-wide.",
+    "Approximate SDL swap completions including desktop updates, using host realtime minus monotonic offset after shutdown. The number of unique displayed game frames is unknown."
+  ],
+  "verification": {
+    "seconds_to_title": 120,
+    "saved_player_position_matches_playerdata": true,
+    "saved_health": 20,
+    "last_terrain_frame": 10240,
+    "deferred_batches": 827,
+    "state_failures": 0,
+    "disabled": false,
+    "shutdown": "All dimensions saved, HMCL returned, XJ380 system menu, EXT4 power cleanup complete (0), QEMU exit 0",
+    "audio": "Guest reported 328 HDA underrun periods across the session. No listening test."
+  },
+  "runs": {
+    "baseline": {
+      "run": "walk-cwkt1crl",
+      "frames_sha256": "e030bd70d72bbd632798880a357d851ef645776909ed4d0ae0e352ea03962804",
+      "chart_frames": 60525,
+      "trailing_bytes": 0,
+      "stages": {
+        "entry": {
+          "start_ns": 200381640260,
+          "avg_fps": 43.17,
+          "max_interval_ms": 1241.6,
+          "fps_by_second": [
+            5,
+            1,
+            3,
+            3,
+            4,
+            8,
+            52,
+            83,
+            86,
+            84,
+            94,
+            95
+          ]
+        },
+        "idle": {
+          "start_ns": 222884760040,
+          "avg_fps": 70.42,
+          "max_interval_ms": 165.5,
+          "fps_by_second": [
+            87,
+            77,
+            68,
+            73,
+            86,
+            76,
+            67,
+            84,
+            82,
+            37,
+            65,
+            43
+          ]
+        },
+        "walk": {
+          "start_ns": 236218463880,
+          "avg_fps": 14.73,
+          "max_interval_ms": 1115.7,
+          "fps_by_second": [
+            41,
+            11,
+            18,
+            1,
+            2,
+            7,
+            9,
+            22,
+            12,
+            20,
+            19
+          ]
+        },
+        "rest": {
+          "start_ns": 252538258265,
+          "avg_fps": 84.75,
+          "max_interval_ms": 99.4,
+          "fps_by_second": [
+            57,
+            57,
+            46,
+            42,
+            46,
+            89,
+            114,
+            90,
+            116,
+            111,
+            128,
+            121
+          ]
+        },
+        "f3walk": {
+          "start_ns": 272723510810,
+          "avg_fps": 36.18,
+          "max_interval_ms": 670.7,
+          "fps_by_second": [
+            35,
+            43,
+            44,
+            40,
+            45,
+            35,
+            36,
+            7,
+            23,
+            47,
+            43
+          ],
+          "f3_screenshots": [
+            72,
+            42,
+            35,
+            15
+          ]
+        },
+        "route": {
+          "start_ns": 331806143940,
+          "avg_fps": 29.83,
+          "max_interval_ms": 424.3,
+          "fps_by_second": [
+            37,
+            44,
+            39,
+            30,
+            41,
+            36,
+            13,
+            13,
+            8,
+            37,
+            49,
+            11
+          ]
+        },
+        "normal": {
+          "start_ns": 350340849750,
+          "avg_fps": 41.08,
+          "max_interval_ms": 171.4,
+          "fps_by_second": [
+            49,
+            60,
+            52,
+            47,
+            35,
+            37,
+            38,
+            28,
+            36,
+            47,
+            24,
+            40
+          ]
+        }
+      }
+    },
+    "profile": {
+      "run": "walk-ws3d5gfp",
+      "frames_sha256": "c4fc83841a464c6bc7cda4c9102f85a1383dcc98184c6dc9614d737e88474853",
+      "chart_frames": 5585,
+      "trailing_bytes": 0,
+      "stages": {
+        "entry": {
+          "start_ns": 185555789160,
+          "avg_fps": 1.67,
+          "max_interval_ms": 1844.4,
+          "fps_by_second": [
+            2,
+            4,
+            1,
+            2,
+            4,
+            0,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "idle": {
+          "start_ns": 208057942925,
+          "avg_fps": 66.58,
+          "max_interval_ms": 76.4,
+          "fps_by_second": [
+            63,
+            60,
+            63,
+            55,
+            60,
+            66,
+            66,
+            75,
+            72,
+            81,
+            69,
+            69
+          ]
+        },
+        "walk": {
+          "start_ns": 221367551900,
+          "avg_fps": 29.64,
+          "max_interval_ms": 318.7,
+          "fps_by_second": [
+            39,
+            31,
+            43,
+            34,
+            41,
+            6,
+            13,
+            24,
+            25,
+            37,
+            33
+          ]
+        },
+        "rest": {
+          "start_ns": 237681954850,
+          "avg_fps": 65.17,
+          "max_interval_ms": 81.6,
+          "fps_by_second": [
+            37,
+            52,
+            41,
+            39,
+            42,
+            65,
+            85,
+            84,
+            91,
+            80,
+            90,
+            76
+          ]
+        },
+        "f3walk": {
+          "start_ns": 251307581295,
+          "avg_fps": 33.82,
+          "max_interval_ms": 120.6,
+          "fps_by_second": [
+            26,
+            36,
+            46,
+            41,
+            41,
+            27,
+            22,
+            35,
+            22,
+            34,
+            42
+          ],
+          "f3_screenshots": [
+            44,
+            50,
+            25,
+            26
+          ]
+        },
+        "route": {
+          "start_ns": 267621841330,
+          "avg_fps": 29.58,
+          "max_interval_ms": 415.2,
+          "fps_by_second": [
+            25,
+            26,
+            25,
+            30,
+            38,
+            9,
+            9,
+            43,
+            48,
+            13,
+            42,
+            47
+          ]
+        },
+        "normal": {
+          "start_ns": 282630219280,
+          "avg_fps": 36.58,
+          "max_interval_ms": 145.7,
+          "fps_by_second": [
+            40,
+            47,
+            41,
+            34,
+            30,
+            46,
+            38,
+            42,
+            25,
+            43,
+            17,
+            36
+          ]
+        }
+      }
+    },
+    "streaming": {
+      "run": "walk-b05nqr1m",
+      "frames_sha256": "7f1fc82b6273480aff46dc6e811397e27a09c1bb3b7c0a53c5383e3bd4c8db79",
+      "chart_frames": 40947,
+      "trailing_bytes": 0,
+      "stages": {
+        "entry": {
+          "start_ns": 212417653150,
+          "avg_fps": 32.0,
+          "max_interval_ms": 120.8,
+          "fps_by_second": [
+            33,
+            30,
+            28,
+            38,
+            32,
+            36,
+            36,
+            36,
+            38,
+            28,
+            32,
+            17
+          ]
+        },
+        "idle": {
+          "start_ns": 234920167020,
+          "avg_fps": 73.33,
+          "max_interval_ms": 416.9,
+          "fps_by_second": [
+            86,
+            75,
+            80,
+            79,
+            93,
+            17,
+            84,
+            80,
+            68,
+            80,
+            70,
+            68
+          ]
+        },
+        "walk": {
+          "start_ns": 248220009570,
+          "avg_fps": 27.0,
+          "max_interval_ms": 158.5,
+          "fps_by_second": [
+            37,
+            37,
+            42,
+            26,
+            33,
+            22,
+            14,
+            22,
+            24,
+            21,
+            19
+          ],
+          "f3_screenshots": [
+            46,
+            41,
+            17,
+            22
+          ]
+        },
+        "rest": {
+          "start_ns": 264528403030,
+          "avg_fps": 70.67,
+          "max_interval_ms": 101.6,
+          "fps_by_second": [
+            39,
+            54,
+            56,
+            39,
+            50,
+            74,
+            81,
+            83,
+            94,
+            101,
+            86,
+            91
+          ]
+        },
+        "f3walk": {
+          "start_ns": 278130891510,
+          "avg_fps": 35.55,
+          "max_interval_ms": 580.0,
+          "fps_by_second": [
+            34,
+            37,
+            37,
+            45,
+            40,
+            27,
+            35,
+            40,
+            49,
+            29,
+            18
+          ],
+          "f3_screenshots": [
+            30,
+            42,
+            29,
+            42
+          ]
+        },
+        "route": {
+          "start_ns": 294439164685,
+          "avg_fps": 28.92,
+          "max_interval_ms": 384.3,
+          "fps_by_second": [
+            41,
+            37,
+            45,
+            41,
+            40,
+            24,
+            17,
+            19,
+            23,
+            17,
+            17,
+            26
+          ],
+          "f3_screenshots": [
+            42,
+            44,
+            21,
+            23,
+            19
+          ]
+        },
+        "normal": {
+          "start_ns": 309453653380,
+          "avg_fps": 36.17,
+          "max_interval_ms": 101.1,
+          "fps_by_second": [
+            36,
+            34,
+            36,
+            36,
+            24,
+            30,
+            44,
+            36,
+            43,
+            43,
+            28,
+            44
+          ]
+        },
+        "moving": {
+          "start_ns": 341621911900,
+          "avg_fps": 48.92,
+          "max_interval_ms": 130.0,
+          "fps_by_second": [
+            19,
+            36,
+            38,
+            25,
+            26,
+            41,
+            44,
+            39,
+            36,
+            28,
+            34,
+            50,
+            53,
+            40,
+            43,
+            36,
+            41,
+            50,
+            37,
+            17,
+            23,
+            33,
+            45,
+            43,
+            43,
+            52,
+            57,
+            60,
+            52,
+            44,
+            51,
+            46,
+            68,
+            48,
+            56,
+            59,
+            55,
+            68,
+            46,
+            48,
+            57,
+            54,
+            64,
+            58,
+            45,
+            55,
+            68,
+            66,
+            69,
+            50,
+            64,
+            62,
+            69,
+            67,
+            60,
+            66,
+            44,
+            61,
+            66,
+            60
+          ],
+          "f3_screenshots": [
+            22,
+            39,
+            33,
+            36,
+            23,
+            51,
+            52,
+            63,
+            57,
+            55,
+            62,
+            65
+          ],
+          "gpu_busy_percent_min_median_max": [
+            12,
+            21,
+            61
+          ],
+          "approx_host_swaps_per_second": 40.85
+        }
+      }
+    }
+  }
+}

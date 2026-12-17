@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Minecraft 1.20.4 Demo
+Exec=/usr/bin/minecraft-client17 --demo --width 854 --height 480
+TryExec=/usr/bin/minecraft-client17
+Terminal=false
+Categories=Game;

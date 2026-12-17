@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "Clear",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "Enter XML, then press Enter or Parse. Click [+]/[-] to fold.",
+  "xmlviewer.ui.input_cleared": "Input cleared",
+  "xmlviewer.ui.input_is_empty": "Input is empty",
+  "xmlviewer.ui.parse": "Parse",
+  "xmlviewer.ui.parse_failed_code": "Parse failed, code=%d",
+  "xmlviewer.ui.parse_ok_lines": "Parse OK, lines=%d",
+  "xmlviewer.ui.ready": "Ready",
+  "xmlviewer.ui.xml_viewer": "XML Viewer"
+}

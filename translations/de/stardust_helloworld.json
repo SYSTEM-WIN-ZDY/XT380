@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "Hallo, Welt!",
+  "stardust_helloworld.instructions": "Klicken Sie auf die Schaltfläche oder ziehen Sie die Bildlaufleiste",
+  "stardust_helloworld.click": "Hier klicken",
+  "stardust_helloworld.clicked": "Schaltfläche angeklickt!",
+  "stardust_helloworld.scroll_value": "Wert der Bildlaufleiste: ",
+  "stardust_helloworld.textbox": "Dieses Textfeld unterstützt nun mehrzeilige Eingaben. Geben Sie hier Text ein, drücken Sie Enter für eine neue Zeile und schreiben Sie weiter, bis die interne Bildlaufleiste erscheint."
+}

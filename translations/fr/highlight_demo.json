@@ -1,0 +1,12 @@
+{
+  "highlight_demo.message_0": "À retenir : veuillez lire ce message",
+  "highlight_demo.message_1": "Rappel : une tâche attend votre attention",
+  "highlight_demo.message_2": "Alerte : vérifiez l’état du système",
+  "highlight_demo.message_3": "Avertissement : intervention immédiate nécessaire",
+  "highlight_demo.message_4": "Succès : opération terminée",
+  "highlight_demo.title": "Barre de notifications importantes",
+  "highlight_demo.instructions": "Appuyez sur A / B / C / D / E pour envoyer la notification correspondante, sur Q pour quitter.",
+  "highlight_demo.ordinary": "Les utilisateurs ordinaires ne peuvent utiliser que A, B et E.",
+  "highlight_demo.restricted": "C et D nécessitent Root / System ; Admin est un utilisateur ordinaire.",
+  "highlight_demo.status": "Style %c : result=%d (0=en attente)"
+}

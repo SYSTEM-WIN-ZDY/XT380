@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "1.20.4",
+  "java_major": 17,
+  "metadata_url": "https://piston-meta.mojang.com/v1/packages/417a1afaf3fc8a3c35e573e9d3c76a90a7fc7330/1.20.4.json",
+  "archive": "minecraft_server.1.20.4.jar",
+  "url": "https://piston-data.mojang.com/v1/objects/8dd1a28015f51b1803213892b50b7b4fc76e594d/server.jar",
+  "size": 49150256,
+  "sha1": "8dd1a28015f51b1803213892b50b7b4fc76e594d",
+  "sha256": "c03fa6f39daa69ddf413c965a3a83084db746a7a138ce535a693293b5472d363",
+  "home": "usr/share/minecraft/1.20.4"
+}

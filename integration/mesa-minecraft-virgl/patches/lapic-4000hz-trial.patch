@@ -1,0 +1,29 @@
+--- a/OpenXJ380/kernel/intr/apic.cpp
++++ b/OpenXJ380/kernel/intr/apic.cpp
+@@ -311,7 +311,7 @@
+ 
+ static constexpr uint64_t LAPIC_CALIBRATION_WINDOW_NS = 10000000ULL;
+ static constexpr uint64_t LAPIC_CALIBRATION_LIMIT_NS = 250000000ULL;
+-static constexpr uint64_t LAPIC_TIMER_PERIOD_NS = 1000000ULL; // Private 1 kHz timer trial.
++static constexpr uint64_t LAPIC_TIMER_PERIOD_NS = 250000ULL; // Private 4 kHz timer trial.
+ 
+ static bool sample_lapic_clock(LapicClockSample *sample)
+ {
+@@ -341,7 +341,7 @@
+     // sample dominated by MMIO latency rather than guessing its frequency.
+     if (*elapsed < LAPIC_CALIBRATION_WINDOW_NS || *uncertainty > *elapsed / 10) return false;
+     uint64_t ticks = (uint64_t)start.count - end.count;
+-    // u32 ticks * 1,000,000 fits in u64; no freestanding 128-bit division.
++    // u32 ticks * 250,000 fits in u64; no freestanding 128-bit division.
+     uint64_t value = (ticks * LAPIC_TIMER_PERIOD_NS + *elapsed / 2) / *elapsed;
+     if (value == 0 || value > 0xffffffffULL) return false;
+     *initial = (uint32_t)value;
+@@ -403,7 +403,7 @@
+     }
+     lapic_write(LAPIC_REG_TIMER, lapic_read(LAPIC_REG_TIMER) | 1 << 17);
+     lapic_write(LAPIC_REG_TIMER_INITCNT, calibrated);
+-    write_serial_fmt("APIC timer: cpu=%llu initial=%u target_hz=1000 measured_ns=%llu uncertainty_ns=%llu\n",
++    write_serial_fmt("APIC timer: cpu=%llu initial=%u target_hz=4000 measured_ns=%llu uncertainty_ns=%llu\n",
+                      (unsigned long long)lapic_id(), (unsigned)calibrated, (unsigned long long)best_elapsed,
+                      (unsigned long long)best_uncertainty);
+ }

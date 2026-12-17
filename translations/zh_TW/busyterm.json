@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm：啟動 Shell 失敗，階段 ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm：libvterm 初始化失敗",
+  "busyterm.error.error_9ded5bc5": " 錯誤碼=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell 已結束]\n",
+  "busyterm.window.terminal_1f8e3739": "終端機",
+  "busyterm.error.shell_environment": "busyterm: 無法配置 shell 環境\n",
+  "busyterm.error.exec_bash": "busyterm: 執行 /usr/bin/bash 失敗，errno=",
+  "busyterm.error.exec_busybox": "; 執行 /apps/busybox/busybox sh 失敗，errno=",
+  "busyterm.status.rescue_shell": "\n[Bash 啟動失敗，已切換至 BusyBox 救援終端]\n"
+}

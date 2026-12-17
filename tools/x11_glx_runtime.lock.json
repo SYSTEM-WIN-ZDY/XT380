@@ -1,0 +1,1713 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "profile": "rootless-xwayland-glx-virgl",
+  "mesa_version": "26.2.7",
+  "base_x11_lock_sha256": "9ef58e5908e449a69c6e0ec095265cad4ddd0c90911b53e91062a24c7c1a157f",
+  "packages": [
+    {
+      "name": "mesa",
+      "archive": "mesa-26.2.7_1.x86_64.xbps",
+      "sha256": "e5c8a6afa49ad61a96d7b6e8240fd3e09afc5d67232c727e50dad1128eb9dbb6",
+      "source_revision": "mesa:d28c97b3cc1",
+      "license_metadata": "MIT, LGPL-2.1-or-later",
+      "license_choice": "MIT AND SGI-B-2.0 AND Apache-2.0 AND BSL-1.0",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/mesa-26.2.7_1.x86_64.xbps",
+      "required_notices": [
+        "packages/mesa/license.rst"
+      ]
+    },
+    {
+      "name": "mesa-dri",
+      "archive": "mesa-dri-26.2.7_1.x86_64.xbps",
+      "sha256": "72d372b814d74fe9a3bc98125a2ceae83630c048ed4d39dff566034dc4e4cbc6",
+      "source_revision": "mesa:d28c97b3cc1",
+      "license_metadata": "MIT, LGPL-2.1-or-later",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/mesa-dri-26.2.7_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/mesa-26.2.7/licenses/MIT"
+      ]
+    },
+    {
+      "name": "mesa-libgallium",
+      "archive": "mesa-libgallium-26.2.7_1.x86_64.xbps",
+      "sha256": "2cf0ddd7a0a7ce110019d5af6dd29551855252884e60fe1d3bd758c127ce6148",
+      "source_revision": "mesa:d28c97b3cc1",
+      "license_metadata": "MIT, LGPL-2.1-or-later",
+      "license_choice": "MIT AND SGI-B-2.0 AND Apache-2.0 AND BSL-1.0",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/mesa-libgallium-26.2.7_1.x86_64.xbps",
+      "required_notices": [
+        "packages/mesa/license.rst"
+      ]
+    },
+    {
+      "name": "libllvm22",
+      "archive": "libllvm22-22.1.8_1.x86_64.xbps",
+      "sha256": "799ddfe1e4919343fa8240c93b53b948c18b4e0bb638a27d08c34baafe17756c",
+      "source_revision": "llvm22:11cf97cf8f0",
+      "license_metadata": "Apache-2.0 AND NCSA AND custom:Apache-2.0-with-llvm-exception",
+      "license_choice": "Apache-2.0 WITH LLVM-exception AND NCSA",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libllvm22-22.1.8_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/llvm-22.1.8-LICENSE.TXT"
+      ]
+    },
+    {
+      "name": "libglvnd",
+      "archive": "libglvnd-1.7.0_1.x86_64.xbps",
+      "sha256": "cdd44ea326456703557ceafbc991f05e7e2a921eb95e1ca2688043c78bb63504",
+      "source_revision": "libglvnd:00cd7eccdf4",
+      "license_metadata": "custom:MIT-alike",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libglvnd-1.7.0_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libglvnd/LICENSE"
+      ]
+    },
+    {
+      "name": "libglvnd-devel",
+      "archive": "libglvnd-devel-1.7.0_1.x86_64.xbps",
+      "sha256": "fa1442e6ab321fc041cdddd025bcff4eae5ecef32fdf4578ecfc844d54f93953",
+      "source_revision": "libglvnd:00cd7eccdf4",
+      "license_metadata": "custom:MIT-alike",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libglvnd-devel-1.7.0_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libglvnd/LICENSE"
+      ]
+    },
+    {
+      "name": "wayland",
+      "archive": "wayland-1.26.0_1.x86_64.xbps",
+      "sha256": "e75b72ae8be95b483db3a99f92d64eed3ee1b1442b6e39edf7a535f45a683d98",
+      "source_revision": "wayland:287f0b5c88d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/wayland-1.26.0_1.x86_64.xbps",
+      "required_notices": [
+        "packages/wayland/COPYING"
+      ]
+    },
+    {
+      "name": "libxshmfence",
+      "archive": "libxshmfence-1.3.3_2.x86_64.xbps",
+      "sha256": "887b52aef2a5c71d5ed445550a4e8ea0431ee3fa65a74627edea59749ab9ea3b",
+      "source_revision": "libxshmfence:3ce62704c2b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libxshmfence-1.3.3_2.x86_64.xbps",
+      "required_notices": [
+        "packages/libxshmfence/COPYING"
+      ]
+    },
+    {
+      "name": "libX11",
+      "archive": "libX11-1.8.14_1.x86_64.xbps",
+      "sha256": "7c8515272d7e9fa7e79f583cd3f8e6a3294886111815837189dd0340e649c2fb",
+      "source_revision": "libX11:f276ad81569",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libX11-1.8.14_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libX11/COPYING"
+      ]
+    },
+    {
+      "name": "libdrm",
+      "archive": "libdrm-2.4.134_1.x86_64.xbps",
+      "sha256": "da6998d6f3ba7f136ac7ab429735da4b256b8687973a745e5994049184d38ff4",
+      "source_revision": "libdrm:9db17c4d1bb",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libdrm-2.4.134_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libdrm/LICENSE"
+      ]
+    },
+    {
+      "name": "libedit",
+      "archive": "libedit-20260512.3.1_1.x86_64.xbps",
+      "sha256": "497b7c9c28ec63fbfa2a07df7377550c77a03219c5c482c784182a984f78be84",
+      "source_revision": "libedit:f3ef35e79306",
+      "license_metadata": "BSD-3-Clause",
+      "license_choice": "BSD-3-Clause",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libedit-20260512.3.1_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libedit/COPYING"
+      ]
+    },
+    {
+      "name": "libelf",
+      "archive": "libelf-0.195_1.x86_64.xbps",
+      "sha256": "52f36b3381cc9839e4f8db334039a06f86307ab39181cc6d5755d022f981926a",
+      "source_revision": "elfutils:9db17c4d1bb",
+      "license_metadata": "GPL-3.0-or-later",
+      "license_choice": "LGPL-3.0-or-later",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libelf-0.195_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/elfutils-0.195/COPYING-LGPLV3",
+        "upstream/elfutils-0.195/COPYING"
+      ]
+    },
+    {
+      "name": "libsensors",
+      "archive": "libsensors-3.6.0_2.x86_64.xbps",
+      "sha256": "b8959d2029b812c516727e1fcfa673b5d244dcc387390ef329ba35a8ca64c4d3",
+      "source_revision": "lm_sensors:be7f3aa6a59",
+      "license_metadata": "GPL-2.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "LGPL-2.1-or-later",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libsensors-3.6.0_2.x86_64.xbps",
+      "required_notices": [
+        "upstream/lm-sensors-3-6-0/COPYING.LGPL"
+      ]
+    },
+    {
+      "name": "libxcb",
+      "archive": "libxcb-1.17.0_1.x86_64.xbps",
+      "sha256": "0d03b16b67810b0330a3a6cba499f6506126a46604d3995b152fafc0491b22d1",
+      "source_revision": "libxcb:8471c01cc23",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libxcb-1.17.0_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libxcb-1.17.0/COPYING"
+      ]
+    },
+    {
+      "name": "libxml2",
+      "archive": "libxml2-2.13.8_3.x86_64.xbps",
+      "sha256": "7cb4fce5d17e2d17898776432e7df4b9824f803a79db138cbf4ee573831f7e99",
+      "source_revision": "libxml2:bf65c2a359e",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libxml2-2.13.8_3.x86_64.xbps",
+      "required_notices": [
+        "packages/libxml2/Copyright"
+      ]
+    },
+    {
+      "name": "libz3",
+      "archive": "libz3-5.3.3_1.x86_64.xbps",
+      "sha256": "174ca5ec6213e5ab4125f5ceba339ae36ad40ed6db45d4ca563f835aee6ccc57",
+      "source_revision": "z3:d12a8ae408b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libz3-5.3.3_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/z3-5.3.3-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "libzstd",
+      "archive": "libzstd-1.5.7_1.x86_64.xbps",
+      "sha256": "17e5c9e5f1d64362e314e0a7654c94fecb1b7d696ad848f94ceb7ac2ea00740b",
+      "source_revision": "zstd:d1d1ad9a411",
+      "license_metadata": "BSD-3-Clause, GPL-2.0-or-later",
+      "license_choice": "BSD-3-Clause",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libzstd-1.5.7_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/zstd-1.5.7/LICENSE"
+      ]
+    },
+    {
+      "name": "libpciaccess",
+      "archive": "libpciaccess-0.19_1.x86_64.xbps",
+      "sha256": "1f9a1e16d138800ae1fddb877677fafaf7ae8b5c31f18a72b3ce417fba61fecd",
+      "source_revision": "libpciaccess:9db17c4d1bb",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libpciaccess-0.19_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libpciaccess/COPYING"
+      ]
+    },
+    {
+      "name": "ncurses-libs",
+      "archive": "ncurses-libs-6.6_1.x86_64.xbps",
+      "sha256": "833124524de892c2738bde7c610002a0991e4064843315892b2b9ac01ca1ca67",
+      "source_revision": "ncurses:0794328952d6",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/ncurses-libs-6.6_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/ncurses-6.6-COPYING"
+      ]
+    },
+    {
+      "name": "liblzma",
+      "archive": "liblzma-5.8.4_1.x86_64.xbps",
+      "sha256": "e572c914f143cee9578d93a36f6b20c9f34cc912d67314109ddfb3c0b57f6fd6",
+      "source_revision": "xz:67f22878b86",
+      "license_metadata": "Public Domain, GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "0BSD",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/liblzma-5.8.4_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/xz-5.8.4-COPYING",
+        "upstream/xz-5.8.4-COPYING.0BSD"
+      ]
+    },
+    {
+      "name": "expat",
+      "archive": "expat-2.10.0_1.x86_64.xbps",
+      "sha256": "5043aa438e78a79d1579a4455e813f6928dd5abf625ac84d291ae6b942793819",
+      "source_revision": "expat:9b068ff646d",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/expat-2.10.0_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/expat-2.10.0-COPYING"
+      ]
+    },
+    {
+      "name": "libXau",
+      "archive": "libXau-1.0.12_2.x86_64.xbps",
+      "sha256": "102589e3c3babbf0fbe8f0fbc908ce5dcb5888a0837d05a390110a5ec21bdde2",
+      "source_revision": "libXau:3ce62704c2b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libXau-1.0.12_2.x86_64.xbps",
+      "required_notices": [
+        "packages/libXau/COPYING"
+      ]
+    },
+    {
+      "name": "libXdmcp",
+      "archive": "libXdmcp-1.1.5_1.x86_64.xbps",
+      "sha256": "ce9b172e116ac5e1ce366f12fd05929be816c1dc122d30c255a52c8a9cd5fc9d",
+      "source_revision": "libXdmcp:15edfed513f",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libXdmcp-1.1.5_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libXdmcp/COPYING"
+      ]
+    },
+    {
+      "name": "libffi",
+      "archive": "libffi-3.3_2.x86_64.xbps",
+      "sha256": "1be771b6d5acfc73cdbfa85007006263ceaaa203a8b348418489fef38939cb17",
+      "source_revision": "libffi:0dfec3b3bb",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libffi-3.3_2.x86_64.xbps",
+      "required_notices": [
+        "upstream/libffi-3.3-LICENSE"
+      ]
+    },
+    {
+      "name": "libgbm",
+      "archive": "libgbm-26.2.7_1.x86_64.xbps",
+      "sha256": "6cb05d0d40f514b4e96fa1f9c1495ff5e87acaa7e97cca1fed09491ba48b75eb",
+      "source_revision": "mesa:d28c97b3cc1",
+      "license_metadata": "MIT, LGPL-2.1-or-later",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libgbm-26.2.7_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/mesa-26.2.7/licenses/MIT"
+      ]
+    },
+    {
+      "name": "libgcc",
+      "archive": "libgcc-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "85c9cf04a70336f88e0bb5396b4315c7c7aad1d425bee88e72ab2b806540d02f",
+      "source_revision": "gcc:d3793079122",
+      "license_metadata": "GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libgcc-14.2.1+20250405_4.x86_64.xbps",
+      "required_notices": [
+        "packages/libgcc/RUNTIME.LIBRARY.EXCEPTION"
+      ]
+    },
+    {
+      "name": "libicu78",
+      "archive": "libicu78-78.3_1.x86_64.xbps",
+      "sha256": "b290e22d81d0c89a99472c1920757f3214e8d5eb53176645d78710a9c0078e7b",
+      "source_revision": "libicu78:2b477a7ce4d",
+      "license_metadata": "ICU",
+      "license_choice": "ICU",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libicu78-78.3_1.x86_64.xbps",
+      "required_notices": [
+        "packages/libicu78/LICENSE"
+      ]
+    },
+    {
+      "name": "libstdc++",
+      "archive": "libstdc++-14.2.1+20250405_4.x86_64.xbps",
+      "sha256": "df4d6dc251c35022fcfa4e0da7a2ad71c2e34523b81dd2c039d25ad93627a8c6",
+      "source_revision": "gcc:d3793079122",
+      "license_metadata": "GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later",
+      "license_choice": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/libstdc++-14.2.1+20250405_4.x86_64.xbps",
+      "required_notices": [
+        "packages/libstdc++/RUNTIME.LIBRARY.EXCEPTION"
+      ]
+    },
+    {
+      "name": "zlib",
+      "archive": "zlib-1.4_1.x86_64.xbps",
+      "sha256": "935573b214b3abf609dfd55832031cbd49d6219f03ee1ce828d97625b898b5d6",
+      "source_revision": "zlib:d21a72ce7bf",
+      "license_metadata": "Zlib",
+      "license_choice": "Zlib",
+      "scope": "unchanged dynamically replaceable Linux user-space objects or host build inputs; no kernel/module/XAPI linkage",
+      "url": "https://repo-default.voidlinux.org/current/zlib-1.4_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/zlib-1.4-LICENSE"
+      ]
+    },
+    {
+      "name": "libXext",
+      "archive": "libXext-1.3.7_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/libXext-1.3.7_1.x86_64.xbps",
+      "sha256": "53111f83d7524e9310380173859027eff5e38dbea484d2c163537be228ed128a",
+      "source_revision": "libXext:829d478eecc",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux user-space DSOs or SDK headers; no kernel/module/XAPI linkage",
+      "required_notices": [
+        "packages/libXext/COPYING"
+      ]
+    },
+    {
+      "name": "libXxf86vm",
+      "archive": "libXxf86vm-1.1.7_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/libXxf86vm-1.1.7_1.x86_64.xbps",
+      "sha256": "8c2afe37fd4e87fe895378256907e21b2e16a80c2c4c148622d83a7685350a53",
+      "source_revision": "libXxf86vm:297b5c9f881",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux user-space DSOs or SDK headers; no kernel/module/XAPI linkage",
+      "required_notices": [
+        "upstream/libXxf86vm-1.1.7/COPYING"
+      ]
+    },
+    {
+      "name": "libX11-devel",
+      "archive": "libX11-devel-1.8.14_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/libX11-devel-1.8.14_1.x86_64.xbps",
+      "sha256": "697aeff6cbd55ab33ed7609500b01dd043da47a3cac291ccda801b81cd46caa6",
+      "source_revision": "libX11:f276ad81569",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux user-space DSOs or SDK headers; no kernel/module/XAPI linkage",
+      "required_notices": [
+        "packages/libX11/COPYING"
+      ]
+    },
+    {
+      "name": "xorgproto",
+      "archive": "xorgproto-2026.1_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/xorgproto-2026.1_1.x86_64.xbps",
+      "sha256": "7b741945d4de9309898ac3ca98d17c64cb99dea9b0b5eba997200e88dfde709c",
+      "source_revision": "xorgproto:5f5e2d64286",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "selected unchanged Linux user-space DSOs or SDK headers; no kernel/module/XAPI linkage",
+      "required_notices": [
+        "packages/xorgproto/COPYING-x11proto"
+      ]
+    },
+    {
+      "name": "libXcursor",
+      "archive": "libXcursor-1.2.3_2.x86_64.xbps",
+      "sha256": "9ce053b3b38bc0c225330224d2f840e5bd94801fad7f6891b8d54f08d5cf1ba3",
+      "source_revision": "libXcursor:3ce62704c2b",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXcursor-1.2.3_2.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXcursor-1.2.3/COPYING"
+      ]
+    },
+    {
+      "name": "libXi",
+      "archive": "libXi-1.8.4_1.x86_64.xbps",
+      "sha256": "4acf4ca0a1ff702e9b8e709c7dfc2a79c57e9998190e73e155c14c0426b1f322",
+      "source_revision": "libXi:1bfed084659",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXi-1.8.4_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXi-1.8.4/COPYING"
+      ]
+    },
+    {
+      "name": "libXinerama",
+      "archive": "libXinerama-1.1.6_1.x86_64.xbps",
+      "sha256": "8c05fcda1b8afb20fbb69e07a30ba72dba92ff8cd59da4d15b0c5059650659cd",
+      "source_revision": "libXinerama:7ef2884059a",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXinerama-1.1.6_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXinerama-1.1.6/COPYING"
+      ]
+    },
+    {
+      "name": "libXrandr",
+      "archive": "libXrandr-1.5.5_1.x86_64.xbps",
+      "sha256": "289704ef5815a59113d784bbddaeb0d5b1f2c8fddf146dbde713f9b539587246",
+      "source_revision": "libXrandr:ab84a4fe6c3",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXrandr-1.5.5_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXrandr-1.5.5/COPYING"
+      ]
+    },
+    {
+      "name": "libXrender",
+      "archive": "libXrender-0.9.13_1.x86_64.xbps",
+      "sha256": "810a906dbc0ee438de723991e0965fe2dbba72e53558d8e6573bb545aaf37656",
+      "source_revision": "libXrender:1bfed084659",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXrender-0.9.13_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXrender-0.9.13/COPYING"
+      ]
+    },
+    {
+      "name": "libXfixes",
+      "archive": "libXfixes-6.0.2_1.x86_64.xbps",
+      "sha256": "6d14e65ca744939e7bbed95f102a8be83ce38dcf38a65c890ae16653face9e76",
+      "source_revision": "libXfixes:cf18250d260c",
+      "license_metadata": "MIT",
+      "license_choice": "MIT",
+      "scope": "unchanged dynamically replaceable Linux X11 DSO; no native OS or kernel linkage",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/voidlinux/current/libXfixes-6.0.2_1.x86_64.xbps",
+      "required_notices": [
+        "upstream/libXfixes-6.0.2/COPYING"
+      ]
+    },
+    {
+      "name": "glibc",
+      "binary_package": "libc6",
+      "version": "2.43-2ubuntu2.7",
+      "format": "deb",
+      "library_directory": "usr/lib/x86_64-linux-gnu",
+      "archive": "libc6_2.43-2ubuntu2.7_amd64.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6_2.43-2ubuntu2.7_amd64.deb",
+      "sha256": "be83aefc14597fba683031a520f303950a7338b95d74decbe625faa51c49933e",
+      "source_revision": "glibc:2.43-2ubuntu2.7",
+      "source_url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.7.dsc",
+      "license": "LGPL-2.1-or-later AND BSD-3-Clause; see package copyright",
+      "license_choice": "LGPL-2.1-or-later AND BSD-3-Clause",
+      "required_notices": [
+        "packages/glibc/copyright"
+      ],
+      "license_metadata": "LGPL-2.1-or-later AND BSD-3-Clause; see package copyright",
+      "scope": "unchanged Linux glibc compatibility DSOs from the already pinned X11 base; dynamically replaceable"
+    }
+  ],
+  "files": {
+    "usr/lib/libEGL.so.1": {
+      "package": "libglvnd",
+      "member": "./usr/lib/libEGL.so.1.1.0",
+      "sha256": "2b24e10ae78f1d3a40b812d9912aa862f1c5e1937516f2262984f63c6023aee2",
+      "size": 67648,
+      "needed": [
+        "libGLdispatch.so.0",
+        "libc.so.6"
+      ],
+      "soname": "libEGL.so.1"
+    },
+    "usr/lib/libEGL_mesa.so.0": {
+      "package": "mesa",
+      "member": "./usr/lib/libEGL_mesa.so.0.0.0",
+      "sha256": "febdd4752ddccc19c86f40ff993ecfb0fd23459259e55e7f1c74871678811f8d",
+      "size": 433360,
+      "needed": [
+        "libgallium-26.2.7.so",
+        "libgbm.so.1",
+        "libexpat.so.1",
+        "libX11-xcb.so.1",
+        "libX11.so.6",
+        "libxcb.so.1",
+        "libxcb-randr.so.0",
+        "libxcb-xfixes.so.0",
+        "libxcb-shm.so.0",
+        "libdrm.so.2",
+        "libwayland-client.so.0",
+        "libxcb-dri3.so.0",
+        "libxcb-present.so.0",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libEGL_mesa.so.0"
+    },
+    "usr/lib/libGLdispatch.so.0": {
+      "package": "libglvnd",
+      "member": "./usr/lib/libGLdispatch.so.0.0.0",
+      "sha256": "47926e7118fd54ef2f7f2d35c36b42481f918fe4574d43ae51bf936d7a2c93dd",
+      "size": 714968,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libGLdispatch.so.0"
+    },
+    "usr/lib/libLLVM.so.22.1": {
+      "package": "libllvm22",
+      "member": "./usr/lib/llvm/22/lib/libLLVM.so.22.1",
+      "sha256": "edd17b38a7dc02d860d09f9afe8cbf129294ae22fb2bf707cd73c548b40ee3fa",
+      "size": 147580424,
+      "needed": [
+        "libffi.so.7",
+        "libedit.so.0",
+        "libm.so.6",
+        "libz3.so",
+        "libz.so.1",
+        "libzstd.so.1",
+        "libxml2.so.2",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "soname": "libLLVM.so.22.1"
+    },
+    "usr/lib/libOpenGL.so.0": {
+      "package": "libglvnd",
+      "member": "./usr/lib/libOpenGL.so.0.0.0",
+      "sha256": "03c092ea5f7175b1b8cc949d2db532d5793083b679c340545f074d8107d11890",
+      "size": 170120,
+      "needed": [
+        "libGLdispatch.so.0",
+        "libc.so.6"
+      ],
+      "soname": "libOpenGL.so.0"
+    },
+    "usr/lib/libX11-xcb.so.1": {
+      "package": "libX11",
+      "member": "./usr/lib/libX11-xcb.so.1.0.0",
+      "sha256": "7298d645836d0db3defa5158e3409b63c450641c129c84791d45f3a939e9eff4",
+      "size": 14032,
+      "needed": [],
+      "soname": "libX11-xcb.so.1"
+    },
+    "usr/lib/libX11.so.6": {
+      "package": "libX11",
+      "member": "./usr/lib/libX11.so.6.4.0",
+      "sha256": "5f3de8ec7e64dd4d97008c24e04f0ea94bf5cbd62bd8f310380f42b6337428af",
+      "size": 1337816,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libX11.so.6"
+    },
+    "usr/lib/libXau.so.6": {
+      "package": "libXau",
+      "member": "./usr/lib/libXau.so.6.0.0",
+      "sha256": "c5c455278d3fee7d37ee2e2d397e9d40d0518a28ae773ee5cd684195898028b7",
+      "size": 14344,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libXau.so.6"
+    },
+    "usr/lib/libXdmcp.so.6": {
+      "package": "libXdmcp",
+      "member": "./usr/lib/libXdmcp.so.6.0.0",
+      "sha256": "2a8a99d7a388d1ccd55c356185c935dae843f992fd5c24cb31078083b7ed3d70",
+      "size": 26608,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libXdmcp.so.6"
+    },
+    "usr/lib/libdril_dri.so": {
+      "package": "mesa-dri",
+      "member": "./usr/lib/dri/libdril_dri.so",
+      "sha256": "0ff2d5a6c53ae00e4a6e2e8cd271aeca188b3658440fbc3f9cc49350e6fe2f7c",
+      "size": 121008,
+      "needed": [
+        "libgbm.so.1",
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "soname": "libdril_dri.so"
+    },
+    "usr/lib/libdrm.so.2": {
+      "package": "libdrm",
+      "member": "./usr/lib/libdrm.so.2.134.0",
+      "sha256": "f778653ce20534d653c1ab2b191f2a1020071e13a00dcf0c0bd1f059302f4319",
+      "size": 92232,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libdrm.so.2"
+    },
+    "usr/lib/libdrm_amdgpu.so.1": {
+      "package": "libdrm",
+      "member": "./usr/lib/libdrm_amdgpu.so.1.134.0",
+      "sha256": "a449766426e982185d663ee150d0608f827861d210b708f3a12ec0d6144a4457",
+      "size": 47104,
+      "needed": [
+        "libdrm.so.2",
+        "libc.so.6"
+      ],
+      "soname": "libdrm_amdgpu.so.1"
+    },
+    "usr/lib/libdrm_intel.so.1": {
+      "package": "libdrm",
+      "member": "./usr/lib/libdrm_intel.so.1.134.0",
+      "sha256": "28e3202f8379b5a2961f2a3000d227bec48a441e720799525c2ac0b9425f71f8",
+      "size": 142816,
+      "needed": [
+        "libdrm.so.2",
+        "libpciaccess.so.0",
+        "libc.so.6"
+      ],
+      "soname": "libdrm_intel.so.1"
+    },
+    "usr/lib/libedit.so.0": {
+      "package": "libedit",
+      "member": "./usr/lib/libedit.so.0.0.78",
+      "sha256": "cc72997a58dcf65f84c8932e5843e3e2070281cca2e3264af83fe96b13b4526b",
+      "size": 227560,
+      "needed": [
+        "libncursesw.so.6",
+        "libc.so.6"
+      ],
+      "soname": "libedit.so.0"
+    },
+    "usr/lib/libelf.so.1": {
+      "package": "libelf",
+      "member": "./usr/lib/libelf-0.195.so",
+      "sha256": "f53ca85f13f98208ff72b22199d330f8530345be92cfa238795eff4412d30abf",
+      "size": 112856,
+      "needed": [
+        "libz.so.1",
+        "libzstd.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "soname": "libelf.so.1"
+    },
+    "usr/lib/libexpat.so.1": {
+      "package": "expat",
+      "member": "./usr/lib/libexpat.so.1.13.1",
+      "sha256": "2e04d2e91d5a577d112a3621419daae32f13bb779be0f41612a75b58d49ef650",
+      "size": 190536,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libexpat.so.1"
+    },
+    "usr/lib/libffi.so.7": {
+      "package": "libffi",
+      "member": "./usr/lib/libffi.so.7.1.0",
+      "sha256": "cf53c9be63345407a58215079a74061bff13b2f31d11d1de6b47a0a4e7144400",
+      "size": 43128,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libffi.so.7"
+    },
+    "usr/lib/libgallium-26.2.7.so": {
+      "package": "mesa-libgallium",
+      "member": "./usr/lib/libgallium-26.2.7.so",
+      "sha256": "229239b90c455834a1096146b3c95422a4efda3c38a948009cb967f1914889bc",
+      "size": 45899616,
+      "needed": [
+        "libdrm.so.2",
+        "libLLVM.so.22.1",
+        "libexpat.so.1",
+        "libz.so.1",
+        "libzstd.so.1",
+        "libsensors.so.5",
+        "libxcb.so.1",
+        "libxcb-randr.so.0",
+        "libxcb-sync.so.1",
+        "libxcb-present.so.0",
+        "libxshmfence.so.1",
+        "libxcb-xfixes.so.0",
+        "libxcb-dri3.so.0",
+        "libelf.so.1",
+        "libdrm_amdgpu.so.1",
+        "libdrm_intel.so.1",
+        "libX11-xcb.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libgallium-26.2.7.so"
+    },
+    "usr/lib/libgbm.so.1": {
+      "package": "libgbm",
+      "member": "./usr/lib/libgbm.so.1.0.0",
+      "sha256": "ddc99954d4753010d62c7dbd209169b97e501b512a090e460bd819214990f74e",
+      "size": 18488,
+      "needed": [
+        "libdrm.so.2",
+        "libexpat.so.1",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libgbm.so.1"
+    },
+    "usr/lib/libgcc_s.so.1": {
+      "package": "libgcc",
+      "member": "./usr/lib/libgcc_s.so.1",
+      "sha256": "48f9006ee9317226590951988123fdf905370c6700b94609fb68c357b4164f6f",
+      "size": 182928,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "soname": "libgcc_s.so.1"
+    },
+    "usr/lib/libicudata.so.78": {
+      "package": "libicu78",
+      "member": "./usr/lib/libicudata.so.78.3",
+      "sha256": "1ce49ccbebe40c857d21bd6a6120d725ea27c753c84d5867f77c29a692c77160",
+      "size": 14024,
+      "needed": [],
+      "soname": "libicudata.so.78"
+    },
+    "usr/lib/libicuuc.so.78": {
+      "package": "libicu78",
+      "member": "./usr/lib/libicuuc.so.78.3",
+      "sha256": "51e8d673908b0b25b3cac0b176d39bf3159ace6131bc04cb680e2e28f6967a59",
+      "size": 2250920,
+      "needed": [
+        "libicudata.so.78",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "soname": "libicuuc.so.78"
+    },
+    "usr/lib/liblzma.so.5": {
+      "package": "liblzma",
+      "member": "./usr/lib/liblzma.so.5.8.4",
+      "sha256": "46d10eeb3ca95d50b5c457d1483c226b666f81a8bea22aa75c4aaf068b78f534",
+      "size": 198992,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "liblzma.so.5"
+    },
+    "usr/lib/libncursesw.so.6": {
+      "package": "ncurses-libs",
+      "member": "./usr/lib/libncursesw.so.6.6",
+      "sha256": "5140295339c231cf3966cfece0d9d9d4d9c71e600b7a30c38a10e50fe8ef3c72",
+      "size": 490736,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libncursesw.so.6"
+    },
+    "usr/lib/libpciaccess.so.0": {
+      "package": "libpciaccess",
+      "member": "./usr/lib/libpciaccess.so.0.11.1",
+      "sha256": "54bf49522db2f4910579eae761abdbbbd3ad40dbfcd9835139ec9a9d95cd354a",
+      "size": 43080,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libpciaccess.so.0"
+    },
+    "usr/lib/libsensors.so.5": {
+      "package": "libsensors",
+      "member": "./usr/lib/libsensors.so.5.0.0",
+      "sha256": "f55abcd2e3250a7c4b44353057744b2fd69c1bb3b91c355fb4fe56a699f525df",
+      "size": 63584,
+      "needed": [
+        "libc.so.6",
+        "libm.so.6"
+      ],
+      "soname": "libsensors.so.5"
+    },
+    "usr/lib/libstdc++.so.6": {
+      "package": "libstdc++",
+      "member": "./usr/lib/libstdc++.so.6.0.33",
+      "sha256": "700faad3e61d01015e1b19ba8aa5558597ed5f72fb54ba55aadcf87796dc0cdf",
+      "size": 3175056,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1"
+      ],
+      "soname": "libstdc++.so.6"
+    },
+    "usr/lib/libwayland-client.so.0": {
+      "package": "wayland",
+      "member": "./usr/lib/libwayland-client.so.0.26.0",
+      "sha256": "9ce0596c1690c48198778e2ba9c3b38b367846ce0669c6676eb90a9b0473cadc",
+      "size": 76680,
+      "needed": [
+        "libffi.so.7",
+        "libc.so.6"
+      ],
+      "soname": "libwayland-client.so.0"
+    },
+    "usr/lib/libwayland-egl.so.1": {
+      "package": "wayland",
+      "member": "./usr/lib/libwayland-egl.so.1.26.0",
+      "sha256": "408a6a989a12d3527f41ca0d0bdaa28fe6c55ebfc3d1a3475ba5bb8c91bd3f44",
+      "size": 14264,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libwayland-egl.so.1"
+    },
+    "usr/lib/libxcb-dri3.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-dri3.so.0.1.0",
+      "sha256": "c2432fcd0c4b7812b5d31533a0b82cbdb012848a84e167babb11209171b01687",
+      "size": 22624,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-dri3.so.0"
+    },
+    "usr/lib/libxcb-present.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-present.so.0.0.0",
+      "sha256": "01d2b0296c544ac73867ef428cd67a53af1055bcd1e7bf4c95df019487b2716d",
+      "size": 14432,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-present.so.0"
+    },
+    "usr/lib/libxcb-randr.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-randr.so.0.1.0",
+      "sha256": "916770fe7c81a11a972f645e823c3fb70348966d451fc289d27f6840a8e7a58d",
+      "size": 71776,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-randr.so.0"
+    },
+    "usr/lib/libxcb-shm.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-shm.so.0.0.0",
+      "sha256": "af03f0c918452330f6068e15b618ef214b551784bd44d3f49f65b96b65991648",
+      "size": 14432,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-shm.so.0"
+    },
+    "usr/lib/libxcb-sync.so.1": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-sync.so.1.0.0",
+      "sha256": "1123509c35c744eca9110c4e9f3d5c11d25dd9b631ad3bc8151617005470d2ac",
+      "size": 34912,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-sync.so.1"
+    },
+    "usr/lib/libxcb-xfixes.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-xfixes.so.0.0.0",
+      "sha256": "b8613cc3fae7d050f38caac5ec95c17275bedd45720c5534fd539f3ab8c7c076",
+      "size": 34912,
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ],
+      "soname": "libxcb-xfixes.so.0"
+    },
+    "usr/lib/libxcb.so.1": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb.so.1.1.0",
+      "sha256": "197e4b2fe135e44677a6161432000b853a9fcc490a9691f02587c6ef196d3954",
+      "size": 174200,
+      "needed": [
+        "libXau.so.6",
+        "libXdmcp.so.6",
+        "libc.so.6"
+      ],
+      "soname": "libxcb.so.1"
+    },
+    "usr/lib/libxml2.so.2": {
+      "package": "libxml2",
+      "member": "./usr/lib/libxml2.so.2.13.8",
+      "sha256": "f854743f7b21b3858995dad6438fa32576dac0a7442305c831463b57befcb40e",
+      "size": 1477824,
+      "needed": [
+        "libz.so.1",
+        "liblzma.so.5",
+        "libicuuc.so.78",
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "soname": "libxml2.so.2"
+    },
+    "usr/lib/libxshmfence.so.1": {
+      "package": "libxshmfence",
+      "member": "./usr/lib/libxshmfence.so.1.0.0",
+      "sha256": "1ace95c95ae82212ce3c89c790b4f2bd0a363c25cad1a313e1d7678b31a2f066",
+      "size": 14336,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libxshmfence.so.1"
+    },
+    "usr/lib/libz.so.1": {
+      "package": "zlib",
+      "member": "./usr/lib/libz.so.1.4",
+      "sha256": "b7036fe44149b546f998db1227839111103b1d554d394bddfc757ed53ba27043",
+      "size": 104592,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libz.so.1"
+    },
+    "usr/lib/libz3.so": {
+      "package": "libz3",
+      "member": "./usr/lib/libz3.so.5.3.3.0",
+      "sha256": "99789862a9893d5a32451dc44cfe8c969894859121a72bf53d942c1185db49fb",
+      "size": 33088992,
+      "needed": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "soname": "libz3.so.5.3"
+    },
+    "usr/lib/libzstd.so.1": {
+      "package": "libzstd",
+      "member": "./usr/lib/libzstd.so.1.5.7",
+      "sha256": "eacc3d2275ba6107df37f9c9708fed1e5505f76d1d754a673abc2d94afe6af8d",
+      "size": 817216,
+      "needed": [
+        "libc.so.6"
+      ],
+      "soname": "libzstd.so.1"
+    },
+    "usr/lib/dri_gbm.so": {
+      "package": "mesa",
+      "member": "./usr/lib/gbm/dri_gbm.so",
+      "size": 141568,
+      "sha256": "b9c22cd5c1edfd3652e622793d0a17ea07b4a3423c0703d3024c64fa7c0cf53b",
+      "soname": "dri_gbm.so",
+      "needed": [
+        "libgallium-26.2.7.so",
+        "libdrm.so.2",
+        "libexpat.so.1",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ]
+    },
+    "usr/share/glvnd/egl_vendor.d/50_mesa.json": {
+      "package": "mesa",
+      "member": "./usr/share/glvnd/egl_vendor.d/50_mesa.json",
+      "size": 105,
+      "sha256": "cd3881df4227c13ca7f9cfe6c78820f21d5f7a00a41b299214f6f827e63be369"
+    },
+    "usr/lib/libGLX_mesa.so.0": {
+      "package": "mesa",
+      "member": "./usr/lib/libGLX_mesa.so.0.0.0",
+      "size": 396016,
+      "sha256": "a4dd1412fad481bc7e09ac174df49e13a1681c67a71010800c3c19bb6f36983b",
+      "soname": "libGLX_mesa.so.0",
+      "needed": [
+        "libgallium-26.2.7.so",
+        "libdrm.so.2",
+        "libX11.so.6",
+        "libxcb-glx.so.0",
+        "libxcb.so.1",
+        "libX11-xcb.so.1",
+        "libXext.so.6",
+        "libXxf86vm.so.1",
+        "libxcb-shm.so.0",
+        "libexpat.so.1",
+        "libxcb-dri3.so.0",
+        "libxcb-present.so.0",
+        "libxcb-xfixes.so.0",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libGLX.so.0": {
+      "package": "libglvnd",
+      "member": "./usr/lib/libGLX.so.0.0.0",
+      "size": 133184,
+      "sha256": "aee5f1d1b3213c4e170a0f4eb3026afac64db0d9fbbfa3423f646bb7fd737599",
+      "soname": "libGLX.so.0",
+      "needed": [
+        "libGLdispatch.so.0",
+        "libX11.so.6",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libGL.so.1": {
+      "package": "libglvnd",
+      "member": "./usr/lib/libGL.so.1.7.0",
+      "size": 542856,
+      "sha256": "698231cba2f2aa407348bf3c23c16f2f263b0b916a378c2aeb430c83d00489c7",
+      "soname": "libGL.so.1",
+      "needed": [
+        "libGLdispatch.so.0",
+        "libGLX.so.0",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libxcb-glx.so.0": {
+      "package": "libxcb",
+      "member": "./usr/lib/libxcb-glx.so.0.0.0",
+      "size": 112736,
+      "sha256": "96e75e1082e84287d4f5bd33cc0c5d899d93aa745b670afeaab49842846d058b",
+      "soname": "libxcb-glx.so.0",
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libXext.so.6": {
+      "package": "libXext",
+      "member": "./usr/lib/libXext.so.6.4.0",
+      "size": 81176,
+      "sha256": "ef1762861c19e1dec3c30dadb15de1536b5729d38b5a4f86045ce6855c41d5b2",
+      "soname": "libXext.so.6",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libXxf86vm.so.1": {
+      "package": "libXxf86vm",
+      "member": "./usr/lib/libXxf86vm.so.1.0.0",
+      "size": 22640,
+      "sha256": "d4400035601ab9724a35254d9d23cba6c017b968b88b677e88c4c3e9433b59a2",
+      "soname": "libXxf86vm.so.1",
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/libXcursor.so.1": {
+      "package": "libXcursor",
+      "member": "./usr/lib/libXcursor.so.1.0.2",
+      "needed": [
+        "libXrender.so.1",
+        "libXfixes.so.3",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "0d90e5f3368d20d24a5ac0a8aa67ea2ddc11d9875faae5ca4a1b7de79faf2d9d",
+      "size": 51272,
+      "soname": "libXcursor.so.1"
+    },
+    "usr/lib/libXi.so.6": {
+      "package": "libXi",
+      "member": "./usr/lib/libXi.so.6.1.0",
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "b65dcd4b117df666e310b331baea86c374f9d9d47e57a9b865558c9599bb51f4",
+      "size": 75952,
+      "soname": "libXi.so.6"
+    },
+    "usr/lib/libXinerama.so.1": {
+      "package": "libXinerama",
+      "member": "./usr/lib/libXinerama.so.1.0.0",
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "5dc319e539d5d24887de6d61f1f828897580ccad29fa556a8046a7e4264792fe",
+      "size": 14456,
+      "soname": "libXinerama.so.1"
+    },
+    "usr/lib/libXrandr.so.2": {
+      "package": "libXrandr",
+      "member": "./usr/lib/libXrandr.so.2.2.0",
+      "needed": [
+        "libXext.so.6",
+        "libXrender.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "5fb27c8403d2f678eb03660d3e9606e191bca4c8547b445522ee16459eea8d17",
+      "size": 47208,
+      "soname": "libXrandr.so.2"
+    },
+    "usr/lib/libXrender.so.1": {
+      "package": "libXrender",
+      "member": "./usr/lib/libXrender.so.1.3.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "8ae90ed65330ff4de01a592b8335ad36387734e564fefedc178bb4b74dd0318a",
+      "size": 47368,
+      "soname": "libXrender.so.1"
+    },
+    "usr/lib/libXfixes.so.3": {
+      "package": "libXfixes",
+      "member": "./usr/lib/libXfixes.so.3.1.0",
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "c22e8d7c58590497d77c407965f6c7a5da0ca53236a9c7b5e7aa09e8245bb435",
+      "size": 30648,
+      "soname": "libXfixes.so.3"
+    },
+    "usr/lib/libpthread.so.0": {
+      "package": "glibc",
+      "member": "./usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "sha256": "e059c2f9742c5de70a7f813501069ea85bab210b365f8b37fc5c205fc1c097e9",
+      "size": 14408,
+      "soname": "libpthread.so.0",
+      "needed": [
+        "libc.so.6"
+      ]
+    },
+    "usr/lib/librt.so.1": {
+      "package": "glibc",
+      "member": "./usr/lib/x86_64-linux-gnu/librt.so.1",
+      "sha256": "3e5e3a0bfbad2c6784dec26e8528839ffc14afe43f2b7311882ec30541f7188b",
+      "size": 14624,
+      "soname": "librt.so.1",
+      "needed": [
+        "libc.so.6"
+      ]
+    }
+  },
+  "sdk_files": {
+    "usr/include/KHR/khrplatform.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/KHR/khrplatform.h",
+      "size": 11131,
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83"
+    },
+    "usr/include/GL/glxext.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/GL/glxext.h",
+      "size": 47796,
+      "sha256": "1649a24997d9bd448f52e3d59c67fc3985b04433251efb584b62ae2d4294ef36"
+    },
+    "usr/include/GL/glx.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/GL/glx.h",
+      "size": 16906,
+      "sha256": "bfdd02a03fcc60e04a902107277bf42711cf325b4aeca6b9491a754923ad544f"
+    },
+    "usr/include/GL/glext.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/GL/glext.h",
+      "size": 852735,
+      "sha256": "2dfb3addbdb679b5d87c58f30b4c09258775acd9f4c0fdc53889ad2e4fb6e412"
+    },
+    "usr/include/GL/glcorearb.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/GL/glcorearb.h",
+      "size": 425985,
+      "sha256": "20d5168d6ab35fc3bc43c42d1b104702d1f4b117392abdd6bb8f5767083cfdd2"
+    },
+    "usr/include/GL/gl.h": {
+      "package": "libglvnd-devel",
+      "member": "./usr/include/GL/gl.h",
+      "size": 80393,
+      "sha256": "1989b51365b6d7d0c48ff6e8b181ef75e2cdf71bfb1626b1cc4362e2f54854a3"
+    },
+    "usr/include/X11/Xutil.h": {
+      "package": "libX11-devel",
+      "member": "./usr/include/X11/Xutil.h",
+      "size": 21319,
+      "sha256": "64fa95ab8e74d7d82a8863f0d8e3be9f1a740c25f6166b4172215a3823dac216"
+    },
+    "usr/include/X11/Xresource.h": {
+      "package": "libX11-devel",
+      "member": "./usr/include/X11/Xresource.h",
+      "size": 10628,
+      "sha256": "b752bc271822119a3cdea3227d2567c30a433bbaa8e34a9342c6207e6f2cbb68"
+    },
+    "usr/include/X11/Xlib.h": {
+      "package": "libX11-devel",
+      "member": "./usr/include/X11/Xlib.h",
+      "size": 99801,
+      "sha256": "7430c535c4e2b0a31d002d5f9d8f21c6b9f7232e9aad2e297662b90c2591f64d"
+    },
+    "usr/include/X11/keysymdef.h": {
+      "package": "xorgproto",
+      "member": "./usr/include/X11/keysymdef.h",
+      "size": 187223,
+      "sha256": "292e94a8493c78d32d32f9c56c2db803a214189313093e57aebd7506ebf0cc47"
+    },
+    "usr/include/X11/keysym.h": {
+      "package": "xorgproto",
+      "member": "./usr/include/X11/keysym.h",
+      "size": 2818,
+      "sha256": "0bf9f734af6935c93dd9c13edcfa333c4583340b214f7bcf0a2d801c3114af17"
+    },
+    "usr/include/X11/Xosdefs.h": {
+      "package": "xorgproto",
+      "member": "./usr/include/X11/Xosdefs.h",
+      "size": 3115,
+      "sha256": "cab0a2d64c7d75dcc07718bbd07a6046be254cd9150fb810c1134ab551532b5b"
+    },
+    "usr/include/X11/Xfuncproto.h": {
+      "package": "xorgproto",
+      "member": "./usr/include/X11/Xfuncproto.h",
+      "size": 7946,
+      "sha256": "8ef8ff7c6e2703a3f23c7e8ac2a9881c90ab9685749f2fde6215852ac0462dce"
+    },
+    "usr/include/X11/X.h": {
+      "package": "xorgproto",
+      "member": "./usr/include/X11/X.h",
+      "size": 20137,
+      "sha256": "3f3ce079a71d26784ea298a75a29fb8add6f0f409cf36850bea7d428fdb1a9fb"
+    }
+  },
+  "aliases": {
+    "usr/lib/dri/swrast_dri.so": "../libdril_dri.so",
+    "usr/lib/dri/virtio_gpu_dri.so": "../libdril_dri.so",
+    "usr/lib/gbm/dri_gbm.so": "../dri_gbm.so"
+  },
+  "package_notices": {
+    "packages/mesa/license.rst": {
+      "package": "mesa",
+      "member": "./usr/share/licenses/mesa/license.rst",
+      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+      "size": 1816
+    },
+    "packages/libglvnd/LICENSE": {
+      "package": "libglvnd",
+      "member": "./usr/share/licenses/libglvnd/LICENSE",
+      "sha256": "362dab640d3a721c30fee47a0fb22065ac36e75a2f607186496243ee60ac6db1",
+      "size": 1381
+    },
+    "packages/wayland/COPYING": {
+      "package": "wayland",
+      "member": "./usr/share/licenses/wayland/COPYING",
+      "sha256": "6eefcb023622a463168a5c20add95fd24a38c7482622a9254a23b99b7c153061",
+      "size": 1340
+    },
+    "packages/libxshmfence/COPYING": {
+      "package": "libxshmfence",
+      "member": "./usr/share/licenses/libxshmfence/COPYING",
+      "sha256": "64a579d1a0b3347301d87c94698a58ea7933d0ae6ca7e8fdd702fde2ea376301",
+      "size": 1128
+    },
+    "packages/libX11/COPYING": {
+      "package": "libX11",
+      "member": "./usr/share/licenses/libX11/COPYING",
+      "sha256": "eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395",
+      "size": 45013
+    },
+    "packages/libdrm/LICENSE": {
+      "package": "libdrm",
+      "member": "./usr/share/licenses/libdrm/LICENSE",
+      "sha256": "3c2aa2e81cbe434aa740846a53a9edbd2d951f384f58aaa5a6f09b6810739671",
+      "size": 1236
+    },
+    "packages/libedit/COPYING": {
+      "package": "libedit",
+      "member": "./usr/share/licenses/libedit/COPYING",
+      "sha256": "9da6c9c74987a36c84302982799d17d2f748ba1c1c0c471425716173c1d07649",
+      "size": 1615
+    },
+    "packages/libxml2/Copyright": {
+      "package": "libxml2",
+      "member": "./usr/share/licenses/libxml2/Copyright",
+      "sha256": "c99aae1afe013e50b8b3701e089222b351258043c3025b64053a233fd25b4be7",
+      "size": 1273
+    },
+    "packages/libpciaccess/COPYING": {
+      "package": "libpciaccess",
+      "member": "./usr/share/licenses/libpciaccess/COPYING",
+      "sha256": "f33f360f8905940dac01aa21597fe8a6727ca6f4ffa43b380e2116fd0666aa8a",
+      "size": 4845
+    },
+    "packages/libXau/COPYING": {
+      "package": "libXau",
+      "member": "./usr/share/licenses/libXau/COPYING",
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+      "size": 1148
+    },
+    "packages/libXdmcp/COPYING": {
+      "package": "libXdmcp",
+      "member": "./usr/share/licenses/libXdmcp/COPYING",
+      "sha256": "8a3c3f35b0dbcb60a4e242b9e4394a352a65bb27deb2938ea1e2e62a626e16e9",
+      "size": 1178
+    },
+    "packages/libgcc/RUNTIME.LIBRARY.EXCEPTION": {
+      "package": "libgcc",
+      "member": "./usr/share/licenses/libgcc/RUNTIME.LIBRARY.EXCEPTION",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "size": 3324
+    },
+    "packages/libicu78/LICENSE": {
+      "package": "libicu78",
+      "member": "./usr/share/licenses/libicu78/LICENSE",
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+      "size": 27718
+    },
+    "packages/libstdc++/RUNTIME.LIBRARY.EXCEPTION": {
+      "package": "libstdc++",
+      "member": "./usr/share/licenses/libstdc++/RUNTIME.LIBRARY.EXCEPTION",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "size": 3324
+    },
+    "packages/libXext/COPYING": {
+      "package": "libXext",
+      "member": "./usr/share/licenses/libXext/COPYING",
+      "size": 11101,
+      "sha256": "fd62910be4b13829d94e76c1447cf840953f0e225c4dc6c79349c84dd0557f22"
+    },
+    "packages/xorgproto/COPYING-x11proto": {
+      "package": "xorgproto",
+      "member": "./usr/share/licenses/xorgproto/COPYING-x11proto",
+      "size": 5256,
+      "sha256": "da835951edc6e3b8d168d6afe7447c65d0b9a99937293cf3f288bba8244a9f86"
+    },
+    "packages/glibc/copyright": {
+      "package": "glibc",
+      "member": "./usr/share/doc/libc6/copyright",
+      "sha256": "c31d10900fdb95d1889005145a2205bb75e3bc018d3ec8265b81364901748e09",
+      "size": 53241
+    }
+  },
+  "source_reviews": [
+    {
+      "archive": "mesa-26.2.7.tar.xz",
+      "url": "https://archive.mesa3d.org/mesa-26.2.7.tar.xz",
+      "sha256": "04294f75d22e9f61cd1e050206bc48b3d39366e788f1803a3368e3d5a872ce18",
+      "notices": [
+        {
+          "member": "mesa-26.2.7/docs/license.rst",
+          "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615",
+          "destination": "mesa-26.2.7/docs/license.rst"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/Apache-2.0",
+          "sha256": "7e4d3fba250d15e9e0afa380d4b611828fa2560cc8fdebe95bcf2f01a487de12",
+          "destination": "mesa-26.2.7/licenses/Apache-2.0"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/BSL-1.0",
+          "sha256": "9b9fea7520a816107fcac2598b7c0155222f16bc430e989706b22f4367f1df7d",
+          "destination": "mesa-26.2.7/licenses/BSL-1.0"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/GPL-1.0-or-later",
+          "sha256": "8ff76f1528e6e4e9400c0f6b1f2d19d4979aaac3bcc44bb707a55389132825c4",
+          "destination": "mesa-26.2.7/licenses/GPL-1.0-or-later"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/GPL-2.0-only",
+          "sha256": "6667ad4063569cd53b13500550d93fcd3dc11bcf82c5514296af013a0b720ba5",
+          "destination": "mesa-26.2.7/licenses/GPL-2.0-only"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/MIT",
+          "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f",
+          "destination": "mesa-26.2.7/licenses/MIT"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/SGI-B-2.0",
+          "sha256": "686bf035a1fd22076416fd3b90370ac67771e884bf57f55693d51f8ce7c710a7",
+          "destination": "mesa-26.2.7/licenses/SGI-B-2.0"
+        },
+        {
+          "member": "mesa-26.2.7/licenses/exceptions/Linux-Syscall-Note",
+          "sha256": "9b4084655174654608fd037e9ddb4feeadfada01cd042e9c17b05aa7105b2b9f",
+          "destination": "mesa-26.2.7/licenses/exceptions/Linux-Syscall-Note"
+        }
+      ]
+    },
+    {
+      "archive": "elfutils-0.195.tar.bz2",
+      "url": "https://sourceware.org/elfutils/ftp/0.195/elfutils-0.195.tar.bz2",
+      "sha256": "37629fdf7f1f3dc2818e138fca2b8094177d6c2d0f701d3bb650a561218dc026",
+      "notices": [
+        {
+          "member": "elfutils-0.195/COPYING-LGPLV3",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "destination": "elfutils-0.195/COPYING-LGPLV3"
+        },
+        {
+          "member": "elfutils-0.195/COPYING-GPLV2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "destination": "elfutils-0.195/COPYING-GPLV2"
+        },
+        {
+          "member": "elfutils-0.195/COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "destination": "elfutils-0.195/COPYING"
+        }
+      ]
+    },
+    {
+      "archive": "lm-sensors-3.6.0.tar.gz",
+      "url": "https://codeload.github.com/lm-sensors/lm-sensors/tar.gz/refs/tags/V3-6-0",
+      "sha256": "0591f9fa0339f0d15e75326d0365871c2d4e2ed8aa1ff759b3a55d3734b7d197",
+      "notices": [
+        {
+          "member": "lm-sensors-3-6-0/COPYING.LGPL",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "destination": "lm-sensors-3-6-0/COPYING.LGPL"
+        }
+      ]
+    },
+    {
+      "archive": "zstd-1.5.7.tar.gz",
+      "url": "https://codeload.github.com/facebook/zstd/tar.gz/refs/tags/v1.5.7",
+      "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+      "notices": [
+        {
+          "member": "zstd-1.5.7/LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+          "destination": "zstd-1.5.7/LICENSE"
+        },
+        {
+          "member": "zstd-1.5.7/build/LICENSE",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "destination": "zstd-1.5.7/build/LICENSE"
+        }
+      ]
+    },
+    {
+      "archive": "libXxf86vm-1.1.7.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXxf86vm-1.1.7.tar.xz",
+      "sha256": "ae50c0f669e0af5a67cc4cd0f54f21d64a64d2660af883e80e95d3fe51b945d8",
+      "notices": [
+        {
+          "member": "libXxf86vm-1.1.7/COPYING",
+          "destination": "libXxf86vm-1.1.7/COPYING",
+          "sha256": "f3da8eaed19e27e4f67e6f076d4ebdb8d649e15a8ad33a415fb65a23de1b6689"
+        }
+      ]
+    },
+    {
+      "archive": "libxcb-1.17.0.tar.xz",
+      "url": "https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.xz",
+      "sha256": "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55",
+      "notices": [
+        {
+          "member": "libxcb-1.17.0/COPYING",
+          "destination": "libxcb-1.17.0/COPYING",
+          "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd"
+        }
+      ]
+    },
+    {
+      "archive": "libXcursor-1.2.3.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXcursor-1.2.3.tar.xz",
+      "sha256": "fde9402dd4cfe79da71e2d96bb980afc5e6ff4f8a7d74c159e1966afb2b2c2c0",
+      "notices": [
+        {
+          "member": "libXcursor-1.2.3/COPYING",
+          "destination": "libXcursor-1.2.3/COPYING",
+          "sha256": "ad2e9d279088c5d612fb0e506ea8bb7d9f01b411e7f4b97b64589c3cd48a68f1"
+        }
+      ]
+    },
+    {
+      "archive": "libXi-1.8.4.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXi-1.8.4.tar.xz",
+      "sha256": "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc",
+      "notices": [
+        {
+          "member": "libXi-1.8.4/COPYING",
+          "destination": "libXi-1.8.4/COPYING",
+          "sha256": "9392174bc86e291369fd2f61f3ed325962735a5f5c585ce8d7ebd365e2a5639f"
+        }
+      ]
+    },
+    {
+      "archive": "libXinerama-1.1.6.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXinerama-1.1.6.tar.xz",
+      "sha256": "d00fc1599c303dc5cbc122b8068bdc7405d6fcb19060f4597fc51bd3a8be51d7",
+      "notices": [
+        {
+          "member": "libXinerama-1.1.6/COPYING",
+          "destination": "libXinerama-1.1.6/COPYING",
+          "sha256": "1d4e533646e02aa0e4192eb5355c1a9dd5d01b00412f01fb73856f0e7a638a84"
+        }
+      ]
+    },
+    {
+      "archive": "libXrandr-1.5.5.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXrandr-1.5.5.tar.xz",
+      "sha256": "72b922c2e765434e9e9f0960148070bd4504b288263e2868a4ccce1b7cf2767a",
+      "notices": [
+        {
+          "member": "libXrandr-1.5.5/COPYING",
+          "destination": "libXrandr-1.5.5/COPYING",
+          "sha256": "73777e5be1cef2827d843e4b186803f050c66db472cf8076d88e2b5f71696e67"
+        }
+      ]
+    },
+    {
+      "archive": "libXrender-0.9.13.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXrender-0.9.13.tar.xz",
+      "sha256": "3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64",
+      "notices": [
+        {
+          "member": "libXrender-0.9.13/COPYING",
+          "destination": "libXrender-0.9.13/COPYING",
+          "sha256": "bbe1db89c48816c48248796adac91defd8fbde1141b145f01511781ab87f29a1"
+        }
+      ]
+    },
+    {
+      "archive": "libXfixes-6.0.2.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXfixes-6.0.2.tar.xz",
+      "sha256": "39f115d72d9c5f8111e4684164d3d68cc1fd21f9b27ff2401b08fddfc0f409ba",
+      "notices": [
+        {
+          "member": "libXfixes-6.0.2/COPYING",
+          "destination": "libXfixes-6.0.2/COPYING",
+          "sha256": "a07d8a5a6972638a745a03983207a1052881c24eea29021fdca7794bea8d7774"
+        }
+      ]
+    }
+  ],
+  "standalone_notices": [
+    {
+      "archive": "llvm-22.1.8-LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-22.1.8/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "destination": "llvm-22.1.8-LICENSE.TXT"
+    },
+    {
+      "archive": "libffi-3.3-LICENSE",
+      "url": "https://raw.githubusercontent.com/libffi/libffi/v3.3/LICENSE",
+      "sha256": "deaf3a42effb551a5b140fa9afefed183a27f1341c6d1bf430d106a5e6931fc0",
+      "destination": "libffi-3.3-LICENSE"
+    },
+    {
+      "archive": "zlib-1.4-LICENSE",
+      "url": "https://raw.githubusercontent.com/madler/zlib/v1.4/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "destination": "zlib-1.4-LICENSE"
+    },
+    {
+      "archive": "expat-2.10.0-COPYING",
+      "url": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_10_0/expat/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "destination": "expat-2.10.0-COPYING"
+    },
+    {
+      "archive": "xz-5.8.4-COPYING",
+      "url": "https://raw.githubusercontent.com/tukaani-project/xz/v5.8.4/COPYING",
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "destination": "xz-5.8.4-COPYING"
+    },
+    {
+      "archive": "xz-5.8.4-COPYING.0BSD",
+      "url": "https://raw.githubusercontent.com/tukaani-project/xz/v5.8.4/COPYING.0BSD",
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+      "destination": "xz-5.8.4-COPYING.0BSD"
+    },
+    {
+      "archive": "ncurses-6.6-COPYING",
+      "url": "https://raw.githubusercontent.com/ThomasDickey/ncurses-snapshots/3c3541a3f549ab1622a97ccab50453211627c37e/COPYING",
+      "sha256": "a85ca5bef8ce71f013bc5f4306c681881b248450f3b63722589891f0b69ea52d",
+      "destination": "ncurses-6.6-COPYING"
+    },
+    {
+      "archive": "mesa-26.2.7-void-template",
+      "url": "https://raw.githubusercontent.com/void-linux/void-packages/d28c97b3cc1/srcpkgs/mesa/template",
+      "sha256": "d57425e6238d14e0089c2d365bcca526ef17987dfadab0cbb54ed60178df3824",
+      "destination": "mesa-26.2.7-void-template"
+    },
+    {
+      "archive": "z3-5.3.3-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/Z3Prover/z3/z3-5.3.3/LICENSE.txt",
+      "sha256": "e617cad2ab9347e3129c2b171e87909332174e17961c5c3412d0799469111337",
+      "destination": "z3-5.3.3-LICENSE.txt"
+    }
+  ],
+  "roots": [
+    "/usr/lib/libGL.so.1",
+    "/usr/lib/libGLX_mesa.so.0",
+    "/usr/lib/libEGL_mesa.so.0",
+    "/usr/lib/dri/virtio_gpu_dri.so",
+    "/usr/lib/dri/swrast_dri.so",
+    "/usr/lib/gbm/dri_gbm.so",
+    "/usr/lib/libXcursor.so.1",
+    "/usr/lib/libXi.so.6",
+    "/usr/lib/libXinerama.so.1",
+    "/usr/lib/libXrandr.so.2",
+    "/usr/lib/libXrender.so.1",
+    "/usr/lib/libXfixes.so.3"
+  ],
+  "required_upstream_notices": [
+    "upstream/elfutils-0.195/COPYING",
+    "upstream/elfutils-0.195/COPYING-LGPLV3",
+    "upstream/expat-2.10.0-COPYING",
+    "upstream/libXxf86vm-1.1.7/COPYING",
+    "upstream/libffi-3.3-LICENSE",
+    "upstream/libxcb-1.17.0/COPYING",
+    "upstream/llvm-22.1.8-LICENSE.TXT",
+    "upstream/lm-sensors-3-6-0/COPYING.LGPL",
+    "upstream/mesa-26.2.7/licenses/MIT",
+    "upstream/ncurses-6.6-COPYING",
+    "upstream/xz-5.8.4-COPYING",
+    "upstream/xz-5.8.4-COPYING.0BSD",
+    "upstream/z3-5.3.3-LICENSE.txt",
+    "upstream/zlib-1.4-LICENSE",
+    "upstream/zstd-1.5.7/LICENSE",
+    "upstream/libXcursor-1.2.3/COPYING",
+    "upstream/libXi-1.8.4/COPYING",
+    "upstream/libXinerama-1.1.6/COPYING",
+    "upstream/libXrandr-1.5.5/COPYING",
+    "upstream/libXrender-0.9.13/COPYING",
+    "upstream/libXfixes-6.0.2/COPYING"
+  ]
+}

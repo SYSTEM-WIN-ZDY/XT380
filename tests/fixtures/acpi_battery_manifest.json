@@ -1,0 +1,16 @@
+{
+  "compiler": "iasl 20200925",
+  "options": [
+    "-on",
+    "-vw",
+    "6105",
+    "-vw",
+    "6106",
+    "-vw",
+    "3144",
+    "-tc"
+  ],
+  "note": "-on preserves relative names for scope tests; 6105/6106 allow deliberately malformed packages; 3144 ignores divide-error locals.",
+  "asl_sha256": "1eb854b57e274bcc252bcbe9834ae0b522f126b255d8492ba989cfd01ce8039b",
+  "aml_sha256": "c076c17ce24d2b70849a6c9709ae97c36eedb388fae8c8607cd57b07beef2b3d"
+}

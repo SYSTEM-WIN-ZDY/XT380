@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=HMCL
+Type=Application
+Exec=/usr/bin/hmcl
+TryExec=/usr/bin/hmcl
+Terminal=false
+Categories=Game;

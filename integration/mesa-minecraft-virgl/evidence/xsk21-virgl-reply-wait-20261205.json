@@ -1,0 +1,895 @@
+{
+  "revisions": {
+    "branch": "refs/heads/codex/xsk21-virgl-reply-wait",
+    "product": "a0411a17b8377dbb664db3725750dcf388655176",
+    "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+    "parent": "3bcd8e49c1e98f44ce763303fd327ccafc958227",
+    "source_patch_sha256": "1bdfdd9fc1e1c19f7b095145b3e3b45955af65916877e8f74a6ceda96797544e",
+    "built_variants": {
+      "poll-every": "ed143143f547af099b9561d1f1eb3d4f58f5fdccd6c311030dc37509c5efb71d",
+      "used-ring": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab"
+    }
+  },
+  "checked_images": {
+    "matching_payloads": 93,
+    "changed_path": "/system/mod/graphics.sys",
+    "world_snapshot_matches": true,
+    "poll_every_sha256": "591141d6532f56bff97a43ff5d59748fd075d7dd4edfea596e984ba40067d214",
+    "used_ring_sha256": "9cafe092a319171605a1b8197142f89ecda7d55947db36cb0f19ad4757ee34a3"
+  },
+  "abi": {
+    "common_imports": 214,
+    "common_exports": 5
+  },
+  "host_regressions": {
+    "passed": [
+      "VirtIO restart, fenced render reply and device loss",
+      "VirtIO DMA queue ownership and 16-bit wraparound",
+      "VirGL sparse scanout damage and pixel verification"
+    ],
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ]
+  },
+  "performance_comparison_qualified": true,
+  "poll_every_guest": {
+    "initial_attempt": {
+      "native_title": true,
+      "shutdown": {
+        "guest": false,
+        "reason": "host-ui"
+      },
+      "qemu_exit": 0,
+      "readonly_fsck": 0,
+      "eligible_fps_samples": 0
+    },
+    "qualified_replay": {
+      "measurement": {
+        "eligible": true,
+        "duration_seconds": 60.00008796099996,
+        "fps": {
+          "minimum": 9,
+          "median": 11.0,
+          "maximum": 15,
+          "count": 20,
+          "quiet": 20,
+          "chunks": [
+            383
+          ]
+        },
+        "values": [
+          10,
+          10,
+          12,
+          10,
+          9,
+          9,
+          9,
+          10,
+          11,
+          11,
+          10,
+          11,
+          10,
+          15,
+          15,
+          13,
+          13,
+          14,
+          13,
+          13
+        ],
+        "host_contention_counts": [
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          }
+        ],
+        "f3_timing": {
+          "integrated_server_ms_per_tick": {
+            "median": 49.2,
+            "minimum": 47.3,
+            "maximum": 53.1,
+            "count": 20
+          },
+          "reported_gpu_percent": {
+            "median": 47.5,
+            "minimum": 36,
+            "maximum": 61,
+            "count": 20
+          }
+        },
+        "qemu_threads": [
+          {
+            "role": "vcpu-0",
+            "name": "qemu-system-x86",
+            "cpu_percent": 75.53018878629182,
+            "run_queue_wait_ms": 0.581788
+          },
+          {
+            "role": "vcpu-3",
+            "name": "qemu-system-x86",
+            "cpu_percent": 35.59632285480019,
+            "run_queue_wait_ms": 0.986619
+          },
+          {
+            "role": "vcpu-1",
+            "name": "qemu-system-x86",
+            "cpu_percent": 28.65401927125919,
+            "run_queue_wait_ms": 0.213775
+          },
+          {
+            "role": "vcpu-2",
+            "name": "qemu-system-x86",
+            "cpu_percent": 17.951628752908288,
+            "run_queue_wait_ms": 0.04904
+          },
+          {
+            "role": "qemu-main",
+            "name": "qemu-system-x86",
+            "cpu_percent": 11.998000134552425,
+            "run_queue_wait_ms": 3.351969
+          },
+          {
+            "role": null,
+            "name": "qemu-sys:gdrv0",
+            "cpu_percent": 8.069943229662343,
+            "run_queue_wait_ms": 0.066772
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.21494578243240756,
+            "run_queue_wait_ms": 0.815598
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.1341650202426791,
+            "run_queue_wait_ms": 0.059741
+          }
+        ]
+      },
+      "render_session": {
+        "context": 9,
+        "waits": 11730,
+        "pci_status_reads": 19846,
+        "sleeps": 8116,
+        "pci_status_reads_per_wait": 1.6919011082693947,
+        "drm_submissions": 11732
+      },
+      "game_frame_counts": {
+        "surface": 17,
+        "frames": 10163,
+        "gpu": 10163,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "qemu_exit": 0,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "java_normal_exit": true,
+      "java_exit_recorded_by_observer": true,
+      "retained_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "retained_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "audio": {
+        "passed": true,
+        "capture_sha256": "8436c2521a1df5612498ec3b11402936cae8d17c45cb1b6c1e37bd859cabd505",
+        "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+        "rate": 48000,
+        "channels": 2,
+        "frames": 22207626,
+        "peak": 8350,
+        "minimum_left_correlation": 0.97,
+        "minimum_right_correlation": 0.7,
+        "matches": [
+          {
+            "start_frame": 2147888,
+            "start_seconds": 44.74766666666667,
+            "left_correlation": 0.9955469155166429,
+            "right_correlation": 0.7535808686368128,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 7757488,
+            "start_seconds": 161.61433333333332,
+            "left_correlation": 0.9955480543987032,
+            "right_correlation": 0.7535762916044862,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 16188528,
+            "start_seconds": 337.261,
+            "left_correlation": 0.9955505419361426,
+            "right_correlation": 0.7535817170005712,
+            "right_match_offset_frames": -3
+          }
+        ]
+      },
+      "disk_cleanup": {
+        "bytes_reclaimed": 4118212608,
+        "guest_poweroff": true
+      },
+      "prepared_image_sha256": "748af4aaf9b5be1bb3a9690947c7a9c7f1a4309cc33f6401b4a785f67eb91d97",
+      "mouse_virtual_counts": [
+        [
+          32,
+          24
+        ],
+        [
+          -32,
+          -24
+        ]
+      ],
+      "mouse_angles_degrees": [
+        [
+          4.800000000000011,
+          3.6
+        ],
+        [
+          -4.800000000000011,
+          -3.6
+        ]
+      ],
+      "audio_cleanup": {
+        "bytes_reclaimed": 88838144,
+        "verified_clicks": 3
+      }
+    }
+  },
+  "used_ring_guest": {
+    "initial_admission": {
+      "image_preflight_passed": true,
+      "guest_launched": false,
+      "launch_deferred": "another host build and QEMU active",
+      "eligible_fps_samples": 0
+    },
+    "contended_replay": {
+      "image_sha256": "e6917754d593275411b13beb6174a7ddef7c67c67ca1b151b2c36d0506451919",
+      "ordinary_desktop_acceptance": true,
+      "qemu_exit": 0,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "host": {
+        "vendor": "Microsoft Corporation",
+        "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+        "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+        "hardware_renderer": true,
+        "context_backend": "SDL2/x11 OpenGL core",
+        "sdl_video_driver": "x11",
+        "requested_sdl_gl_api": "glx",
+        "requested_adapter": "NVIDIA"
+      },
+      "host_fence_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+      "game_frame_counts": {
+        "surface": 17,
+        "frames": 9476,
+        "gpu": 9476,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "render_session": {
+        "context": 9,
+        "waits": 11284,
+        "pci_status_reads": 14351,
+        "sleeps": 55670,
+        "pci_status_reads_per_wait": 1.271800779865296,
+        "drm_submissions": 11286
+      },
+      "steady_scene_measurement": {
+        "eligible": false,
+        "duration_seconds": 60.00017961500009,
+        "fps": {
+          "minimum": 1,
+          "median": 9.0,
+          "maximum": 14,
+          "count": 20,
+          "quiet": 20,
+          "chunks": [
+            383
+          ]
+        },
+        "values": [
+          11,
+          10,
+          8,
+          1,
+          12,
+          9,
+          10,
+          12,
+          13,
+          7,
+          7,
+          12,
+          14,
+          4,
+          8,
+          7,
+          8,
+          9,
+          10,
+          8
+        ],
+        "host_contention_counts": [
+          {
+            "builds": 5,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 8,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 8,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 6,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          }
+        ],
+        "f3_timing": {
+          "integrated_server_ms_per_tick": {
+            "median": 48.85,
+            "minimum": 45.8,
+            "maximum": 52.3,
+            "count": 20
+          },
+          "reported_gpu_percent": {
+            "median": 57.0,
+            "minimum": 34,
+            "maximum": 79,
+            "count": 20
+          }
+        },
+        "qemu_threads": [
+          {
+            "role": "vcpu-0",
+            "name": "qemu-system-x86",
+            "cpu_percent": 88.47987827027018,
+            "run_queue_wait_ms": 2.790168
+          },
+          {
+            "role": "vcpu-3",
+            "name": "qemu-system-x86",
+            "cpu_percent": 42.44073454730597,
+            "run_queue_wait_ms": 29.860564
+          },
+          {
+            "role": "vcpu-1",
+            "name": "qemu-system-x86",
+            "cpu_percent": 31.088285237642136,
+            "run_queue_wait_ms": 10.079083
+          },
+          {
+            "role": "vcpu-2",
+            "name": "qemu-system-x86",
+            "cpu_percent": 23.431163657098733,
+            "run_queue_wait_ms": 7.561695
+          },
+          {
+            "role": "qemu-main",
+            "name": "qemu-system-x86",
+            "cpu_percent": 13.851908916003863,
+            "run_queue_wait_ms": 22.307172
+          },
+          {
+            "role": null,
+            "name": "qemu-sys:gdrv0",
+            "cpu_percent": 9.7177632079226,
+            "run_queue_wait_ms": 0.718904
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.26400587560285577,
+            "run_queue_wait_ms": 0.734343
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.18708415374559248,
+            "run_queue_wait_ms": 0.657429
+          }
+        ]
+      },
+      "retained_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "retained_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "mouse_virtual_counts": [
+        [
+          32,
+          24
+        ],
+        [
+          -32,
+          -24
+        ]
+      ],
+      "mouse_angles_degrees": [
+        [
+          4.800000000000011,
+          3.6
+        ],
+        [
+          -4.800000000000011,
+          -3.6
+        ]
+      ],
+      "audio": {
+        "passed": true,
+        "capture_sha256": "de6dff1b9dfef21fa69478dd86c6beff128d59590f447a13e8a1aa4414dc6384",
+        "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+        "rate": 48000,
+        "channels": 2,
+        "frames": 23589094,
+        "peak": 8350,
+        "minimum_left_correlation": 0.97,
+        "minimum_right_correlation": 0.7,
+        "matches": [
+          {
+            "start_frame": 1670896,
+            "start_seconds": 34.81033333333333,
+            "left_correlation": 0.9955495048189555,
+            "right_correlation": 0.7535849345238257,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 7898352,
+            "start_seconds": 164.549,
+            "left_correlation": 0.9955487318652683,
+            "right_correlation": 0.7535825304684637,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 16335216,
+            "start_seconds": 340.317,
+            "left_correlation": 0.9955493788236177,
+            "right_correlation": 0.7535852018915996,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 23560560,
+            "start_seconds": 490.845,
+            "left_correlation": 0.9955490762474097,
+            "right_correlation": 0.7536034061715529,
+            "right_match_offset_frames": -3
+          }
+        ]
+      },
+      "disk_and_extracted_partition_bytes_reclaimed": 4118212608,
+      "wave_bytes_reclaimed": 94363648
+    },
+    "qualified_replay": {
+      "measurement": {
+        "eligible": true,
+        "duration_seconds": 60.00010652200035,
+        "fps": {
+          "minimum": 16,
+          "median": 19.0,
+          "maximum": 20,
+          "count": 20,
+          "quiet": 20,
+          "chunks": [
+            383
+          ]
+        },
+        "values": [
+          19,
+          17,
+          19,
+          20,
+          18,
+          20,
+          16,
+          17,
+          19,
+          18,
+          19,
+          20,
+          20,
+          19,
+          16,
+          20,
+          16,
+          19,
+          17,
+          16
+        ],
+        "host_contention_counts": [
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          },
+          {
+            "builds": 0,
+            "other_linux_vms": 0,
+            "windows_vms": 0
+          }
+        ],
+        "f3_timing": {
+          "integrated_server_ms_per_tick": {
+            "median": 48.7,
+            "minimum": 46.4,
+            "maximum": 52.6,
+            "count": 20
+          },
+          "reported_gpu_percent": {
+            "median": 50.0,
+            "minimum": 31,
+            "maximum": 63,
+            "count": 20
+          }
+        },
+        "qemu_threads": [
+          {
+            "role": "vcpu-0",
+            "name": "qemu-system-x86",
+            "cpu_percent": 89.9104225068034,
+            "run_queue_wait_ms": 1.906604
+          },
+          {
+            "role": "vcpu-3",
+            "name": "qemu-system-x86",
+            "cpu_percent": 46.5203154202741,
+            "run_queue_wait_ms": 1.446509
+          },
+          {
+            "role": "vcpu-1",
+            "name": "qemu-system-x86",
+            "cpu_percent": 23.33137923070478,
+            "run_queue_wait_ms": 1.035783
+          },
+          {
+            "role": "vcpu-2",
+            "name": "qemu-system-x86",
+            "cpu_percent": 18.389828775279256,
+            "run_queue_wait_ms": 0.060225
+          },
+          {
+            "role": "qemu-main",
+            "name": "qemu-system-x86",
+            "cpu_percent": 16.531433210981458,
+            "run_queue_wait_ms": 3.827023
+          },
+          {
+            "role": null,
+            "name": "qemu-sys:gdrv0",
+            "cpu_percent": 13.52395639358217,
+            "run_queue_wait_ms": 0.134855
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.13187951068479695,
+            "run_queue_wait_ms": 0.899722
+          },
+          {
+            "role": null,
+            "name": "qemu-system-x86",
+            "cpu_percent": 0.1277189427972935,
+            "run_queue_wait_ms": 0.055821
+          }
+        ]
+      },
+      "render_session": {
+        "context": 9,
+        "waits": 14664,
+        "pci_status_reads": 17489,
+        "sleeps": 69176,
+        "pci_status_reads_per_wait": 1.1926486633933442,
+        "drm_submissions": 14666
+      },
+      "game_frame_counts": {
+        "surface": 17,
+        "frames": 11462,
+        "gpu": 11462,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "qemu_exit": 0,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "java_normal_exit": true,
+      "java_exit_recorded_by_observer": false,
+      "retained_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "retained_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "audio": {
+        "passed": true,
+        "capture_sha256": "d8b1d386512be9519adcb79140fada094f675d8613b98a5d4ea73887f8d1a9a8",
+        "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+        "rate": 48000,
+        "channels": 2,
+        "frames": 22051689,
+        "peak": 8350,
+        "minimum_left_correlation": 0.97,
+        "minimum_right_correlation": 0.7,
+        "matches": [
+          {
+            "start_frame": 2306608,
+            "start_seconds": 48.05433333333333,
+            "left_correlation": 0.9955482780552608,
+            "right_correlation": 0.7535845656722163,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 9078320,
+            "start_seconds": 189.13166666666666,
+            "left_correlation": 0.9955479333533216,
+            "right_correlation": 0.7535840764003591,
+            "right_match_offset_frames": -3
+          },
+          {
+            "start_frame": 18485808,
+            "start_seconds": 385.121,
+            "left_correlation": 0.9955490454949723,
+            "right_correlation": 0.7535760900227468,
+            "right_match_offset_frames": -3
+          }
+        ]
+      },
+      "disk_cleanup": {
+        "bytes_reclaimed": 4118212608,
+        "guest_poweroff": true
+      },
+      "prepared_image_sha256": "9e9d5dce8dd3cae9967a3d61faf8c28535992c31f8df06d376230d388ab44e8f",
+      "mouse_virtual_counts": [
+        [
+          32,
+          24
+        ],
+        [
+          -32,
+          -24
+        ]
+      ],
+      "mouse_angles_degrees": [
+        [
+          4.800000000000011,
+          3.6
+        ],
+        [
+          -4.800000000000011,
+          -3.6
+        ]
+      ],
+      "audio_cleanup": {
+        "bytes_reclaimed": 88207360,
+        "verified_clicks": 3
+      },
+      "guest_task_profile": {
+        "elapsed_seconds": 18.004944036,
+        "diagnostic_pause_ms": [
+          59.267683,
+          57.148134
+        ],
+        "after_official_fps_sample": true,
+        "sample_eligible": true,
+        "per_vcpu": [
+          {
+            "vcpu": 0,
+            "runtime_ticks": 6020,
+            "highest_runtime_tasks": [
+              {
+                "process": "XSK System",
+                "thread": "graphics2d",
+                "tick_delta": 1715
+              },
+              {
+                "process": "C2 CompilerThre",
+                "thread": "Server thread",
+                "tick_delta": 1499
+              },
+              {
+                "process": "XSK System",
+                "thread": "graphics",
+                "tick_delta": 1130
+              },
+              {
+                "process": "XSK System",
+                "thread": "graphics-input",
+                "tick_delta": 684
+              },
+              {
+                "process": "XSK System",
+                "thread": "xnet",
+                "tick_delta": 301
+              }
+            ]
+          },
+          {
+            "vcpu": 1,
+            "runtime_ticks": 1327,
+            "highest_runtime_tasks": [
+              {
+                "process": "XSK System",
+                "thread": "environment",
+                "tick_delta": 457
+              },
+              {
+                "process": "XSK System",
+                "thread": "acpi-sci",
+                "tick_delta": 306
+              },
+              {
+                "process": "XSK System",
+                "thread": "audio",
+                "tick_delta": 255
+              },
+              {
+                "process": "Xwayland",
+                "thread": "Xwayland",
+                "tick_delta": 152
+              },
+              {
+                "process": "C2 CompilerThre",
+                "thread": "Render thread",
+                "tick_delta": 64
+              }
+            ]
+          },
+          {
+            "vcpu": 2,
+            "runtime_ticks": 2393,
+            "highest_runtime_tasks": [
+              {
+                "process": "desktop",
+                "thread": "desktop",
+                "tick_delta": 1348
+              },
+              {
+                "process": "wayland",
+                "thread": "wayland",
+                "tick_delta": 870
+              },
+              {
+                "process": "XSK System",
+                "thread": "GUI Message Delivery",
+                "tick_delta": 71
+              },
+              {
+                "process": "XSK System",
+                "thread": "acpi-work",
+                "tick_delta": 64
+              },
+              {
+                "process": "XSK System",
+                "thread": "Process Reaper",
+                "tick_delta": 39
+              }
+            ]
+          },
+          {
+            "vcpu": 3,
+            "runtime_ticks": 3360,
+            "highest_runtime_tasks": [
+              {
+                "process": "C2 CompilerThre",
+                "thread": "Render thread",
+                "tick_delta": 1174
+              },
+              {
+                "process": "XSK System",
+                "thread": "gfx-log",
+                "tick_delta": 998
+              },
+              {
+                "process": "dock",
+                "thread": "dock",
+                "tick_delta": 762
+              },
+              {
+                "process": "XSK System",
+                "thread": "serial-tx",
+                "tick_delta": 216
+              },
+              {
+                "process": "C2 CompilerThre",
+                "thread": "IO-Worker-5",
+                "tick_delta": 77
+              }
+            ]
+          }
+        ]
+      },
+      "jvm_exit_verified_from": "unique launch log and guest exit status for Client Shutdown"
+    }
+  },
+  "artifact_cleanup_bytes": {
+    "poll_every_disk_and_partition": 4118212608,
+    "used_ring_disk": 2385899520,
+    "private_build_tree_net": 819470336
+  },
+  "comparison": {
+    "matching_payloads": 93,
+    "changed_guest_payload": "/system/mod/graphics.sys",
+    "scene": {
+      "width": 854,
+      "height": 480,
+      "render_distance": 12,
+      "visible_chunks": 383,
+      "seconds": 60
+    },
+    "host": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "host_fence_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "fps_median_change": 8.0,
+    "fps_median_change_percent": 72.72727272727273,
+    "pci_wait_status_reads_change_percent": -29.508370343626286
+  },
+  "isolated_merge_preview": {
+    "main": "e616056c4a74cd177d873e21977522c6e288c928",
+    "optimization": "a0411a17b8377dbb664db3725750dcf388655176",
+    "common_ancestor": "e29db13ffa42eff7d48cbbddb4c08956ea1a8530",
+    "temporary_merge_tree": "cc8bc2dbdded3814253ee324f8e2d8948704f90e",
+    "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+    "overlapping_paths": [
+      "graphics/window/windowm.cpp"
+    ],
+    "tracked_paths_changed": 59,
+    "conflicts": 0
+  },
+  "verified_trials_cleanup_bytes": 12626046976
+}

@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-14",
+  "checkout": "codex/xsk21-hmcl",
+  "base_commit": "449d0976",
+  "changes": "Local working tree. Only the optional game agent and launcher profile are included in the local terrain image.",
+  "profile": {
+    "launcher": "HMCL 3.17.3 offline, desktop file manager, bundled Java 17",
+    "client": "1.20.4",
+    "environment": "XJ380 Wayland, KVM, VirtIO VirGL, guest Mesa 26.2.7 GL 4.2, WSLg D3D12, RTX 5060 Laptop GPU",
+    "cpus": 6,
+    "memory_mib": 6144,
+    "java_heap_mib": [
+      128,
+      2048
+    ],
+    "compressed_oops": true,
+    "framebuffer": [
+      854,
+      480
+    ],
+    "render_distance": 12,
+    "simulation_distance": 5,
+    "graphics": "Fast",
+    "gui_scale": "auto",
+    "mipmap_levels": 4,
+    "ambient_occlusion": true,
+    "clouds": true,
+    "entity_shadows": true,
+    "vsync": false,
+    "max_fps_option": 260,
+    "resource_packs": [],
+    "sha256": {
+      "kernel": "e8904e22673e7ebb33a964d88e1f9062e9e3eaf1bf110a233b718a45a3aa4eb4",
+      "graphics_sys": "f21229ecaf88f74dc0526083cab65ed9bc15e120808dccb13ef582031a46da82",
+      "gpu_sys": "aae95cc1c3496ace8ce6970f651943c1409f63cd802011100fb221f9524a49fb",
+      "client_jar": "9221ab461a491bf9661cd8e773a5e662aaa43d600fa7970b8c12bbfb0431b838",
+      "hmcl_jar": "81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a",
+      "host_250us_virgl": "078b3dbbbb0c49943b1e5ab90f96065bdb54d3fe115b5cdf4f38d9ca233f2c89",
+      "terrain_jar": "15981bb2e2660d23e88bbff51f0cf4145b5e82fcf53f49409cc9476241372593",
+      "game_wrapper": "48d0e3802451f5598cc43263b4372b7e07bc4a2aeba005feb30a7538653464b0"
+    }
+  },
+  "procedure": {
+    "scene": "Independent reset of one QA save per run. Single player in taiga, nearby foliage and hillside. XYZ 25.121 / 64 / -22.300, facing south (-6.0 / -3.3). No scene, resolution, FOV or distance change.",
+    "sample": "After world entry and about 69s of warm-up, turn F3 off and bracket 61s with two QMP reads of the guest monotonic clock. Use the centered full 60s, count game chart frames in (start, end]. No title, loading or F3 screenshots included.",
+    "turn": "After the fixed view and F3 cross-check, 160 relative mouse events spaced by 135 ms. Each moves x=10 and y=2 with sign switching after 20 events and every 40 thereafter. Center a 20s window in this interval. No keyboard movement. The first baseline did not include this step.",
+    "timing": "Periodic XJ3MCFT2 chart stream. CRC, continuity and sample boundaries checked with hmcl_frame_time.py. Exact game seconds are independent of QEMU window presentation. Frame-time percentiles use complete adjacent chart intervals.",
+    "host": "Linearly interpolate guest anchors to midpoints of the corresponding host monotonic reads. Use median realtime minus monotonic from events.jsonl to count SDL_GL_SwapWindow returns in the matching window. SDL includes desktop updates and is not a count of physical monitor refreshes. Context IDs and 14-dword copy signatures are diagnostic observations for this VM only.",
+    "artifacts": "Per-directory under out/hmcl/resources-20261214-1952. occlusion.jar is the diagnostic filename for each first-party candidate. The terrain JAR bytes match those installed in the separate local image. No timing probe or custom world is installed by --terrain-jdk.",
+    "limits": "One trial per variant, non-exclusive host GPU, no claim about other biomes or hardware. Audio DMA stall counts cover the entire session. GPU snapshot and D3D12 device loss checks passed on the listed trials. No personal play disk was booted for these measurements.",
+    "f3": "F3 values read after the 60s timing window at about 1 Hz. They include debug overlay overhead and are excluded from both game measurements."
+  },
+  "excluded": "An indirect draw experiment and the Sodium experiment lost GPU output. Their results are excluded. A shader batching attempt was too slow and was not retained.",
+  "variants": {
+    "vanilla": "Standard game renderer plus the shared timing agent.",
+    "terrainCpu": "Project nearby unit faces with coverage checks, CPU only.",
+    "depth": "Sample GPU depth and protect animated alpha. No CPU culling during movement.",
+    "hybrid": "Finer cell bounds with CPU fallback during motion, early depth sampling.",
+    "terrain": "Packaged renderer. Wait 12 unchanged frames before depth sampling, reject ambiguous alpha, clear old section references."
+  },
+  "results": {
+    "vanilla": {
+      "directory": "fps60-unlimited-cpu6-fast-ravfo0fj",
+      "audio_dma_stalls": 1,
+      "sha256": {
+        "initial-options.txt": "f92c0a120a64d1f5f7637affc796cf716c7e4047a3f3b6cf7edd1aefbaa20901",
+        "frames.bin": "4c801b5cc25c436d6843bc873be2dd17184dd2eb8b701a5a50abdd6ce82850de",
+        "clock.json": "9012556f71fb7dcb7fc9837cd42b1d26d5cefcc1599a1374c2ec0777c476fbd6",
+        "events.jsonl": "9e6b7d8c0ee0c908238df3466060e3793a2846e8d5ed4036c650df41b81b7dbd",
+        "timing.csv": "4161a089e7d74ed2439441e0436d4ea8c69ec28521b6e20a758f8c07434df43c",
+        "ctx.csv": "7eb077a241bc596491ef3c235399d2c30ef9c0c199d363813abbbec2e20d8520"
+      },
+      "world": {
+        "seconds": 60,
+        "completed": 1353,
+        "fps": 22.55,
+        "min_fps": 17,
+        "max_fps": 28,
+        "seconds_at_least_60": 0,
+        "median_ms": 35.653,
+        "p95_ms": 72.961,
+        "p99_ms": 81.358,
+        "max_ms": 210.278,
+        "sample_window_coverage_percent": 99.925,
+        "fps_by_second": [25, 17, 19, 18, 19, 22, 20, 24, 22, 25, 21, 25, 22, 24, 22, 24, 22, 24, 21, 24, 21, 23, 21, 25, 21, 24, 22, 24, 22, 25, 21, 23, 21, 25, 18, 21, 26, 21, 25, 23, 24, 23, 23, 22, 23, 17, 18, 23, 21, 25, 22, 26, 23, 26, 21, 25, 22, 25, 24, 28],
+        "host_gpu_percent_min_median_max": [
+          16,
+          28.5,
+          54
+        ],
+        "context12_draws": 1864686,
+        "context1_copy_commands": 1353,
+        "sdl_swaps": 1407,
+        "sdl_swaps_per_second": 23.45
+      }
+    },
+    "terrainCpu": {
+      "directory": "fps60-grass-cpu6-fast-f468to51",
+      "audio_dma_stalls": 0,
+      "sha256": {
+        "occlusion.jar": "8efcd23c52df65c0571a1488837fa2aa205b30ce84414778e7216ca0c8146ab8",
+        "initial-options.txt": "f92c0a120a64d1f5f7637affc796cf716c7e4047a3f3b6cf7edd1aefbaa20901",
+        "frames.bin": "e8bc7e524206d324333fa6caac0323e2ec6ac076dafa573fea81c9017df35621",
+        "clock.json": "2de6251d5d2612c86b3f0e510fa482589b093fddcd93d2a86add77f00ba48ff5",
+        "motion.json": "b010fea16a9ec1c15a8b34c72ab78f8f5585edb51c1ea5ef5881d07a53d88108",
+        "events.jsonl": "abecbb0a56bad016b3ebe9da20539fa339aa8a1d191dbc2f9b4041e739a24e7f",
+        "timing.csv": "aa72d59838e88e0977709a8f79f1ccb4e0c2cf138c1a723282925aa07ca795b3",
+        "ctx.csv": "c623f0bd8faf1968177645b125a41b12e2514ea2d22a40c6d2546628ea178621"
+      },
+      "world": {
+        "seconds": 60,
+        "completed": 2862,
+        "fps": 47.7,
+        "min_fps": 34,
+        "max_fps": 64,
+        "seconds_at_least_60": 4,
+        "median_ms": 18.023,
+        "p95_ms": 35.715,
+        "p99_ms": 49.511,
+        "max_ms": 96.309,
+        "sample_window_coverage_percent": 99.961,
+        "fps_by_second": [36, 44, 50, 42, 53, 54, 40, 42, 47, 46, 50, 46, 45, 53, 42, 56, 44, 38, 37, 48, 44, 47, 44, 37, 41, 42, 48, 51, 39, 42, 52, 46, 50, 50, 48, 54, 39, 42, 61, 47, 34, 43, 57, 51, 47, 56, 49, 48, 62, 64, 44, 62, 51, 58, 51, 54, 37, 51, 52, 54],
+        "host_gpu_percent_min_median_max": [
+          11,
+          15,
+          47
+        ],
+        "context12_draws": 1126762,
+        "context1_copy_commands": 2862,
+        "sdl_swaps": 2270,
+        "sdl_swaps_per_second": 37.833
+      },
+      "turn": {
+        "seconds": 20,
+        "completed": 961,
+        "fps": 48.05,
+        "min_fps": 8,
+        "max_fps": 95,
+        "seconds_at_least_60": 6,
+        "median_ms": 16.139,
+        "p95_ms": 49.591,
+        "p99_ms": 115.458,
+        "max_ms": 203.24,
+        "sample_window_coverage_percent": 99.283,
+        "fps_by_second": [8, 8, 30, 42, 47, 20, 21, 75, 65, 40, 46, 52, 46, 46, 48, 58, 63, 84, 95, 67],
+        "host_gpu_percent_min_median_max": [
+          9,
+          15,
+          46
+        ],
+        "context12_draws": 345563,
+        "context1_copy_commands": 961,
+        "sdl_swaps": 739,
+        "sdl_swaps_per_second": 36.95
+      }
+    },
+    "depth": {
+      "directory": "fps60-depth4-cpu6-fast-jmgsf6de",
+      "audio_dma_stalls": 0,
+      "sha256": {
+        "occlusion.jar": "557455649f42c0d37207ceb62d2a12f7a402f6b40c86f1283790a9ed9fad34e5",
+        "initial-options.txt": "f92c0a120a64d1f5f7637affc796cf716c7e4047a3f3b6cf7edd1aefbaa20901",
+        "frames.bin": "6502f7c58bf5e7d90d9ac56f2c9c156ef1bcade1d7e07568dfb7d305115341b0",
+        "clock.json": "da24c3eeb700a979b34a122dda9bbbbcb024ccb2f59c30220eb18b64eb07aa95",
+        "motion.json": "6ce14f1f592b05c01ffe48bb0f859995f6c06d8d32378974a04ce5bf1c3d6cbd",
+        "events.jsonl": "58b91bcfa1c3b2fd676aba46c25031bd4ceecb633cd6c8d8367e2e6149b5e337",
+        "timing.csv": "ef179879a18077aa7b4151d77cf71113bc4b501683675045974a3efb40dee430",
+        "ctx.csv": "5ecfe49ce286d2075b8123621a9918cd3b05dd5aaf131242b0699983a50c3f0a"
+      },
+      "world": {
+        "seconds": 60,
+        "completed": 4320,
+        "fps": 72,
+        "min_fps": 25,
+        "max_fps": 97,
+        "seconds_at_least_60": 45,
+        "median_ms": 12.014,
+        "p95_ms": 25.473,
+        "p99_ms": 39.478,
+        "max_ms": 338.633,
+        "sample_window_coverage_percent": 99.962,
+        "fps_by_second": [93, 81, 87, 92, 78, 81, 84, 78, 96, 80, 85, 69, 93, 89, 73, 86, 73, 92, 79, 87, 92, 48, 58, 74, 85, 72, 90, 87, 50, 38, 82, 73, 85, 97, 72, 91, 94, 71, 71, 72, 67, 86, 48, 52, 38, 42, 68, 77, 70, 75, 75, 55, 25, 34, 67, 40, 58, 73, 56, 36],
+        "host_gpu_percent_min_median_max": [
+          12,
+          16,
+          48
+        ],
+        "context12_draws": 1091168,
+        "context1_copy_commands": 4320,
+        "sdl_swaps": 2482,
+        "sdl_swaps_per_second": 41.367
+      },
+      "turn": {
+        "seconds": 20,
+        "completed": 450,
+        "fps": 22.5,
+        "min_fps": 5,
+        "max_fps": 59,
+        "seconds_at_least_60": 0,
+        "median_ms": 33.842,
+        "p95_ms": 119.078,
+        "p99_ms": 207.201,
+        "max_ms": 284.543,
+        "sample_window_coverage_percent": 98.658,
+        "fps_by_second": [6, 5, 8, 20, 19, 9, 9, 14, 29, 40, 28, 26, 24, 24, 22, 28, 23, 28, 59, 29],
+        "host_gpu_percent_min_median_max": [
+          8,
+          21,
+          49
+        ],
+        "context12_draws": 493154,
+        "context1_copy_commands": 450,
+        "sdl_swaps": 434,
+        "sdl_swaps_per_second": 21.7
+      }
+    },
+    "hybrid": {
+      "directory": "fps60-hybrid-cpu6-fast-00y5cimn",
+      "audio_dma_stalls": 2,
+      "sha256": {
+        "occlusion.jar": "84702c206f472e42642d53efc1c0794a5a05932ab3b8174821cf56bdc71c7d4c",
+        "initial-options.txt": "f92c0a120a64d1f5f7637affc796cf716c7e4047a3f3b6cf7edd1aefbaa20901",
+        "frames.bin": "e7c02b7c241c47e4850ac1ef8483c118b0c6adb5f0cd3b1e31ee590ff6e691c4",
+        "clock.json": "c56056e859bb11c31603eb15ee4e975e0870b3101874c090426acd949082e3ef",
+        "motion.json": "fbf27599eeeecd5b2ef49028b644e7256f9e7839db83a44d45c067e163306c47",
+        "events.jsonl": "9d4827565639d6e856678942e2c208f8f85133d5a2f19178dc240a095ee1bcc4",
+        "timing.csv": "92c87ea4ae4aeed3b0ebd24d4be6ac827f28a654ff116ee3b104ae133162c1fd",
+        "ctx.csv": "7e9aa940ccf6ec342a7a11a5779484f12c425107c2dc221ef9844577716b76fe"
+      },
+      "world": {
+        "seconds": 60,
+        "completed": 6068,
+        "fps": 101.133,
+        "min_fps": 36,
+        "max_fps": 131,
+        "seconds_at_least_60": 59,
+        "median_ms": 9.017,
+        "p95_ms": 17.821,
+        "p99_ms": 32.432,
+        "max_ms": 334.085,
+        "sample_window_coverage_percent": 99.924,
+        "fps_by_second": [36, 97, 101, 87, 121, 93, 110, 110, 129, 110, 117, 105, 120, 97, 93, 126, 98, 104, 125, 113, 118, 104, 115, 92, 91, 112, 106, 106, 125, 100, 99, 99, 122, 84, 113, 119, 80, 96, 116, 93, 131, 122, 104, 110, 97, 85, 74, 101, 79, 89, 88, 93, 90, 89, 94, 85, 80, 98, 100, 77],
+        "host_gpu_percent_min_median_max": [
+          7,
+          11.5,
+          39
+        ],
+        "context12_draws": 759561,
+        "context1_copy_commands": 6068,
+        "sdl_swaps": 3236,
+        "sdl_swaps_per_second": 53.933
+      },
+      "turn": {
+        "seconds": 20,
+        "completed": 708,
+        "fps": 35.4,
+        "min_fps": 6,
+        "max_fps": 76,
+        "seconds_at_least_60": 3,
+        "median_ms": 18.391,
+        "p95_ms": 78.625,
+        "p99_ms": 164.014,
+        "max_ms": 261.891,
+        "sample_window_coverage_percent": 99.617,
+        "fps_by_second": [10, 6, 19, 25, 25, 9, 14, 31, 43, 61, 44, 32, 35, 26, 33, 50, 47, 73, 76, 49],
+        "host_gpu_percent_min_median_max": [
+          11,
+          14,
+          39
+        ],
+        "context12_draws": 274610,
+        "context1_copy_commands": 708,
+        "sdl_swaps": 636,
+        "sdl_swaps_per_second": 31.8
+      }
+    },
+    "terrain": {
+      "directory": "fps60-terrain-cpu6-fast-tkw85_os",
+      "audio_dma_stalls": 2,
+      "sha256": {
+        "occlusion.jar": "15981bb2e2660d23e88bbff51f0cf4145b5e82fcf53f49409cc9476241372593",
+        "initial-options.txt": "f92c0a120a64d1f5f7637affc796cf716c7e4047a3f3b6cf7edd1aefbaa20901",
+        "frames.bin": "02c54f620dd372247a4a5294df6d41efc7530b334115926e6e0d09cc40f68f3d",
+        "clock.json": "c86030293d8a6cb8defd072834e32be1e0a0b7bbdac1ebcf35f2e906ddfbc6ff",
+        "motion.json": "16602ec9a88ae72e25d24e294353d4c15ef3c06f84a1baf4fce15a0f34a5de5f",
+        "events.jsonl": "372d45434738620cd5a1f8234070cf09b31294115a9891613d38309eec4e78c2",
+        "timing.csv": "a81e69f81a139ce1e6fbaaa83e80b242e3250f387506bba174d8f71737ced331",
+        "ctx.csv": "6604aa65945b0c28292c1b9ff44023c76ea968b8512ad392fc715c977747d4db"
+      },
+      "world": {
+        "seconds": 60,
+        "completed": 7490,
+        "fps": 124.833,
+        "min_fps": 91,
+        "max_fps": 170,
+        "seconds_at_least_60": 60,
+        "median_ms": 7.488,
+        "p95_ms": 14.759,
+        "p99_ms": 18.806,
+        "max_ms": 154.316,
+        "sample_window_coverage_percent": 99.931,
+        "fps_by_second": [116, 130, 112, 136, 102, 135, 133, 116, 104, 115, 140, 143, 108, 128, 152, 128, 123, 129, 110, 144, 142, 131, 130, 136, 111, 123, 113, 119, 109, 151, 131, 123, 133, 170, 110, 123, 149, 149, 120, 156, 113, 106, 100, 112, 115, 127, 117, 118, 152, 142, 143, 127, 115, 91, 128, 120, 101, 110, 108, 112],
+        "host_gpu_percent_min_median_max": [
+          10,
+          12.5,
+          41
+        ],
+        "context12_draws": 923202,
+        "context1_copy_commands": 7491,
+        "sdl_swaps": 2991,
+        "sdl_swaps_per_second": 49.85
+      },
+      "turn": {
+        "seconds": 20,
+        "completed": 1240,
+        "fps": 62,
+        "min_fps": 12,
+        "max_fps": 97,
+        "seconds_at_least_60": 11,
+        "median_ms": 12.945,
+        "p95_ms": 36.044,
+        "p99_ms": 88.025,
+        "max_ms": 229.046,
+        "sample_window_coverage_percent": 99.609,
+        "fps_by_second": [14, 12, 56, 72, 51, 15, 48, 91, 85, 77, 59, 57, 68, 52, 61, 66, 88, 97, 94, 77],
+        "host_gpu_percent_min_median_max": [
+          15,
+          17,
+          28
+        ],
+        "context12_draws": 383782,
+        "context1_copy_commands": 1240,
+        "sdl_swaps": 897,
+        "sdl_swaps_per_second": 44.85
+      },
+      "f3_after_world": [83, 89, 81, 83, 85, 83, 75, 92, 87, 87]
+    }
+  },
+  "automated_checks": {
+    "software_gl": "llvmpipe with real local 1.20.4 classes and shaders",
+    "pixel_comparison_frames": {
+      "hybrid": 82,
+      "alpha_and_sort": 102,
+      "unknown_mesh": 85
+    },
+    "also_checked": [
+      "snapshot invalidation and release",
+      "animated texture alpha changes",
+      "same terrain.jar built twice and extracted from installed image",
+      "fsck on copied ext4 volume",
+      "save files compared byte for byte via SHA256"
+    ]
+  }
+}

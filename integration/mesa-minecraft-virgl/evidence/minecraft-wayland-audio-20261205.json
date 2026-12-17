@@ -1,0 +1,247 @@
+{
+  "scope": "dedicated native Wayland Demo on a KVM/VirGL VM",
+  "minecraft": "1.20.4",
+  "java": 17,
+  "window": [
+    854,
+    480
+  ],
+  "render_distance": 12,
+  "host": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11",
+    "requested_sdl_gl_api": "glx",
+    "requested_adapter": "NVIDIA",
+    "qemu": "10.2.1",
+    "memory_mib": 4096,
+    "virgl_module_poll_interval_ms": 1,
+    "virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+  },
+  "candidate_sources_sha256": {
+    "audio/oss_xaudio.c": "fe1501774c29c0454d90e0c5f2acbe8db802baf782196605098d59a5545bef6d",
+    "audio/alsoft.conf": "d6ca24e836537ea4ce5b5ec96c1df22a9e8def3739fe5b586b0716e7cf2956ef",
+    "audio/check_capture.py": "f062e07438f785e89111676f4e67566bb109b956cbd24945ef71e71a98f26235",
+    "audio/test_oss_xaudio.c": "34b27c4b9bc9243c5cbb93189869fb332790f11e8ebcdcc85eefe2fbca1cae56",
+    "patches/minecraft-xaudio-playback.patch": "25e8eb6e16c5b1b9b86b2ff0111ba9bdb16ec532fc98a8a3280a022ab870d266"
+  },
+  "prepared_disk_sha256": "22614055d397de93db16056b0a49097ae87683e779b17ceb4dafc1b178feb1dd",
+  "stopped_disk_sha256": "505389ffed89403ba31f2f19b529ba8c0f55c8262abb09370c1adf8607d63b23",
+  "stopped_root_sha256": "ef03641147e0f525d8f85f254c68067d02c6df5e37d3b9c78c3f4bd673657b40",
+  "stopped_root_matches_staged": {
+    "system/kernel.krl": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+    "system/mod/graphics.sys": "2d54cc8622f868afc3d323c7fceb44249b7c2f2e1ada57481fb30246afb6812d",
+    "apps/system/wayland/wayland.elf": "fd3ad562828284b7e111c2711ec361da556d4ffdafd28f8c4457e6d8a7e4f7f4",
+    "usr/bin/minecraft-client17": "a1888bf9e6302c9012dbd4faa34ec4afbb29d22bd375f6aa10ed761e9c811331",
+    "usr/share/minecraft-client/1.20.4/xj380-audio/libxj380_oss.so": "8dbcdafa2d2faa93da88396cf65adcf8c1c168a0b8ef12c722b8a467d4a8168e",
+    "usr/share/minecraft-client/1.20.4/xj380-audio/alsoft.conf": "d6ca24e836537ea4ce5b5ec96c1df22a9e8def3739fe5b586b0716e7cf2956ef",
+    "usr/share/minecraft-client/1.20.4/Xj380MinecraftClient.java": "cc77cec5ff8e0baeca085f3f015d90ffc3c6738a4a12008d34d0f0dbd2fa2a9c"
+  },
+  "boot_binding": {
+    "crc32c": "0xcd259505",
+    "size": 26154456,
+    "binding_sha256": "ed6080a3499cba7fcdb22559784f5986107987127ae6e9bacf9acc91c1ce7448"
+  },
+  "audio": {
+    "guest_device": "Intel HDA shared output",
+    "openal_device": "OSS Default",
+    "dma_period_frames": 1024,
+    "dma_periods": 8,
+    "qemu_wav_driver": "wav,id=snd0, out.frequency=48000, out.channels=2, out.format=s16",
+    "game_music_volume_for_capture": 0,
+    "device_events": [
+      {
+        "guest_time": "22:40:03",
+        "message": "OpenAL initialized on device OSS Default"
+      },
+      {
+        "guest_time": "22:41:24",
+        "message": "Audio device was lost!"
+      },
+      {
+        "guest_time": "22:41:26",
+        "message": "OpenAL initialized on device OSS Default"
+      },
+      {
+        "guest_time": "22:45:52",
+        "message": "Audio device was lost!"
+      },
+      {
+        "guest_time": "22:45:53",
+        "message": "OpenAL initialized on device OSS Default"
+      }
+    ],
+    "dma_losses": [
+      {
+        "reason": 2,
+        "progress_age_ns": 184085520,
+        "service_gap_ns": 2201790
+      },
+      {
+        "reason": 4,
+        "progress_age_ns": 175808820,
+        "service_gap_ns": 171732980
+      }
+    ],
+    "waveform": {
+      "passed": true,
+      "capture_sha256": "c572c7f4b81bc47439183a76560e8d13fac97830c623853e265798399a0c2a4b",
+      "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 11503363,
+      "peak": 8350,
+      "minimum_left_correlation": 0.97,
+      "minimum_right_correlation": 0.7,
+      "matches": [
+        {
+          "start_frame": 626224,
+          "start_seconds": 13.046333333333333,
+          "left_correlation": 0.9955485832952603,
+          "right_correlation": 0.753586582737346,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 2358640,
+          "start_seconds": 49.138333333333335,
+          "left_correlation": 0.9955511362803093,
+          "right_correlation": 0.7535855883702491,
+          "right_match_offset_frames": -3
+        }
+      ]
+    },
+    "automated_button_clicks": [
+      {
+        "button": "play",
+        "host_ns": 1796424019328726927
+      },
+      {
+        "button": "continue",
+        "host_ns": 1796424110902630108
+      },
+      {
+        "button": "save",
+        "host_ns": 1796424284659793833
+      },
+      {
+        "button": "quit",
+        "host_ns": 1796424370119565247
+      }
+    ],
+    "verification_controls": {
+      "calibration": 3,
+      "silence": 0,
+      "mono-only": 0,
+      "unrelated-right-tone": 0
+    },
+    "client_log_sha256": "8aa3b1c428590912f81315989f54ebb66231ada72410c91b239cc1efdeb5fe3f"
+  },
+  "gpu_window_frames": [
+    {
+      "surface": 17,
+      "frames": 7979,
+      "gpu": 7979,
+      "cpu": 0,
+      "capture_reads": 0
+    }
+  ],
+  "measurement": {
+    "eligible": true,
+    "seconds": 60.0,
+    "f3": {
+      "minimum": 11,
+      "median": 17.0,
+      "maximum": 19,
+      "count": 20,
+      "quiet": 20,
+      "chunks": [
+        383
+      ]
+    },
+    "sample_fps": [
+      16,
+      17,
+      17,
+      16,
+      17,
+      11,
+      18,
+      17,
+      18,
+      17,
+      18,
+      17,
+      19,
+      16,
+      16,
+      16,
+      18,
+      19,
+      18,
+      18
+    ],
+    "native_window_capture_per_second": 17.0,
+    "capture_gaps_ms": {
+      "count": 1019,
+      "p50_ms": 52.052,
+      "p95_ms": 119.7,
+      "p99_ms": 145.036
+    }
+  },
+  "gameplay": {
+    "world_saved": true,
+    "same_player": true,
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "virtual_mouse_counts": [
+      32,
+      24
+    ],
+    "mouse_axes_correct": true,
+    "shutdown": {
+      "client_normal_exit": true,
+      "guest_poweroff": true,
+      "readonly_fsck": 0,
+      "qemu_exit": 0,
+      "forced": false,
+      "runner_error": null
+    }
+  },
+  "host_checks": {
+    "bridge_compile_matches_guest": true,
+    "interposition_regression": true,
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": true,
+    "launcher_patch_replay_and_optional_profile": true
+  },
+  "remaining_acceptance": [
+    "continuous HDA playback under load",
+    "normal desktop launch on the integrated branch",
+    "authenticated full client",
+    "high frame rate",
+    "Intel HD 520 physical hardware"
+  ],
+  "local_trial_cleanup": {
+    "trial_images_bytes": 4920193024,
+    "other_temporary_bytes": 99155968,
+    "released_bytes": 5019348992,
+    "trace_archive_sha256": "3013109c431274f83f75fd400232ade8342b7621a4ce6810ebf0866b7e1ed81a",
+    "raw_wave_sha256": "c572c7f4b81bc47439183a76560e8d13fac97830c623853e265798399a0c2a4b"
+  }
+}

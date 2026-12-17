@@ -1,0 +1,11 @@
+{
+  "dock.topbar.about": "Über",
+  "dock.topbar.files": "Dateien",
+  "dock.topbar.settings": "Einstellungen",
+  "dock.topbar.tasks": "Prozesse",
+  "dock.topbar.terminal": "Terminal",
+  "dock.ui.dock": "Dock",
+  "dock.ui.refresh": "Aktualisieren",
+  "dock.ui.restart": "Neu starten",
+  "dock.ui.shut_down": "Herunterfahren"
+}

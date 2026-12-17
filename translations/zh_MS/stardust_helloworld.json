@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "你好，世界！",
+  "stardust_helloworld.instructions": "点击按钮或者拖动滚动的酒吧",
+  "stardust_helloworld.click": "点击我",
+  "stardust_helloworld.clicked": "按钮已经被点击！",
+  "stardust_helloworld.scroll_value": "滚动酒吧的价值： ",
+  "stardust_helloworld.textbox": "这个短消息盒子现在支持多行输入。在这里打字，按 Enter 为一个新的行，并保持打字直到内部的滚动酒吧出现。"
+}

@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "scope": "fresh-packaged-demo",
+  "date_utc": "2026-12-05",
+  "source": {
+    "product": "ee39932ef925aca71f06f82353dd935f32be6b0a",
+    "provider": "6d725701ae8ab3182e76ecbf37fd78bdbd9646a4",
+    "gpu": "9dd4d0ba7fd7df57c9561ca32e5b5efb7d999dd7",
+    "profile_base": "f260c5ed24c309213e60915080d3832934a55461",
+    "provider_base": "4a16f090868b32b5df5af60e367f5b2c3298c1ff"
+  },
+  "guest": {
+    "minecraft": "1.20.4",
+    "java_major": 17,
+    "menu": "Demo",
+    "backend": "wayland",
+    "client_pixels": [
+      854,
+      480
+    ],
+    "frame_counts": {
+      "surface": 17,
+      "frames": 13409,
+      "gpu": 13409,
+      "cpu": 0,
+      "capture_reads": 0
+    },
+    "full_account_session_verified": false,
+    "fixed_scene_fps_sample": false
+  },
+  "host": {
+    "accel": "kvm",
+    "memory_mib": 6144,
+    "gl": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+  },
+  "image": {
+    "bytes": 2350907392,
+    "before_boot_sha256": "2d5aaf21e9a537f16dae64b7c35c1330998db431dcbf79adb144c9ac05441c6c",
+    "after_shutdown_sha256": "a2f89234802fc24496be39bfb4ab14967a3d159fd52cf81a71b4177b567ef938",
+    "root_partition_after_shutdown_sha256": "4d5817befc9f2b680a4cb4fee26187f70b46e18ed2663ec865c6bc8440682a2c",
+    "boot_binding_sha256": "0a27b073d83c7b1e8c0a4a4bc4231b4344753bd86587530282367bfb89a700cd",
+    "changed_payload_sha256": {
+      "/system/kernel.krl": "bd8ab9990be13b4617a2b3da2015b038044cda6a1d15dd2b92e8b54705f427ed"
+    },
+    "matching_profile_payloads": 20,
+    "staged_unseeded": true
+  },
+  "desktop": {
+    "first_user_persisted": true,
+    "linux_gui_autolaunch": true,
+    "entrypoint": "/apps/minecraft-demo17.desktop",
+    "apps_scroll_base": 12,
+    "fresh_game_accessibility_continue": true,
+    "fresh_demo_world": true,
+    "normal_java_exit": true,
+    "audio_device": "OSS Default",
+    "all_dimensions_saved": true,
+    "landmarks_rgb_sha256": {
+      "FIRST_ACCOUNT_FORM": "c5b68e4582dca8d9a088bebb29c955f68d356694afcfaacaf9e7f101ab3397aa",
+      "ORDINARY_LOGIN": "beb64ee66d66a85b4bebd66528d4f9730a1935cc849a84c212ddce79a1e8e585",
+      "PACKAGED_APPS_DIRECTORY": "f61a16a7fa4055c853a4a45bae1c754e4cf27e76d229d3011f45dec897789a22",
+      "FIRST_ACCESSIBILITY_CONTINUED": "52856cfdecd5ba0f61124276db7cf3aea6124cfe04062191ad431c663630ccb3",
+      "ORDINARY_TITLE": "2796d31a6c00e62247eaafca0019946cc6c97778833ef7b6ad03098abbdfac56",
+      "FRESH_WORLD_ENTERED": "67d1eaf7b67c2e9fe387a1d8203b73a868d4f2389ef8322b59de1ae57733fbab",
+      "SAVE_RETURNED_TO_TITLE": "d0b9df1a4b5bf6e0f4093fdb693dcc0e23b6f49f96bd7067228f382f7161aee6",
+      "NATIVE_SHUTDOWN": "747828ca9e819ffda61df5a04325b9fd148b1de22922ac3b34928dcecc9abf87"
+    }
+  },
+  "player": {
+    "spawn": {
+      "coords": [
+        -47.5,
+        64.0,
+        54.5
+      ],
+      "camera": [
+        0.0,
+        0.0
+      ]
+    },
+    "movement": {
+      "coords": [
+        -47.5,
+        64.0,
+        58.558
+      ],
+      "camera": [
+        0.0,
+        0.0
+      ]
+    },
+    "mouse": {
+      "positive": {
+        "counts": [
+          32,
+          24
+        ],
+        "delta_degrees": [
+          4.8,
+          3.6
+        ]
+      },
+      "negative": {
+        "counts": [
+          -32,
+          -24
+        ],
+        "delta_degrees": [
+          -4.8,
+          -3.6
+        ]
+      }
+    },
+    "before_save": {
+      "coords": [
+        -47.836,
+        64.0,
+        63.7
+      ],
+      "camera": [
+        0.0,
+        0.0
+      ]
+    },
+    "readback_position": [
+      -47.83640125847641,
+      64.0,
+      63.69999998807907
+    ],
+    "readback_orientation": [
+      0.0,
+      0.0
+    ],
+    "playerdata_sha256": "dfb5971e8ee69162e2bfe6e95e0dcd9f8bafa8283c5fe2d306976c0eee5cae0f"
+  },
+  "shutdown": {
+    "qmp": {
+      "timestamp": {
+        "seconds": 1796475142,
+        "microseconds": 870548
+      },
+      "event": "SHUTDOWN",
+      "data": {
+        "guest": true,
+        "reason": "guest-shutdown"
+      }
+    },
+    "qemu_exit": 0,
+    "readonly_e2fsck_exit": 0
+  },
+  "previous_attempts": [
+    {
+      "kernel": "original profile",
+      "result": "LWJGL jemalloc initialization failed before title",
+      "java_exit_status": 1,
+      "reclaimed_bytes": 1708978176
+    },
+    {
+      "kernel": "mapped-file fix",
+      "result": "first accessibility prompt reached, controller timed out",
+      "reclaimed_bytes": 3472576512
+    },
+    {
+      "kernel": "mapped-file fix",
+      "result": "gameplay and Java exit passed; translucent power menu not recognized",
+      "gpu_frames": 10504,
+      "mouse_delta_forward": [
+        4.800000000000011,
+        3.6
+      ],
+      "qmp_shutdown": {
+        "guest": false,
+        "reason": "host-qmp-quit"
+      },
+      "readonly_e2fsck_exit": 4,
+      "reclaimed_bytes": 3522322432
+    }
+  ],
+  "retained_log_sha256": {
+    "controller-events.jsonl": "0cf62877755f04d91590b29e5d153fbe947c966c61de5628ff99bc4ab4ab4aff",
+    "qmp.jsonl": "8393410e3c1ea940895bfb83886439888e7422bcd5a38f076ed3bf74f2f1e382",
+    "serial.log": "469e8046b7a9293ef2b82fe0ed6bfae66b7b9755f1a6ffb2d59ac6fab687dac0",
+    "desktop-client.log": "7db21bd727501d9d5510c3bc0c288be0873cd5effa63dda58c077b9f079a4848",
+    "fsck.log": "40be0989cb72b6d3d8c8eac313548bc9374ca13e53d9e28962758a1385fe2d18"
+  },
+  "reclaimed_owned_run_bytes": 3539861504,
+  "reclaimed_build_bytes": {
+    "bytes_reclaimed": 402464768,
+    "retained_kernel_sha256": "bd8ab9990be13b4617a2b3da2015b038044cda6a1d15dd2b92e8b54705f427ed",
+    "kernel_bytes_reclaimed": 14286848
+  },
+  "reclaimed_final_packaging_scratch_bytes": 342183936
+}

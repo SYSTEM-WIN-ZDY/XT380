@@ -1,0 +1,7 @@
+{
+  "ccompat_demo.title": "XJ380-Demo der C-Kompatibilitätsschicht\n",
+  "ccompat_demo.description": "Diese Anwendung ist in C geschrieben und ruft xapi_* direkt auf.",
+  "ccompat_demo.ticks": "Aktueller Tick: %llu\n",
+  "ccompat_demo.user": "Aktueller Benutzer: %s\n",
+  "ccompat_demo.exit": "Drücken Sie eine beliebige Taste zum Beenden..."
+}

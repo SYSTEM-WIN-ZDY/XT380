@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Application Linux",
+  "linux_gui.choose": "Choisir une application Linux",
+  "linux_gui.absolute_path": "Choisissez une application avec un chemin absolu.",
+  "linux_gui.access_denied": "L’accès demandé au fichier n’a pas été accordé.",
+  "linux_gui.runtime_failed": "Le répertoire d’affichage privé est indisponible.",
+  "linux_gui.peer_failed": "Le service d’affichage local appartient à un autre utilisateur.",
+  "linux_gui.display_failed": "Le service d’affichage local est indisponible.",
+  "linux_gui.environment_failed": "Impossible de préparer l’environnement de l’application.",
+  "linux_gui.exec_failed": "Impossible d’ouvrir l’application.",
+  "linux_gui.picker_failed": "Impossible d’ouvrir le sélecteur d’applications.",
+  "linux_gui.home_failed": "Impossible d’ouvrir le dossier personnel.",
+  "linux_gui.directory_failed": "Impossible d’ouvrir le répertoire de travail de l’application.",
+  "linux_gui.x11_failed": "Impossible de démarrer le service d’affichage X11.",
+  "linux_gui.desktop_invalid": "Le raccourci de l’application est invalide ou non pris en charge."
+}

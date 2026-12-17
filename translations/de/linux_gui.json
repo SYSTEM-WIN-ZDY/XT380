@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Linux-Anwendung",
+  "linux_gui.choose": "Linux-Anwendung auswählen",
+  "linux_gui.absolute_path": "Wählen Sie eine Anwendung mit einem absoluten Pfad.",
+  "linux_gui.access_denied": "Der angeforderte Dateizugriff wurde nicht gewährt.",
+  "linux_gui.runtime_failed": "Das private Anzeigeverzeichnis ist nicht verfügbar.",
+  "linux_gui.peer_failed": "Der lokale Anzeigedienst gehört einem anderen Benutzer.",
+  "linux_gui.display_failed": "Der lokale Anzeigedienst ist nicht verfügbar.",
+  "linux_gui.environment_failed": "Die Anwendungsumgebung konnte nicht vorbereitet werden.",
+  "linux_gui.exec_failed": "Die Anwendung konnte nicht geöffnet werden.",
+  "linux_gui.picker_failed": "Die Anwendungsauswahl konnte nicht geöffnet werden.",
+  "linux_gui.home_failed": "Das Benutzerverzeichnis konnte nicht geöffnet werden.",
+  "linux_gui.directory_failed": "Das Arbeitsverzeichnis der Anwendung konnte nicht geöffnet werden.",
+  "linux_gui.x11_failed": "Der X11-Anzeigedienst konnte nicht gestartet werden.",
+  "linux_gui.desktop_invalid": "Die Anwendungsverknüpfung ist ungültig oder wird nicht unterstützt."
+}

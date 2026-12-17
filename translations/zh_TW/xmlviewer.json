@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "清除",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "輸入 XML 後按 Enter 或「解析」。按一下 [+]/[-] 行可摺疊。",
+  "xmlviewer.ui.input_cleared": "已清除輸入",
+  "xmlviewer.ui.input_is_empty": "輸入為空",
+  "xmlviewer.ui.parse": "解析",
+  "xmlviewer.ui.parse_failed_code": "解析失敗，代碼=%d",
+  "xmlviewer.ui.parse_ok_lines": "解析成功，行數=%d",
+  "xmlviewer.ui.ready": "就緒",
+  "xmlviewer.ui.xml_viewer": "XML 檢視器"
+}

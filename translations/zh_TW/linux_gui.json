@@ -1,0 +1,16 @@
+{
+  "linux_gui.title": "Linux 應用程式",
+  "linux_gui.choose": "選擇 Linux 應用程式",
+  "linux_gui.absolute_path": "請選擇使用絕對路徑的應用程式。",
+  "linux_gui.access_denied": "未獲得所要求的檔案存取權限。",
+  "linux_gui.runtime_failed": "無法使用私有顯示目錄。",
+  "linux_gui.peer_failed": "本機顯示服務屬於其他使用者。",
+  "linux_gui.display_failed": "無法使用本機顯示服務。",
+  "linux_gui.environment_failed": "無法準備應用程式環境。",
+  "linux_gui.exec_failed": "無法開啟應用程式。",
+  "linux_gui.picker_failed": "無法開啟應用程式選擇視窗。",
+  "linux_gui.home_failed": "無法開啟使用者家目錄。",
+  "linux_gui.directory_failed": "無法開啟應用程式工作目錄。",
+  "linux_gui.x11_failed": "無法啟動 X11 顯示服務。",
+  "linux_gui.desktop_invalid": "應用程式捷徑無效或不受支援。"
+}

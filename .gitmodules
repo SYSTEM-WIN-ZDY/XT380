@@ -1,0 +1,15 @@
+[submodule "frameworks/StardustUI"]
+	path = frameworks/StardustUI
+	url = https://github.com/xingji-studio/StardustUI.git
+[submodule "OpenXJ380"]
+	path = OpenXJ380
+	url = https://github.com/xingji-studio/OpenXJ380
+[submodule "user/xphoton"]
+	path = user/xphoton
+	url = https://github.com/xingji-studio/xPhoton.git
+[submodule "user/browser"]
+	path = user/browser
+	url = https://github.com/xingji-studio/xMuon.git
+[submodule "kmod/gpu"]
+	path = kmod/gpu
+	url = https://github.com/xingji-studio/XJ380m-gpu

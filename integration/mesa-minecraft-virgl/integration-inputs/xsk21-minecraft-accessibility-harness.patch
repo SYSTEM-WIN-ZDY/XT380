@@ -1,0 +1,23 @@
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -477,4 +477,7 @@
+         approvals=0
+         unique_prompts=set()
++        if self.arm=='packaged':
++            from packaged_demo import accessibility_continue
++        accessibility_handled=False
+         while self.alive() and time.monotonic()<deadline:
+             serial = (self.work/'serial.log').read_text(errors='replace')
+@@ -491,4 +494,12 @@
+             if label:
+                 return frame,label,approvals
++            if self.arm=='packaged' and not accessibility_handled:
++                button=accessibility_continue(self.font,frame)
++                if button:
++                    capture=self.save('first-accessibility',frame)
++                    self.click_at(button['x']+button['width']//2,button['y']+button['height']//2)
++                    self.stage('FIRST_ACCESSIBILITY_CONTINUED',button=button,capture=capture)
++                    accessibility_handled=True
++                    continue
+             width,_,pixels,_=frame
+             green=pixels[3*(640*width+300):3*(640*width+300)+3]

@@ -1,0 +1,55 @@
+{
+  "source_branch": "XSK2.1",
+  "source_head": "adbbfd8ae059b77cb67e2a0da867264cfee0e1bb",
+  "provider_head_at_build": "a682124d6a55e1abdd1280366b91436751e194ea",
+  "build_origin": "Local isolated overlay using the shared integration inputs and the ordered patches.",
+  "ordered_patches": [
+    "joint-worktree-resolution.patch",
+    "mesa-prime-capture.patch",
+    "mesa-virgl-capture-reuse.patch",
+    "mesa-virgl-capture-view-reuse.patch"
+  ],
+  "patch_sha256": {
+    "joint-worktree-resolution.patch": "b4b1e81646ce0835b1814bcbd3d4b8f4b8f19cfd6b1e5980efe566ff6cb2eff8",
+    "mesa-prime-capture.patch": "292f785a35d7b5d875cf337fa56675e1a4411212bdfd319c1b2cc05b4816b1b3",
+    "mesa-virgl-capture-reuse.patch": "4c5101e5e842e8919cfb7f6621521134ce133423983f88920fada49f7466cbdd",
+    "mesa-virgl-capture-view-reuse.patch": "2c7b87b4326878911595811bd8632f89d17f4f825a81d78e9f53c2a8bf6dd3ec"
+  },
+  "alternate_merge_input_sha256": "f5ffbee871936f614b2497f73e5337b5d24492385c0acc0434521789a7bfc2ad",
+  "paired_build_artifacts": {
+    "reference/graphics.sys": "ef8aef89508306fa62d063f104e03d7e5b72eb618661281bcd6bed8b6b9aef93",
+    "candidate/graphics.sys": "0ee0c60d62da1bff9758bb146f724d34325ea33d087fe04a75bf44496d7e476f",
+    "shared/kernel.krl": "bfb356888619315d443beb9f419cef515c8acc6ec28d20ed82b718d4e84dd25a",
+    "shared/wayland.elf": "7d5045b5e19ea8ff6d7acd0fb6f08b99834f6a8afda1145144f831600fc142fe",
+    "shared/x11.elf": "f860ef1c0f0a5b0231437c5445e1ad1e0f5ed3f0cf2351fe548b7c7a3b688bf1",
+    "shared/linux-gui.elf": "c3266245ea117cc97073e643470acba8f4c60f33eb36e7c541e995c3bf9fc423"
+  },
+  "demo_world_files_for_both_arms": [
+    "DIM-1/data/raids.dat",
+    "DIM1/data/raids_end.dat",
+    "advancements/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json",
+    "data/raids.dat",
+    "data/random_sequences.dat",
+    "entities/r.-1.-1.mca",
+    "entities/r.-1.0.mca",
+    "entities/r.0.-1.mca",
+    "entities/r.0.0.mca",
+    "icon.png",
+    "level.dat",
+    "level.dat_old",
+    "playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat",
+    "playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat_old",
+    "poi/r.-1.-1.mca",
+    "poi/r.-1.0.mca",
+    "poi/r.0.-1.mca",
+    "poi/r.0.0.mca",
+    "region/r.-1.-1.mca",
+    "region/r.-1.0.mca",
+    "region/r.0.-1.mca",
+    "region/r.0.0.mca",
+    "stats/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json"
+  ],
+  "references_have_distinct_graphics_modules": true,
+  "pair_trial_state": "BUILT_BOTH_ARMS_NO_GUEST_STARTED",
+  "staging_state": "Excluded transient session.lock after the first staging attempt. Validated the manifest and syntax."
+}

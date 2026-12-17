@@ -1,0 +1,52 @@
+#!/usr/bin/bash
+# Run the original client in the selected display session.
+set -eu
+client_home=/usr/share/minecraft-client/1.20.4
+if [ -z "${MINECRAFT_CLIENT_BACKEND:-}" ]; then
+    # Linux GUI confirms the private Wayland service before exporting its session.
+    if [ -n "${WAYLAND_SOCKET:-}" ] || {
+        [ "${XDG_SESSION_TYPE:-}" = wayland ] &&
+        [ -n "${XDG_RUNTIME_DIR:-}" ] &&
+        [ -n "${WAYLAND_DISPLAY:-}" ];
+    }; then
+        MINECRAFT_CLIENT_BACKEND=wayland
+    else
+        MINECRAFT_CLIENT_BACKEND=x11
+    fi
+fi
+export MINECRAFT_CLIENT_BACKEND
+case "$MINECRAFT_CLIENT_BACKEND" in
+    x11)
+        if [ -z "${DISPLAY:-}" ] || [ -z "${XAUTHORITY:-}" ]; then
+            printf 'Minecraft needs the XJ380 Linux GUI X11/GLX session. Open its desktop shortcut.\n' >&2
+            exit 1
+        fi ;;
+    wayland) export EGL_PLATFORM=wayland ;;
+    *) printf 'Minecraft launcher: MINECRAFT_CLIENT_BACKEND must be x11 or wayland.\n' >&2; exit 2 ;;
+esac
+# Use the native session's home even when the Linux passwd database is absent.
+case ${HOME:-} in
+    /*) ;;
+    *) printf 'Minecraft launcher: HOME must be an absolute path.\n' >&2; exit 2 ;;
+esac
+IFS= read -r client_classpath < "$client_home/classpath.txt"
+if [ -z "$client_classpath" ]; then
+    printf 'Minecraft client classpath is missing. Reinstall the verified client profile.\n' >&2
+    exit 1
+fi
+audio_profile="$client_home/xj380-audio"
+if [ -r "$audio_profile/libxj380_oss.so" ] && [ -r "$audio_profile/alsoft.conf" ]; then
+    export LD_PRELOAD="$audio_profile/libxj380_oss.so${LD_PRELOAD:+ $LD_PRELOAD}"
+    export ALSOFT_CONF="${ALSOFT_CONF:-$audio_profile/alsoft.conf}"
+    export ALSOFT_DRIVERS="${ALSOFT_DRIVERS:-oss}"
+fi
+
+MINECRAFT_CLIENT_GC=${MINECRAFT_CLIENT_GC:-serial}
+export MINECRAFT_CLIENT_GC
+
+exec /usr/bin/java17 "-Xms${MINECRAFT_CLIENT_INITIAL_HEAP:-128m}" "-Xmx${MINECRAFT_CLIENT_MAX_HEAP:-2g}" \
+    -XX:+UseCompressedOops \
+    "-Duser.home=$HOME" \
+    -Djava.security.egd=file:/dev/urandom -Djava.net.preferIPv4Stack=true \
+    -Dminecraft.launcher.brand=XJ380 -Dminecraft.launcher.version=1 \
+    -cp "$client_classpath" "$client_home/Xj380MinecraftClient.java" "$@"

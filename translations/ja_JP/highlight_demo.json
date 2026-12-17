@@ -1,0 +1,12 @@
+{
+  "highlight_demo.message_0": "重要：このメッセージを確認してください",
+  "highlight_demo.message_1": "お知らせ：処理待ちのタスクがあります",
+  "highlight_demo.message_2": "アラート：システムの状態を確認してください",
+  "highlight_demo.message_3": "警告：直ちに対応が必要です",
+  "highlight_demo.message_4": "成功：操作が完了しました",
+  "highlight_demo.title": "ハイライト通知",
+  "highlight_demo.instructions": "A / B / C / D / E で対応する通知を送信、Q で終了します。",
+  "highlight_demo.ordinary": "一般ユーザーは A、B、E のみ使用できます。",
+  "highlight_demo.restricted": "C、D は Root / System が必要です。Admin は一般ユーザーに含まれます。",
+  "highlight_demo.status": "スタイル %c: result=%d (0=queued)"
+}

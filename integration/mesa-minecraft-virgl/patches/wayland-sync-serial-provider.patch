@@ -1,0 +1,27 @@
+--- a/user/wayland/server.cpp
++++ b/user/wayland/server.cpp
+@@ -741,9 +741,10 @@
+             if (!add(child, opcode ? Registry : Callback)) return false;
+ #ifdef XJ380_WAYLAND_SYNC_TIMING
+             if (opcode) return registry(child);
+-            note_display_sync(backend.context, child, false);
+-            if (!Event(child, 0).word(next_serial()).send(backend)) return false;
+-            note_display_sync(backend.context, child, true);
++            uint32_t reply = next_serial();
++            note_display_sync(backend.context, child, 0);
++            if (!Event(child, 0).word(reply).send(backend)) return false;
++            note_display_sync(backend.context, child, reply);
+             return deleted(child);
+ #else
+             return opcode ? registry(child) : (Event(child, 0).word(next_serial()).send(backend) && deleted(child));
+--- a/user/wayland/server.h
++++ b/user/wayland/server.h
+@@ -78,7 +78,7 @@
+ void note_frame_callback(void *context, uint32_t surface);
+ #endif
+ #ifdef XJ380_WAYLAND_SYNC_TIMING
+-void note_display_sync(void *context, uint32_t callback, bool enqueued);
++void note_display_sync(void *context, uint32_t callback, uint32_t serial);
+ #endif
+ // Bounded numeric context for the last complete request. This remains available
+ // after rejection so an adapter can identify a protocol failure before close.

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Mesa client sync callback attribution preflight; no new guest run",
+  "source": {
+    "product_reference": "a0411a17",
+    "provider_reference": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f",
+    "mesa_version": "26.2.7",
+    "private_case": "out/xsk21-minecraft.UF87lYKN"
+  },
+  "replay_patches": {
+    "patches/wayland-sync-serial-product.patch": "bde18bfad255d32ab40f7192598cd0aff668023b11254f5713e16b14bcce27e0",
+    "patches/wayland-sync-serial-provider.patch": "552d56ea0711972a2818a95b3a8e9e256daed9f2b8fdb1860497f8c5bff8cf10",
+    "patches/mesa-wayland-client-timing.patch": "6da1d92151be349313d5170bd24fa78effacdb72db176e971cd1d4fe2adbe437",
+    "integration-inputs/xsk21-minecraft-mesa-client-harness.patch": "417efdee9fd5e410f490ead9086693b024a5209b2493c577252541a9176fb2f1"
+  },
+  "payloads": {
+    "wayland-frame-timing.elf": {
+      "bytes": 1545888,
+      "sha256": "ba8f51f51ff58570c3c0062538f9d01b65dc0fa9b38455b314bef2d397d59802",
+      "serial_ledger": "XJ3WLSY2"
+    },
+    "libvirgl_submit_timeline.so": {
+      "bytes": 21416,
+      "sha256": "77a7c71fe56c6d20522fe10e1cbdad2e30a88dec5cb95b532de22255fe02a3a1",
+      "exports_mesa_callback_hook": true
+    },
+    "libEGL_mesa.so.0": {
+      "bytes": 473344,
+      "sha256": "eed386ef849ce2eeb3135edc3899e176a8b724d5c08785bb948d6bb9e387f971",
+      "mesa_callback_hook": "weak undefined, default visibility"
+    }
+  },
+  "verification": {
+    "mesa_egl_target_rebuilt": "passed",
+    "egl_dynamic_dependencies_against_frozen_xj380_runtime": "passed with no unresolved symbols",
+    "mesa_callback_analyzer_tests": "2 passed",
+    "wayland_sync_v1_asan_ubsan_fixture": "passed",
+    "wayland_sync_v2_serial_asan_ubsan_fixture": "passed",
+    "previous_server_reports_reproduced": {
+      "frame_probe_frames": 978,
+      "sync_probe_frames": 1036
+    },
+    "patches_apply_and_reverse_check": "passed"
+  },
+  "host_admission": {
+    "allowed": false,
+    "available_memory_kib": 5551444,
+    "required_memory_kib": 7340032,
+    "free_swap_kib": 8238372,
+    "running_linux_vm_count": 1,
+    "root_build_lock_present": false,
+    "qemu_started_by_this_trial": false,
+    "test_disk_created": false
+  },
+  "scratch_cleanup": {
+    "owned_replay_tree_allocated_bytes_reclaimed": 919400448,
+    "build_outputs_preserved_in_private_case": true
+  }
+}

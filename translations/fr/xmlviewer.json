@@ -1,0 +1,11 @@
+{
+  "xmlviewer.ui.clear": "Effacer",
+  "xmlviewer.ui.enter_xml_then_press_enter_or_parse_click_to_fold": "Saisissez du XML, puis appuyez sur Enter ou Analyser. Cliquez sur [+]/[-] pour replier.",
+  "xmlviewer.ui.input_cleared": "Saisie effacée",
+  "xmlviewer.ui.input_is_empty": "La saisie est vide",
+  "xmlviewer.ui.parse": "Analyser",
+  "xmlviewer.ui.parse_failed_code": "Échec de l’analyse, code=%d",
+  "xmlviewer.ui.parse_ok_lines": "Analyse réussie, lignes=%d",
+  "xmlviewer.ui.ready": "Prêt",
+  "xmlviewer.ui.xml_viewer": "Visionneuse XML"
+}

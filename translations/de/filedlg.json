@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "Verzeichnis kann nicht geöffnet werden",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "Wählen Sie einen Speicherort und geben Sie einen Dateinamen ein",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "Doppelklicken Sie auf einen Ordner, um ihn zu öffnen, oder klicken Sie auf eine Datei, um sie auszuwählen",
+  "filedlg.status.enter_a_file_name": "Geben Sie einen Dateinamen ein",
+  "filedlg.status.select_a_file": "Wählen Sie eine Datei aus",
+  "filedlg.ui.cancel": "Abbrechen",
+  "filedlg.ui.dir": "[DIR]",
+  "filedlg.ui.file_name": "Dateiname:",
+  "filedlg.ui.open": "Öffnen",
+  "filedlg.ui.save": "Speichern",
+  "filedlg.ui.save_file": "Datei speichern",
+  "filedlg.ui.select_file": "Datei auswählen",
+  "filedlg.ui.selected": "Ausgewählt:",
+  "filedlg.ui.up": "Nach oben"
+}

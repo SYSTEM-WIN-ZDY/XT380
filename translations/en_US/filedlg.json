@@ -1,0 +1,16 @@
+{
+  "filedlg.status.cannot_open_directory": "Cannot open directory",
+  "filedlg.status.choose_a_location_then_enter_a_file_name_to_save": "Choose a location, then enter a file name to save",
+  "filedlg.status.double_click_a_folder_to_enter_click_a_file_to_select": "Double-click a folder to enter, click a file to select",
+  "filedlg.status.enter_a_file_name": "Enter a file name",
+  "filedlg.status.select_a_file": "Select a file",
+  "filedlg.ui.cancel": "Cancel",
+  "filedlg.ui.dir": "[DIR]",
+  "filedlg.ui.file_name": "File name:",
+  "filedlg.ui.open": "Open",
+  "filedlg.ui.save": "Save",
+  "filedlg.ui.save_file": "Save File",
+  "filedlg.ui.select_file": "Select File",
+  "filedlg.ui.selected": "Selected:",
+  "filedlg.ui.up": "Up"
+}

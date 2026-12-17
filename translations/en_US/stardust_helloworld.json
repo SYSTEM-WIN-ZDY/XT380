@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "Hello, World!",
+  "stardust_helloworld.instructions": "Click the button or drag the scrollbar",
+  "stardust_helloworld.click": "Click Me",
+  "stardust_helloworld.clicked": "Button clicked!",
+  "stardust_helloworld.scroll_value": "Scrollbar value: ",
+  "stardust_helloworld.textbox": "This textbox now supports multiline input. Type here, press Enter for a new line, and keep typing until the internal scrollbar appears."
+}

@@ -1,0 +1,11 @@
+{
+  "dock.topbar.about": "關於",
+  "dock.topbar.files": "檔案",
+  "dock.topbar.settings": "設定",
+  "dock.topbar.tasks": "行程",
+  "dock.topbar.terminal": "終端機",
+  "dock.ui.dock": "Dock",
+  "dock.ui.refresh": "重新整理",
+  "dock.ui.restart": "重新啟動",
+  "dock.ui.shut_down": "關機"
+}

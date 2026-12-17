@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/xj380-mesa-minecraft-view-o9dzpz39/stage_pair.py", line 248, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/xj380-mesa-minecraft-view-o9dzpz39/stage_pair.py", line 243, in main
+    prepare_common()
+    ~~~~~~~~~~~~~~^^
+  File "/tmp/xj380-mesa-minecraft-view-o9dzpz39/stage_pair.py", line 197, in prepare_common
+    assert len(world)==23,len(world)
+           ^^^^^^^^^^^^^^
+AssertionError: 24

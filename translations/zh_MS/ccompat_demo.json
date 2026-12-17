@@ -1,0 +1,7 @@
+{
+  "ccompat_demo.title": "XJ380 C 兼容的层的示威\n",
+  "ccompat_demo.description": "这个应用消耗 C 被书写，并且直接呼叫 xapi_*。",
+  "ccompat_demo.ticks": "当前的 tick：%llu\n",
+  "ccompat_demo.user": "当前的使用者：%s\n",
+  "ccompat_demo.exit": "按任何钥匙退出..."
+}

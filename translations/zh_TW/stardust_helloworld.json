@@ -1,0 +1,8 @@
+{
+  "stardust_helloworld.title": "你好，世界！",
+  "stardust_helloworld.instructions": "按一下按鈕或拖曳捲軸",
+  "stardust_helloworld.click": "按我",
+  "stardust_helloworld.clicked": "已按下按鈕！",
+  "stardust_helloworld.scroll_value": "捲軸值: ",
+  "stardust_helloworld.textbox": "此文字方塊現在支援多行輸入。在此輸入文字，按 Enter 換行，繼續輸入直到內部捲軸出現。"
+}

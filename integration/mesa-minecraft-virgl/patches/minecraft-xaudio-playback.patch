@@ -1,0 +1,16 @@
+--- a/resources/minecraft-client17/minecraft-client17
++++ b/resources/minecraft-client17/minecraft-client17
+@@ -22,6 +22,13 @@
+     printf 'Minecraft client classpath is missing. Reinstall the verified client profile.\n' >&2
+     exit 1
+ fi
++audio_profile="$client_home/xj380-audio"
++if [ -r "$audio_profile/libxj380_oss.so" ] && [ -r "$audio_profile/alsoft.conf" ]; then
++    export LD_PRELOAD="$audio_profile/libxj380_oss.so${LD_PRELOAD:+ $LD_PRELOAD}"
++    export ALSOFT_CONF="${ALSOFT_CONF:-$audio_profile/alsoft.conf}"
++    export ALSOFT_DRIVERS="${ALSOFT_DRIVERS:-oss}"
++fi
++
+ exec /usr/bin/java17 "-Xms${MINECRAFT_CLIENT_INITIAL_HEAP:-128m}" "-Xmx${MINECRAFT_CLIENT_MAX_HEAP:-2g}" \
+     "-Duser.home=$HOME" \
+     -Djava.security.egd=file:/dev/urandom -Djava.net.preferIPv4Stack=true \

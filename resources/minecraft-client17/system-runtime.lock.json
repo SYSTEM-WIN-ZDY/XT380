@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "profile": "minecraft-client-system-runtime",
+  "architecture": "x86_64",
+  "source_library": {
+    "commit": "ee32ac5f6494047b9ece26e7a5920650cdf46655",
+    "url": "https://codeload.github.com/illiliti/libudev-zero/tar.gz/ee32ac5f6494047b9ece26e7a5920650cdf46655",
+    "archive": "libudev-zero-ee32ac5f6494047b9ece26e7a5920650cdf46655.tar.gz",
+    "sha256": "7f24f33a6ca5c817fd66ec21a0017ca6b09b569932c6db834acc233b50bce1b4",
+    "name": "libudev-zero",
+    "license": "ISC",
+    "version": "1.0.3",
+    "binary_sha256": "d53b674bf03f3d3cfe303d8f40d34c9b0bccbff6b2221cc7bb9c5e774117a83b",
+    "source_files": [
+      {
+        "path": "udev.c",
+        "sha256": "832e92c108971d0a5710990f534ad48c80407f54558b1d372204378ac6518c31",
+        "license": "ISC"
+      },
+      {
+        "path": "udev.h",
+        "sha256": "0e35d3e3a0d852d046104d592b39fe4a400ad7b43ec83f5e6876ab505bba3bd6",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_device.c",
+        "sha256": "1fb18442de21e2040b54264e4685504e3e472409620d9d9e179caeca40ee3396",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_enumerate.c",
+        "sha256": "6c6c240a2e658c3c89c6f3fdffcb94dc1adc6efa50c62f2b2d1f0883a2e6f2db",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_list.c",
+        "sha256": "205144d22010d76425c7c6ea90224fb1b8d317afcb9af413d9d75b41f4544ff9",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_list.h",
+        "sha256": "b987a927d8842be19b43ca67a509b20c3473522107ac65efdb6d97d78732f8bc",
+        "license": "ISC"
+      },
+      {
+        "path": "udev_monitor.c",
+        "sha256": "2fa1f3aabf83509ab6f7f3c4d567859fd032d8e3fbab4a4dde6bc824bdb29dc1",
+        "license": "ISC"
+      }
+    ],
+    "build": {
+      "compiler": "clang",
+      "cflags": "-O2 -fno-ident",
+      "ldflags": "-Wl,--version-script=xj380-abi.map -Wl,--build-id=none",
+      "version_script": "LIBUDEV_183 { global: udev_*; local: *; };\n"
+    }
+  },
+  "library": {
+    "soname": "libudev.so.1",
+    "needed": [
+      "libc.so.6"
+    ],
+    "version_definition": "LIBUDEV_183"
+  },
+  "license_sha256": "9169cc15bda9e4597784ea29530d6754af6fb00adce5907bf0a794c575591d3f",
+  "scope": "Unchanged ISC Linux user-space DSO, dynamically replaceable; no kernel, module or XAPI linkage.",
+  "build_review": {
+    "previous_profile_binary_sha256": "2b2553f14ec0534881a3d0cd3ace0bd354f808f336fc3be165080e978718361b",
+    "source_and_recipe_match_existing_review": true,
+    "reason_for_distinct_pin": "Current host tools produce a different stable artifact. Two independent builds matched; all declared API exports, SONAME, LIBUDEV_183 and the sole libc dependency were verified. The existing VS Code profile is not changed.",
+    "compiler": "Ubuntu clang 18.1.8 (20ubuntu8)",
+    "linker": "GNU ld 2.46",
+    "host_libc": "Ubuntu GLIBC 2.43-2ubuntu2.7"
+  }
+}

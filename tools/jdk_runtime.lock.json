@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "vendor": "Eclipse Temurin",
+  "version": "17.0.21+9",
+  "home": "usr/lib/jvm/jdk-17",
+  "archive": "OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz",
+  "sha256": "8b9b611d917e3dfd8419d3566b5949226f69b052fed7e109c1368add1dfe8711",
+  "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz",
+  "source": "https://github.com/adoptium/jdk17u/tree/jdk-17.0.21%2B9",
+  "license": "GPL-2.0-only WITH Classpath-exception-2.0; see the included legal directory for per-component notices"
+}

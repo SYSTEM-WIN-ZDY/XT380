@@ -1,0 +1,11 @@
+{
+  "busyterm.error.busyterm_failed_to_start_shell_at_st_8ac65534": "busyterm : échec du démarrage du shell à l’étape ",
+  "busyterm.error.busyterm_libvterm_initialization_fai_3afd6e3a": "busyterm : échec de l’initialisation de libvterm",
+  "busyterm.error.error_9ded5bc5": " error=",
+  "busyterm.status.shell_exited_8842f8b1": "\n[Shell terminé]\n",
+  "busyterm.window.terminal_1f8e3739": "Terminal",
+  "busyterm.error.shell_environment": "busyterm : impossible d’allouer l’environnement du shell\n",
+  "busyterm.error.exec_bash": "busyterm : échec de exec /usr/bin/bash, errno=",
+  "busyterm.error.exec_busybox": "; échec de exec /apps/busybox/busybox sh, errno=",
+  "busyterm.status.rescue_shell": "\n[Échec du démarrage de Bash ; utilisation du shell de secours BusyBox]\n"
+}

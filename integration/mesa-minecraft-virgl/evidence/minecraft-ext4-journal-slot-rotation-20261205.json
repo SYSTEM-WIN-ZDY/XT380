@@ -1,0 +1,587 @@
+{
+  "scope": "Matched ordinary-desktop Minecraft Demo, native Wayland, KVM/VirGL on WSLg",
+  "minecraft": "1.20.4",
+  "java": 17,
+  "window": [
+    854,
+    480
+  ],
+  "render_distance": 12,
+  "baseline_provider_change": "282b840",
+  "patch_sha256": {
+    "openxj380-ext4-journal-slot-rotation.patch": "4171afcdebf0e036b18fa4d57b1f44f06d3e87e0c54e3a60989d2c267008ceeb",
+    "ext4-journal-slot-rotation-tests.patch": "d0e23e4809263e75c6cb8132f425d8216b9b0e5225453fa31b8f5cf07bb1ec95"
+  },
+  "host_journal_tests": {
+    "native_journal_tests": 17,
+    "native_ext4_write_tests": 6,
+    "asan_ubsan": true,
+    "one_slot_crash_states": 2556,
+    "rotating_slot_crash_states": 2520,
+    "reordered_publication_states": 72,
+    "second_slot_e2fsck_and_native_replay": {
+      "block_sizes": [
+        1024,
+        2048,
+        4096
+      ],
+      "checksum_versions": [
+        0,
+        2,
+        3
+      ]
+    },
+    "barriers_per_commit": {
+      "one_slot": 5,
+      "two_slots": 3
+    },
+    "source_inventory_and_kernel_link": true,
+    "kernel_global_symbol_sets_match": true
+  },
+  "paired_inputs": {
+    "inputs": {
+      "/mnt/c/xj380/xj380/out/gpu-merge-coordination-20261204/runtime-test/demo-world.tar.zst": "b636d5f8988df3d1f5aa6d583908a2449c3370efa75f6394539710668897981f",
+      "/mnt/c/xj380/xj380/out/minecraft/client-guest-20261124/saved-world14/options.txt": "fbd29e11ee1e15a5644d75f88aa7c39c02d9ddddc59ef0a34f324a652c67ff57",
+      "/mnt/d/xj380-x11-game-audio-20261128-8Uuvi0a/system.img": "cda0e954ee912a158c12fea23a01a4280756174a34db1c59d6dd5e567241b270"
+    },
+    "world": {
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/DIM-1/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/DIM1/data/raids_end.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/advancements/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "d4340e79d0da1e774ba90776a852505c96615900f8c1cdb7cba55f14fa8187c2",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/data/random_sequences.dat": "d8e2e8740752b0878f631382ef20f787e59c110eeeb837402989df40886af0c7",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/icon.png": "d46594d5a2a4360387ee965a9d202265ca5af39f7d90689591e137e8c46193c0",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/level.dat": "64c89c60cb37f1bb4b613c4adb032d39ebace0cbe0d3312c221cf46ab52b3ecd",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/level.dat_old": "634d54cdc3464076ff2346613940f902cdc2591d667fe8c3f58e717314ac9efb",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat": "996988f129c8640a2294a3612e8f0a86a22e410d58707d1e2c57a62387da1a17",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat_old": "bf6b196b00274b79c1439e2ee7d01bfd04bb5fbe6e55399bab2004671ee52f24",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/poi/r.-1.-1.mca": "4ee6b2575a96745f36a6025045e7b5a1bfce523a445f0aa2de1968f47afcabf7",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/poi/r.-1.0.mca": "e2a2ca6c0e73a4189949763299afa890a5b97cb79f3a65ab1c6728a6aa89b52d",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/poi/r.0.-1.mca": "4a0768cb00795a2a559fdc01347703bc9ae3cd2780c48cfdaa8034749c12a75b",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/poi/r.0.0.mca": "7632f35cfbe5c974a4eed57bad45480d1088ed5806dd30963c55f7934f1615be",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/region/r.-1.-1.mca": "4079a88b2dff9366459f2d92c1b3fbd0139e911f3731ff38152bddf7c7097101",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/region/r.-1.0.mca": "5f59f69580cca3933d0d847308ce1839f7cf496107231aa9552cb92eeb12f7b4",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/region/r.0.-1.mca": "b1b90f0f37ef2a0ba85e920407bc202c80863b4e7cf477c26b7300988434b406",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/region/r.0.0.mca": "3a4a14d1a0cfc41795f711d3429f6da321d259545c6c97d6519d86d6cb582a28",
+      "/users/guiapp/.local/share/minecraft/1.20.4/saves/Demo_World/stats/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "78505d9af40b6af25275fa61a8bc66ff93505f81d08d63550fc74573beb404d9"
+    }
+  },
+  "prepared_guest_identities": 90,
+  "changed_guest_file": "system/kernel.krl",
+  "common_payloads": {
+    "apps/system/linux-gui/linux-gui.elf": "4d327d2f4c7ce95bf73f576faf7d6cece3de6e9787478197875b84d1d677252b",
+    "apps/system/x11/x11.elf": "5e4465bbbe7043ec0d34ae1ff826e383a1972fe4a62a5ceb42a309b7c5adb3dd",
+    "apps/system/wayland/wayland.elf": "fd3ad562828284b7e111c2711ec361da556d4ffdafd28f8c4457e6d8a7e4f7f4",
+    "system/mod/graphics.sys": "2d54cc8622f868afc3d323c7fceb44249b7c2f2e1ada57481fb30246afb6812d",
+    "usr/bin/minecraft-client17": "cb2562ed9c73aaea8f3b51927d63ba8590fd656cf8a7a20aaa54222512f37c1a",
+    "users/guiapp/desktop/Minecraft.desktop": "4fce3327ab6fd6f066c2a5e90ac926b445ca1e481d0ecca6eed6e24bbcf52422",
+    "usr/share/minecraft-client/1.20.4/client.jar": "9221ab461a491bf9661cd8e773a5e662aaa43d600fa7970b8c12bbfb0431b838",
+    "EFI/BOOT/BOOTX64.EFI": "4e392df38d9af51a3d7ec5f7945dbab2a03308a93861b0a7597c492f9fbfd3b7"
+  },
+  "ata_scope": "The sole guest system disk. Both disks were staged before either guest ran.",
+  "baseline": {
+    "backend": "wayland",
+    "normal_launch": true,
+    "normal_client_exit": true,
+    "normal_guest_shutdown": true,
+    "readonly_fsck": 0,
+    "shortcut_launch": "/users/guiapp/desktop/Minecraft.desktop",
+    "permission_approvals": 1,
+    "host": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "gpu_window_frames": [
+      {
+        "surface": 17,
+        "frames": 8988,
+        "gpu": 8988,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+    "display": "Display: 854x480 (Mesa)",
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "virtual_mouse_counts": [
+      32,
+      24
+    ],
+    "same_player": true,
+    "audio_device": "OSS Default",
+    "hda_dma_losses": 0,
+    "measurement": {
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 14,
+        "median": 16.0,
+        "maximum": 18,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "sample_fps": [
+        18,
+        16,
+        15,
+        17,
+        17,
+        16,
+        17,
+        15,
+        15,
+        16,
+        14,
+        16,
+        17,
+        17,
+        15,
+        17,
+        17,
+        16,
+        18,
+        16
+      ],
+      "captures_per_second": 15.867,
+      "capture_gaps_ms": {
+        "count": 951,
+        "p50_ms": 60.69,
+        "p95_ms": 121.914,
+        "p99_ms": 135.474
+      }
+    },
+    "scope_captures": {
+      "ORDINARY_LOGIN": {
+        "file": "ordinary-desktop.png",
+        "window": 6291463,
+        "pixels_sha256": "c397e57f27012316aaf545db9f95b963153c40cc849abbab3b6f93e075e4c182"
+      },
+      "ORDINARY_TITLE": {
+        "file": "native-title.png",
+        "window": 6291463,
+        "pixels_sha256": "4d632479105f7ab9afbbd39f024b139398f7a051b92108169bb6b79c7dbabb49"
+      },
+      "SETTLED": {
+        "file": "stabilized-world.png",
+        "window": 6291463,
+        "pixels_sha256": "0a0b0e3eec6709fb9c50169d05ce7b821530aced470c35f6f6e3505c4037688d"
+      },
+      "NATIVE_SHUTDOWN": {
+        "file": "native-shutdown-menu.png",
+        "window": 6291463,
+        "pixels_sha256": "9428fd4aa14b6b4d5e47becfadad22525e895d1a96e0740eeee6283c96d0dfeb"
+      }
+    },
+    "prepared_image_sha256": "ba24b5d1286c277fff1d7eab440265a59102ede45ec2f80e958a7f97aad9c9d4",
+    "stopped_image_sha256": "6246789dda6ca9672291329b19655b93bfa1d55ebbfa11d7d0f6bdda6b7075fa",
+    "stopped_root_sha256": "c1ea20e09314ca0ce889fe22829da05be67ccfd70173e43d429b374788e045ee",
+    "guest_log_sha256": "a39313075ddc556097661a13edcd0788fef40574c0652af4ceccfea39d85f6cc",
+    "submit_fences_ms": {
+      "count": 1904,
+      "p50_ms": 10.451,
+      "p95_ms": 37.245,
+      "p99_ms": 38.698
+    },
+    "stopped_root_payloads_verified": 88,
+    "ata_phase_counts": {
+      "steady_scene": {
+        "elapsed_seconds": 60.0,
+        "system_disk_commands": 6945,
+        "reads": 394,
+        "writes": 4259,
+        "ata_flush_commands": 2292,
+        "first_to_last_flush_seconds": 59.88,
+        "command_counts": {
+          "0x25": 394,
+          "0x35": 4259,
+          "0xea": 2292
+        }
+      },
+      "save_until_title": {
+        "elapsed_seconds": 89.755,
+        "system_disk_commands": 48530,
+        "reads": 2701,
+        "writes": 26852,
+        "ata_flush_commands": 18977,
+        "first_to_last_flush_seconds": 88.478,
+        "command_counts": {
+          "0x25": 2701,
+          "0x35": 26852,
+          "0xea": 18977
+        }
+      }
+    },
+    "audio_recording": {
+      "passed": true,
+      "capture_sha256": "dea2ab47da7bb2011d56aa69c69f535ecfbd084774213024a458ba4e4d4e3c1d",
+      "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 18159327,
+      "peak": 8350,
+      "minimum_left_correlation": 0.97,
+      "minimum_right_correlation": 0.7,
+      "matches": [
+        {
+          "start_frame": 396848,
+          "start_seconds": 8.267666666666667,
+          "left_correlation": 0.9955490078299644,
+          "right_correlation": 0.7535757787580839,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 5144112,
+          "start_seconds": 107.169,
+          "left_correlation": 0.995548299605501,
+          "right_correlation": 0.7535817782780504,
+          "right_match_offset_frames": -3
+        }
+      ]
+    },
+    "temporary_data_cleanup": {
+      "released_bytes": 4258615296,
+      "images_bytes": 4118331392,
+      "raw_wav_sha256": "dea2ab47da7bb2011d56aa69c69f535ecfbd084774213024a458ba4e4d4e3c1d",
+      "compressed_trace_sha256": "a32fe01d2f4cd52fe1a93429cf299598af7300102bf4ba9ab4db5f06e6922d9a"
+    },
+    "kernel": {
+      "sha256": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+      "boot_binding": {
+        "crc32c": "0xcd259505",
+        "size": 26154456,
+        "binding_sha256": "b2d101bf4be04622a5abe44614146a1ab2001deb7a5bfdec7fea4184e8e85576"
+      }
+    },
+    "qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "host_admission": {
+      "initial": {
+        "host_ns": 1796428412831008119,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 10530392,
+        "free_swap_kib": 7933040
+      },
+      "before_qemu_spawn": {
+        "host_ns": 1796428414341701953,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 10483536,
+        "free_swap_kib": 7933044
+      }
+    },
+    "host_phases_ns": {
+      "ATTACHED": 1796428415238061730,
+      "ORDINARY_TITLE": 1796428516306085487,
+      "SETTLED": 1796428717407542114,
+      "SAVING": 1796428793472173171,
+      "SAVE_RETURNED_TO_TITLE": 1796428883227060046,
+      "NATIVE_SHUTDOWN": 1796428908229656005
+    }
+  },
+  "two_slots": {
+    "backend": "wayland",
+    "normal_launch": true,
+    "normal_client_exit": true,
+    "normal_guest_shutdown": true,
+    "readonly_fsck": 0,
+    "shortcut_launch": "/users/guiapp/desktop/Minecraft.desktop",
+    "permission_approvals": 1,
+    "host": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "gpu_window_frames": [
+      {
+        "surface": 17,
+        "frames": 7740,
+        "gpu": 7740,
+        "cpu": 0,
+        "capture_reads": 0
+      }
+    ],
+    "renderer": "virgl (D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU))",
+    "display": "Display: 854x480 (Mesa)",
+    "position_before": [
+      -41.00682014655754,
+      67.0,
+      71.30000001192093
+    ],
+    "position_saved": [
+      -41.00682014655754,
+      68.0,
+      83.69999998807907
+    ],
+    "orientation_saved": [
+      4.8000006675720215,
+      3.6000003814697266
+    ],
+    "virtual_mouse_counts": [
+      32,
+      24
+    ],
+    "same_player": true,
+    "audio_device": "OSS Default",
+    "hda_dma_losses": 5,
+    "measurement": {
+      "seconds": 60.0,
+      "f3": {
+        "minimum": 6,
+        "median": 16.0,
+        "maximum": 19,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "sample_fps": [
+        15,
+        16,
+        15,
+        13,
+        6,
+        13,
+        16,
+        15,
+        14,
+        17,
+        16,
+        16,
+        16,
+        16,
+        17,
+        19,
+        16,
+        16,
+        17,
+        17
+      ],
+      "captures_per_second": 15.467,
+      "capture_gaps_ms": {
+        "count": 927,
+        "p50_ms": 60.349,
+        "p95_ms": 124.922,
+        "p99_ms": 168.57
+      }
+    },
+    "scope_captures": {
+      "ORDINARY_LOGIN": {
+        "file": "ordinary-desktop.png",
+        "window": 6291463,
+        "pixels_sha256": "7b5c491e9c130708fd9e4af8520eaf6b1965c3ff232eab00c9dac7968b47d080"
+      },
+      "ORDINARY_TITLE": {
+        "file": "native-title.png",
+        "window": 6291463,
+        "pixels_sha256": "4da85d4a38d4097791288f954846afa174f11ce72c7b359f02e29a9fec46740b"
+      },
+      "SETTLED": {
+        "file": "stabilized-world.png",
+        "window": 6291463,
+        "pixels_sha256": "166489ce18a8479ab556d17bac1a00cc7e3edc3edfaf4a17bce7e93f3c612697"
+      },
+      "NATIVE_SHUTDOWN": {
+        "file": "native-shutdown-menu.png",
+        "window": 6291463,
+        "pixels_sha256": "0ec06709da091e27469cc25a4340839d1e3bbfb1844a4c42ee1dc0c75a3c34a7"
+      }
+    },
+    "prepared_image_sha256": "a167d0af43d4f063a33a8c2a9817c7e5dc5d4f66d15044823342180cf03e800a",
+    "stopped_image_sha256": "438c84b74b3ef9b6c2fe98ab4692a3c8c60ff8d372211682a7fc87b3843afc29",
+    "stopped_root_sha256": "37a86d83bfe8113ee0665dc2185d2160e409c9e8f4f5b8f62506cfa9cd29f845",
+    "guest_log_sha256": "fac5bc16e6f6ff08f14a8426d4fc100b067ae7ee0611dc473ea4659f08178a0e",
+    "submit_fences_ms": {
+      "count": 1857,
+      "p50_ms": 9.49,
+      "p95_ms": 37.83,
+      "p99_ms": 39.599
+    },
+    "stopped_root_payloads_verified": 88,
+    "ata_phase_counts": {
+      "steady_scene": {
+        "elapsed_seconds": 60.0,
+        "system_disk_commands": 5590,
+        "reads": 382,
+        "writes": 4059,
+        "ata_flush_commands": 1149,
+        "first_to_last_flush_seconds": 57.945,
+        "command_counts": {
+          "0x25": 382,
+          "0x35": 4059,
+          "0xea": 1149
+        }
+      },
+      "save_until_title": {
+        "elapsed_seconds": 69.656,
+        "system_disk_commands": 44580,
+        "reads": 2640,
+        "writes": 30567,
+        "ata_flush_commands": 11373,
+        "first_to_last_flush_seconds": 68.229,
+        "command_counts": {
+          "0x25": 2640,
+          "0x35": 30567,
+          "0xea": 11373
+        }
+      }
+    },
+    "audio_recording": {
+      "passed": true,
+      "capture_sha256": "ae7bcb9535ca3fa4ef562a7036f5af1ffe5a46e911cc5793ba04cdfa02c4455a",
+      "asset_sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 14580695,
+      "peak": 8350,
+      "minimum_left_correlation": 0.97,
+      "minimum_right_correlation": 0.7,
+      "matches": [
+        {
+          "start_frame": 477744,
+          "start_seconds": 9.953,
+          "left_correlation": 0.9955494974180016,
+          "right_correlation": 0.7535784394946854,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 2992048,
+          "start_seconds": 62.33433333333333,
+          "left_correlation": 0.9955479464328513,
+          "right_correlation": 0.7535828067194654,
+          "right_match_offset_frames": -3
+        },
+        {
+          "start_frame": 10765168,
+          "start_seconds": 224.27433333333335,
+          "left_correlation": 0.9781711329216461,
+          "right_correlation": 0.7434342516675639,
+          "right_match_offset_frames": -3
+        }
+      ]
+    },
+    "temporary_data_cleanup": {
+      "released_bytes": 4241440768,
+      "images_bytes": 4118335488,
+      "raw_wav_sha256": "ae7bcb9535ca3fa4ef562a7036f5af1ffe5a46e911cc5793ba04cdfa02c4455a",
+      "compressed_trace_sha256": "b05cfcacc448d406331fa239752fca13038866d23fd5190f8857b456d0fd0ff2"
+    },
+    "kernel": {
+      "sha256": "aa94ec87ab9b6fc706626257482e939d4b8a2ad33a348aea24eaf4c0100cc3ca",
+      "boot_binding": {
+        "crc32c": "0xca01c364",
+        "size": 26155144,
+        "binding_sha256": "079404a3ebaebcd6409eb107dd6435e57b554eea5d77e856ed4578a6b403f0f2"
+      }
+    },
+    "qemu_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+    "host_admission": {
+      "initial": {
+        "host_ns": 1796428946507384169,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 10632316,
+        "free_swap_kib": 7910284
+      },
+      "before_qemu_spawn": {
+        "host_ns": 1796428947370504546,
+        "linux_vms": [],
+        "windows_vms": [],
+        "active_peer_test_jobs": [],
+        "build_or_archive_jobs": [],
+        "root_lock_present": false,
+        "available_memory_kib": 10589648,
+        "free_swap_kib": 7910284
+      }
+    },
+    "host_phases_ns": {
+      "ATTACHED": 1796428948208553882,
+      "ORDINARY_TITLE": 1796429052637778569,
+      "SETTLED": 1796429251374184609,
+      "SAVING": 1796429327510507900,
+      "SAVE_RETURNED_TO_TITLE": 1796429397166831513,
+      "NATIVE_SHUTDOWN": 1796429416905028324
+    }
+  },
+  "xsk21_patch_replay_build": {
+    "source_head": "e29db13ffa42eff7d48cbbddb4c08956ea1a8530",
+    "provider_head": "a682124d6a55e1abdd1280366b91436751e194ea",
+    "submodules": {
+      "user/browser": "4d99aba6a4a29f6d3423d7ef9d11f1c624276dad",
+      "user/xphoton": "13b9e3cfe359afe7baa6eff9fc5c1152b69d309a",
+      "frameworks/StardustUI": "5f43e0a499a862e572c7cf9f5b9f31ddb67fb24e"
+    },
+    "patches_replayed": true,
+    "all_build_succeeded": true,
+    "vdisk_build_succeeded": true,
+    "native_image": {
+      "image_sha256": "9fe1b8b960a998992d20ebca5a21ac9bb1296cb63ec53b67f81462f7f5b1ab21",
+      "kernel_sha256": "443b953aa6c6856bdf2f66b8b96a79f015a008d2d0776fa4560f72fec8bca8be",
+      "root_bytes": 536870912,
+      "verified_payloads": [
+        "/apps/system/login/login.elf",
+        "/apps/system/desktop/desktop.elf",
+        "/apps/system/wayland/wayland.elf",
+        "/apps/system/x11/x11.elf",
+        "/system/kernel.krl",
+        "/system/mod/graphics.sys",
+        "/config/README.md"
+      ],
+      "e2fsck_exit": 0
+    },
+    "login_boot_smoke": {
+      "bus": "ahci",
+      "root_mount": true,
+      "user_entry": "Creating User Process. Process Name: login",
+      "test_hooks": false,
+      "stopped_via_host_quit": true,
+      "clean_shutdown_claim": false,
+      "serial_sha256": "baa60d8f7a4dc88827680ddecf690ad69916d7f2bbd57d64f80abc1c7decc807",
+      "verified_logs": [
+        "Bound root descriptor and ESP kernel verified.",
+        "[XJ380 System Kernel][INFO] Mount bound ext4 root OK",
+        "Creating User Process. Process Name: login"
+      ]
+    }
+  },
+  "replay_build_cleanup": {
+    "released_bytes": 2084397056,
+    "removed": "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-ext4-journal-rotation.B2gPhy4D/build"
+  },
+  "released_bytes": 10584453120
+}

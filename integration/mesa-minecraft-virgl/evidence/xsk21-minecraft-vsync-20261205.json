@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-05",
+  "scope": "One untraced matched pair on the pinned native Wayland VirGL Demo fixture",
+  "source": {
+    "product": "a0411a17b8377dbb664db3725750dcf388655176",
+    "provider": "cab714dbba7a4bb291bff4a3e102cfcab92c6d2f"
+  },
+  "guest": {
+    "minecraft": "1.20.4",
+    "java_major": 17,
+    "mode": "Demo",
+    "window_pixels": [
+      854,
+      480
+    ],
+    "render_distance": 12,
+    "visible_chunks": 383,
+    "position": [
+      -41.007,
+      67.0,
+      71.3
+    ],
+    "yaw_pitch": [
+      0.0,
+      0.0
+    ],
+    "fps_limit": 120,
+    "traced": false,
+    "kernel_sha256": "d5c0dbdc481e9cd294da0ccb5da4409e88db9af2335623d055ff3147f27550bd",
+    "graphics_module_sha256": "efd03291dd8d07c4abfd7138994b5ea6fb6d5c05066d0559cd6dd930c4d197ab",
+    "source_inputs_sha256": "e56611a7acdadfbb6bba1f8ca8db513f0dc6cc4ce09a49e4314a82b1fa8dd170"
+  },
+  "host": {
+    "qemu": "10.2.1",
+    "accel": "kvm",
+    "vcpus": 4,
+    "memory_mib": 6144,
+    "gl": {
+      "vendor": "Microsoft Corporation",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+      "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+      "hardware_renderer": true,
+      "context_backend": "SDL2/x11 OpenGL core",
+      "sdl_video_driver": "x11",
+      "requested_sdl_gl_api": "glx",
+      "requested_adapter": "NVIDIA"
+    },
+    "virgl_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1"
+  },
+  "compare": {
+    "matching_guest_inputs": 93,
+    "changed_guest_input": "/users/guiapp/.local/share/minecraft/1.20.4/options.txt",
+    "eligible": true,
+    "run_order": [
+      "off",
+      "on"
+    ],
+    "vsync_on": {
+      "guest_vsync": true,
+      "options_sha256": "1f240dc34db9cd371a3dd247c9120b9f6adcc487b536dc30172f260894f95cdb",
+      "eligible": true,
+      "reasons": [],
+      "fps_samples": [
+        14,
+        15,
+        11,
+        14,
+        16,
+        12,
+        15,
+        16,
+        9,
+        18,
+        13,
+        13,
+        14,
+        10,
+        13,
+        11,
+        12,
+        15,
+        12,
+        15
+      ],
+      "fps": {
+        "median": 13.5,
+        "min": 9,
+        "max": 18
+      },
+      "seconds": 60.0000929809994,
+      "host_checks": 4,
+      "before_spawn_ns": 1796477554892988136,
+      "guest_shutdown_ns": 1796478192387312000
+    },
+    "vsync_off": {
+      "guest_vsync": false,
+      "options_sha256": "308a777002c344493395a5b322bf7f1b729ccfcafcbbe1638008ae258f9da9c5",
+      "eligible": true,
+      "reasons": [],
+      "fps_samples": [
+        17,
+        17,
+        19,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        20,
+        14,
+        19,
+        19,
+        19,
+        20,
+        16,
+        19,
+        19,
+        18,
+        19
+      ],
+      "fps": {
+        "median": 19.0,
+        "min": 14,
+        "max": 20
+      },
+      "seconds": 60.000259351998466,
+      "host_checks": 4,
+      "before_spawn_ns": 1796476638002185321,
+      "guest_shutdown_ns": 1796477404236555000
+    },
+    "median_fps_change": 5.5
+  },
+  "arms": {
+    "on": {
+      "measurement_window_ns": [
+        1796477950908816937,
+        1796478010908816937
+      ],
+      "warmup_seconds": 92.252,
+      "host_contention_checks": [
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        }
+      ],
+      "native_window_frames": {
+        "surface": 17,
+        "frames": 10987,
+        "gpu": 10987,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "normal_client_exit": true,
+      "mouse_positive_degrees": [
+        4.8,
+        3.6
+      ],
+      "mouse_negative_degrees": [
+        -4.8,
+        -3.6
+      ],
+      "saved_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "qmp_shutdown": {
+        "timestamp": {
+          "seconds": 1796478192,
+          "microseconds": 387312
+        },
+        "event": "SHUTDOWN",
+        "data": {
+          "guest": true,
+          "reason": "guest-shutdown"
+        }
+      },
+      "qemu_exit": 0,
+      "readonly_ext4_fsck_exit": 0,
+      "allocated_bytes_reclaimed": 4203315200,
+      "record_sha256": {
+        "measurement.json": "625ff9e78ddda9fea1b2620a5b5205f98e44e36b1ccceb72f486f3219b657cf9",
+        "identity.json": "3a704077706524f4856aed725b7f788ebcbad733d0812000a41b9e3106efe209",
+        "result.json": "e740575c9b319360075f8dc2272b97671b137349e51adb89faeedf19b21469b8",
+        "serial.log": "3215477aba90cad6b5410b9f4783f4a2f76fbd2ddbf49f7fe824006a94ec093e",
+        "desktop-game-options.txt": "1f240dc34db9cd371a3dd247c9120b9f6adcc487b536dc30172f260894f95cdb",
+        "reply-polling-audit.json": "eed62a9eb8f2edc657020f5baaa5c573ecf064a1821e59499ebbabed7cd07eed"
+      }
+    },
+    "off": {
+      "measurement_window_ns": [
+        1796477186593114703,
+        1796477246593114703
+      ],
+      "warmup_seconds": 17.206,
+      "host_contention_checks": [
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 0,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        }
+      ],
+      "native_window_frames": {
+        "surface": 17,
+        "frames": 12808,
+        "gpu": 12808,
+        "cpu": 0,
+        "capture_reads": 0
+      },
+      "normal_client_exit": true,
+      "mouse_positive_degrees": [
+        4.8,
+        3.6
+      ],
+      "mouse_negative_degrees": [
+        -4.8,
+        -3.6
+      ],
+      "saved_player_position": [
+        -41.00682014655754,
+        68.0,
+        83.69999998807907
+      ],
+      "saved_player_rotation": [
+        0.0,
+        0.0
+      ],
+      "qmp_shutdown": {
+        "timestamp": {
+          "seconds": 1796477404,
+          "microseconds": 236555
+        },
+        "event": "SHUTDOWN",
+        "data": {
+          "guest": true,
+          "reason": "guest-shutdown"
+        }
+      },
+      "qemu_exit": 0,
+      "readonly_ext4_fsck_exit": 0,
+      "allocated_bytes_reclaimed": 4278439936,
+      "record_sha256": {
+        "measurement.json": "b9aa0449030c9f99378b8ec57ccde62b2b5aa30551a9e36ce36b911d2a55d7a4",
+        "identity.json": "dcb2c1de448a078b5a8a49101dd26d90943e3052db7e4011f106d5a9b849826f",
+        "result.json": "2da416f6ef27f5a9a022688ad92dc7f2a72a6a95ee894708c8cd0ea2dbd39896",
+        "serial.log": "ec1d8adddac3b825dd382ca97c9ac70468a7e1a94c9ebe1320969f830e04ae49",
+        "desktop-game-options.txt": "308a777002c344493395a5b322bf7f1b729ccfcafcbbe1638008ae258f9da9c5",
+        "reply-polling-audit.json": "c5fc5ada442a7851a98156249daff2543473edec98c37875291fb781a80042f2"
+      },
+      "rejected_windows": [
+        {
+          "fps": {
+            "minimum": 16,
+            "median": 19.0,
+            "maximum": 20,
+            "count": 20,
+            "quiet": 20,
+            "chunks": [
+              383
+            ]
+          },
+          "reasons": [
+            "Host activity disqualified the sample"
+          ],
+          "host_contention_checks": [
+            {
+              "other_linux_vms": 1,
+              "windows_vms": 0,
+              "peer_test_jobs": 0,
+              "builds": 0,
+              "build_lock": false
+            },
+            {
+              "other_linux_vms": 1,
+              "windows_vms": 0,
+              "peer_test_jobs": 0,
+              "builds": 0,
+              "build_lock": false
+            },
+            {
+              "other_linux_vms": 1,
+              "windows_vms": 0,
+              "peer_test_jobs": 0,
+              "builds": 0,
+              "build_lock": false
+            },
+            {
+              "other_linux_vms": 1,
+              "windows_vms": 0,
+              "peer_test_jobs": 0,
+              "builds": 0,
+              "build_lock": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "context": {
+    "excluded_prior_on": {
+      "fps": {
+        "median": 16.0,
+        "min": 7,
+        "max": 19
+      },
+      "reasons": [
+        "Host activity disqualified the sample"
+      ],
+      "host_contention_checks": [
+        {
+          "other_linux_vms": 1,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 1,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 1,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        },
+        {
+          "other_linux_vms": 1,
+          "windows_vms": 0,
+          "peer_test_jobs": 0,
+          "builds": 0,
+          "build_lock": false
+        }
+      ]
+    },
+    "historical_on": {
+      "fps": {
+        "minimum": 16,
+        "median": 19.0,
+        "maximum": 20,
+        "count": 20,
+        "quiet": 20,
+        "chunks": [
+          383
+        ]
+      },
+      "role": "Historical result from the same graphics baseline",
+      "observer_normal_exit_flag": false
+    },
+    "interpretation": "The matched run improved by 5.5 FPS with guest VSync off. The second off window warmed up in an already loaded world, and the historical on window also reached 19 FPS. Repeat the pair before changing the default. F3 samples do not identify the actual scanout rate or physical display refresh."
+  },
+  "allocated_bytes_reclaimed": 8481755136
+}

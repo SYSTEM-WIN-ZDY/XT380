@@ -1,0 +1,12 @@
+# Report successful Bash/loader startup before running user initialization.
+# Descriptor 9 is a private busyterm handshake pipe and is closed immediately.
+printf R >&9
+exec 9>&-
+if [ -r /system/resources/environment/bash.sh ]; then
+    __xj380_env_bootstrap=1
+    . /system/resources/environment/bash.sh
+    unset __xj380_env_bootstrap
+fi
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi

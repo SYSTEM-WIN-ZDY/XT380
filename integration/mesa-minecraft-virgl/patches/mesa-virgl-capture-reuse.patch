@@ -1,0 +1,372 @@
+diff --git a/include/graphics/render_image.h b/include/graphics/render_image.h
+--- a/include/graphics/render_image.h
++++ b/include/graphics/render_image.h
+@@ -34,7 +34,7 @@
+ {
+     int32_t        prime_fd;
+     uint32_t       reserved;
+-    GfxRenderImage image;
++    struct GfxRenderImage image;
+ };
+ 
+ #ifdef __cplusplus
+diff --git a/kmod/graphics/gpu/virgl_backend.cpp b/kmod/graphics/gpu/virgl_backend.cpp
+--- a/kmod/graphics/gpu/virgl_backend.cpp
++++ b/kmod/graphics/gpu/virgl_backend.cpp
+@@ -556,7 +556,9 @@
+ 
+ void VirglBackend::release(void *context, void *object)
+ {
+-    static_cast<VirglBackend *>(context)->retire(static_cast<VirtioResource *>(object));
++    auto &self = *static_cast<VirglBackend *>(context);
++    auto *resource = static_cast<VirtioResource *>(object);
++    if (!self.device_.cache_capture_target(resource)) self.retire(resource);
+ }
+ 
+ G2DStatus VirglBackend::capture(void *context, const G2DImageSource *source, void **object)
+diff --git a/kmod/graphics/gpu/virtio_gpu.cpp b/kmod/graphics/gpu/virtio_gpu.cpp
+--- a/kmod/graphics/gpu/virtio_gpu.cpp
++++ b/kmod/graphics/gpu/virtio_gpu.cpp
+@@ -11,6 +11,7 @@
+ namespace {
+ // Wire definitions follow the OASIS VirtIO 1.2 GPU protocol. See NOTICE and docs/GRAPHICS_GPU.md.
+ constexpr uint64_t kVirglFeature = 1ULL << 0;
++constexpr uint64_t kCaptureSpareBytes = 8ULL * 1024 * 1024;
+ 
+ struct Header
+ {
+@@ -416,10 +417,12 @@
+     if (!source.resource || (source.flags & ~G2D_IMAGE_Y_INVERTED) ||
+         source.desc.stride_bytes != uint64_t(source.desc.width) * 4)
+         return G2D_INVALID;
++    if (capture_spare_ && !capture_spare_->matches_capture(source.desc)) retire_capture_spare();
+     const uint32_t previous = context_;
+     G2DStatus status = select_context(1);
+-    VirtioResource *target = nullptr;
+-    if (status == G2D_OK) status = create(source.desc, true, 10, &target);
++    VirtioResource *target = capture_spare_;
++    capture_spare_ = nullptr;
++    if (status == G2D_OK && !target) status = create(source.desc, true, 10, &target);
+     // PRIME validation happened in the core. This binding is separate from
+     // every producer binding and is detached only after the real copy fence.
+     ResourceCommand attach{{0x202, 0, 0, 1, 0}, source.resource, 0};
+@@ -460,12 +463,39 @@
+         // A failed copy/binding must not leave an ambiguous temporary source
+         // reference in the compositor context. Reset proof precedes cleanup.
+         if (attached || !healthy_) stop();
++        // The target has no client owner, even if a failed reset retains DMA.
++        if (target) target->exposed = false;
+         release(target);
+     }
+     else
++    {
++        capture_reuse_enabled_ = true;
++        target->capture_target = true;
+         *resource = target;
++    }
+     select_context(previous);
+     return status;
++}
++
++bool VirtioGpu::cache_capture_target(VirtioResource *resource)
++{
++    if (!resource || !resource->capture_target || !capture_reuse_enabled_ || !healthy_ || pending_token_ ||
++        capture_spare_ || resource->backing.bytes > kCaptureSpareBytes ||
++        resource->render_view[0] || resource->render_view[1] || resource->sampler_view[0] || resource->sampler_view[1])
++        return false;
++    // Only idle, view-free textures cross capture calls. Close/reset can now
++    // release this slot without waiting on a shader-view destruction job.
++    capture_spare_ = resource;
++    return true;
++}
++
++void VirtioGpu::retire_capture_spare()
++{
++    auto *spare = capture_spare_;
++    capture_spare_ = nullptr; // release() can enter stop() on a transport failure.
++    if (!spare) return;
++    spare->exposed = false;
++    release(spare);
+ }
+ 
+ void VirtioGpu::release(VirtioResource *resource)
+@@ -706,6 +736,7 @@
+ G2DStatus VirtioGpu::stop()
+ {
+     set_render_online(false);
++    capture_reuse_enabled_ = false;
+     healthy_         = false;
+     G2DStatus status = transport_.stop();
+     if (status != G2D_OK) return status;
+@@ -722,7 +753,8 @@
+     capset_bytes_ = 0;
+     for (auto &bounds : capset_bounds_)
+         bounds = {};
+-    // CPU wrapper handles survive reset for release by their core/cache owner.
++    retire_capture_spare(); // Reset proved idle, and the slot has no client owner.
++    // Other CPU wrapper handles survive reset for release by their core/cache owner.
+     // Do not reclaim even unpublished orphans here: stop may be nested inside
+     // release(resource). Restart can reap those only after release has returned.
+     return G2D_OK;
+@@ -776,6 +808,13 @@
+     {
+         Header destroy{0x201, 0, 0, request->context, 0};
+         status = device.command(&destroy, sizeof(destroy), true);
++        if (status == G2D_OK)
++        {
++            // Close can arrive before the last window reference retires. Only
++            // another successful capture may start caching released textures.
++            device.capture_reuse_enabled_ = false;
++            device.retire_capture_spare();
++        }
+         const auto stats = device.transport_.stats();
+         write_serial_fmt("render virtio: context=%u requests=%llu notifications=%llu batch_groups=%llu "
+                          "batch_requests=%llu close_status=%d\n",
+diff --git a/kmod/graphics/gpu/virtio_gpu.h b/kmod/graphics/gpu/virtio_gpu.h
+--- a/kmod/graphics/gpu/virtio_gpu.h
++++ b/kmod/graphics/gpu/virtio_gpu.h
+@@ -25,8 +25,15 @@
+     GpuDmaBuffer    backing;
+     uint32_t        id;
+     uint32_t        render_view[2], sampler_view[2], context_mask;
+-    bool            three_dimensional, top_origin, exposed;
++    bool            three_dimensional, top_origin, exposed, capture_target;
+     VirtioResource *next;
++
++    bool matches_capture(const G2DSurfaceDesc &source) const
++    {
++        return capture_target && desc.width == source.width && desc.height == source.height &&
++               desc.stride_bytes == source.stride_bytes && desc.format == source.format &&
++               desc.alpha_mode == source.alpha_mode;
++    }
+ };
+ 
+ class VirtioGpu {
+@@ -46,6 +53,8 @@
+     // FIFO/executor only: copy a pinned render resource into private 2D
+     // storage. The temporary source attachment never owns or unrefs its ID.
+     G2DStatus capture_image(const G2DImageSource &source, VirtioResource **resource);
++    // FIFO-only handoff after the last user/fence of a private capture retires.
++    bool cache_capture_target(VirtioResource *resource);
+     uint32_t  current_context() const
+     {
+         return context_;
+@@ -101,6 +110,8 @@
+   private:
+     VirtioTransport transport_;
+     VirtioResource *resources_{};
++    VirtioResource *capture_spare_{};
++    bool            capture_reuse_enabled_{};
+     void           *capset_{};
+     // Both VirGL capsets use the existing VirGL context type. Keep their
+     // actual host bounds separately; userspace may request a newer/shorter
+@@ -121,6 +132,7 @@
+                          bool user_command = false);
+     G2DStatus       command(void *request, uint32_t bytes, bool user_command = false);
+     G2DStatus       finish_start();
++    void            retire_capture_spare();
+     G2DStatus       upload_pixels(VirtioResource *resource, const G2DSurfaceView &host, const G2DRect &rect,
+                                   const DisplayPatch *patch);
+     G2DStatus       transfer(VirtioResource *resource, const G2DRect &rect, bool to_host);
+diff --git a/tests/virtio_restart_harness.cpp b/tests/virtio_restart_harness.cpp
+--- a/tests/virtio_restart_harness.cpp
++++ b/tests/virtio_restart_harness.cpp
+@@ -6,6 +6,7 @@
+ #include <cstdlib>
+ #include <cstring>
+ #include <unordered_map>
++#include <unordered_set>
+ #include <vector>
+ 
+ #define private public
+@@ -21,14 +22,18 @@
+ std::array<uint32_t, 64>             pci{};
+ std::unordered_map<void *, uint64_t> live;
+ 
++using ControlPacket = std::array<uint32_t, 32>;
++
+ struct TransferModel
+ {
+     gpu::SplitQueue &queue;
+     uint16_t         completed{};
+     uint32_t         packet_bytes{};
+-    std::array<uint32_t, 18> packet{};
+-    std::vector<std::array<uint32_t, 18>> packets{};
++    ControlPacket packet{};
++    std::vector<ControlPacket> packets{};
+     std::vector<uint16_t> groups{};
++    std::unordered_map<uint32_t, uint64_t> attached_backing{};
++    std::unordered_set<uint64_t> retired_backing{};
+     uint16_t corrupt_reply{};
+     uint16_t error_reply{};
+     bool short_reply{};
+@@ -97,6 +102,22 @@
+             const uint32_t wrong_fence = packet[2] ^ 1;
+             std::memcpy(response + 8, &wrong_fence, sizeof(wrong_fence));
+         }
++        // Live teardown may release only the exact backing whose UNREF
++        // received a complete, matching successful reply.
++        if (response_type == 0x1100 && !short_reply && completed + 1 != corrupt_reply)
++        {
++            if (packet[0] == 0x106 && packet_bytes == 48 && packet[7] == 1)
++                attached_backing[packet[6]] = uint64_t(packet[8]) | (uint64_t(packet[9]) << 32);
++            if (packet[0] == 0x102)
++            {
++                auto entry = attached_backing.find(packet[6]);
++                if (entry != attached_backing.end())
++                {
++                    retired_backing.insert(entry->second);
++                    attached_backing.erase(entry);
++                }
++            }
++        }
+         auto *used = ring + queue.used_offset_;
+         const uint32_t element[] = {head, short_reply ? 16U : 24U};
+         std::memcpy(used + 4 + (completed % queue.size()) * sizeof(element), element, sizeof(element));
+@@ -184,7 +205,8 @@
+ extern "C" void gpu_dma_release(GpuDmaBuffer *buffer)
+ {
+     if (!buffer->data) return;
+-    assert(common && !common[20]); // No DMA reclamation before the device's reset acknowledgement.
++    const bool retired = active_transfer && active_transfer->retired_backing.erase(buffer->physical);
++    assert(common && (!common[20] || retired));
+     assert(live.erase(buffer->data) == 1);
+     std::free(buffer->data);
+     *buffer = {};
+@@ -265,13 +287,13 @@
+         const bool quick = set_reply_after_probes == 2;
+         assert(sleeps == requests - quick && timing.set_ns > 0 && (timing.flush_ns > 0) == (requests == 2));
+         assert(quick ? model.set_probes == 2 : model.set_probes < 15);
+-        const std::array<uint32_t, 18> set{0x103, 1, 1, 0, 0, 0, 0, 0, 1280, 768, 0, 12};
++        const ControlPacket set{0x103, 1, 1, 0, 0, 0, 0, 0, 1280, 768, 0, 12};
+         assert(!model.packets.empty() && model.packets[0] == set);
+         if (corrupt_reply == 1)
+             assert(model.groups == (std::vector<uint16_t>{1}));
+         else
+         {
+-            const std::array<uint32_t, 18> flush{0x104, 1, 2, 0, 0, 0, 0, 0, 1280, 768, 12, 0};
++            const ControlPacket flush{0x104, 1, 2, 0, 0, 0, 0, 0, 1280, 768, 12, 0};
+             assert(model.groups == (std::vector<uint16_t>{1, 1}) && model.packets[1] == flush);
+         }
+         active_transfer = nullptr;
+@@ -320,7 +342,7 @@
+         assert(model.completed == 0 && !std::memcmp(backing, expected.data(), expected.size()));
+ 
+         assert(d.gpu.upload_region(texture, view, area) == G2D_OK);
+-        const std::array<uint32_t, 18> expected_3d{
++        const ControlPacket expected_3d{
+             0x205, 1, 1, 0, 1, 0, 3, 2, 0, 5, 3, 1, 2 * stride + 12, 0, texture->id, 0, stride, stride * height};
+         assert(model.completed == 1 && model.packet_bytes == 72 && model.packet == expected_3d);
+         for (uint32_t y = 2; y < 5; ++y)
+@@ -328,8 +350,8 @@
+         assert(!std::memcmp(backing, expected.data(), expected.size()));
+         // Export the packet and real backing for an independent host renderer readback.
+         std::printf("VIRTIO_UPLOAD_TRACE format=%u packet=", format);
+-        for (uint32_t word : model.packet)
+-            std::printf("%08x", word);
++        for (uint32_t index = 0; index < model.packet_bytes / sizeof(model.packet[0]); ++index)
++            std::printf("%08x", model.packet[index]);
+         std::printf(" backing=");
+         for (uint32_t byte = 0; byte < stride * height; ++byte)
+             std::printf("%02x", unsigned(backing[byte]));
+@@ -338,7 +360,7 @@
+         // The ordinary 2D fallback still copies packed full rows and emits its original transfer.
+         texture->three_dimensional = false;
+         assert(d.gpu.upload(texture, view) == G2D_OK);
+-        const std::array<uint32_t, 18> expected_2d{0x105, 1, 2, 0, 0, 0, 0, 0, width, height, 0, 0, texture->id, 0};
++        const ControlPacket expected_2d{0x105, 1, 2, 0, 0, 0, 0, 0, width, height, 0, 0, texture->id, 0};
+         assert(model.completed == 2 && model.packet_bytes == 56 && model.packet == expected_2d);
+         for (uint32_t y = 0; y < height; ++y)
+             std::memcpy(expected.data() + y * stride, padded.data() + y * host_stride, stride);
+@@ -358,7 +380,7 @@
+         {
+             const auto &rect = areas[i];
+             const auto x = uint32_t(rect.x), y = uint32_t(rect.y);
+-            const std::array<uint32_t, 18> transfer{0x205, 1, i + 3, 0, 1, 0, x, y, 0, rect.width, rect.height, 1,
++            const ControlPacket transfer{0x205, 1, i + 3, 0, 1, 0, x, y, 0, rect.width, rect.height, 1,
+                                                     y * stride + x * 4, 0, texture->id, 0, stride, stride * height};
+             assert(transfer == model.packets[i + 2]);
+             for (uint32_t row = y; row < y + rect.height; ++row)
+@@ -738,12 +760,82 @@
+     assert(d.gpu.stop() == G2D_OK && live.empty());
+     resetting = false;
+ }
++
++void reuse_completed_capture_target()
++{
++    Device d;
++    auto &transport = d.gpu.transport_;
++    transport.notify_ = d.registers.data() + 224;
++    assert(transport.queues_[0].initialize(8) == G2D_OK);
++    d.gpu.context_ = 2;
++    d.gpu.contexts_ = 3;
++    d.gpu.render_generation_ = 7;
++    d.gpu.set_render_online(true);
++    TransferModel model{transport.queues_[0]};
++    active_transfer = &model;
++    G2DImageSource source{G2D_IMAGE_ABI_VERSION, sizeof(G2DImageSource), &d.gpu, 7, 97, 0,
++                          {4, 3, 16, G2D_RGBA8888, G2D_ALPHA_STRAIGHT}};
++    gpu::VirtioResource *target = nullptr;
++    assert(d.gpu.capture_image(source, &target) == G2D_OK);
++    assert(target && target->matches_capture(source.desc) && d.gpu.current_context() == 2);
++    assert(model.packets.size() == 6);
++    const auto &copy = model.packets[4];
++    assert(copy[0] == 0x207 && copy[4] == 1 && copy[8] == (17U | (13U << 16)));
++    assert(copy[9] == target->id && copy[14] == source.resource &&
++           copy[19] == source.desc.width && copy[20] == source.desc.height && copy[21] == 1);
++
++    const unsigned previous_allocations = allocations;
++    target->sampler_view[0] = 1;
++    assert(!d.gpu.cache_capture_target(target));
++    target->sampler_view[0] = 0;
++    assert(d.gpu.cache_capture_target(target));
++    source.resource = 98;
++    source.flags = G2D_IMAGE_Y_INVERTED;
++    gpu::VirtioResource *result = nullptr;
++    assert(d.gpu.capture_image(source, &result) == G2D_OK && result == target);
++    assert(allocations == previous_allocations && d.gpu.current_context() == 2);
++    assert(model.packets.size() == 9);
++    assert(model.packets[6][0] == 0x202 && model.packets[6][6] == 98);
++    const auto &flip = model.packets[7];
++    assert(flip[0] == 0x207 && flip[4] == 1 && flip[8] == (16U | (21U << 16)));
++    assert(flip[12] == target->id && flip[18] == 4 && flip[19] == 3 && flip[20] == 1 &&
++           flip[21] == 98 && flip[25] == 3 && flip[28] == uint32_t(-3));
++    assert(model.packets[8][0] == 0x203 && model.packets[8][6] == 98);
++
++    gpu::VirtioResource *late = nullptr;
++    ++source.desc.height;
++    assert(!target->matches_capture(source.desc));
++    assert(d.gpu.capture_image(source, &late) == G2D_OK && late != target);
++    const uint32_t id = target->id;
++    assert(d.gpu.cache_capture_target(target));
++    GfxRenderRequest close{};
++    close.struct_size = sizeof(close);
++    close.abi_version = GFX_RENDER_ABI_VERSION;
++    close.operation = GFX_RENDER_CLOSE;
++    close.context = 3;
++    close.generation = 7;
++    const size_t before_close = model.packets.size();
++    assert(gpu::VirtioGpu::render_request(&d.gpu, &close) == G2D_OK);
++    assert(model.packets.size() == before_close + 3);
++    assert(model.packets[before_close][0] == 0x201);
++    assert(model.packets[before_close + 2][0] == 0x102 && model.packets[before_close + 2][6] == id);
++    assert(!d.gpu.capture_spare_ && !d.gpu.cache_capture_target(late));
++    d.gpu.release(late);
++
++    assert(d.gpu.capture_image(source, &target) == G2D_OK);
++    assert(d.gpu.cache_capture_target(target)); // A new capture starts reuse after close.
++    model.corrupt_reply = model.completed + 2;
++    assert(d.gpu.capture_image(source, &result) == G2D_DEVICE_LOST && !result);
++    active_transfer = nullptr;
++    assert(d.gpu.stopped_ && !d.gpu.capture_spare_ && live.empty());
++}
+ } // namespace
+ 
+ int main()
+ {
+     batched_control_transaction();
+     render_create_keeps_resource_for_failed_attach_cleanup();
++    reuse_completed_capture_target();
+     fenced_scanout();
+     scanout_rpc_busy_is_a_device_fault();
+     texture_uploads();

@@ -1,0 +1,26 @@
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -27 +27 @@
+-from minecraft_lifecycle import java_exit_observed
++from minecraft_lifecycle import java_exit_observed, java_group_exit
+@@ -481,3 +481,5 @@
+-            if re.search(r"task: Process (java|bash) exit with code -?[1-9][0-9]*\.", serial):
+-                self.stage('JAVA_EXIT_BEFORE_TITLE')
+-                raise RuntimeError('Java exited before displaying the title')
++            if reported := java_group_exit(serial):
++                self.stage('JAVA_EXIT_BEFORE_TITLE', process=reported[0], code=reported[1])
++                raise RuntimeError(f'Java exited with {reported[1]} before displaying the title')
++            if re.search(r'(?m)^task: Process bash exit with code -?[1-9][0-9]*\.$', serial):
++                raise RuntimeError('Launcher shell exited before displaying the title')
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -37,0 +38,6 @@
++original_refusal = observer.boot_refusal
++def trial_refusal(serial):
++    if packaged and (work/'collect-after-controller-error').is_file():
++        return 'Controller failed; stopping the owned VM to collect launch logs'
++    return original_refusal(serial)
++observer.boot_refusal = trial_refusal
+@@ -89,0 +96,2 @@
++    # Report actual root refusals separately from a requested failed-trial stop.
++    observer.boot_refusal = original_refusal

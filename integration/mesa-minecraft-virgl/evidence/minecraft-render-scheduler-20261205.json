@@ -1,0 +1,967 @@
+{
+  "date": "2026-12-05",
+  "scope": "Single native Wayland Minecraft 1.20.4 + Java 17 scheduler observation",
+  "host": {
+    "vendor": "Microsoft Corporation",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)",
+    "version": "4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "hardware_renderer": true,
+    "context_backend": "SDL2/x11 OpenGL core",
+    "sdl_video_driver": "x11",
+    "requested_sdl_gl_api": "glx",
+    "requested_adapter": "NVIDIA"
+  },
+  "host_module_sha256": "3eb2246603bdf2937ae0c7b39f2db68f82812280cfd964895d0340f7dd6a0fc1",
+  "kernel_build": {
+    "address": 18446744071617629632,
+    "bytes": 6553624,
+    "kernel_sha256": "107dbea3c6b76cca1414cafe168adf90a79d1f10b8ddd073e05fb7f27946ed8b",
+    "kernel_base_sha256": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+    "graphics_sha256": "4775559e6b5bc6f0bd71aa2bc800629b9b88a08604f6549a22a3d48f18e75564",
+    "unstripped_kernel_sha256": "9b3e9adc0a2419425e8eeab960ede4562d2f94dcd53a4cb1701bd3ea4ef7e411"
+  },
+  "graphics_build": {
+    "reference_graphics_sha256": "4775559e6b5bc6f0bd71aa2bc800629b9b88a08604f6549a22a3d48f18e75564",
+    "base_graphics_sha256": "2d54cc8622f868afc3d323c7fceb44249b7c2f2e1ada57481fb30246afb6812d",
+    "render_status_interval_ns": 8000000
+  },
+  "scheduler_recording": {
+    "address": 18446744071569335040,
+    "bytes": 39583816,
+    "kernel_sha256": "107dbea3c6b76cca1414cafe168adf90a79d1f10b8ddd073e05fb7f27946ed8b",
+    "kernel_base_sha256": "6912e1b9c093d1dd5f9256342511a60f21934e7c59f27a8186271843f223a1b9",
+    "graphics_sha256": "4775559e6b5bc6f0bd71aa2bc800629b9b88a08604f6549a22a3d48f18e75564",
+    "unstripped_kernel_sha256": "9b3e9adc0a2419425e8eeab960ede4562d2f94dcd53a4cb1701bd3ea4ef7e411"
+  },
+  "efi_boot_binding": {
+    "crc32c": "0x90e28788",
+    "size": 63739144,
+    "binding_sha256": "1b8e479d11e54ce7d156c484c66c034c5e338f0ae7cdd89de9cca3019910dfca"
+  },
+  "stopped_disk_readback": {
+    "esp_kernel": "107dbea3c6b76cca1414cafe168adf90a79d1f10b8ddd073e05fb7f27946ed8b",
+    "ext4_kernel": "107dbea3c6b76cca1414cafe168adf90a79d1f10b8ddd073e05fb7f27946ed8b",
+    "ext4_graphics": "4775559e6b5bc6f0bd71aa2bc800629b9b88a08604f6549a22a3d48f18e75564",
+    "efi_root_binding": "1b8e479d11e54ce7d156c484c66c034c5e338f0ae7cdd89de9cca3019910dfca"
+  },
+  "prepared_image_sha256": "73f5487131ed8bdf68461162c546528de8d083a03b3bec23e6f69ad5168ff6b9",
+  "full_build_inputs": {
+    "user/xphoton": {
+      "revision": "13b9e3cfe359afe7baa6eff9fc5c1152b69d309a",
+      "files": 27
+    },
+    "user/browser": {
+      "revision": "4d99aba6a4a29f6d3423d7ef9d11f1c624276dad",
+      "files": 240
+    },
+    "frameworks/StardustUI": {
+      "revision": "5f43e0a499a862e572c7cf9f5b9f31ddb67fb24e",
+      "files": 199
+    },
+    "user/desktop/desktop.cpp": {
+      "revision": "a26a4858",
+      "sha256": "32a9a0662463b03940cdee5eb05578fd1f5da9abbfa2cd7080309e0001b9b2de"
+    }
+  },
+  "full_build_log_sha256": "c880c261684ef47e9380c540d4395547ec0298ae4e49624a685940e3f88cfbd9",
+  "world_inputs": {
+    "/minecraft-acceptance/game/saves/Demo_World/DIM-1/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/DIM1/data/raids_end.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/advancements/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "d4340e79d0da1e774ba90776a852505c96615900f8c1cdb7cba55f14fa8187c2",
+    "/minecraft-acceptance/game/saves/Demo_World/data/raids.dat": "8cdefcdd8082d01ba5fb0d16a0181745da820ef7b608565bd0284501380ba717",
+    "/minecraft-acceptance/game/saves/Demo_World/data/random_sequences.dat": "d8e2e8740752b0878f631382ef20f787e59c110eeeb837402989df40886af0c7",
+    "/minecraft-acceptance/game/saves/Demo_World/icon.png": "d46594d5a2a4360387ee965a9d202265ca5af39f7d90689591e137e8c46193c0",
+    "/minecraft-acceptance/game/saves/Demo_World/level.dat": "64c89c60cb37f1bb4b613c4adb032d39ebace0cbe0d3312c221cf46ab52b3ecd",
+    "/minecraft-acceptance/game/saves/Demo_World/level.dat_old": "634d54cdc3464076ff2346613940f902cdc2591d667fe8c3f58e717314ac9efb",
+    "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat": "996988f129c8640a2294a3612e8f0a86a22e410d58707d1e2c57a62387da1a17",
+    "/minecraft-acceptance/game/saves/Demo_World/playerdata/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.dat_old": "bf6b196b00274b79c1439e2ee7d01bfd04bb5fbe6e55399bab2004671ee52f24",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.-1.mca": "4ee6b2575a96745f36a6025045e7b5a1bfce523a445f0aa2de1968f47afcabf7",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.-1.0.mca": "e2a2ca6c0e73a4189949763299afa890a5b97cb79f3a65ab1c6728a6aa89b52d",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.-1.mca": "4a0768cb00795a2a559fdc01347703bc9ae3cd2780c48cfdaa8034749c12a75b",
+    "/minecraft-acceptance/game/saves/Demo_World/poi/r.0.0.mca": "7632f35cfbe5c974a4eed57bad45480d1088ed5806dd30963c55f7934f1615be",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.-1.mca": "4079a88b2dff9366459f2d92c1b3fbd0139e911f3731ff38152bddf7c7097101",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.-1.0.mca": "5f59f69580cca3933d0d847308ce1839f7cf496107231aa9552cb92eeb12f7b4",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.0.-1.mca": "b1b90f0f37ef2a0ba85e920407bc202c80863b4e7cf477c26b7300988434b406",
+    "/minecraft-acceptance/game/saves/Demo_World/region/r.0.0.mca": "3a4a14d1a0cfc41795f711d3429f6da321d259545c6c97d6519d86d6cb582a28",
+    "/minecraft-acceptance/game/saves/Demo_World/stats/41724ea1-c3c2-33aa-9af9-a2648e7e7e53.json": "78505d9af40b6af25275fa61a8bc66ff93505f81d08d63550fc74573beb404d9"
+  },
+  "input_hashes": {
+    "virtio-resource.trace": "6910a0ae2ee62b4c711337ea8fbb10123625e14f3d6b93f4c9d4c6efa4983733",
+    "virgl-submit.bin": "510a11fa4337bc69928bd2b8367faf0b99165c8c6cc58aa58f1a71dd2e7d0284",
+    "vm-gc.log": "9cab3dd6ceab622b4cbb41837f71d21e758c7e6e89456bb390beacc7b202b097",
+    "measurement.json": "0dd90088212579fead1339d6e7cec4de24a1d0509d4175e7904f756992a13da6",
+    "client.log": "b31412eb6bba316e190b26fb6a5da3909296a34c07b601c955a2dcc5c9d1944d",
+    "serial.log": "2ed47e8129b4ee693c6d9c9aad9d106f7a489a3e87442119269eab584ff43f93",
+    "saved-level.dat": "f7b4da1da9345310f39d38eea31b98974fc6259238ed2236e76b424d2d4ffac3",
+    "result.json": "b5b59805f64bee4a72a8cab9336238735c54cbf5a6f57a8012a102873cd5ec6d",
+    "identity.json": "5ea20403c2966b69b906664598fc5c520a0c705cb84ca20681801550d91e57ec",
+    "kernel-completion.bin": "773967e5f58322195e37f488fcd01fd491c53cdbbf264e571307f19dd48c315c",
+    "kernel-scheduler.bin": "93b5a061bc127656796ff3a0414658efa54e609f2c0043ba1f152ebd93bf00d9",
+    "host-vcpu-timeline.jsonl": "b858fbf4d01db361619cde789a325d020a332907fab8276e64800ab605be71ef",
+    "scheduler-header.probe": "960fa456c593cc19c90a69a80819d44c18af63259d694036674384bdeb8e3329",
+    "playability.json": "e66db7b701a20841a65f3136895705ef6e2fd99cfcde7291a95a1ffb9289f294"
+  },
+  "raw_directory": "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-scheduler-wake.MpUBvTyR/reference",
+  "patch_sha256": {
+    "mesa-kernel-completion-trace.patch": "772ad91820d51e73f84e683e057846da87c9f6fe0bffebd3192bbba248007e9e",
+    "openxj380-futex-observation.patch": "fb7227d0635e38c6f592b112b82efe1f236d2db25999021cc5c06989d3da1a31",
+    "virgl-render-reply-wait.patch": "66beb84125ef331244d3b4f194f9c4b260f97a1ab0d6b0daf1922fc7fefe6834",
+    "render-scheduler-observation.patch": "88d209d31af7fb89994ebecbdb85a388baec4410d127137303cb2dd48c999d3b"
+  },
+  "f3": {
+    "minimum": 19,
+    "median": 21.0,
+    "maximum": 23,
+    "count": 20,
+    "quiet": 20,
+    "chunks": [
+      383
+    ]
+  },
+  "warmup_seconds": 91.8918026299798,
+  "capture_rate": 20.7,
+  "capture_gaps": {
+    "count": 1241,
+    "p50_ms": 40.331,
+    "p95_ms": 106.541,
+    "p99_ms": 118.143
+  },
+  "window_frames": {
+    "surface": 17,
+    "frames": 8834,
+    "gpu": 8834,
+    "cpu": 0,
+    "capture_reads": 0
+  },
+  "saved_position": [
+    -41.00682014655754,
+    68.0,
+    83.69999998807907
+  ],
+  "saved_orientation": [
+    4.8000006675720215,
+    3.6000003814697266
+  ],
+  "playability": {
+    "movement": {
+      "before": [
+        -41.007,
+        67.0,
+        71.3
+      ],
+      "after": [
+        -41.007,
+        68.42,
+        73.558
+      ],
+      "capture": {
+        "file": "after-movement.png",
+        "window": 6291463,
+        "pixels_sha256": "26a210a3a77607ca94c64fd99a4d114ca1f009cb9478b826bb0194690ab632d4"
+      }
+    },
+    "camera": {
+      "state": {
+        "header": "Minecraft 1.20.4 (1.20.4/vanilla)",
+        "fps_line": "9 fps T: 120 vsyncfancy fancy-clouds B: 2 GPU: 75%",
+        "chunks_line": "C: 402/15000 (s) D: 12, pC: 000, pU: 00, aB: 04",
+        "xyz": "XYZ: -41.007 / 68.00000 / 83.700",
+        "facing": "Facing: south (Towards positive Z) (4.8 / 3.6)",
+        "fps": 9,
+        "coords": [
+          -41.007,
+          68.0,
+          83.7
+        ],
+        "camera": [
+          4.8,
+          3.6
+        ],
+        "chunks_visible": 402,
+        "chunk_capacity": 15000,
+        "render_distance": 12,
+        "pending_compiles": 0,
+        "pending_uploads": 0
+      },
+      "delta": [
+        4.800000000000011,
+        3.6
+      ],
+      "virtual_counts": [
+        32,
+        24
+      ],
+      "forward_signs": true,
+      "capture": {
+        "file": "after-mouse.png",
+        "window": 6291463,
+        "pixels_sha256": "907a927413db3ada8a1499a3719e3ab3a58acac236da3dd7bcdb967efe1cd095"
+      }
+    }
+  },
+  "shutdown": {
+    "client_normal_exit": true,
+    "guest_poweroff": true,
+    "readonly_fsck": 0,
+    "qemu_exit": 0,
+    "forced": false,
+    "runner_error": null
+  },
+  "audio_error": true,
+  "completion": {
+    "context": "0x6",
+    "render_tid": 26,
+    "issued_kernel_records": 7599,
+    "completed_records_for_render_thread": 7598,
+    "host_execs_in_sample": 2484,
+    "matched_guest_execs_in_sample": 2484,
+    "execs_with_kernel_record": 2484,
+    "tsc_clock": {
+      "anchors": 60,
+      "tsc_khz": 3072049.805,
+      "absolute_anchor_error_ms": {
+        "count": 60,
+        "sum_ms": 0.051,
+        "median_ms": 0.0,
+        "p95_ms": 0.002,
+        "max_ms": 0.006
+      }
+    },
+    "host_clock_offset_source": "exact ioctl order",
+    "timing_ms": {
+      "file_lock": {
+        "count": 2484,
+        "sum_ms": 0.176,
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.001
+      },
+      "executor_admission_and_queue": {
+        "count": 2484,
+        "sum_ms": 6865.594,
+        "median_ms": 2.03,
+        "p95_ms": 7.299,
+        "max_ms": 44.823
+      },
+      "backend_callback": {
+        "count": 2484,
+        "sum_ms": 37756.835,
+        "median_ms": 11.969,
+        "p95_ms": 41.344,
+        "max_ms": 65.153
+      },
+      "completion_publication": {
+        "count": 2484,
+        "sum_ms": 6.442,
+        "median_ms": 0.002,
+        "p95_ms": 0.004,
+        "max_ms": 0.145
+      },
+      "notification": {
+        "count": 2484,
+        "sum_ms": 25.239,
+        "median_ms": 0.009,
+        "p95_ms": 0.015,
+        "max_ms": 0.062
+      },
+      "publication_to_wait_resumed": {
+        "count": 2484,
+        "sum_ms": 1077.62,
+        "median_ms": 0.3,
+        "p95_ms": 0.565,
+        "max_ms": 23.906
+      },
+      "publication_to_observed_completion": {
+        "count": 2484,
+        "sum_ms": 1078.803,
+        "median_ms": 0.3,
+        "p95_ms": 0.566,
+        "max_ms": 23.906
+      },
+      "wait_resume_to_observed_completion": {
+        "count": 2484,
+        "sum_ms": 1.183,
+        "median_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.006
+      },
+      "observed_completion_to_file_unlock": {
+        "count": 2484,
+        "sum_ms": 2.551,
+        "median_ms": 0.001,
+        "p95_ms": 0.002,
+        "max_ms": 0.041
+      },
+      "file_unlock_to_sync_setup": {
+        "count": 1242,
+        "sum_ms": 0.497,
+        "median_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.01
+      },
+      "sync_file_publication": {
+        "count": 1242,
+        "sum_ms": 53.288,
+        "median_ms": 0.038,
+        "p95_ms": 0.071,
+        "max_ms": 0.179
+      },
+      "sync_end_to_guest_writeback": {
+        "count": 1242,
+        "sum_ms": 2.288,
+        "median_ms": 0.001,
+        "p95_ms": 0.002,
+        "max_ms": 0.733
+      },
+      "guest_writeback_to_kernel_return": {
+        "count": 2484,
+        "sum_ms": 0.338,
+        "median_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.001
+      }
+    },
+    "host_relative_timing_ms": {
+      "accepted_orderings": 2484,
+      "worker_entry_to_host_submit": {
+        "count": 2484,
+        "sum_ms": 367.488,
+        "median_ms": 0.128,
+        "p95_ms": 0.219,
+        "max_ms": 3.076
+      },
+      "host_reply_to_backend_completion": {
+        "count": 2484,
+        "sum_ms": 2706.622,
+        "median_ms": 0.819,
+        "p95_ms": 2.963,
+        "max_ms": 23.491
+      },
+      "host_reply_to_completion_publication": {
+        "count": 2484,
+        "sum_ms": 2713.064,
+        "median_ms": 0.822,
+        "p95_ms": 2.965,
+        "max_ms": 23.494
+      },
+      "host_reply_to_java_return": {
+        "count": 2484,
+        "sum_ms": 3900.871,
+        "median_ms": 1.222,
+        "p95_ms": 3.634,
+        "max_ms": 25.975
+      }
+    },
+    "wait_observations": {
+      "with_registered_waiter": 2484,
+      "with_notify_match": 2484,
+      "with_wait_to_start_handoff": 2484,
+      "wait_cpus": {
+        "3": 2484
+      }
+    },
+    "kernel_completion_sha256": "773967e5f58322195e37f488fcd01fd491c53cdbbf264e571307f19dd48c315c"
+  },
+  "scheduler": {
+    "render_tid": 26,
+    "successful_wakes_in_sample": 2484,
+    "paired_wakes_with_retained_scheduler_history": 2484,
+    "pairing_misses": {},
+    "scheduler_irq_entries_written": [
+      629493,
+      999532,
+      378914,
+      643375
+    ],
+    "retained_on_observed_cpus": {
+      "0": 131072,
+      "3": 131072
+    },
+    "wakes_logged": 7590,
+    "waker_to_waiter_cpu_pairs": {
+      "0->3": 2484
+    },
+    "pairs_with_handoff": 2484,
+    "timings_ms": {
+      "publication_to_wait_resume_ms": {
+        "count": 2484,
+        "sum_ms": 1077.621,
+        "median_ms": 0.3,
+        "p95_ms": 0.565,
+        "max_ms": 23.906
+      },
+      "publication_to_first_irq_ms": {
+        "count": 2484,
+        "sum_ms": 110.041,
+        "median_ms": 0.043,
+        "p95_ms": 0.073,
+        "max_ms": 0.304
+      },
+      "request_to_first_reschedule_vector_ms": {
+        "count": 2484,
+        "sum_ms": 114.258,
+        "median_ms": 0.043,
+        "p95_ms": 0.076,
+        "max_ms": 0.316
+      },
+      "publication_to_handoff_entry_ms": {
+        "count": 2484,
+        "sum_ms": 876.213,
+        "median_ms": 0.227,
+        "p95_ms": 0.431,
+        "max_ms": 23.834
+      },
+      "handoff_entry_to_exit_ms": {
+        "count": 2484,
+        "sum_ms": 193.741,
+        "median_ms": 0.067,
+        "p95_ms": 0.133,
+        "max_ms": 0.5
+      },
+      "handoff_exit_to_wait_resume_ms": {
+        "count": 2484,
+        "sum_ms": 8.02,
+        "median_ms": 0.001,
+        "p95_ms": 0.002,
+        "max_ms": 0.302
+      }
+    },
+    "longest_waits": [
+      {
+        "fence": 41411,
+        "offset_s": 4.883452,
+        "publication_to_wait_resume_ms": 23.906,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.01,
+        "publication_to_first_irq_ms": 0.01,
+        "publication_to_handoff_entry_ms": 23.834,
+        "handoff_entry_to_exit_ms": 0.071,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 4.027,
+        "longest_irq_service_ms": 0.139,
+        "interrupts": 12,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 8,
+        "other_selections_with_lower_average_vruntime": 8,
+        "other_selections_with_earlier_deadline": 8,
+        "other_selected_tids": {
+          "110": 4,
+          "21": 4
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 122653344610,
+        "waiter_deadline_ns": 122654344610,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 41081,
+        "offset_s": 3.339445,
+        "publication_to_wait_resume_ms": 18.0,
+        "publication_to_reschedule_request_ms": 0.0,
+        "request_to_first_reschedule_vector_ms": 0.008,
+        "publication_to_first_irq_ms": 0.008,
+        "publication_to_handoff_entry_ms": 17.928,
+        "handoff_entry_to_exit_ms": 0.07,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 4.005,
+        "longest_irq_service_ms": 0.08,
+        "interrupts": 9,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 6,
+        "other_selections_with_lower_average_vruntime": 6,
+        "other_selections_with_earlier_deadline": 6,
+        "other_selected_tids": {
+          "110": 3,
+          "21": 3
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 122219555200,
+        "waiter_deadline_ns": 122220555200,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 42294,
+        "offset_s": 9.029422,
+        "publication_to_wait_resume_ms": 14.805,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.01,
+        "publication_to_first_irq_ms": 0.011,
+        "publication_to_handoff_entry_ms": 14.707,
+        "handoff_entry_to_exit_ms": 0.097,
+        "handoff_exit_to_wait_resume_ms": 0.002,
+        "max_gap_between_observed_entries_ms": 4.238,
+        "longest_irq_service_ms": 0.097,
+        "interrupts": 9,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 6,
+        "other_selections_with_lower_average_vruntime": 6,
+        "other_selections_with_earlier_deadline": 6,
+        "other_selected_tids": {
+          "110": 2,
+          "21": 3,
+          "12": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 123898181720,
+        "waiter_deadline_ns": 123899181720,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 42003,
+        "offset_s": 7.695448,
+        "publication_to_wait_resume_ms": 13.994,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.015,
+        "publication_to_first_irq_ms": 0.016,
+        "publication_to_handoff_entry_ms": 13.922,
+        "handoff_entry_to_exit_ms": 0.071,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 3.997,
+        "longest_irq_service_ms": 0.08,
+        "interrupts": 7,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 4,
+        "other_selections_with_lower_average_vruntime": 4,
+        "other_selections_with_earlier_deadline": 4,
+        "other_selected_tids": {
+          "110": 2,
+          "21": 2
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 123541051820,
+        "waiter_deadline_ns": 123542051820,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 40369,
+        "offset_s": 0.06247,
+        "publication_to_wait_resume_ms": 12.648,
+        "publication_to_reschedule_request_ms": 0.0,
+        "request_to_first_reschedule_vector_ms": 0.051,
+        "publication_to_first_irq_ms": 0.051,
+        "publication_to_handoff_entry_ms": 12.577,
+        "handoff_entry_to_exit_ms": 0.07,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 4.075,
+        "longest_irq_service_ms": 0.078,
+        "interrupts": 6,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 3,
+        "other_selections_with_lower_average_vruntime": 3,
+        "other_selections_with_earlier_deadline": 3,
+        "other_selected_tids": {
+          "21": 2,
+          "110": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 4,
+        "waiter_vruntime_ns": 121191985030,
+        "waiter_deadline_ns": 121192985030,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 42086,
+        "offset_s": 8.079518,
+        "publication_to_wait_resume_ms": 11.919,
+        "publication_to_reschedule_request_ms": 0.0,
+        "request_to_first_reschedule_vector_ms": 0.006,
+        "publication_to_first_irq_ms": 0.007,
+        "publication_to_handoff_entry_ms": 11.849,
+        "handoff_entry_to_exit_ms": 0.069,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 5.392,
+        "longest_irq_service_ms": 0.077,
+        "interrupts": 6,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 4,
+        "other_selections_with_lower_average_vruntime": 4,
+        "other_selections_with_earlier_deadline": 4,
+        "other_selected_tids": {
+          "110": 1,
+          "21": 2,
+          "8": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 123656761320,
+        "waiter_deadline_ns": 123657761320,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 42934,
+        "offset_s": 11.843197,
+        "publication_to_wait_resume_ms": 11.721,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.071,
+        "publication_to_first_irq_ms": 0.072,
+        "publication_to_handoff_entry_ms": 11.64,
+        "handoff_entry_to_exit_ms": 0.079,
+        "handoff_exit_to_wait_resume_ms": 0.002,
+        "max_gap_between_observed_entries_ms": 5.526,
+        "longest_irq_service_ms": 0.111,
+        "interrupts": 6,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 5,
+        "other_selections_with_lower_average_vruntime": 5,
+        "other_selections_with_earlier_deadline": 5,
+        "other_selected_tids": {
+          "27": 3,
+          "110": 2
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 4,
+        "waiter_vruntime_ns": 124607349350,
+        "waiter_deadline_ns": 124608349350,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 41826,
+        "offset_s": 6.863607,
+        "publication_to_wait_resume_ms": 10.609,
+        "publication_to_reschedule_request_ms": 0.0,
+        "request_to_first_reschedule_vector_ms": 0.063,
+        "publication_to_first_irq_ms": 0.063,
+        "publication_to_handoff_entry_ms": 10.486,
+        "handoff_entry_to_exit_ms": 0.121,
+        "handoff_exit_to_wait_resume_ms": 0.002,
+        "max_gap_between_observed_entries_ms": 4.686,
+        "longest_irq_service_ms": 0.157,
+        "interrupts": 5,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 3,
+        "other_selections_with_lower_average_vruntime": 3,
+        "other_selections_with_earlier_deadline": 3,
+        "other_selected_tids": {
+          "21": 2,
+          "110": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 4,
+        "waiter_vruntime_ns": 123274175290,
+        "waiter_deadline_ns": 123275175290,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 40596,
+        "offset_s": 1.17443,
+        "publication_to_wait_resume_ms": 9.695,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.015,
+        "publication_to_first_irq_ms": 0.016,
+        "publication_to_handoff_entry_ms": 9.614,
+        "handoff_entry_to_exit_ms": 0.079,
+        "handoff_exit_to_wait_resume_ms": 0.002,
+        "max_gap_between_observed_entries_ms": 4.861,
+        "longest_irq_service_ms": 0.083,
+        "interrupts": 6,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 4,
+        "other_selections_with_lower_average_vruntime": 4,
+        "other_selections_with_earlier_deadline": 4,
+        "other_selected_tids": {
+          "110": 2,
+          "21": 2
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 121504983420,
+        "waiter_deadline_ns": 121505983420,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 42149,
+        "offset_s": 8.394448,
+        "publication_to_wait_resume_ms": 9.382,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.013,
+        "publication_to_first_irq_ms": 0.014,
+        "publication_to_handoff_entry_ms": 9.298,
+        "handoff_entry_to_exit_ms": 0.082,
+        "handoff_exit_to_wait_resume_ms": 0.002,
+        "max_gap_between_observed_entries_ms": 4.357,
+        "longest_irq_service_ms": 0.082,
+        "interrupts": 6,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 4,
+        "other_selections_with_lower_average_vruntime": 4,
+        "other_selections_with_earlier_deadline": 4,
+        "other_selected_tids": {
+          "8": 1,
+          "21": 2,
+          "110": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 21,
+        "waiter_vruntime_ns": 123720072870,
+        "waiter_deadline_ns": 123721072870,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 40527,
+        "offset_s": 0.814478,
+        "publication_to_wait_resume_ms": 8.79,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.044,
+        "publication_to_first_irq_ms": 0.045,
+        "publication_to_handoff_entry_ms": 8.719,
+        "handoff_entry_to_exit_ms": 0.069,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 4.003,
+        "longest_irq_service_ms": 0.083,
+        "interrupts": 5,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 3,
+        "other_selections_with_lower_average_vruntime": 3,
+        "other_selections_with_earlier_deadline": 3,
+        "other_selected_tids": {
+          "27": 2,
+          "110": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 4,
+        "waiter_vruntime_ns": 121426097380,
+        "waiter_deadline_ns": 121427097380,
+        "waiter_process_status": 4
+      },
+      {
+        "fence": 51154,
+        "offset_s": 48.846445,
+        "publication_to_wait_resume_ms": 8.746,
+        "publication_to_reschedule_request_ms": 0.001,
+        "request_to_first_reschedule_vector_ms": 0.049,
+        "publication_to_first_irq_ms": 0.05,
+        "publication_to_handoff_entry_ms": 8.677,
+        "handoff_entry_to_exit_ms": 0.068,
+        "handoff_exit_to_wait_resume_ms": 0.001,
+        "max_gap_between_observed_entries_ms": 4.909,
+        "longest_irq_service_ms": 0.087,
+        "interrupts": 5,
+        "gate_closed": 0,
+        "max_disabled_depth": 0,
+        "other_selections": 3,
+        "other_selections_with_lower_average_vruntime": 3,
+        "other_selections_with_earlier_deadline": 3,
+        "other_selected_tids": {
+          "27": 2,
+          "110": 1
+        },
+        "max_run_queue_entries": 28,
+        "waker_cpu": 0,
+        "waiter_cpu": 3,
+        "last_current_at_wake": 4,
+        "waiter_vruntime_ns": 133383600710,
+        "waiter_deadline_ns": 133384600710,
+        "waiter_process_status": 4
+      }
+    ],
+    "final_30_seconds_of_warmup": {
+      "successful_wakes": 1093,
+      "paired_wakes_with_retained_scheduler_history": 1092,
+      "pairing_misses": {
+        "ambiguous_or_missing_wake": 1
+      },
+      "longest_waits": [
+        {
+          "fence": 37015,
+          "offset_s": 13.720444,
+          "publication_to_wait_resume_ms": 268.11,
+          "publication_to_reschedule_request_ms": 0.0,
+          "request_to_first_reschedule_vector_ms": 267.808,
+          "publication_to_first_irq_ms": 267.809,
+          "publication_to_handoff_entry_ms": 268.042,
+          "handoff_entry_to_exit_ms": 0.068,
+          "handoff_exit_to_wait_resume_ms": 0.001,
+          "max_gap_between_observed_entries_ms": 267.809,
+          "longest_irq_service_ms": 0.091,
+          "interrupts": 3,
+          "gate_closed": 0,
+          "max_disabled_depth": 0,
+          "other_selections": 1,
+          "other_selections_with_lower_average_vruntime": 0,
+          "other_selections_with_earlier_deadline": 1,
+          "other_selected_tids": {
+            "110": 1
+          },
+          "max_run_queue_entries": 28,
+          "waker_cpu": 0,
+          "waiter_cpu": 3,
+          "last_current_at_wake": 39,
+          "waiter_vruntime_ns": 116025990730,
+          "waiter_deadline_ns": 116026990730,
+          "waiter_process_status": 4
+        },
+        {
+          "fence": 35347,
+          "offset_s": 5.164461,
+          "publication_to_wait_resume_ms": 23.843,
+          "publication_to_reschedule_request_ms": 0.0,
+          "request_to_first_reschedule_vector_ms": 0.055,
+          "publication_to_first_irq_ms": 0.055,
+          "publication_to_handoff_entry_ms": 23.775,
+          "handoff_entry_to_exit_ms": 0.067,
+          "handoff_exit_to_wait_resume_ms": 0.001,
+          "max_gap_between_observed_entries_ms": 7.614,
+          "longest_irq_service_ms": 0.08,
+          "interrupts": 13,
+          "gate_closed": 0,
+          "max_disabled_depth": 0,
+          "other_selections": 10,
+          "other_selections_with_lower_average_vruntime": 10,
+          "other_selections_with_earlier_deadline": 10,
+          "other_selected_tids": {
+            "27": 5,
+            "8": 1,
+            "110": 1,
+            "21": 3
+          },
+          "max_run_queue_entries": 28,
+          "waker_cpu": 0,
+          "waiter_cpu": 3,
+          "last_current_at_wake": 4,
+          "waiter_vruntime_ns": 113108700910,
+          "waiter_deadline_ns": 113109700910,
+          "waiter_process_status": 4
+        },
+        {
+          "fence": 35090,
+          "offset_s": 3.639458,
+          "publication_to_wait_resume_ms": 22.57,
+          "publication_to_reschedule_request_ms": 0.001,
+          "request_to_first_reschedule_vector_ms": 0.008,
+          "publication_to_first_irq_ms": 0.008,
+          "publication_to_handoff_entry_ms": 22.5,
+          "handoff_entry_to_exit_ms": 0.068,
+          "handoff_exit_to_wait_resume_ms": 0.001,
+          "max_gap_between_observed_entries_ms": 6.221,
+          "longest_irq_service_ms": 0.082,
+          "interrupts": 10,
+          "gate_closed": 0,
+          "max_disabled_depth": 0,
+          "other_selections": 6,
+          "other_selections_with_lower_average_vruntime": 6,
+          "other_selections_with_earlier_deadline": 6,
+          "other_selected_tids": {
+            "110": 3,
+            "21": 3
+          },
+          "max_run_queue_entries": 28,
+          "waker_cpu": 0,
+          "waiter_cpu": 3,
+          "last_current_at_wake": 21,
+          "waiter_vruntime_ns": 112704118060,
+          "waiter_deadline_ns": 112705118060,
+          "waiter_process_status": 4
+        },
+        {
+          "fence": 37801,
+          "offset_s": 17.78857,
+          "publication_to_wait_resume_ms": 21.448,
+          "publication_to_reschedule_request_ms": 0.0,
+          "request_to_first_reschedule_vector_ms": 0.042,
+          "publication_to_first_irq_ms": 0.042,
+          "publication_to_handoff_entry_ms": 21.379,
+          "handoff_entry_to_exit_ms": 0.069,
+          "handoff_exit_to_wait_resume_ms": 0.001,
+          "max_gap_between_observed_entries_ms": 6.326,
+          "longest_irq_service_ms": 0.128,
+          "interrupts": 9,
+          "gate_closed": 0,
+          "max_disabled_depth": 0,
+          "other_selections": 5,
+          "other_selections_with_lower_average_vruntime": 5,
+          "other_selections_with_earlier_deadline": 5,
+          "other_selected_tids": {
+            "21": 3,
+            "110": 2
+          },
+          "max_run_queue_entries": 28,
+          "waker_cpu": 0,
+          "waiter_cpu": 3,
+          "last_current_at_wake": 4,
+          "waiter_vruntime_ns": 117489535600,
+          "waiter_deadline_ns": 117490535600,
+          "waiter_process_status": 4
+        },
+        {
+          "fence": 35296,
+          "offset_s": 4.840433,
+          "publication_to_wait_resume_ms": 19.572,
+          "publication_to_reschedule_request_ms": 0.001,
+          "request_to_first_reschedule_vector_ms": 0.01,
+          "publication_to_first_irq_ms": 0.011,
+          "publication_to_handoff_entry_ms": 19.503,
+          "handoff_entry_to_exit_ms": 0.067,
+          "handoff_exit_to_wait_resume_ms": 0.001,
+          "max_gap_between_observed_entries_ms": 6.973,
+          "longest_irq_service_ms": 0.087,
+          "interrupts": 11,
+          "gate_closed": 0,
+          "max_disabled_depth": 0,
+          "other_selections": 7,
+          "other_selections_with_lower_average_vruntime": 7,
+          "other_selections_with_earlier_deadline": 7,
+          "other_selected_tids": {
+            "110": 2,
+            "21": 3,
+            "12": 1,
+            "8": 1
+          },
+          "max_run_queue_entries": 28,
+          "waker_cpu": 0,
+          "waiter_cpu": 3,
+          "last_current_at_wake": 21,
+          "waiter_vruntime_ns": 113056111830,
+          "waiter_deadline_ns": 113057111830,
+          "waiter_process_status": 4
+        }
+      ]
+    },
+    "scheduler_ledger_sha256": "93b5a061bc127656796ff3a0414658efa54e609f2c0043ba1f152ebd93bf00d9"
+  },
+  "disk_cleanup": {
+    "stopped": true,
+    "released_bytes": 4938801152,
+    "removed": {
+      "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/xj380-mesa-game-view-w023_t_y/reference.img": 2682261504,
+      "/home/guoqifish/.codex/worktrees/mesa-minecraft-virgl/xj380/out/mesa-scheduler-wake.MpUBvTyR/extracted/minecraft-extracted-slhv7mub": 2256539648,
+      "/tmp/xj380-minecraft-control-ewo_icmp": 0
+    }
+  }
+}

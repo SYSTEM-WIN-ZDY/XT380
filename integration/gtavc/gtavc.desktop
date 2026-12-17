@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Grand Theft Auto Vice City
+Exec=/usr/bin/gtavc
+TryExec=/usr/bin/gtavc
+Path=/opt/gtavc
+Terminal=false
+Categories=Game;

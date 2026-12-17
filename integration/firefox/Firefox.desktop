@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox
+TryExec=/apps/firefox/firefox
+Exec=/usr/bin/env FONTCONFIG_FILE=/etc/fonts/firefox.conf MOZ_ENABLE_WAYLAND=0 /apps/firefox/firefox file:///apps/firefox-tests/index.html %U
+Icon=/apps/firefox/browser/chrome/icons/default/default64.png
+Terminal=false

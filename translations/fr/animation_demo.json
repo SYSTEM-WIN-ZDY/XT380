@@ -1,0 +1,6 @@
+{
+  "animation_demo.linear": "Linéaire : 0 -> 300 en 1200 ms",
+  "animation_demo.ease_out": "Décélération cubique : même distance et durée",
+  "animation_demo.instructions": "Cliquez pour rejouer. Appuyez sur M pour déplacer la fenêtre.",
+  "animation_demo.title": "Démonstration d’animation XAPI"
+}

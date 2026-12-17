@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "usage": "local-compatibility-acceptance",
+  "release_image_inclusion": false,
+  "packages": [
+    {
+      "archive": "HMCL-3.17.3.jar",
+      "url": "https://github.com/HMCL-dev/HMCL/releases/download/v3.17.3/HMCL-3.17.3.jar",
+      "sha256": "81bbcb6004f751c139cffbef0eb3d641f5e82b4c402b07da3eb3e806fbe58a4a"
+    },
+    {
+      "archive": "HMCL-3.17.3.tar.gz",
+      "url": "https://codeload.github.com/HMCL-dev/HMCL/tar.gz/refs/tags/v3.17.3",
+      "sha256": "bca30423fa5c799cf50cec9102bf6d0b319f3eba3d8130777aec4c68c92f130e"
+    },
+    {
+      "archive": "javafx-base-21.0.8-linux.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/21.0.8/javafx-base-21.0.8-linux.jar",
+      "sha256": "8083c0f08179b761902863e4cf811225f86900fe8c0b9fff19de0d819c78e962"
+    },
+    {
+      "archive": "javafx-controls-21.0.8-linux.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/21.0.8/javafx-controls-21.0.8-linux.jar",
+      "sha256": "6194690e0b35076c638153ff7d4f701383ae6c1232470711194c4bd6c6890114"
+    },
+    {
+      "archive": "javafx-graphics-21.0.8-linux.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/21.0.8/javafx-graphics-21.0.8-linux.jar",
+      "sha256": "14bdb87e77456f5cd55b2f726516c30c939e0b42ffde346892c975e83b74afd1"
+    },
+    {
+      "archive": "openjfx-21.0.8_linux-x64_bin-sdk.zip",
+      "url": "https://download2.gluonhq.com/openjfx/21.0.8/openjfx-21.0.8_linux-x64_bin-sdk.zip",
+      "sha256": "203530224e01b5a4b65e8c78f2569e5c491115b3523c0678b5b813b28402b562"
+    },
+    {
+      "archive": "libXtst-1.2.6_1.x86_64.xbps",
+      "url": "https://repo-default.voidlinux.org/current/libXtst-1.2.6_1.x86_64.xbps",
+      "sha256": "99cea419fbcfb33e05b9b5752df89db03144b6f0a5b378fa3df6c3c56e5c66ae"
+    },
+    {
+      "archive": "libXtst-1.2.6.tar.xz",
+      "url": "https://www.x.org/releases/individual/lib/libXtst-1.2.6.tar.xz",
+      "sha256": "f94f0b37c07d80d877f3eda2c2405cc7e62aa9842f6310354aa349e3d66a4fe5"
+    }
+  ],
+  "libraries": {
+    "libXtst.so.6": {
+      "archive": "libXtst-1.2.6_1.x86_64.xbps",
+      "member": "./usr/lib/libXtst.so.6.1.0",
+      "sha256": "5488f8888abcaa23036df06f16cc3c558a08afbc79d18c92b73c89f0f8c9dc76"
+    },
+    "libgthread-2.0.so.0": {
+      "archive": "glib-2.88.3_1.x86_64.xbps",
+      "member": "./usr/lib/libgthread-2.0.so.0.8800.3",
+      "sha256": "977e00d24c9c57fc3724a7c05ae88b060ad3035e821e88a1b879bd5b3706c956"
+    }
+  }
+}

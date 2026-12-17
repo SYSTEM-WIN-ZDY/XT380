@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "profile_commit": "f260c5ed24c309213e60915080d3832934a55461",
+  "scope": "fresh-packaged-demo",
+  "shipped_desktop_entry": "/apps/minecraft-demo17.desktop",
+  "offline_checks": {
+    "harness_patch": "forward replay matched the owned scripts byte for byte; reverse replay restored the inputs",
+    "first_account_form": "retained production OOBE capture accepted; ordinary login capture rejected",
+    "dock_files": "matched retained desktop capture",
+    "file_manager_locations": "synthetic frames matched Root and Apps independently; desktop frame rejected",
+    "image_preflight": "98 MiB image built by the production GPT/ESP/ext4 builder; binding, read-only fsck and Apps row passed",
+    "image_rejections": [
+      "mismatched gpu.sys",
+      "existing user home",
+      "pending account registry"
+    ],
+    "stopped_audit": "replayed retained native gameplay logs and reconstructed per-player NBT in a small ext4 fixture",
+    "stopped_audit_rejections": [
+      "wrong desktop entry",
+      "duplicate desktop launch",
+      "wrong saved pose",
+      "reversed mouse axis",
+      "no guest shutdown",
+      "CPU window presentation"
+    ]
+  },
+  "prior_full_size_package_readback": "xsk21-minecraft-gpu-profile-20261205.json",
+  "admission": {
+    "fixed_scene_vsync": {
+      "host_ns": 1796466577432796328,
+      "other_linux_vms": 2,
+      "build_or_archive_jobs": 1,
+      "available_memory_kib": 7200768,
+      "passed": false
+    },
+    "fresh_packaged_demo": {
+      "host_ns": 1796467520118820233,
+      "other_linux_vms": 3,
+      "build_or_archive_jobs": 0,
+      "available_memory_kib": 5696680,
+      "passed": false
+    },
+    "required_available_memory_kib": 7340032
+  },
+  "fresh_packaged_image_built_this_round": false,
+  "fresh_packaged_guest_booted": false,
+  "fixed_scene_vsync_pair_measured": false
+}

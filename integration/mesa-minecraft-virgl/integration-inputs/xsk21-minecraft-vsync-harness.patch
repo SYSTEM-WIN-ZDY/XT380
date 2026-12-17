@@ -1,0 +1,98 @@
+--- a/stage_game.py
++++ b/stage_game.py
+@@ -22,6 +22,16 @@
+ os.environ["XJ380_PAIR_PROJECT"] = str(shared)
+ sys.path.insert(0, str(reference))
+ import stage_pair as pair
++
++sys.path.insert(0, str(workspace / "integration/mesa-minecraft-virgl/diagnostics"))
++from minecraft_vsync import LAUNCHER, OPTIONS, native_launcher, options_for
++
++vsync_arm = os.environ.get("XJ380_MINECRAFT_VSYNC")
++assert vsync_arm in (None, "on", "off")
++native_payload = None
++if vsync_arm:
++    baseline = json.loads((case / "perf-used-ring-verified/identity.json").read_text())
++    native_payload = native_launcher(reference, baseline[LAUNCHER])
+
+ fixture = Path(owner["peer_image"])
+ expected = json.loads((reference / "reference/inputs.json").read_text())
+@@ -77,6 +87,11 @@
+               "/usr/share/minecraft-client/1.20.4/xj380-audio/libxj380_oss.so",
+               "/usr/share/minecraft-client/1.20.4/xj380-audio/alsoft.conf", data_root + "/options.txt"):
+     assert pair.digest(payloads[guest]) == previous[guest[1:]]
++if vsync_arm:
++    assert OPTIONS == data_root + "/options.txt"
++    private = work / "source" / "options.txt"
++    private.write_bytes(options_for(payloads[OPTIONS].read_bytes(), vsync_arm == "on"))
++    payloads[OPTIONS] = private
+ if os.environ.get("XJ380_GLFW_DIAGNOSTIC") == "1":
+     payloads[launcher_path] = case / "probe/diagnostic-launcher"
+     payloads["/usr/bin/xj380-shared-map-probe"] = case / "probe/shared-map.elf"
+@@ -125,6 +140,13 @@
+         if guest == '/system/kernel.krl' and worker_placement:
+             expected_hash = placement_kernels['kernel_sha256'][worker_placement]
+         assert pair.digest(artifact) == expected_hash, artifact
++if native_payload is not None:
++    assert launcher_path == LAUNCHER
++    profile = work / "source" / "native-launcher"
++    profile.write_bytes(native_payload)
++    profile.chmod(0o755)
++    subprocess.run(["bash", "-n", str(profile)], check=True)
++    payloads[launcher_path] = profile
+ payloads.update(pair.wayland_runtime(previous))
+ for directory in sorted({p for guest in payloads for p in Path(guest).parents if p != Path("/")},
+                         key=lambda p: (len(p.parts), str(p))):
+@@ -189,6 +211,7 @@
+     "image": str(disk), "image_sha256": pair.digest(disk), "image_bytes": disk.stat().st_size,
+     "client_timeout_seconds": 1200, "client_heap_mib": 2048, "initial_heap_mib": 128,
+     "client_backend": "wayland", "scope": "ordinary-desktop-demo-client", "demo": True,
+-    "drm_ioctl_trace": False, "variant": "candidate"
++    "drm_ioctl_trace": False, "variant": "candidate",
++    **({"guest_vsync": vsync_arm == "on"} if vsync_arm else {})
+ })
+ print(work / "prepared.json", flush=True)
+--- a/observe_ab.py
++++ b/observe_ab.py
+@@ -21,9 +21,11 @@
+ sys.path.insert(0,str(diagnostics))
+ import qemu_trace_window
+ window_trace=os.environ.get('XJ380_MINECRAFT_SCANOUT_TRACE')=='1'
++vsync_trial='guest_vsync' in json.loads((work/'prepared.json').read_text())
++assert not (vsync_trial and window_trace)
+ original_require_idle=observer.require_host_idle
+ def require_idle(root):
+-    if window_trace:
++    if window_trace or vsync_trial:
+         original_require_idle(Path(owner['input_project']))
+     return original_require_idle(root)
+ observer.require_host_idle=require_idle
+@@ -110,6 +112,6 @@
+     virgl_resource_trace=False,capture_interval=90,extraction_directory=case/'extracted')
+ prepared=json.loads((work/'prepared.json').read_text())
+ assert Path(prepared['image']).parent==case and case.parent==worktree/'out'
+-if prepared.get('graphics_window_damage'):
++if prepared.get('graphics_window_damage') or vsync_trial:
+     args.timeout=2100
+ sys.exit(observer.observe_owned_guest(work,Path(prepared['image']),{'status':'STARTING'},args))
+--- a/control_ab.py
++++ b/control_ab.py
+@@ -294,7 +294,8 @@
+
+     def measure(self):
+         report = self.measure_once(minimum_warmup=90)
+-        if report is None or not report['host_contended'] or not report['complete_scene_samples']:
++        if ('guest_vsync' in self.prepared or report is None or not report['host_contended'] or
++                not report['complete_scene_samples']):
+             return report
+         self.stage('WAITING_FOR_UNCONTENDED_SAMPLE')
+         deadline = time.monotonic() + (300 if self.prepared.get('graphics_window_damage') else 180)
+@@ -552,7 +553,7 @@
+         self.stage('ORDINARY_TITLE',approval_count=approvals,capture=self.save('native-title',frame))
+         self.click('play',label)
+         self.stage('WAITING_FOR_WORLD')
+-        world_timeout=420 if self.prepared.get('graphics_window_damage') else 240
++        world_timeout=420 if self.prepared.get('graphics_window_damage') or 'guest_vsync' in self.prepared else 240
+         frame,label=self.wait_image('Continue Playing demo prompt',lambda f:self.label(f,'continue'),world_timeout)
+         self.save('world-prompt',frame)
+         self.click('continue',label)

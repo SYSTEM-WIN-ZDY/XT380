@@ -1,0 +1,15 @@
+# First-party platform terminology: text, syllables, base frequency.
+星际输入法	xing ji shu ru fa	8000
+星际操作系统	xing ji cao zuo xi tong	8000
+候选窗口	hou xuan chuang kou	2000
+用户词库	yong hu ci ku	2000
+拼音输入法	pin yin shu ru fa	6000
+整句输入	zheng ju shu ru	2000
+# Conversational seed priors retain the bundled engine's common expressions.
+你好吗	ni hao ma	5000
+你们好	ni men hao	3000
+早上好	zao shang hao	3000
+下午好	xia wu hao	3000
+晚上好	wan shang hao	3000
+没关系	mei guan xi	5000
+不客气	bu ke qi	5000
